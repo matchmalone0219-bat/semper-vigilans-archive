@@ -2,12 +2,11 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Play, Quote } from "lucide-react";
 import { FILM, LOG, type LogVideo } from "@/data/film";
+import { Kicker } from "@/components/kicker";
 import { INTERVIEWS } from "@/data/interviews";
 import { SPEAKER_MAP } from "@/lib/interviews";
 import { logVideoPoster } from "@/lib/film";
 import { LATEST_SOCIAL_DROP, getRecentSocialDrops } from "@/lib/social";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/cn";
 import { useI18n } from "@/lib/i18n";
 import { getLocalizedLog, getLocalizedLogVideoTitle } from "@/lib/i18n/dossier-en";
@@ -24,8 +23,9 @@ export function SignalsHub({
     (e) => (e.kind === "shoot" || e.kind === "production") && !e.upcoming,
   );
   const latestProduction = productionLogs[productionLogs.length - 1] ?? LOG[0];
-  const recentShoots = shootLogs.slice(-2).reverse();
+  const recentShoots = shootLogs.slice(-4).reverse();
   const localizedProduction = getLocalizedLog(latestProduction, locale);
+  // A production-status entry (not a set report) leads the column with its own summary block.
   const productionPaused = latestProduction.kind === "production";
 
   // 1. 预告与影音：官方测试/预告优先，且不复用片场头条的封面
@@ -86,12 +86,12 @@ export function SignalsHub({
     .at(-1);
 
   return (
-    <section className="overflow-x-hidden border-b border-fg/10 bg-surface/30">
+    <section className="archive-refined signals-hub overflow-x-hidden border-b border-fg/10">
       <div className="mx-auto w-full max-w-6xl px-4 pt-14 pb-8 sm:px-6 sm:pt-18 sm:pb-10">
         <div className="flex flex-col gap-4 border-b border-fg/10 pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-display text-xs font-semibold tracking-[0.32em] text-blood uppercase">
-              02 / Signals Hub · {locale === "zh" ? "前线情报看板" : "Live Signals Hub"}
+            <p className="text-xs tracking-[0.32em]">
+              <Kicker no="02">Signals Hub · {locale === "zh" ? "前线情报看板" : "Live Signals Hub"}</Kicker>
             </p>
             <h2 className="mt-2 font-sans text-2xl font-black tracking-tight sm:text-4xl">
               {locale === "zh"
@@ -106,9 +106,9 @@ export function SignalsHub({
           </p>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-y border-fg/10 py-2.5 font-mono text-[10px] tracking-[0.14em] text-faint uppercase">
-          <span className="inline-flex items-center gap-2 text-blood">
-            <span className="size-1.5 rounded-full bg-blood shadow-[0_0_10px_rgba(180,24,24,0.65)]" />
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5 font-mono text-xs tracking-[0.14em] text-faint uppercase">
+          <span className="inline-flex items-center gap-2 text-muted">
+            <span className="size-1.5 rounded-full bg-blood" aria-hidden="true" />
             Latest Signal
           </span>
           <span>
@@ -118,24 +118,22 @@ export function SignalsHub({
           </span>
         </div>
 
-        <div className="mt-6 grid min-w-0 gap-4 sm:gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(19rem,1fr)] lg:items-start">
+        <div className="mt-6 grid min-w-0 items-start gap-8 md:grid-cols-2 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] xl:gap-6 xl:items-stretch">
           {/* 板块 1：预告与首曝影音 */}
-          <Card
-            variant="default"
-            showCorners
-            className="flex min-w-0 w-full max-w-full flex-col overflow-hidden border-fg/20 bg-elevated/35 p-4 sm:p-6"
+          <article
+            className="archive-record flex min-w-0 w-full max-w-full flex-col pt-5 md:col-span-2 xl:col-span-1 xl:justify-between xl:pb-5"
           >
             <div>
-              <div className="flex min-w-0 items-center justify-between gap-2">
-                <span className="font-display text-[11px] font-semibold tracking-[0.22em] text-blood uppercase">
-                  01 / Video · {locale === "zh" ? "预告与影音" : "Videos & Teasers"}
-                </span>
-                <Badge variant="blood" size="sm">
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                <Kicker no="01" className="text-xs tracking-[0.22em]">
+                  Video · {locale === "zh" ? "预告与影音" : "Videos & Teasers"}
+                </Kicker>
+                <span className="archive-meta">
                   {locale === "zh" ? "官方物料" : "OFFICIAL PROMO"}
-                </Badge>
+                </span>
               </div>
 
-              <h3 className="mt-5 text-balance font-sans text-2xl font-black leading-tight tracking-tight text-fg sm:text-3xl">
+              <h3 className="mt-3 text-balance font-sans text-xl font-black leading-tight tracking-tight text-fg">
                 {localizedFeaturedVideo?.title ??
                   (locale === "en" ? "First Teaser Footage & Slate Preview" : "首曝镜头与定档前瞻")}
               </h3>
@@ -143,17 +141,11 @@ export function SignalsHub({
                 {featuredVideoEntry?.date ?? FILM.releaseLabel} · {locale === "zh" ? "B 站高清转存" : "Bilibili HD Archive"}
               </p>
 
-              <div
+              <button
+                type="button"
+                aria-label={featuredVideoTitle}
                 onClick={() => onSelectVideo(featuredVideo)}
-                className="group/video relative mt-4 block h-56 w-full min-w-0 cursor-pointer overflow-hidden border border-fg/20 bg-bg sm:h-auto sm:aspect-video lg:mt-5"
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    onSelectVideo(featuredVideo);
-                  }
-                }}
+                className="archive-image-entry group/video relative mt-4 block aspect-video w-full min-w-0 overflow-hidden bg-bg text-left lg:mt-5"
               >
                 <img
                   src={featuredVideoPoster}
@@ -164,23 +156,23 @@ export function SignalsHub({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/40 to-transparent" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="grid size-12 place-items-center rounded-full border border-fg/45 bg-bg/85 text-fg shadow-xl backdrop-blur-sm transition-all duration-200 group-hover/video:scale-110 group-hover/video:border-blood group-hover/video:bg-blood group-hover/video:text-white sm:size-14">
+                  <div className="grid size-12 place-items-center bg-bg/85 text-fg backdrop-blur-sm transition-colors duration-200 group-hover/video:bg-blood sm:size-14">
                     <Play className="ml-0.5 size-4 fill-current sm:size-5" />
                   </div>
                 </div>
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-3">
-                  <span className="truncate pr-2 font-mono text-[11px] text-fg/90">
+                  <span className="truncate pr-2 font-mono text-xs text-fg/90">
                     {featuredVideoTitle}
                   </span>
-                  <span className="shrink-0 rounded bg-black/60 px-1.5 py-0.5 font-mono text-[10px] text-faint">
+                  <span className="shrink-0 bg-bg/80 px-1.5 py-0.5 font-mono text-2xs text-faint">
                     Bilibili
                   </span>
                 </div>
-              </div>
+              </button>
 
               {/* 更多视频列表 */}
               <div className="mt-3.5 border-t border-fg/10 pt-3">
-                <p className="font-display text-[10px] font-semibold tracking-[0.2em] text-faint uppercase">
+                <p className="font-display text-2xs font-semibold tracking-[0.2em] text-faint uppercase">
                   {locale === "zh" ? "收录影像片段" : "Recorded Footage Clips"}
                 </p>
                 <ul className="mt-2 space-y-1.5">
@@ -189,13 +181,13 @@ export function SignalsHub({
                       <button
                         type="button"
                         onClick={() => entry.video && onSelectVideo(entry.video)}
-                        className="flex w-full items-center gap-2 border border-transparent px-1 py-1 text-left transition-colors hover:border-fg/15 hover:bg-elevated"
+                        className="archive-row-link flex min-h-11 w-full items-center gap-2 py-2 text-left"
                       >
                         <Play className="size-3 shrink-0 fill-current text-blood" />
-                        <span className="min-w-0 flex-1 truncate text-[11px] text-muted">
+                        <span className="min-w-0 flex-1 truncate text-xs text-muted">
                           {getLocalizedLogVideoTitle(entry, locale)}
                         </span>
-                        <span className="shrink-0 font-mono text-[10px] text-faint">{entry.date.slice(5)}</span>
+                        <span className="shrink-0 font-mono text-2xs text-faint">{entry.date.slice(5)}</span>
                       </button>
                     </li>
                   ))}
@@ -207,34 +199,35 @@ export function SignalsHub({
               <button
                 type="button"
                 onClick={() => onSelectVideo(featuredVideo)}
-                className="flex w-full items-center justify-between font-display text-xs font-semibold tracking-[0.18em] text-blood uppercase transition-colors hover:text-fg"
+                className="flex min-h-11 w-full items-center justify-between font-display text-xs font-semibold tracking-[0.18em] text-blood-text uppercase transition-colors hover:text-fg"
               >
-                <span>{locale === "zh" ? "▶ 弹窗播放最新影像" : "▶ Play Latest Footage"}</span>
+                <span className="inline-flex items-center gap-2">
+                  <Play className="size-3 fill-current" aria-hidden="true" />
+                  {locale === "zh" ? "播放最新影像" : "Play Latest Footage"}
+                </span>
                 <ArrowRight className="size-4" />
               </button>
             </div>
-          </Card>
+          </article>
 
-          <div className="grid min-w-0 gap-4 sm:gap-6">
+          <div className="contents">
           {/* 板块 2：当前制作状态与近期片场进展 */}
-          <Card
-            variant="default"
-            showCorners
-            className="flex min-w-0 w-full max-w-full flex-col justify-between overflow-hidden p-4 sm:p-5"
+          <article
+            className="archive-record flex min-w-0 w-full max-w-full flex-col justify-between overflow-hidden pt-5 xl:pb-5"
           >
             <div>
-              <div className="flex min-w-0 items-center justify-between gap-2">
-                <span className="font-display text-[11px] font-semibold tracking-[0.22em] text-blood uppercase">
-                  02 / Production · {locale === "zh" ? "制作动态" : "Production"}
-                </span>
-                <Badge variant={productionPaused ? "blood" : "outline"} size="sm">
-                  {productionPaused
-                    ? (locale === "zh" ? "制作暂停" : "PRODUCTION PAUSED")
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                <Kicker no="02" className="text-xs tracking-[0.22em]">
+                  Production · {locale === "zh" ? "制作动态" : "Production"}
+                </Kicker>
+                <span className="archive-meta">
+                  {latestProduction.id === FILM.status.logId
+                    ? (locale === "zh" ? FILM.status.zh : FILM.status.en)
                     : latestProduction.date}
-                </Badge>
+                </span>
               </div>
 
-              <h3 className="mt-3 line-clamp-3 font-sans text-lg font-black leading-tight tracking-tight text-fg">
+              <h3 className="mt-3 line-clamp-3 font-sans text-xl font-black leading-tight tracking-tight text-fg">
                 {localizedProduction.title}
               </h3>
               <p className="mt-1 text-xs text-muted">
@@ -245,15 +238,15 @@ export function SignalsHub({
                 <Link
                   to="/dossier"
                   hash={latestProduction.id}
-                  className="mt-3 block border border-blood/35 bg-blood/[0.06] p-3 transition-colors hover:border-blood/70"
+                  className="archive-row-link mt-3 block py-3"
                 >
-                  <p className="font-display text-[10px] font-semibold tracking-[0.18em] text-blood uppercase">
+                  <p className="font-display text-2xs font-semibold tracking-[0.18em] text-faint uppercase">
                     {locale === "zh" ? "当前制作状态" : "Current Production Status"}
                   </p>
-                  <p className="mt-2 line-clamp-4 text-[11px] leading-relaxed text-muted">
+                  <p className="mt-2 line-clamp-4 text-xs leading-relaxed text-muted">
                     {localizedProduction.body}
                   </p>
-                  <span className="mt-2 inline-flex items-center gap-1 font-display text-[10px] font-semibold tracking-[0.14em] text-blood uppercase">
+                  <span className="mt-2 inline-flex items-center gap-1 font-display text-2xs font-semibold tracking-[0.14em] text-muted uppercase">
                     {locale === "zh" ? "查看报道与制作日志" : "Open Report & Log"}
                     <ArrowRight className="size-3" />
                   </span>
@@ -262,7 +255,7 @@ export function SignalsHub({
                 <Link
                   to="/dossier"
                   hash={latestProduction.id}
-                  className="group/shoot relative mt-3 block h-28 w-full min-w-0 overflow-hidden border border-fg/20 bg-elevated sm:h-32"
+                  className="archive-image-entry group/shoot relative mt-3 block h-28 w-full min-w-0 overflow-hidden bg-elevated sm:h-32"
                 >
                   <img
                     src={latestProduction.image ?? "/media/p2-snow1.jpg"}
@@ -273,7 +266,7 @@ export function SignalsHub({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-3">
-                    <span className="line-clamp-1 font-sans text-[11px] font-bold text-fg/90">
+                    <span className="line-clamp-1 font-sans text-xs font-bold text-fg/90">
                       {locale === "zh"
                         ? `外景现场：${latestProduction.title}`
                         : `On-set: ${localizedProduction.title}`}
@@ -283,7 +276,7 @@ export function SignalsHub({
               )}
 
               {!productionPaused ? (
-                <p className="mt-2 line-clamp-2 text-[11px] leading-relaxed text-muted">
+                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted">
                   {localizedProduction.body}
                 </p>
               ) : null}
@@ -294,7 +287,7 @@ export function SignalsHub({
                   className="group/note mt-3 flex items-center justify-between gap-3 border-y border-fg/10 py-3 transition-colors hover:border-fg/20"
                 >
                   <span className="min-w-0">
-                    <span className="block font-display text-[9px] font-semibold tracking-[0.2em] text-faint uppercase">
+                    <span className="block font-display text-2xs font-semibold tracking-[0.2em] text-faint uppercase">
                       {locale === "zh" ? "站长手记 · Editor's Note" : "Editor's Note"}
                     </span>
                     <span className="mt-1 block truncate text-xs font-bold text-fg transition-colors group-hover/note:text-blood">
@@ -307,21 +300,26 @@ export function SignalsHub({
 
               {/* 近期关键进展列表 */}
               <div className="mt-3.5 border-t border-fg/10 pt-3">
-                <p className="font-display text-[10px] font-semibold tracking-[0.2em] text-faint uppercase">
+                <p className="font-display text-2xs font-semibold tracking-[0.2em] text-faint uppercase">
                   {locale === "zh" ? "近期关键进展" : "Recent Developments"}
                 </p>
                 <ul className="mt-2 space-y-1.5">
-                  {recentShoots.slice(0, 2).map((entry) => (
+                  {recentShoots.map((entry) => (
                     <li key={entry.date + entry.title} className="text-xs">
                       <Link
                         to="/dossier"
                         hash={entry.id}
-                        className="group/item flex items-center justify-between gap-2 text-muted hover:text-fg"
+                        className="archive-row-link group/item flex min-h-11 items-start justify-between gap-2 py-2 text-muted hover:text-fg"
                       >
-                        <span className="truncate transition-colors group-hover/item:text-blood">
-                          {getLocalizedLog(entry, locale).title}
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate transition-colors group-hover/item:text-blood">
+                            {getLocalizedLog(entry, locale).title}
+                          </span>
+                          <span className="mt-0.5 block truncate text-xs leading-relaxed text-faint">
+                            {getLocalizedLog(entry, locale).body}
+                          </span>
                         </span>
-                        <span className="shrink-0 font-mono text-[10px] text-faint">{entry.date.slice(5)}</span>
+                        <span className="shrink-0 font-mono text-2xs text-faint">{entry.date.slice(5)}</span>
                       </Link>
                     </li>
                   ))}
@@ -333,35 +331,34 @@ export function SignalsHub({
               <Link
                 to="/dossier"
                 hash="log"
-                className="flex items-center justify-between font-display text-[11px] font-semibold tracking-[0.16em] text-blood uppercase transition-colors hover:text-fg"
+                className="flex min-h-11 items-center justify-between font-display text-xs font-semibold tracking-[0.16em] text-blood-text uppercase transition-colors hover:text-fg"
               >
                 <span>{locale === "zh" ? "查阅完整制作日志" : "Explore Production Log"}</span>
                 <ArrowRight className="size-4" />
               </Link>
             </div>
-          </Card>
+          </article>
 
           {/* 板块 3：主创发声与动态（深度专访 | 社媒动态） */}
-          <Card
-            variant="default"
-            showCorners
-            className="flex min-w-0 w-full max-w-full flex-col justify-between overflow-hidden p-4 sm:p-5"
+          <article
+            className="archive-record flex min-w-0 w-full max-w-full flex-col justify-between overflow-hidden pt-5 xl:pb-5"
           >
             <div>
               {/* 卡片头部与分段切换器 */}
               <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-fg/10 pb-2.5">
-                <span className="font-display text-[11px] font-semibold tracking-[0.22em] text-blood uppercase">
-                  03 / Voices · {locale === "zh" ? "主创发声" : "Creator Voices"}
-                </span>
+                <Kicker no="03" className="text-xs tracking-[0.22em]">
+                  Voices · {locale === "zh" ? "主创发声" : "Creator Voices"}
+                </Kicker>
 
-                <div className="inline-flex items-center rounded border border-fg/20 bg-surface/80 p-0.5 font-mono text-[10px]">
+                <div className="inline-flex items-center font-mono text-xs">
                   <button
                     type="button"
                     onClick={() => setVoiceTab("interview")}
+                    aria-pressed={voiceTab === "interview"}
                     className={cn(
-                      "cursor-pointer rounded px-2 py-0.5 transition-colors",
+                      "archive-choice",
                       voiceTab === "interview"
-                        ? "bg-blood font-bold text-white shadow-xs"
+                        ? "bg-blood font-bold text-fg"
                         : "text-muted hover:text-fg"
                     )}
                   >
@@ -370,28 +367,28 @@ export function SignalsHub({
                   <button
                     type="button"
                     onClick={() => setVoiceTab("social")}
+                    aria-pressed={voiceTab === "social"}
                     className={cn(
-                      "cursor-pointer inline-flex items-center gap-1.5 rounded px-2 py-0.5 transition-colors",
+                      "archive-choice inline-flex items-center gap-1.5",
                       voiceTab === "social"
-                        ? "bg-blood font-bold text-white shadow-xs"
+                        ? "bg-blood font-bold text-fg"
                         : "text-muted hover:text-fg"
                     )}
                   >
                     <span>{locale === "zh" ? "社媒动态" : "Social Drops"}</span>
-                    <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   </button>
                 </div>
               </div>
 
               {voiceTab === "interview" ? (
                 <div>
-                  <div className="mt-2.5 flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-muted">
+                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-medium text-muted">
                       {locale === "zh" ? "媒体深度专访" : "In-Depth Interview"}
                     </span>
-                    <Badge variant="outline" size="sm">
+                    <span className="archive-meta">
                       {latestInterview?.outlet} · {latestInterview?.date}
-                    </Badge>
+                    </span>
                   </div>
 
                   {/* 头条人物卡片 */}
@@ -432,11 +429,11 @@ export function SignalsHub({
                         )}
                       </blockquote>
                       {locale === "zh" && (
-                        <p className="mt-2 line-clamp-1 text-[11px] italic text-faint">
+                        <p className="mt-2 text-xs leading-relaxed italic text-faint">
                           {latestInterview.quoteEn}
                         </p>
                       )}
-                      <span className="mt-2 inline-flex items-center gap-1 font-display text-[10px] font-semibold tracking-[0.15em] text-blood uppercase group-hover/featured-quote:underline">
+                      <span className="mt-2 inline-flex items-center gap-1 font-display text-2xs font-semibold tracking-[0.15em] text-muted uppercase group-hover/featured-quote:underline">
                         {locale === "zh" ? "查看这条访谈" : "Read this interview"}
                         <ArrowRight className="size-3" aria-hidden="true" />
                       </span>
@@ -445,11 +442,11 @@ export function SignalsHub({
 
                   {/* 更多主创观点精选 */}
                   <div className="mt-3 border-t border-fg/10 pt-3">
-                    <p className="font-display text-[10px] font-semibold tracking-[0.2em] text-faint uppercase">
+                    <p className="font-display text-2xs font-semibold tracking-[0.2em] text-faint uppercase">
                       {locale === "zh" ? "更多主创观点精选" : "Selected Creator Quotes"}
                     </p>
                     <ul className="mt-2 space-y-2">
-                      {secondaryInterviews.slice(0, 1).map((q) => {
+                      {secondaryInterviews.slice(0, 2).map((q) => {
                         const spk = SPEAKER_MAP[q.speakerId];
                         return (
                           <li key={q.id} className="text-xs">
@@ -458,8 +455,8 @@ export function SignalsHub({
                               hash={q.id}
                               className="group/voice block text-muted hover:text-fg"
                             >
-                              <div className="flex items-center justify-between text-[11px]">
-                                <span className="font-bold text-fg/90 transition-colors group-hover/voice:text-blood">
+                              <div className="flex min-w-0 items-start justify-between gap-2 text-xs">
+                                <span className="min-w-0 font-bold text-fg/90 transition-colors group-hover/voice:text-blood">
                                   {locale === "en" ? (spk?.nameEn ?? spk?.name ?? "Creator") : (spk?.name ?? "主创")}
                                   <span className="ml-1.5 font-normal text-faint">
                                     {locale === "en"
@@ -467,9 +464,9 @@ export function SignalsHub({
                                       : spk?.role.split(" / ")[0]}
                                   </span>
                                 </span>
-                                <span className="font-mono text-[10px] text-faint">{q.date.slice(2)}</span>
+                                <span className="shrink-0 font-mono text-2xs text-faint">{q.date.slice(2)}</span>
                               </div>
-                              <p className="mt-0.5 truncate text-[11px] text-muted transition-colors group-hover/voice:text-fg">
+                              <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-muted transition-colors group-hover/voice:text-fg">
                                 {locale === "zh" ? `“${q.quoteZh}”` : `“${q.quoteEn}”`}
                               </p>
                             </Link>
@@ -481,20 +478,20 @@ export function SignalsHub({
                 </div>
               ) : featuredSocialDrop ? (
                 <div>
-                  <div className="mt-2.5 flex items-center justify-between gap-2">
+                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-1.5">
-                      <span className="truncate text-[11px] font-medium text-muted">
+                      <span className="truncate text-xs font-medium text-muted">
                         {locale === "zh" ? "主创社媒动态" : "Creator Social"}
                       </span>
-                      <Badge variant="outline" size="sm">
+                      <span className="archive-meta">
                         {featuredSocialDrop.sourceKind === "creator"
                           ? (locale === "zh" ? "主创账号" : "CREATOR ACCOUNT")
                           : (locale === "zh" ? "转载存档" : "REPOST ARCHIVE")}
-                      </Badge>
+                      </span>
                     </div>
-                    <Badge variant="outline" size="sm">
+                    <span className="archive-meta">
                       {featuredSocialDrop.platformLabel} · {featuredSocialDrop.date}
-                    </Badge>
+                    </span>
                   </div>
 
                   {/* 头条主创社媒卡片 */}
@@ -525,55 +522,53 @@ export function SignalsHub({
                   </div>
 
                   {/* 焦点社媒动态正文 */}
-                  <div className="mt-3">
+                  <Link to="/dossier" hash={featuredSocialDrop.id}
+                    aria-label={locale === "zh" ? "查看这条动态" : "Open this dispatch"}
+                    className="archive-row-link mt-3 block">
                     {featuredSocialText ? (
                       <blockquote className="text-pretty text-xs leading-relaxed text-fg/90">
                         { `“${featuredSocialText}”` }
                       </blockquote>
                     ) : null}
                     {locale === "zh" && featuredSocialDrop.textZh && featuredSocialDrop.textEn ? (
-                      <p className="mt-1.5 line-clamp-1 font-mono text-[11px] italic text-faint">
+                      <p className="mt-1.5 line-clamp-1 font-mono text-xs italic text-faint">
                         {featuredSocialDrop.textEn}
                       </p>
                     ) : null}
                     {(featuredSocialDrop.contextZh || featuredSocialDrop.contextEn) && (
-                      <p className="mt-2 text-[11px] leading-relaxed text-muted">
+                      <p className="mt-2 text-xs leading-relaxed text-muted">
                         {locale === "en" ? featuredSocialDrop.contextEn : featuredSocialDrop.contextZh}
                       </p>
                     )}
-                    <Link
-                      to="/dossier"
-                      hash={featuredSocialDrop.id}
-                      className="group/social-link mt-2.5 inline-flex items-center gap-1 font-display text-[10px] font-semibold tracking-[0.15em] text-blood uppercase hover:underline"
-                    >
+                    <span className="mt-2.5 inline-flex items-center gap-1 font-display text-xs font-semibold tracking-[0.15em] text-muted uppercase">
                       <span>{locale === "zh" ? "查看这条动态" : "Open this dispatch"}</span>
                       <ArrowRight className="size-3" aria-hidden="true" />
-                    </Link>
-                  </div>
+                    </span>
+                  </Link>
 
                   {/* 更多主创动态精选 */}
                   <div className="mt-3 border-t border-fg/10 pt-3">
-                    <p className="font-display text-[10px] font-semibold tracking-[0.2em] text-faint uppercase">
+                    <p className="font-display text-2xs font-semibold tracking-[0.2em] text-faint uppercase">
                       {locale === "zh" ? "近期主创动态精选" : "Recent Creator Drops"}
                     </p>
                     <ul className="mt-2 space-y-2">
-                      {secondarySocialDrops.slice(0, 1).map((drop) => (
+                      {secondarySocialDrops.slice(0, 2).map((drop) => (
                         <li key={drop.id} className="text-xs">
                           <Link
                             to="/dossier"
                             hash={drop.id}
                             className="group/drop block text-muted hover:text-fg"
                           >
-                            <div className="flex items-center justify-between text-[11px]">
-                              <span className="font-bold text-fg/90 transition-colors group-hover/drop:text-blood">
+                            <div className="flex min-w-0 items-start justify-between gap-2 text-xs">
+                              <span className="min-w-0 font-bold text-fg/90 transition-colors group-hover/drop:text-blood">
                                 {locale === "en" ? drop.authorNameEn : drop.authorName}
-                                <span className="ml-1.5 font-mono text-[10px] font-normal text-faint">
+                                <span className="ml-1.5 font-mono text-2xs font-normal text-faint">
                                   {drop.authorHandle}
                                 </span>
                               </span>
-                              <span className="font-mono text-[10px] text-faint">{drop.date.slice(2)}</span>
+                              <span className="shrink-0 font-mono text-2xs text-faint">{drop.date.slice(2)}</span>
                             </div>
-                            <p className="mt-0.5 truncate text-[11px] text-muted transition-colors group-hover/drop:text-fg">
+                            <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-muted transition-colors group-hover/drop:text-fg">
                               {locale === "zh"
                                 ? (drop.textZh ? `“${drop.textZh}”` : drop.contextZh)
                                 : (drop.textEn ? `“${drop.textEn}”` : drop.contextEn)}
@@ -591,7 +586,7 @@ export function SignalsHub({
               {voiceTab === "interview" ? (
                 <Link
                   to="/interviews"
-                  className="flex items-center justify-between font-display text-[11px] font-semibold tracking-[0.16em] text-blood uppercase transition-colors hover:text-fg"
+                  className="flex min-h-11 items-center justify-between font-display text-xs font-semibold tracking-[0.16em] text-blood-text uppercase transition-colors hover:text-fg"
                 >
                   <span>{locale === "zh" ? "查阅全部人物专访" : "Explore All Interviews"}</span>
                   <ArrowRight className="size-4" />
@@ -600,14 +595,14 @@ export function SignalsHub({
                 <Link
                   to="/dossier"
                   hash="social"
-                  className="flex items-center justify-between font-display text-[11px] font-semibold tracking-[0.16em] text-blood uppercase transition-colors hover:text-fg"
+                  className="flex min-h-11 items-center justify-between font-display text-xs font-semibold tracking-[0.16em] text-blood-text uppercase transition-colors hover:text-fg"
                 >
                   <span>{locale === "zh" ? "查阅全部主创社媒" : "Explore Creator Posts"}</span>
                   <ArrowRight className="size-4" />
                 </Link>
               )}
             </div>
-          </Card>
+          </article>
           </div>
         </div>
       </div>

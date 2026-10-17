@@ -35,27 +35,28 @@ export function Countdown({ className }: { className?: string }) {
     { key: "seconds", label: t.home.countdown.seconds },
   ];
 
+  // A set timecode: one line of figures, no boxes; the seconds run in red.
   return (
-    <div
-      className={cn(
-        "grid grid-cols-4 gap-2 sm:gap-3",
-        className,
-      )}
-      aria-label={t.home.countdownLabel}
-    >
-      {units.map((unit) => (
-        <div
-          key={unit.key}
-          className="flex min-w-0 flex-col items-center border border-fg/15 bg-bg/55 px-2 py-3 sm:px-3 sm:py-4"
-        >
-          <span className="font-display text-2xl font-extrabold tabular-nums leading-none text-fg sm:text-4xl">
-            {String(value[unit.key]).padStart(2, "0")}
-          </span>
-          <span className="mt-2 text-[10px] tracking-[0.28em] text-muted uppercase">
-            {unit.label}
-          </span>
-        </div>
-      ))}
+    <div className={cn("w-fit", className)} role="timer" aria-label={t.home.countdownLabel}>
+      <p className="text-xs tracking-[0.2em] text-fg/70 uppercase">{t.home.countdownLabel}</p>
+      <div className="mt-3 flex items-start gap-1.5 sm:gap-2.5" aria-hidden="true">
+        {units.map((unit, index) => (
+          <div key={unit.key} className="flex items-start gap-1.5 sm:gap-2.5">
+            {index ? <span className="font-display text-4xl font-semibold leading-none text-fg/25 sm:text-6xl">:</span> : null}
+            <div className="flex flex-col">
+              <span
+                className={cn(
+                  "font-display text-5xl font-extrabold tabular-nums leading-none sm:text-7xl",
+                  unit.key === "seconds" ? "text-blood-text" : "text-fg",
+                )}
+              >
+                {String(value[unit.key]).padStart(2, "0")}
+              </span>
+              <span className="mt-2 text-[10px] tracking-[0.28em] text-muted uppercase">{unit.label}</span>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

@@ -76,6 +76,43 @@ test("user-facing copy avoids defensive self-certifying phrasing across primary 
     }
   }
 });
+
+test("user-facing copy avoids over-embellished or purple prose phrasing across archive files", () => {
+  const targetFiles = [
+    "src/lib/gear-archive.ts",
+    "src/lib/gear-workshop.ts",
+    "src/lib/gear-tools.ts",
+    "src/lib/people.ts",
+    "src/lib/relations.ts",
+    "src/data/recap.ts",
+    "src/lib/cases.ts",
+    "src/lib/roots.ts",
+    "src/lib/craft.ts",
+  ];
+
+  const forbiddenOrOverEmbellishedPatterns = [
+    { pattern: /宿命/, label: "宿命" },
+    { pattern: /深渊/, label: "深渊" },
+    { pattern: /神圣/, label: "神圣" },
+    { pattern: /狂暴/, label: "狂暴" },
+    { pattern: /嗜血/, label: "嗜血" },
+    { pattern: /复仇化身/, label: "复仇化身" },
+    { pattern: /希望灯塔/, label: "希望灯塔" },
+    { pattern: /死神颅骨/, label: "死神颅骨" },
+    { pattern: /负空间几何/, label: "负空间几何" },
+  ];
+
+  for (const relPath of targetFiles) {
+    const content = readFileSync(join(rootDir, relPath), "utf8");
+    for (const { pattern, label } of forbiddenOrOverEmbellishedPatterns) {
+      assert.doesNotMatch(
+        content,
+        pattern,
+        `${relPath} should not contain over-embellished/purple-prose phrasing: "${label}"`,
+      );
+    }
+  }
+});
 test("Bruce journal archive contains only authenticated opening and closing voiceovers", () => {
   assert.deepEqual(
     cases.BRUCE_JOURNALS.map((entry) => entry.id),

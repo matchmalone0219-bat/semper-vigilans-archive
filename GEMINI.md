@@ -19,13 +19,19 @@ This repository is a strict, evidence-based canonical archive for *The Batman* u
 - The official North American theatrical release date for *The Batman: Part II* is **February 18, 2028 (2028 年 2 月 18 日)**.
 - This date must be completely unified across all files (`film.ts`, `recap.ts`, `rataalada.ts`, i18n dictionaries, and terminal logs). Never reintroduce outdated tentative dates (e.g., October 2028).
 
-## 5. Public Copy: Narrative Voice, No Internal Verification Leakage (前台不暴露内部核验过程)
+## 5. Public Copy: Narrative Voice, No Defensive Phrasing (前台严禁防御性文案与自证找补)
 - Rigor is guaranteed by structured fields (`sourceTier`, `tag`, `provenance`, `verifiedAt`), citations, and CI tests—NEVER by defensive boilerplate in user-facing copy.
 - FORBIDDEN in public text: "经核对...", "本站判断 / 本站预计...", "官方尚未确认...", "最终以成片为准...", "传闻均已标明出处...", "verified set leaks", etc.
 - State facts directly (e.g. write "角色尚未公布" rather than appending defensive disclaimers).
 - Distinguish editorial self-certification (forbidden) from reporting factual news statements ("导演明确否认...").
 
-## 6. Reference & Quality Verification
+## 6. Public Copy: No Over-Embellishment or Purple Prose (前台严禁过度修饰与中二大词)
+- Embody a sober, forensic, neo-noir archive tone grounded in physical evidence, industrial engineering, and on-set craft.
+- FORBIDDEN hyperbolic / melodramatic vocabulary: "宿命", "深渊", "神圣", "狂暴", "嗜血", "利刃", "死神", "绝境", "极致", "铁血", "血洗", "希望灯塔", "复仇化身", "图腾升华", "负空间几何".
+- Reject abstract geometric fluff (e.g., replace "负空间内凹开刃" with concrete industrial specs like "利用蝙蝠双翼外廓对应双刃对称结构").
+- Character development must be described through concrete actions and verified narrative choices (e.g., transition from street retribution to emergency citizen evacuation) rather than moralizing banners ("希望之光", "复仇化身").
+
+## 7. Reference & Quality Verification
 - Full content specifications: see `CONTENT_GUIDE.md`.
 - After every edit, verify:
   ```bash

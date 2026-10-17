@@ -65,7 +65,7 @@ export function DossierShootLog() {
 
   return (
     <div>
-      <p className="mt-3 max-w-2xl text-pretty text-sm text-muted">
+      <p className="mt-3 max-w-[42em] text-pretty text-sm text-muted">
         {locale === "zh" ? (
           <>
             汇总影片从立项、演员确认、档期变化到实景拍摄的现实制作记录。查阅哥谭宇宙剧情故事线请前往{" "}
@@ -213,6 +213,7 @@ export function DossierShootLog() {
             key={month}
             title={formatMonthHeading(month, locale)}
             count={rawEvents.length}
+            locale={locale}
             open={openMonths[month] ?? false}
             onOpenChange={(open) =>
               setOpenMonths((prev) => ({ ...prev, [month]: open }))
@@ -247,7 +248,7 @@ export function DossierShootLog() {
                     <h3 className="mt-1 font-sans text-2xl font-black tracking-tight">
                       {event.title}
                     </h3>
-                    <p className="mt-2 max-w-2xl text-pretty text-sm leading-relaxed text-muted">
+                    <p className="mt-2 max-w-[42em] text-pretty text-sm leading-relaxed text-muted">
                       {event.body}
                     </p>
                     {logCarouselImages(rawEvent).length ? (

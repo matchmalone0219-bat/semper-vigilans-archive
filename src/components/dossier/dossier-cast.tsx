@@ -27,7 +27,7 @@ export function DossierCast() {
           const inner = (
             <>
               <div className="flex items-start justify-between gap-3">
-                <p className="font-mono text-[11px] tracking-[0.22em] text-muted uppercase">
+                <p className="font-mono text-xs tracking-[0.22em] text-muted uppercase">
                   {rawPerson.roleEn}
                 </p>
                 <Badge

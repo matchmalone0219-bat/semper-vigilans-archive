@@ -40,7 +40,9 @@ import {
   type RelNode,
 } from "@/lib/relations";
 import { cn } from "@/lib/cn";
+import "./exploration-feedback.css";
 import { Badge } from "@/components/ui/badge";
+import { ArchiveModal } from "@/components/archive-modal";
 import { useI18n } from "@/lib/i18n";
 import {
   FACTIONS_EN,
@@ -182,7 +184,7 @@ function RelationSvg({
     <svg
       viewBox={`0 0 ${W} ${H}`}
       className="size-full select-none"
-      role="img"
+      role="group"
       aria-label={t.relations.warRoomTitle}
     >
       <defs>
@@ -264,6 +266,10 @@ function RelationSvg({
 
         const p1 = edgeAnchor(a, b);
         const p2 = edgeAnchor(b, a);
+        const reveal = Boolean(active && !activeEdge && matchesKind && (e.a === active || e.b === active));
+        const maskId = `${grayFilterId}-trace-${i}`;
+        const start = active === e.b ? p2 : p1;
+        const end = active === e.b ? p1 : p2;
 
         return (
           <g
@@ -271,6 +277,9 @@ function RelationSvg({
             className="transition-all duration-200"
             opacity={on ? 1 : 0.08}
           >
+            {reveal ? <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+              <line key={active} x1={start.x} y1={start.y} x2={end.x} y2={end.y} stroke="white" strokeWidth="10" pathLength="1" strokeDasharray="1" className="relation-link-mask" />
+            </mask> : null}
             {/* Wide transparent hit area for easy tapping/hovering */}
             <line
               x1={p1.x}
@@ -305,7 +314,8 @@ function RelationSvg({
               }
               strokeDasharray={dashed ? "5 4" : undefined}
               filter={isEdgeActive ? "url(#edge-glow)" : undefined}
-              className="pointer-events-none transition-all duration-150"
+              mask={reveal ? `url(#${maskId})` : undefined}
+              className="relation-edge-line pointer-events-none transition-all duration-150"
             />
           </g>
         );
@@ -330,7 +340,17 @@ function RelationSvg({
           <g
             key={n.id}
             opacity={on ? 1 : 0.16}
-            className="cursor-pointer transition-opacity duration-150"
+            className="relation-node cursor-pointer transition-opacity duration-150"
+            data-related={Boolean(active && !selected && matchesLit)}
+            data-lit={on}
+            data-relation-node={n.id}
+            role="button"
+            tabIndex={0}
+            aria-pressed={selected}
+            aria-label={locale === "zh" ? n.name : (PEOPLE_EN[n.id]?.name ?? n.name)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") { event.preventDefault(); event.stopPropagation(); onSelectNode(n.id); }
+            }}
             onPointerDown={(ev) => ev.stopPropagation()}
             onClick={() => onSelectNode(n.id)}
           >
@@ -492,6 +512,14 @@ export function RelationMap() {
   const [hoveredEdge, setHoveredEdge] = useState<RelEdge | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showMobileDrawer, setShowMobileDrawer] = useState(false);
+  const focusDetail = useRef(false);
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!focusDetail.current) return;
+    focusDetail.current = false;
+    const heading = [...(root.current?.querySelectorAll<HTMLElement>("[data-relation-heading]") ?? [])].find(el => el.getClientRects().length);
+    heading?.focus({ preventScroll: true });
+  }, [active]);
 
   const getStatusLabel = (st: string) => getLocalizedStatus(st, t);
 
@@ -555,6 +583,7 @@ export function RelationMap() {
   }
 
   function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.target instanceof Element && event.target.closest("button, a")) return;
     if (event.button !== 0 && event.pointerType === "mouse") return;
     event.currentTarget.setPointerCapture(event.pointerId);
     pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
@@ -642,6 +671,7 @@ export function RelationMap() {
   }
 
   function onDoubleClick(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.target instanceof Element && event.target.closest("button, a")) return;
     if (scale > 1.25) {
       resetView();
     } else {
@@ -660,20 +690,18 @@ export function RelationMap() {
     }
   }
 
-  // Handle ESC key for fullscreen
+  const fullscreenTrigger = useRef<HTMLButtonElement>(null);
+  const fullscreenWasOpen = useRef(false);
   useEffect(() => {
-    if (!isFullscreen) return;
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        setIsFullscreen(false);
-      }
+    if (fullscreenWasOpen.current && !isFullscreen) {
+      fullscreenTrigger.current?.focus({ preventScroll: true });
     }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    fullscreenWasOpen.current = isFullscreen;
   }, [isFullscreen]);
 
   const selectNode = useCallback(
     (id: string, autoFocus = false) => {
+      focusDetail.current = Boolean(document.activeElement?.closest(".relation-person-detail, .relation-mobile-detail"));
       setActive(id);
       setActiveEdge(null);
       setShowMobileDrawer(true);
@@ -780,7 +808,7 @@ export function RelationMap() {
     >
       {/* Transform Container */}
       <div
-        className="relative shrink-0 pointer-events-auto"
+        className="relation-camera relative shrink-0 pointer-events-auto"
         style={{
           width: W,
           height: H,
@@ -847,6 +875,7 @@ export function RelationMap() {
         </button>
         <button
           type="button"
+          ref={fullscreenTrigger}
           onClick={() => setIsFullscreen((v) => !v)}
           className="grid size-8 place-items-center text-muted hover:bg-elevated hover:text-fg focus-visible:outline-none"
           title={isFullscreen ? t.relations.exitFullscreen : t.relations.fullscreen}
@@ -858,7 +887,7 @@ export function RelationMap() {
 
       {/* Top Left Detective Compass HUD */}
       <div className="absolute left-3 top-3 pointer-events-none z-10 flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-faint uppercase sm:left-4 sm:top-4">
-        <span className="size-1.5 rounded-full bg-blood animate-pulse" />
+        <span className="size-1.5 rounded-full bg-blood" />
         <span>{t.relations.compassTitle}</span>
         <span className="hidden text-fg/20 sm:inline">|</span>
         <span className="hidden text-muted/70 sm:inline">{t.relations.compassTips}</span>
@@ -893,7 +922,7 @@ export function RelationMap() {
               className="flex items-center gap-2 group text-left min-w-0"
             >
               {edgePortraitA ? (
-                <img src={edgePortraitA.src} alt="" className="size-9 object-cover shrink-0 border border-fg/10" />
+                <img loading="lazy" decoding="async" src={edgePortraitA.src} alt="" className="size-9 object-cover shrink-0 border border-fg/10" />
               ) : null}
               <div className="truncate">
                 <span className="block truncate font-sans text-xs font-bold group-hover:text-blood">
@@ -921,7 +950,7 @@ export function RelationMap() {
                 </span>
               </div>
               {edgePortraitB ? (
-                <img src={edgePortraitB.src} alt="" className="size-9 object-cover shrink-0 border border-fg/10" />
+                <img loading="lazy" decoding="async" src={edgePortraitB.src} alt="" className="size-9 object-cover shrink-0 border border-fg/10" />
               ) : null}
             </button>
           </div>
@@ -936,13 +965,13 @@ export function RelationMap() {
 
       {/* Floating Mobile Bottom Drawer for Active Node */}
       {person && (showMobileDrawer || isFullscreen) ? (
-        <div className="absolute inset-x-2 bottom-2 z-30 border border-fg/20 bg-bg/95 p-3 backdrop-blur-md shadow-2xl sm:hidden animate-in slide-in-from-bottom duration-200">
+        <div key={person.id} className="relation-mobile-detail absolute inset-x-2 bottom-2 z-30 border border-fg/20 bg-bg/95 p-3 backdrop-blur-md shadow-2xl sm:hidden">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               {portrait ? (
-                <img
+                <img loading="lazy" decoding="async"
                   src={portrait.src}
-                  alt={person.name}
+                  alt={locale === "zh" ? person.name : (PEOPLE_EN[person.id]?.name ?? person.name)}
                   className={cn(
                     "size-12 shrink-0 object-cover border border-fg/10",
                     (person.status === "dead" || person.status === "rumor") && "grayscale",
@@ -951,7 +980,7 @@ export function RelationMap() {
               ) : null}
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="font-sans text-sm font-black truncate">
+                  <span data-relation-heading tabIndex={-1} className="font-sans text-sm font-black truncate outline-none">
                     {locale === "zh" ? person.name : (PEOPLE_EN[person.id]?.name ?? person.name)}
                   </span>
                   <Badge variant="outline" size="sm">
@@ -1013,9 +1042,51 @@ export function RelationMap() {
     </div>
   );
 
+  const canvasFrame = (
+      <div
+        className={cn(
+          isFullscreen
+            ? "fixed inset-0 z-50 flex flex-col bg-[#08090c]"
+            : "mt-6 border border-fg/15 shadow-2xl relative",
+        )}
+      >
+        {isFullscreen && (
+          <div className="flex items-center justify-between border-b border-fg/15 bg-bg/90 px-4 py-3 backdrop-blur-md shrink-0">
+            <div className="flex items-center gap-3">
+              <h2 className="font-sans text-base font-black tracking-tight text-fg">
+                {t.relations.warRoomTitle}
+              </h2>
+              <span className="hidden text-xs text-faint sm:inline">
+                {t.relations.escHint}
+              </span>
+            </div>
+            <button
+              type="button"
+              data-modal-close
+              onClick={() => setIsFullscreen(false)}
+              className="flex min-h-11 items-center gap-1 border border-fg/20 px-2.5 py-1 text-xs text-muted hover:border-blood hover:text-blood focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg"
+            >
+              <Minimize2 className="size-3.5" />
+              {t.relations.exitFullscreen}
+            </button>
+          </div>
+        )}
+
+        <div
+          className={cn(
+            isFullscreen
+              ? "relative flex-1 overflow-hidden"
+              : "h-[58svh] min-h-[420px] max-h-[720px] w-full",
+          )}
+        >
+          {canvasContent}
+        </div>
+      </div>
+  );
+
   return (
-    <div>
-      <p className="max-w-2xl text-pretty text-sm text-muted">
+    <div ref={root} className="relation-map">
+      <p className="max-w-[42em] text-pretty text-sm text-muted">
         {t.relations.description}
       </p>
 
@@ -1125,45 +1196,11 @@ export function RelationMap() {
       </div>
 
       {/* Main Interactive Canvas Box & Fullscreen Modal */}
-      <div
-        className={cn(
-          isFullscreen
-            ? "fixed inset-0 z-50 flex flex-col bg-[#08090c]"
-            : "mt-6 border border-fg/15 shadow-2xl relative",
-        )}
-      >
-        {isFullscreen && (
-          <div className="flex items-center justify-between border-b border-fg/15 bg-bg/90 px-4 py-3 backdrop-blur-md shrink-0">
-            <div className="flex items-center gap-3">
-              <span className="size-2 rounded-full bg-blood animate-pulse" />
-              <h2 className="font-sans text-base font-black tracking-tight text-fg">
-                {t.relations.warRoomTitle}
-              </h2>
-              <span className="hidden text-xs text-faint sm:inline">
-                {t.relations.escHint}
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setIsFullscreen(false)}
-              className="flex items-center gap-1 border border-fg/20 px-2.5 py-1 text-xs text-muted hover:border-blood hover:text-blood"
-            >
-              <Minimize2 className="size-3.5" />
-              {t.relations.exitFullscreen}
-            </button>
-          </div>
-        )}
-
-        <div
-          className={cn(
-            isFullscreen
-              ? "relative flex-1 overflow-hidden"
-              : "h-[58svh] min-h-[420px] max-h-[720px] w-full",
-          )}
-        >
-          {canvasContent}
-        </div>
-      </div>
+      {isFullscreen ? (
+        <ArchiveModal label={t.relations.warRoomTitle} onClose={() => setIsFullscreen(false)}>
+          {canvasFrame}
+        </ArchiveModal>
+      ) : canvasFrame}
 
       {/* Character Quick-Select Horizontal Ribbon */}
       <div className="mt-6 space-y-2">
@@ -1177,11 +1214,14 @@ export function RelationMap() {
           {visibleNodes.map((n) => {
             const isSel = active === n.id;
             const pic = PORTRAITS[n.id];
+            const displayName = locale === "zh" ? n.name : (PEOPLE_EN[n.id]?.name ?? n.name);
             return (
               <button
                 key={n.id}
                 type="button"
                 onClick={() => selectNode(n.id, true)}
+                aria-pressed={isSel}
+                data-relation-select={n.id}
                 className={cn(
                   "flex flex-col items-center shrink-0 w-24 p-2.5 border transition-all text-center snap-start",
                   isSel
@@ -1191,9 +1231,9 @@ export function RelationMap() {
               >
                 <div className="relative size-14 overflow-hidden bg-elevated">
                   {pic ? (
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={pic.src}
-                      alt={n.name}
+                      alt={displayName}
                       className={cn(
                         "size-full object-cover",
                         (n.status === "dead" || n.status === "rumor") && "grayscale",
@@ -1201,7 +1241,7 @@ export function RelationMap() {
                     />
                   ) : (
                     <div className="grid size-full place-items-center font-display text-xs text-muted">
-                      {n.name.slice(0, 2)}
+                      {displayName.slice(0, 2)}
                     </div>
                   )}
                   {n.status === "dead" ? (
@@ -1211,7 +1251,7 @@ export function RelationMap() {
                   ) : null}
                 </div>
                 <span className="mt-2 font-sans text-xs font-bold truncate w-full text-fg">
-                  {n.name}
+                  {displayName}
                 </span>
                 <span className="mt-0.5 text-[10px] text-faint truncate w-full scale-95">
                   {getStatusLabel(n.status)}
@@ -1225,15 +1265,16 @@ export function RelationMap() {
       {/* Selected Person Detailed Dossier Card */}
       {person ? (
         <div
+          key={person.id}
           id={`person-${person.id}`}
-          className="mt-8 scroll-mt-24 border border-fg/10 bg-bg p-5 sm:p-6 crimson-glow-card"
+          className="relation-person-detail mt-8 scroll-mt-24 border border-fg/10 bg-bg p-5 sm:p-6 crimson-glow-card"
         >
           <div className="flex flex-col gap-5 sm:flex-row">
             {portrait ? (
               <div className="shrink-0">
-                <img
+                <img loading="lazy" decoding="async"
                   src={portrait.src}
-                  alt={person.name}
+                  alt={locale === "zh" ? person.name : (PEOPLE_EN[person.id]?.name ?? person.name)}
                   className={cn(
                     "aspect-square w-36 object-cover sm:w-44 border border-fg/10",
                     (person.status === "dead" || person.status === "rumor") && "grayscale",
@@ -1264,7 +1305,7 @@ export function RelationMap() {
                 </button>
               </div>
 
-              <h3 className="mt-2 font-sans text-2xl font-black tracking-tight">
+              <h3 data-relation-heading tabIndex={-1} className="mt-2 font-sans text-2xl font-black tracking-tight outline-none">
                 {locale === "zh" ? person.name : (PEOPLE_EN[person.id]?.name ?? person.name)}
                 <span className="ml-2 text-sm font-medium tracking-normal text-faint">
                   {getStatusLabel(person.status)}
@@ -1310,7 +1351,7 @@ export function RelationMap() {
                       onClick={() => selectNode(other.id, true)}
                     >
                       {op ? (
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={op.src}
                           alt=""
                           className={cn(
@@ -1339,7 +1380,7 @@ export function RelationMap() {
                       ) : null}
                       <span
                         className={cn(
-                          "shrink-0 text-sm font-semibold",
+                          "min-w-0 text-sm font-semibold",
                           e.kind === "kill" || e.kind === "foe" ? "text-blood" : "text-muted",
                         )}
                       >
@@ -1365,7 +1406,7 @@ export function RelationMap() {
               {t.relations.factions[faction.id as keyof typeof t.relations.factions] ||
                 (locale === "zh" ? faction.label : (FACTIONS_EN[faction.id]?.label ?? faction.label))}
             </p>
-            <p className="mt-2 max-w-2xl text-pretty text-muted">
+            <p className="mt-2 max-w-[42em] text-pretty text-muted">
               {locale === "zh" ? faction.note : (FACTIONS_EN[faction.id]?.note ?? faction.note)}
             </p>
             <ul className="mt-8 space-y-10">
@@ -1386,7 +1427,7 @@ export function RelationMap() {
                       onClick={() => selectNode(n.id, true)}
                     >
                       {pic ? (
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={pic.src}
                           alt={displayName}
                           className={cn(

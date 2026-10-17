@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { CERTAINTY_LABEL, CONTENT_REVIEWED_AT, PLOT } from "@/data/film";
 import { cn } from "@/lib/cn";
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 import { SourceLink } from "@/components/source-link";
 import { useI18n } from "@/lib/i18n";
 import { getLocalizedPlot } from "@/lib/i18n/dossier-en";
@@ -42,55 +41,39 @@ export function DossierPlot() {
             key={tab.id}
             type="button"
             onClick={() => setPlotFilter(tab.id)}
+            aria-pressed={plotFilter === tab.id}
             className={cn(
-              "flex items-center gap-1.5 px-3 py-1 font-display text-xs tracking-[0.14em] uppercase transition-colors",
+              "archive-choice flex items-center gap-1.5 font-display text-xs tracking-[0.14em] uppercase",
               plotFilter === tab.id
-                ? "bg-blood text-fg font-bold shadow-[0_0_12px_color-mix(in_oklab,var(--color-blood)_30%,transparent)]"
-                : "border border-fg/15 text-muted hover:border-fg/40 hover:text-fg",
+                ? "font-bold"
+                : "text-muted hover:text-fg",
             )}
           >
             <span>{tab.label}</span>
-            <span className="font-mono text-[10px] opacity-75">({tab.count})</span>
+            <span className="font-mono text-2xs opacity-75">({tab.count})</span>
           </button>
         ))}
       </div>
 
-      <ul className="mt-6 space-y-4">
+      <ul className="mt-6 divide-y divide-fg/15 border-t border-fg/15">
         {filteredPlot.map((rawItem) => {
           const item = getLocalizedPlot(rawItem, locale);
           const debunked = item.tag === "debunked";
           return (
-            <li key={item.id} id={item.id} className="scroll-mt-24">
-              <Card
-                variant="dossier"
-                showCorners
-                evidenceTape={debunked}
-                className={cn(
-                  "p-5 sm:p-6",
-                  debunked && "border-blood/25 bg-blood/[0.02]",
-                )}
-              >
+            <li key={item.id} id={item.id} className="scroll-mt-36">
+              <article className="py-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    {debunked ? (
-                      <span className="classified-stamp text-[10px] py-0.5 px-2">
-                        {locale === "zh" ? "VOID / 已证伪" : "VOID / DEBUNKED"}
-                      </span>
-                    ) : (
-                      <Badge variant={item.tag}>
-                        {locale === "zh" ? CERTAINTY_LABEL[item.tag] : t.meta.certainty[item.tag]}
-                      </Badge>
-                    )}
+                    <Badge variant={item.tag} className={debunked ? "no-underline" : undefined}>
+                      {locale === "zh" ? CERTAINTY_LABEL[item.tag] : t.meta.certainty[item.tag]}
+                    </Badge>
                   </div>
-                  <span className="font-mono text-[10px] tracking-wider text-faint select-none uppercase">
-                    FILE // {item.id.replace(/-/g, "_").slice(0, 18)}
-                  </span>
                 </div>
 
                 <p
                   className={cn(
                     "mt-3 text-pretty leading-relaxed",
-                    debunked && "text-muted/80 decoration-fg/25 line-through",
+                    debunked && "text-muted",
                   )}
                 >
                   {item.text}
@@ -107,7 +90,7 @@ export function DossierPlot() {
 
                 {debunked ? (
                   <div className="mt-5 border-t border-dashed border-fg/15 pt-4">
-                    <p className="font-display text-[10px] tracking-[0.28em] text-faint uppercase">
+                    <p className="font-display text-2xs tracking-[0.28em] text-faint uppercase">
                       {locale === "zh" ? "证伪依据" : "DEBUNKING EVIDENCE"}
                     </p>
                     {item.debunkedNote ? (
@@ -124,7 +107,7 @@ export function DossierPlot() {
                           className="mt-0"
                         />
                         {item.debunkedAt ? (
-                          <span className="font-mono text-[10px] tracking-wider text-faint">
+                          <span className="font-mono text-2xs tracking-wider text-faint">
                             {locale === "zh" ? `证伪 ${item.debunkedAt}` : `Debunked ${item.debunkedAt}`}
                           </span>
                         ) : null}
@@ -132,7 +115,7 @@ export function DossierPlot() {
                     ) : null}
                   </div>
                 ) : null}
-              </Card>
+              </article>
             </li>
           );
         })}

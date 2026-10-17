@@ -27,7 +27,7 @@ export function DossierSocial() {
                 {locale === "en" ? drop.authorNameEn : drop.authorName}
                 <span className="ml-2 font-mono text-xs font-normal text-faint">{drop.authorHandle}</span>
               </p>
-              <p className="font-mono text-[11px] tracking-wide text-faint">
+              <p className="font-mono text-xs tracking-wide text-faint">
                 {drop.sourceKind === "creator"
                   ? (locale === "zh" ? "主创账号" : "CREATOR ACCOUNT")
                   : (locale === "zh" ? "转载存档" : "REPOST ARCHIVE")}
@@ -52,7 +52,7 @@ export function DossierSocial() {
               <p className="mt-2 font-mono text-xs italic text-faint">{drop.textEn}</p>
             ) : null}
             {drop.contextZh || drop.contextEn ? (
-              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+              <p className="mt-4 max-w-[42em] text-sm leading-relaxed text-muted">
                 {locale === "en" ? drop.contextEn : drop.contextZh}
               </p>
             ) : null}

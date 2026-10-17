@@ -32,12 +32,12 @@ export function DossierProductionDrama() {
       {/* 导语介绍 */}
       <div className="border border-fg/10 bg-fg/[0.02] p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-[10px] tracking-widest text-blood uppercase">
+          <span className="font-mono text-2xs tracking-widest text-blood uppercase">
             {isZh ? "十年立项长征 · 2013–2022" : "A DECADE IN THE MAKING · 2013–2022"}
           </span>
           <span className="classified-stamp">{isZh ? "绝密档案披露" : "DECLASSIFIED ARCHIVE"}</span>
         </div>
-        <p className="mt-4 max-w-3xl text-pretty text-sm leading-relaxed text-muted sm:text-base">
+        <p className="mt-4 max-w-[42em] text-pretty text-sm leading-relaxed text-muted sm:text-base">
           {isZh ? (
             <>
               从 2013 年本·阿弗莱克签约加盟 DCEU，到 2022 年马特·里夫斯执导的独立新黑色悬疑巨制全球公映，《新蝙蝠侠》走过了长达近十年的制作演变。项目历经阿弗莱克以阿卡姆疯人院为舞台的“丧钟”复仇原案、主创健康危机与创作理念分歧、里夫斯接任后坚决推翻剧本的独立重构，以及帕丁森与尼古拉斯·霍尔特进入最终试镜的选角阶段，最终在疫情风暴与虚拟技术突破中完成制作。
@@ -81,13 +81,13 @@ export function DossierProductionDrama() {
                 >
                   <div className="space-y-1 sm:space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[11px] font-bold text-blood">
+                      <span className="font-mono text-xs font-bold text-blood">
                         {phase.period}
                       </span>
-                      <span className="border border-fg/10 bg-elevated px-2 py-0.5 font-display text-[10px] tracking-wider text-muted uppercase">
+                      <span className="border border-fg/10 bg-elevated px-2 py-0.5 font-display text-2xs tracking-wider text-muted uppercase">
                         {phase.tag}
                       </span>
-                      <span className="font-mono text-[10px] text-faint">
+                      <span className="font-mono text-2xs text-faint">
                         PHASE 0{idx + 1}
                       </span>
                     </div>
@@ -127,13 +127,13 @@ export function DossierProductionDrama() {
                             className="relative border border-fg/10 bg-fg/[0.015] p-4 text-xs"
                           >
                             <FileText className="absolute top-3 right-3 size-4 text-fg/10" />
-                            <div className="mb-2 font-display text-[9px] font-semibold tracking-[0.14em] text-faint uppercase">
+                            <div className="mb-2 font-display text-2xs font-semibold tracking-[0.14em] text-faint uppercase">
                               {isZh ? "来源支持的发言摘要" : "SOURCE-BACKED REMARK SUMMARY"}
                             </div>
                             <p className="leading-relaxed text-muted">
                               {quote.text}
                             </p>
-                            <div className="mt-3 flex items-center justify-between border-t border-fg/10 pt-2 font-mono text-[10px] text-faint">
+                            <div className="mt-3 flex items-center justify-between border-t border-fg/10 pt-2 font-mono text-2xs text-faint">
                               <span>
                                 <strong className="text-fg">{quote.speaker}</strong>（{quote.role}）
                               </span>
@@ -158,7 +158,7 @@ export function DossierProductionDrama() {
 
                     {/* 权威出处 */}
                     {phase.source && (
-                      <div className="mt-4 flex items-center justify-end gap-2 text-[11px] text-faint">
+                      <div className="mt-4 flex items-center justify-end gap-2 text-xs text-faint">
                         <span>{isZh ? "核心事实来源：" : "Source:"}</span>
                         {phase.sourceUrl ? (
                           <a
@@ -200,7 +200,7 @@ export function DossierProductionDrama() {
         <div className="overflow-x-auto border border-fg/10 bg-bg">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-fg/10 bg-elevated/60 font-mono text-[11px] uppercase">
+              <tr className="border-b border-fg/10 bg-elevated/60 font-mono text-xs uppercase">
                 <th className="w-1/4 p-3 font-semibold text-faint">
                   {isZh ? "维度 / 考量" : "Dimension / Aspect"}
                 </th>
@@ -234,11 +234,11 @@ export function DossierProductionDrama() {
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5 text-blood">
             <Film className="size-4" />
-            <span className="font-mono text-[11px] font-bold tracking-wider uppercase">
+            <span className="font-mono text-xs font-bold tracking-wider uppercase">
               {screenTest.date}
             </span>
           </div>
-          <span className="border border-fg/10 bg-elevated px-2 py-0.5 font-display text-[10px] tracking-widest text-faint uppercase">
+          <span className="border border-fg/10 bg-elevated px-2 py-0.5 font-display text-2xs tracking-widest text-faint uppercase">
             {screenTest.location}
           </span>
           <span className="classified-stamp">{isZh ? "试镜资料复盘" : "SCREEN TEST ARCHIVE"}</span>
@@ -263,7 +263,7 @@ export function DossierProductionDrama() {
                   <UserCheck className="size-4 text-blood" />
                   <h4 className="font-sans text-base font-bold text-fg">{cand.name}</h4>
                 </div>
-                <span className="font-mono text-[10px] text-faint">{cand.suitWorn}</span>
+                <span className="font-mono text-2xs text-faint">{cand.suitWorn}</span>
               </div>
 
               <div className="space-y-1.5 text-xs leading-relaxed text-muted">
@@ -277,7 +277,7 @@ export function DossierProductionDrama() {
                     {cand.outcome}
                   </span>
                 </p>
-                <p className="border-t border-fg/10 pt-2 text-[11px] text-faint">
+                <p className="border-t border-fg/10 pt-2 text-xs text-faint">
                   <strong>{isZh ? "后续 DC 宇宙轨迹：" : "Later DC Universe Path: "}</strong>
                   {cand.laterDcuFate}
                 </p>
@@ -288,7 +288,7 @@ export function DossierProductionDrama() {
 
         {/* 幕后细节列表 */}
         <div className="mt-6 space-y-2 rounded border border-fg/10 bg-elevated/40 p-4">
-          <p className="font-display text-[10px] font-semibold tracking-widest text-faint uppercase">
+          <p className="font-display text-2xs font-semibold tracking-widest text-faint uppercase">
             {isZh ? "试镜幕后记录" : "SCREEN-TEST NOTES"}
           </p>
           <ul className="space-y-1.5 text-xs text-muted list-disc pl-4">

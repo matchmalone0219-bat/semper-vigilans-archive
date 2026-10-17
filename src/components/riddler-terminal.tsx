@@ -42,10 +42,12 @@ export function RiddlerTerminal({
   onUnlock,
   onReset,
   onSeized,
+  keyboardPaused = false,
 }: {
   onUnlock: (stills: PrizeStill[], file?: string) => void;
   onReset?: () => void;
   onSeized?: () => void;
+  keyboardPaused?: boolean;
 }) {
   const [lines, setLines] = useState<Line[]>([]);
   const [value, setValue] = useState("");
@@ -62,6 +64,8 @@ export function RiddlerTerminal({
   const progressRef = useRef<Progress>(EMPTY_PROGRESS);
   const onUnlockRef = useRef(onUnlock);
   const onSeizedRef = useRef(onSeized);
+  const keyboardPausedRef = useRef(keyboardPaused);
+  keyboardPausedRef.current = keyboardPaused;
   onUnlockRef.current = onUnlock;
   onSeizedRef.current = onSeized;
 
@@ -83,6 +87,7 @@ export function RiddlerTerminal({
   }, []);
 
   useEffect(() => {
+    if (keyboardPausedRef.current) return;
     form.current?.scrollIntoView({ block: "end" });
     box.current?.scrollTo({ top: box.current.scrollHeight, behavior: "smooth" });
   }, [lines, busy, progress.solved.length, progress.started, progress.lounge]);
@@ -90,7 +95,7 @@ export function RiddlerTerminal({
   useEffect(() => {
     const currentBeat = nextBeat(progress);
     const hasChoices = currentBeat.kind === "riddle" || currentBeat.kind === "invite" || currentBeat.kind === "lounge";
-    if (!busy && (showCli || !hasChoices)) {
+    if (!keyboardPausedRef.current && !busy && (showCli || !hasChoices)) {
       input.current?.focus();
     }
   }, [busy, showCli, progress]);
@@ -98,6 +103,12 @@ export function RiddlerTerminal({
   useEffect(() => {
     const onGlobalKeyDown = (event: KeyboardEvent) => {
       if (
+        keyboardPausedRef.current ||
+        event.defaultPrevented ||
+        event.repeat ||
+        event.isComposing ||
+        (event.target instanceof HTMLElement && event.target.isContentEditable) ||
+        event.target instanceof HTMLSelectElement ||
         event.target instanceof HTMLInputElement ||
         event.target instanceof HTMLTextAreaElement ||
         event.metaKey ||
@@ -285,7 +296,7 @@ export function RiddlerTerminal({
     const echo = displayText ? displayText.toUpperCase() : command.toUpperCase();
     push([{ id: ++lineId, text: `> ${echo}`, tone: "in" }]);
     await handle(command);
-    if (showCli) {
+    if (showCli && !keyboardPausedRef.current) {
       input.current?.focus();
     }
   }
@@ -544,7 +555,7 @@ export function RiddlerTerminal({
         seized && "crt-seized",
       )}
       onClick={() => {
-        if (showCli || !hasChoices) {
+        if (!keyboardPausedRef.current && (showCli || !hasChoices)) {
           input.current?.focus();
         }
       }}
@@ -577,7 +588,7 @@ export function RiddlerTerminal({
           <div className="mt-4 border-t border-phosphor/25 pt-3 select-none">
             <div className="mb-2.5 flex items-center justify-between font-mono text-xs text-phosphor/75">
               <span className="flex items-center gap-1.5 font-bold tracking-wider uppercase">
-                <span className="inline-block h-2 w-2 animate-pulse bg-phosphor" />
+                <span className="inline-block h-2 w-2 animate-pulse bg-phosphor motion-reduce:animate-none" />
                 SELECT AN ANSWER [OR PRESS A / B / C / D]:
               </span>
               <span className="text-[11px] text-phosphor/50">
@@ -616,7 +627,7 @@ export function RiddlerTerminal({
           <div className="mt-4 border-t border-phosphor/25 pt-3 select-none">
             <div className="mb-2.5 flex items-center justify-between font-mono text-xs text-phosphor/75">
               <span className="flex items-center gap-1.5 font-bold tracking-wider uppercase">
-                <span className="inline-block h-2 w-2 animate-pulse bg-phosphor" />
+                <span className="inline-block h-2 w-2 animate-pulse bg-phosphor motion-reduce:animate-none" />
                 START CHALLENGE [SELECT OR PRESS Y / N]:
               </span>
               <span className="text-[11px] text-phosphor/50">
@@ -681,7 +692,7 @@ export function RiddlerTerminal({
           <div className="mt-4 border-t border-phosphor/25 pt-3 select-none">
             <div className="mb-2.5 flex items-center justify-between font-mono text-xs text-phosphor/75">
               <span className="flex items-center gap-1.5 font-bold tracking-wider uppercase">
-                <span className="inline-block h-2 w-2 animate-pulse bg-phosphor" />
+                <span className="inline-block h-2 w-2 animate-pulse bg-phosphor motion-reduce:animate-none" />
                 ICEBERG INQUIRY [SELECT OR PRESS Y / N]:
               </span>
               <span className="text-[11px] text-phosphor/50">
@@ -827,7 +838,7 @@ export function RiddlerTerminal({
               onClick={() => {
                 setShowCli((v) => !v);
                 if (!showCli) {
-                  setTimeout(() => input.current?.focus(), 50);
+                  setTimeout(() => { if (!keyboardPausedRef.current) input.current?.focus(); }, 50);
                 }
               }}
               className="cursor-pointer border border-phosphor/25 bg-phosphor/5 px-2.5 py-1 font-mono text-xs tracking-wider text-phosphor/60 uppercase transition-colors hover:border-phosphor/50 hover:bg-phosphor/15 hover:text-phosphor"

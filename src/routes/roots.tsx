@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   CINEMA_ROOTS,
@@ -9,6 +10,7 @@ import {
   ROOT_METHOD,
 } from "@/lib/roots";
 import { pageTitle } from "@/lib/film";
+import { ChapterNav } from "@/components/chapter-nav";
 import { cn } from "@/lib/cn";
 import {
   useI18n,
@@ -29,9 +31,16 @@ export const Route = createFileRoute("/roots")({
 function Roots() {
   const { locale } = useI18n();
   const isEn = locale === "en";
+  const chapters = useMemo(() => [
+    { href: "#comics", label: locale === "en" ? "Comic Inspirations" : "漫画考据", count: ROOTS.length },
+    { href: "#cinema", label: locale === "en" ? "Cinema Lineage" : "影史拉片", count: CINEMA_ROOTS.length },
+    { href: "#riddles", label: locale === "en" ? "Riddle Decodes" : "谜题考据", count: RIDDLE_LORE.length },
+    { href: "#lore", label: locale === "en" ? "City Lore" : "城市暗线" },
+    { href: "#method", label: locale === "en" ? "Reference Tiers" : "考据分级" },
+  ], [locale]);
 
   return (
-    <main>
+    <main className="archive-refined archive-long-page">
       <header className="relative isolate overflow-hidden border-b border-fg/10">
         <img
           src="/media/still-lair.jpg"
@@ -51,44 +60,25 @@ function Roots() {
               ? "Comic Inspirations · Film Lineage · Riddle Decodes · City Lore"
               : "漫画灵感 · 影史拉片 · 谜题语言考据 · 城市暗线"}
           </p>
-          <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-muted">
+          <p className="mt-4 max-w-[42em] text-pretty leading-relaxed text-muted">
             {isEn ? ROOTS_INTRO_EN : ROOTS_INTRO}
           </p>
-          <nav className="mt-8 flex flex-wrap gap-3">
-            {[
-              { hash: "comics", label: isEn ? "01 / Comic Inspirations" : "01 / 漫画考据" },
-              { hash: "cinema", label: isEn ? "02 / Cinema Lineage" : "02 / 影史拉片" },
-              { hash: "riddles", label: isEn ? "03 / Riddle Decodes" : "03 / 谜语人双关考据" },
-              { hash: "lore", label: isEn ? "04 / City Lore & Clues" : "04 / 城市暗线与彩蛋" },
-              { hash: "method", label: isEn ? "05 / Reference Tiers" : "05 / 考据分级标准" },
-            ].map((item) => (
-              <Link
-                key={item.hash}
-                to="/roots"
-                hash={item.hash}
-                className="shrink-0 border border-fg/20 px-4 py-2 font-display text-xs font-semibold tracking-[0.22em] text-muted uppercase whitespace-nowrap hover:border-blood hover:text-fg"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
         </div>
       </header>
+
+      <ChapterNav label={isEn ? "Roots Chapters" : "艺术溯源章节"} items={chapters} />
 
       <div className="mx-auto max-w-6xl space-y-24 px-4 py-16 sm:px-6 sm:py-24">
         {/* Section 01: Comic Roots */}
         <section id="comics" className="scroll-mt-24">
-          <div className="border-b border-blood/40 pb-4">
-            <p className="font-display text-sm font-semibold tracking-[0.32em] text-blood uppercase">
-              01 / DC Comic Inspirations
-            </p>
+          <div className="pb-4">
             <h2 className="mt-2 font-sans text-3xl font-black tracking-tight sm:text-4xl">
               {isEn ? "Comic Inspirations" : "原著漫画考据"}
             </h2>
             <p className="mt-2 text-sm text-muted">
               {isEn
-                ? "Anchored by the four narrative cornerstones (Ego, The Long Halloween, Year One, and Zero Year), alongside Matt Reeves' confirmed tactical Batsuit blueprint Batman: Damned, Pattinson's cited totemic reference Shaman, and the psychological parallel in The Man Who Falls."
-                : "以《自我》、《漫长的万圣节》、《元年》与《零年》四大经典为叙事基石，收录马特·里夫斯官方确认的战衣与防暴装甲直接灵感《蝙蝠侠：诅咒》，以及帕丁森阐述的图腾灵感《萨满》与宿命短篇《坠落之人》。"}
+                ? "Anchored by the four narrative cornerstones (Ego, The Long Halloween, Year One, and Zero Year), alongside Matt Reeves' confirmed tactical Batsuit blueprint Batman: Damned, Pattinson's cited psychological reference Shaman, and the narrative parallel in The Man Who Falls."
+                : "以《自我》、《漫长的万圣节》、《元年》与《零年》四大经典为叙事基石，收录马特·里夫斯官方确认的战衣与防暴装甲直接灵感《蝙蝠侠：诅咒》，以及帕丁森阐述的心理灵感《萨满》与经典短篇《坠落之人》。"}
             </p>
           </div>
 
@@ -148,7 +138,7 @@ function Roots() {
                     </h3>
                     <span
                       className={cn(
-                        "text-[10px] tracking-[0.22em] uppercase font-semibold",
+                        "text-2xs tracking-[0.22em] uppercase font-semibold",
                         work.kind === "confirmed" && "text-blood",
                         work.kind === "cited" && "text-fg/80",
                         work.kind === "parallel" && "text-faint",
@@ -224,6 +214,9 @@ function Roots() {
                       ))}
                     </div>
                   </div>
+                  <a href="#comics" className="mt-6 inline-flex min-h-11 items-center text-sm text-blood underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg">
+                    {isEn ? "Back to comic index" : "返回漫画目录"}
+                  </a>
                 </article>
               );
             })}
@@ -232,10 +225,7 @@ function Roots() {
 
         {/* Section 02: Cinema Lineage */}
         <section id="cinema" className="scroll-mt-24 border-t border-fg/10 pt-16 sm:pt-24">
-          <div className="border-b border-blood/40 pb-4">
-            <p className="font-display text-sm font-semibold tracking-[0.32em] text-blood uppercase">
-              02 / Cinema Lineage
-            </p>
+          <div className="pb-4">
             <h2 className="mt-2 font-sans text-3xl font-black tracking-tight sm:text-4xl">
               {isEn
                 ? "Cinema Lineage: New Hollywood, Animation & Vehicular Horror"
@@ -381,6 +371,9 @@ function Roots() {
                       ))}
                     </div>
                   </div>
+                  <a href="#cinema" className="mt-6 inline-flex min-h-11 items-center text-sm text-blood underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg">
+                    {isEn ? "Back to cinema index" : "返回影史目录"}
+                  </a>
                 </article>
               );
             })}
@@ -389,24 +382,16 @@ function Roots() {
 
         {/* Section 03: The Riddler's Puzzles: Wordplay & Linguistic Lore */}
         <section id="riddles" className="scroll-mt-24 border-t border-fg/10 pt-16 sm:pt-24">
-          <div className="border-b border-blood/40 pb-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="font-display text-sm font-semibold tracking-[0.32em] text-blood uppercase">
-                03 / The Riddler's Puzzles · Linguistic & Cultural Decodes
-              </p>
-              <span className="border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-xs tracking-widest text-emerald-400 uppercase">
-                [RATAALADA CIPHER VAULT]
-              </span>
-            </div>
+          <div className="pb-4">
             <h2 className="mt-2 font-sans text-3xl font-black tracking-tight sm:text-4xl">
               {isEn ? "The Riddler's Wordplay & Linguistic Lore" : "谜语人迷局：双关语与语言学深度考据"}
             </h2>
-            <p className="mt-2 max-w-3xl text-pretty text-sm text-muted">
+            <p className="mt-2 max-w-[42em] text-pretty text-sm text-muted">
               {isEn
                 ? "In The Batman (2022), Edward Nashton's riddles draw on English homophones, mob argot, legal idioms, and deliberate grammatical misdirection. Because much of that wordplay weakens in translation, this section examines key film riddles and language-driven clues:"
                 : "《新蝙蝠侠》（2022）中，谜语人（爱德华·纳什顿）的谜题大量运用了英语双关、黑帮黑话、法理典故以及西班牙语语法陷阱，中文直译往往会损失原有语义层次。这里选取电影中的关键谜题与语言线索，拆解其字面含义、语言机制与叙事作用："}
             </p>
-            <p className="mt-3 max-w-3xl text-pretty text-xs leading-relaxed text-faint">
+            <p className="mt-3 max-w-[42em] text-pretty text-xs leading-relaxed text-faint">
               {isEn ? (
                 <>
                   The riddles, scene dialogue, and language clues unfold from the shooting script and finished film; the notes below follow their wordplay, etymology, and narrative echoes.{" "}
@@ -442,12 +427,12 @@ function Roots() {
               <article
                 key={item.id}
                 id={item.id}
-                className="scroll-mt-24 border border-fg/10 bg-fg/[0.015] p-6 transition-colors hover:border-blood/40 sm:p-8"
+                className="scroll-mt-24 border-t border-fg/15 pt-8 sm:pt-10"
               >
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-fg/10 pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="font-display text-xs font-semibold tracking-[0.24em] text-blood uppercase">
-                      {isEn ? item.kickerEn : item.kicker}
+                      {(isEn ? item.kickerEn : item.kicker).replace(/^\d+\s*\/\s*/, "")}
                     </p>
                     <h3 className="mt-1 font-sans text-2xl font-black tracking-tight sm:text-3xl">
                       {isEn ? item.titleEn : item.title}
@@ -455,10 +440,10 @@ function Roots() {
                   </div>
                   <span
                     className={cn(
-                      "border px-2.5 py-1 font-mono text-[10px] font-semibold tracking-widest uppercase",
+                      "font-mono text-xs leading-relaxed",
                       item.kind === "card"
-                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400"
-                        : "border-blood/40 bg-blood/10 text-blood",
+                        ? "text-emerald-400"
+                        : "text-blood",
                     )}
                   >
                     {item.kind === "card"
@@ -494,18 +479,18 @@ function Roots() {
 
                   <div className="space-y-6 lg:col-span-7">
                     {/* Terminal Prompt & Answer Box */}
-                    <div className="border border-emerald-500/30 bg-[#051105] p-4 font-mono shadow-[inset_0_0_12px_rgba(16,185,129,0.1)]">
-                      <p className="text-[11px] font-bold tracking-widest text-emerald-500/70 uppercase">
+                    <div className="border-y border-emerald-500/25 bg-[#051105] p-4 font-mono">
+                      <p className="text-xs font-bold tracking-widest text-emerald-400 uppercase">
                         {isEn ? "RIDDLE PROMPT // ORIGINAL ENIGMA" : "谜面原句 // 现场原声"}
                       </p>
                       <p className="mt-1 text-sm font-semibold tracking-wide text-emerald-300 sm:text-base">
                         “{isEn ? item.promptEn : item.prompt}”
                       </p>
                       <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-emerald-500/20 pt-2.5 text-xs">
-                        <span className="text-emerald-500/80">
+                        <span className="text-emerald-400">
                           {isEn ? "DECODED ANSWER:" : "破译谜底："}
                         </span>
-                        <span className="bg-emerald-500/20 px-2 py-0.5 font-bold tracking-wider text-emerald-200">
+                        <span className="font-bold tracking-wider text-emerald-200">
                           {isEn ? item.answerEn : item.answer}
                         </span>
                       </div>
@@ -522,7 +507,7 @@ function Roots() {
                         </p>
                       </div>
 
-                      <div className="bg-blood/[0.03] px-3 py-1.5">
+                      <div>
                         <p className="font-sans font-bold tracking-wide text-blood uppercase">
                           {isEn ? "2. Linguistic Trap & Cultural Wordplay" : "2. 语言学陷阱与双关暗号"}
                         </p>
@@ -549,13 +534,10 @@ function Roots() {
 
         {/* Section 04: In-Universe Lore & Easter Eggs */}
         <section id="lore" className="scroll-mt-24 border-t border-fg/10 pt-16 sm:pt-24">
-          <p className="font-display text-sm font-semibold tracking-[0.32em] text-blood uppercase">
-            04 / In-Universe City Lore & Clues
-          </p>
           <h2 className="mt-3 font-sans text-3xl font-black tracking-tight sm:text-4xl">
             {isEn ? "Gotham City Lore & Hidden Screen Clues" : "哥谭城市暗线与隐藏彩蛋"}
           </h2>
-          <p className="mt-3 max-w-2xl text-pretty text-sm text-muted">
+          <p className="mt-3 max-w-[42em] text-pretty text-sm text-muted">
             {isEn
               ? "Beyond the central murder investigation, Matt Reeves wove vital DC lore into background billboards, shipping manifests, and dialogue—planting deliberate seeds for Gotham's expanding rogue's gallery:"
               : "在主线侦探悬案之外，马特·里夫斯在哥谭街头海报、货运单据与角色台词中埋下了大量硬核原著彩蛋，勾勒出冰山一角下的宏大城市暗网："}
@@ -565,14 +547,11 @@ function Roots() {
             {LORE_EASTER_EGGS.map((item) => (
               <div
                 key={item.id}
-                className="border border-fg/10 bg-fg/[0.02] p-6 transition-colors hover:border-blood/40"
+                className="border-t border-fg/15 pt-6"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-mono text-xs font-semibold tracking-wider text-blood uppercase">
                     {isEn ? item.categoryEn : item.categoryZh}
-                  </span>
-                  <span className="font-mono text-[10px] tracking-widest text-faint uppercase">
-                    {item.id}
                   </span>
                 </div>
                 <h3 className="mt-3 font-sans text-xl font-bold tracking-tight">
@@ -594,7 +573,7 @@ function Roots() {
                     </span>
                   </div>
                   <div className="border-t border-fg/5 pt-2">
-                    <span className="font-semibold text-blood/90">
+                    <span className="font-semibold text-blood-text">
                       {isEn ? "Narrative Significance: " : "暗线影响："}
                     </span>
                     <span className="text-muted">{isEn ? item.loreImpactEn : item.loreImpact}</span>
@@ -607,13 +586,10 @@ function Roots() {
 
         {/* Section 05: Reference Tiers */}
         <section id="method" className="scroll-mt-24 border-t border-fg/10 pt-16 sm:pt-24">
-          <p className="font-display text-sm font-semibold tracking-[0.32em] text-blood uppercase">
-            05 / Reference Tiers
-          </p>
           <h2 className="mt-3 font-sans text-3xl font-black tracking-tight sm:text-4xl">
             {isEn ? "Reference Tier Standards" : "考据分级标准"}
           </h2>
-          <p className="mt-3 max-w-2xl text-pretty text-sm text-muted">
+          <p className="mt-3 max-w-[42em] text-pretty text-sm text-muted">
             {isEn
               ? "Graded across director statements, creator interviews, and scene parallels to trace the relationship between comic inspiration and cinema:"
               : "按照导演公开发言、主创专访与经典情节对照进行分级梳理，呈现漫画灵感与电影创作之间的互动关系："}
@@ -637,12 +613,12 @@ function Roots() {
           </ul>
         </section>
 
-        <p className="max-w-2xl text-sm leading-relaxed text-faint">
+        <p className="max-w-[42em] text-sm leading-relaxed text-faint">
           {isEn ? "To explore Gotham chronological history, visit " : "查阅哥谭历史编年史，请前往 "}
           <Link to="/recap" className="text-muted underline-offset-4 hover:text-fg hover:underline">
             {isEn ? "Recap & Universe" : "前作回顾"}
           </Link>
-          {isEn ? "; for criminal evidence and night patrol logs, visit " : "；查阅重案卷宗与夜巡日记，请前往 "}
+          {isEn ? "; for criminal evidence, visit " : "；查阅重案卷宗，请前往 "}
           <Link to="/cases" className="text-muted underline-offset-4 hover:text-fg hover:underline">
             {isEn ? "Forensic Cases" : "重案卷宗"}
           </Link>

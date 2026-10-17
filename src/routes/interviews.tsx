@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageTitle } from "@/lib/film";
+import { parseInterviewFilters } from "@/lib/interview-filters";
 import { SPEAKER_MAP } from "@/lib/interviews";
 import {
   INTERVIEWS,
@@ -8,11 +9,13 @@ import {
   WORK_LABEL,
   type InterviewWork,
 } from "@/data/interviews";
+import { useFilterFeedback } from "@/components/filter-feedback";
 import { SourceLink } from "@/components/source-link";
 import { cn } from "@/lib/cn";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/interviews")({
+  validateSearch: parseInterviewFilters,
   head: () => ({
     meta: [{ title: pageTitle("人物访谈") }],
   }),
@@ -27,8 +30,23 @@ const WORK_LABEL_EN: Record<InterviewWork, string> = {
 
 function Interviews() {
   const { locale } = useI18n();
-  const [work, setWork] = useState<"all" | InterviewWork>("all");
-  const [speaker, setSpeaker] = useState<string>("all");
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const work = search.work ?? "all";
+  const speaker = search.speaker ?? "all";
+  const { statusRef, resultsRef } = useFilterFeedback(JSON.stringify([work, speaker]));
+  const setWork = (value: "all" | InterviewWork) => void navigate({
+    search: (prev) => ({ ...prev, work: value === "all" ? undefined : value }),
+    resetScroll: false,
+  });
+  const setSpeaker = (value: string) => void navigate({
+    search: (prev) => ({ ...prev, speaker: value === "all" ? undefined : value }),
+    resetScroll: false,
+  });
+  const clearFilters = async () => {
+    await navigate({ search: {}, resetScroll: false });
+    document.getElementById("interview-project-all")?.focus();
+  };
 
   const works = useMemo(
     () => [
@@ -49,7 +67,7 @@ function Interviews() {
   }, [work, speaker]);
 
   return (
-    <main>
+    <main className="archive-refined archive-filter-feedback">
       <header className="relative isolate overflow-hidden border-b border-fg/10">
         <img
           src="/media/still-bruce.jpg"
@@ -64,12 +82,12 @@ function Interviews() {
           <h1 className="mt-4 font-sans text-5xl font-black leading-none tracking-tight sm:text-7xl">
             {locale === "zh" ? "人物访谈" : "Interviews & Oral History"}
           </h1>
-          <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-muted">
+          <p className="mt-4 max-w-[42em] text-pretty leading-relaxed text-muted">
             {locale === "zh"
               ? "收录主演与核心主创在公开深度专访中关于《新蝙蝠侠》三部曲与《企鹅人》剧集的关键谈话实录。"
               : "Key quotes and reflections from principal cast and filmmakers across The Batman Epic Crime Saga."}
           </p>
-          <p className="mt-4 max-w-2xl text-xs leading-relaxed text-faint">
+          <p className="mt-4 max-w-[42em] text-xs leading-relaxed text-faint">
             {locale === "zh"
               ? "可按作品或发言人筛选。人物档案页也会链到对应条目。"
               : "Filter by project or speaker. Linked directly from corresponding character dossiers."}
@@ -87,7 +105,7 @@ function Interviews() {
               {locale === "zh" ? "按作品 / 发言人" : "Filter by Project / Speaker"}
             </h2>
           </div>
-          <p className="text-sm text-faint">
+          <p ref={statusRef} role="status" aria-live="polite" aria-atomic="true" className="text-sm text-faint">
             {quotes.length} {locale === "zh" ? "条" : "quotes"}
             {work !== "all"
               ? ` · ${locale === "zh" ? WORK_LABEL[work] : WORK_LABEL_EN[work]}`
@@ -95,32 +113,35 @@ function Interviews() {
           </p>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div role="group" aria-label={locale === "zh" ? "按作品筛选" : "Filter by project"} className="mt-6 flex flex-wrap gap-2">
           {works.map((item) => (
             <button
               key={item.id}
+              id={item.id === "all" ? "interview-project-all" : undefined}
               type="button"
               onClick={() => setWork(item.id)}
+              aria-pressed={work === item.id}
               className={cn(
-                "border px-4 py-2 font-display text-xs font-semibold tracking-[0.22em] uppercase",
+                "archive-choice px-4 font-display text-xs font-semibold tracking-[0.22em] uppercase",
                 work === item.id
-                  ? "border-blood bg-blood text-fg"
-                  : "border-fg/20 text-muted hover:border-blood hover:text-fg",
+                  ? "font-bold"
+                  : "text-muted hover:text-fg",
               )}
             >
               {item.label}
             </button>
           ))}
         </div>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div role="group" aria-label={locale === "zh" ? "按发言人筛选" : "Filter by speaker"} className="mt-3 flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => setSpeaker("all")}
+            aria-pressed={speaker === "all"}
             className={cn(
-              "border px-4 py-2 font-display text-xs font-semibold tracking-[0.18em] uppercase",
+              "archive-choice px-4 font-display text-xs font-semibold tracking-[0.18em] uppercase",
               speaker === "all"
-                ? "border-fg bg-fg text-bg"
-                : "border-fg/20 text-muted hover:border-fg hover:text-fg",
+                ? "font-bold"
+                : "text-muted hover:text-fg",
             )}
           >
             {locale === "zh" ? "全部发言人" : "All Speakers"}
@@ -130,11 +151,12 @@ function Interviews() {
               key={s.id}
               type="button"
               onClick={() => setSpeaker(s.id)}
+              aria-pressed={speaker === s.id}
               className={cn(
-                "border px-4 py-2 font-display text-xs font-semibold tracking-[0.18em] uppercase",
+                "archive-choice px-4 font-display text-xs font-semibold tracking-[0.18em] uppercase",
                 speaker === s.id
-                  ? "border-fg bg-fg text-bg"
-                  : "border-fg/20 text-muted hover:border-fg hover:text-fg",
+                  ? "font-bold"
+                  : "text-muted hover:text-fg",
               )}
             >
               {locale === "zh" ? s.name : s.nameEn}
@@ -142,12 +164,16 @@ function Interviews() {
           ))}
         </div>
 
+        <div ref={resultsRef} className="archive-filter-results">
         {quotes.length === 0 ? (
-          <p className="mt-16 text-muted">
-            {locale === "zh"
-              ? "这个筛选条件下没有条目。"
-              : "No interview entries found for this filter."}
-          </p>
+          <div className="mt-12 border-t border-fg/15 pt-8">
+            <p className="text-muted">
+              {locale === "zh" ? "当前筛选条件下暂无访谈记录。" : "No interview entries found for this filter."}
+            </p>
+            <button type="button" onClick={clearFilters} className="archive-choice mt-4 text-sm text-blood underline underline-offset-4">
+              {locale === "zh" ? "清除筛选" : "Clear filters"}
+            </button>
+          </div>
         ) : (
           <ul className="mt-12 space-y-12">
             {quotes.map((q) => {
@@ -185,10 +211,10 @@ function Interviews() {
                       <blockquote className="mt-4 max-w-3xl text-pretty text-lg leading-relaxed">
                         {locale === "zh" ? q.quoteZh : q.quoteEn}
                       </blockquote>
-                      <p className="mt-4 max-w-3xl text-pretty text-sm leading-relaxed text-faint italic">
+                      <p className="mt-4 max-w-[42em] text-pretty text-sm leading-relaxed text-faint italic">
                         {locale === "zh" ? q.quoteEn : q.quoteZh}
                       </p>
-                      {q.note ? <p className="mt-3 max-w-3xl text-sm text-muted">{q.note}</p> : null}
+                      {q.note ? <p className="mt-3 max-w-[42em] text-sm text-muted">{q.note}</p> : null}
                       <SourceLink
                         label={q.outlet}
                         href={q.sourceUrl}
@@ -202,6 +228,7 @@ function Interviews() {
             })}
           </ul>
         )}
+        </div>
       </div>
     </main>
   );

@@ -24,7 +24,7 @@ function Craft() {
   const isZh = locale === "zh";
 
   return (
-    <main>
+    <main className="archive-refined craft-page">
       <header className="relative isolate overflow-hidden border-b border-fg/10">
         <img
           src="/media/craft-hero.jpg"
@@ -42,7 +42,7 @@ function Craft() {
           <p className="mt-3 font-display text-lg tracking-[0.12em] text-muted uppercase">
             {isZh ? "电影配乐 · 光影摄影 · 英国取景巡礼" : "Original Score · Cinematography · UK Filming Locations"}
           </p>
-          <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-muted">
+          <p className="mt-4 max-w-[42em] text-pretty leading-relaxed text-muted">
             {isZh ? CRAFT_INTRO : CRAFT_INTRO_EN}{" "}
             {isZh ? "主演与主创如何谈这三部作品，见 " : "For in-depth conversations with cast and filmmakers, see "}
             <Link to="/interviews" className="text-fg underline-offset-4 hover:underline">
@@ -64,9 +64,6 @@ function Craft() {
 
       <div className="mx-auto max-w-6xl space-y-24 px-4 py-16 sm:px-6 sm:py-24">
         <section id="score" className="scroll-mt-24">
-          <p className="font-display text-sm font-semibold tracking-[0.32em] text-blood uppercase">
-            01 / Original Score
-          </p>
           <h2 className="mt-3 font-sans text-3xl font-black tracking-tight sm:text-4xl">
             {isZh ? "迈克尔·吉亚奇诺 配乐解析" : "Michael Giacchino Original Score Analysis"}
           </h2>
@@ -78,7 +75,7 @@ function Craft() {
               className="w-full bg-elevated object-contain lg:col-span-4"
             />
             <div className="lg:col-span-8">
-              <p className="max-w-2xl text-pretty text-sm leading-relaxed text-muted">
+              <p className="max-w-[42em] text-pretty text-sm leading-relaxed text-muted">
                 {isZh
                   ? "电影配乐于伦敦阿比路录音室完成录制。以下为全片最具代表性的三大原创核心主题动机与 Nirvana 经典插曲的深度视听解析。实体原声唱片与数字专辑信息可查阅 "
                   : "Recorded at London's historic Abbey Road Studios. Below is a deep acoustic analysis of the film's three signature recurring themes and Nirvana's seminal track. For physical vinyl editions and digital releases, visit "}
@@ -87,28 +84,14 @@ function Craft() {
                 </Link>
                 {isZh ? "。" : "."}
               </p>
-              <nav className="mt-6 flex flex-wrap gap-3">
+              <nav aria-label={isZh ? "配乐主题索引" : "Score Theme Index"} className="mt-6 divide-y divide-fg/10 border-y border-fg/10">
                 {THEMES.map((rawTheme) => {
                   const theme = getLocalizedTheme(rawTheme, locale);
                   return (
                     <a
                       key={theme.id}
                       href={`#${theme.id}`}
-                      className="shrink-0 border border-fg/20 px-4 py-2 font-display text-xs font-semibold tracking-[0.22em] text-muted uppercase whitespace-nowrap hover:border-blood hover:text-fg"
-                    >
-                      {theme.jump}
-                    </a>
-                  );
-                })}
-              </nav>
-              <div className="mt-8 divide-y divide-fg/10 border-y border-fg/10">
-                {THEMES.map((rawTheme) => {
-                  const theme = getLocalizedTheme(rawTheme, locale);
-                  return (
-                    <a
-                      key={theme.id}
-                      href={`#${theme.id}`}
-                      className="grid gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6 hover:bg-surface/30"
+                      className="archive-row-link grid min-h-11 gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6"
                     >
                       <p className="font-display text-xs font-semibold tracking-[0.18em] text-blood sm:col-span-3">
                         {theme.kind}
@@ -123,7 +106,7 @@ function Craft() {
                     </a>
                   );
                 })}
-              </div>
+              </nav>
             </div>
           </div>
 
@@ -257,23 +240,20 @@ function Craft() {
         </section>
 
         <section id="lens" className="scroll-mt-24">
-          <p className="font-display text-sm font-semibold tracking-[0.32em] text-blood uppercase">
-            02 / Cinematography
-          </p>
           <h2 className="mt-3 font-sans text-3xl font-black tracking-tight sm:text-4xl">
             {isZh ? "光影摄影档案" : "Cinematography Dossier"}
           </h2>
-          <p className="mt-3 max-w-2xl text-pretty text-sm text-muted">
+          <p className="mt-3 max-w-[42em] text-pretty text-sm text-muted">
             {isZh ? LENS.intro : LENS_EN.intro}
           </p>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {LENS.stills.map((still, index) => (
               <li key={still.src}>
-                <img src={still.src} alt={still.alt} className="aspect-[16/9] w-full object-cover" />
+                <img src={still.src} alt={isZh ? still.alt : (LENS_EN.stillCaptions[index] ?? still.alt)} className="aspect-[16/9] w-full object-cover" />
                 <p className="mt-2 text-xs leading-relaxed text-faint">
                   {isZh ? still.caption : (LENS_EN.stillCaptions[index] ?? still.caption)}
                 </p>
-                <p className="mt-1 text-[11px] tracking-wide text-faint">
+                <p className="mt-1 text-xs leading-relaxed text-faint">
                   <a
                     href={still.href}
                     rel="noreferrer"
@@ -331,13 +311,10 @@ function Craft() {
         </section>
 
         <section id="map" className="scroll-mt-24">
-          <p className="font-display text-sm font-semibold tracking-[0.32em] text-blood uppercase">
-            03 / Filming Locations Map
-          </p>
           <h2 className="mt-3 font-sans text-3xl font-black tracking-tight sm:text-4xl">
             {isZh ? "英国取景巡礼地图" : "UK Filming Locations Guide"}
           </h2>
-          <p className="mt-3 max-w-2xl text-pretty text-sm text-muted">
+          <p className="mt-3 max-w-[42em] text-pretty text-sm text-muted">
             {isZh ? (
               <>
                 电影中哥谭市的虚构地点可在{" "}
@@ -357,28 +334,28 @@ function Craft() {
             )}
           </p>
 
-          <ul className="mt-10 grid gap-px bg-border lg:grid-cols-3">
+          <ul className="mt-10 grid gap-8 lg:grid-cols-3">
             {CITIES.map((city) => {
               const cityEn = CITIES_EN[city.id];
               return (
-                <li key={city.id} className="bg-bg p-6">
-                  <a href={`#${city.id}`} className="block hover:text-blood">
+                <li key={city.id} className="archive-record min-w-0 pt-5">
+                  <a href={`#${city.id}`} className="archive-row-link block py-2">
                     <p className="font-display text-xs font-semibold tracking-[0.22em] text-blood uppercase">
                       {city.cityEn}
                     </p>
                     <h3 className="mt-2 font-sans text-2xl font-black tracking-tight">
                       {isZh ? city.city : city.cityEn}
                     </h3>
+                    <p className="mt-2 text-pretty text-sm leading-relaxed text-muted">
+                      {isZh ? city.note : (cityEn?.note ?? city.note)}
+                    </p>
                   </a>
-                  <p className="mt-2 text-pretty text-xs leading-relaxed text-faint">
-                    {isZh ? city.note : (cityEn?.note ?? city.note)}
-                  </p>
-                  <ul className="mt-5 space-y-3">
+                  <ul className="mt-3 divide-y divide-fg/10">
                     {city.pins.map((pin, pinIndex) => {
                       const pinEn = cityEn?.pins[pinIndex];
                       return (
                         <li key={pin.id}>
-                          <a href={`#${pin.id}`} className="block hover:text-fg">
+                          <a href={`#${pin.id}`} className="archive-row-link block min-h-11 py-3">
                             <p className="font-sans text-sm font-black tracking-tight">
                               {isZh ? pin.name : pin.nameEn}
                             </p>
@@ -400,7 +377,7 @@ function Craft() {
             <h3 className="font-sans text-xl font-black tracking-tight">
               {isZh ? "常见地名与取景对照" : "Film Nomenclature & Real-World Location Cross-Reference"}
             </h3>
-            <p className="mt-2 max-w-2xl text-pretty text-sm text-muted">
+            <p className="mt-2 max-w-[42em] text-pretty text-sm text-muted">
               {isZh
                 ? "为方便影迷实地打卡与查阅，以下整理了常见的取景地别称与官方拍摄场记的详细对照："
                 : "For fans planning location pilgrimages, the table below cross-references popular scene descriptors with actual UK filming locations:"}
@@ -416,7 +393,7 @@ function Craft() {
                   <a
                     key={row.heard}
                     href={`#${row.mapsTo}`}
-                    className="grid gap-2 py-4 hover:bg-surface/40 sm:grid-cols-12 sm:gap-8"
+                    className="archive-row-link grid min-h-11 gap-2 py-4 sm:grid-cols-12 sm:gap-8"
                   >
                     <p className="font-sans text-sm font-black tracking-tight sm:col-span-3 text-blood">
                       {isZh ? row.heard : (aliasEn?.heard ?? row.heard)}
@@ -441,7 +418,7 @@ function Craft() {
                   {isZh ? city.cityEn : ""}
                 </span>
               </h3>
-              <p className="mt-2 max-w-2xl text-pretty text-sm text-muted">
+              <p className="mt-2 max-w-[42em] text-pretty text-sm text-muted">
                 {isZh ? city.note : (cityEn?.note ?? city.note)}
               </p>
               <ul className="mt-8 space-y-12">
@@ -492,7 +469,7 @@ function Craft() {
           );
         })}
 
-        <p className="max-w-2xl text-sm leading-relaxed text-faint">
+        <p className="max-w-[42em] text-sm leading-relaxed text-faint">
           {isZh ? (
             <>
               查阅核心演职员与制作日志，请前往{" "}

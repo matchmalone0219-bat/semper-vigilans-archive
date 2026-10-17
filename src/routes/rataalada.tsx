@@ -15,6 +15,7 @@ import { pageTitle } from "@/lib/film";
 import { RiddlerTerminal } from "@/components/riddler-terminal";
 import { GcpdSeizurePage } from "@/components/gcpd-seizure-page";
 import { Lightbox } from "@/components/lightbox";
+import { ArchiveModal } from "@/components/archive-modal";
 import { useI18n, RATA_INTRO_EN, CIPHER_SHAPES_EN, RATA_STILLS_EN } from "@/lib/i18n";
 
 export const Route = createFileRoute("/rataalada")({
@@ -118,6 +119,7 @@ function Rataalada() {
         ) : (
           <RiddlerTerminal
             key={terminalKey}
+            keyboardPaused={panelOpen || open !== null}
             onUnlock={(next, file) => {
               setStills(next);
               if (file) {
@@ -140,20 +142,21 @@ function Rataalada() {
         )}
 
         {panelOpen ? (
+          <ArchiveModal label={isEn ? "Files & Cipher Key" : "档案与密码本"} onClose={() => setPanelOpen(false)} portal={false}>
           <aside className="absolute inset-y-0 right-0 z-20 flex w-full max-w-md flex-col border-l border-phosphor/25 bg-crt/95 font-mono text-phosphor backdrop-blur-sm sm:w-[26rem]">
             <div className="flex items-center justify-between gap-2 border-b border-phosphor/20 px-3 py-2">
               <div className="flex gap-3 text-xs tracking-[0.18em] uppercase">
                 <button
                   type="button"
                   onClick={() => setActiveTab("files")}
-                  className={activeTab === "files" ? "font-bold underline" : "text-phosphor/50 hover:text-phosphor"}
+                  className={"min-h-11 " + (activeTab === "files" ? "font-bold underline" : "text-phosphor/50 hover:text-phosphor")}
                 >
                   {isEn ? `Unlocked Files (${stills.length})` : `已解锁文件 (${stills.length})`}
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("cipher")}
-                  className={activeTab === "cipher" ? "font-bold underline" : "text-phosphor/50 hover:text-phosphor"}
+                  className={"min-h-11 " + (activeTab === "cipher" ? "font-bold underline" : "text-phosphor/50 hover:text-phosphor")}
                 >
                   {isEn ? "Geometric Cipher" : "几何密码本"}
                 </button>
@@ -162,6 +165,7 @@ function Rataalada() {
                 type="button"
                 className="min-h-11 px-3 text-xs tracking-[0.18em] uppercase hover:bg-phosphor/10"
                 onClick={() => setPanelOpen(false)}
+                data-modal-close
               >
                 {isEn ? "Close" : "关闭"}
               </button>
@@ -272,11 +276,13 @@ function Rataalada() {
               </div>
             </div>
           </aside>
+          </ArchiveModal>
         ) : null}
       </div>
 
       {open && openIndex >= 0 ? (
         <Lightbox
+          locale={locale}
           items={lightboxItems}
           index={openIndex}
           onClose={() => setOpen(null)}

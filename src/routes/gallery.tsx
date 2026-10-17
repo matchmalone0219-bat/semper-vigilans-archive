@@ -7,7 +7,7 @@ import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
-    meta: [{ title: pageTitle("剧照") }],
+    meta: [{ title: pageTitle("剧照与片场画廊") }],
   }),
   component: Gallery,
 });
@@ -32,13 +32,13 @@ function Gallery() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/75 to-bg/40" />
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-          <p className="font-display text-sm font-semibold tracking-[0.36em] text-blood uppercase">
+          <p className="font-display text-sm font-semibold tracking-[0.36em] text-blood-text uppercase">
             Stills / Public
           </p>
           <h1 className="mt-3 font-sans text-5xl font-black tracking-tight sm:text-6xl">
             {isZh ? "剧照" : "Film Stills"}
           </h1>
-          <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-muted">
+          <p className="mt-4 max-w-[42em] text-pretty leading-relaxed text-muted">
             {isZh
               ? "精选《新蝙蝠侠》宇宙官方高清剧照与片场纪实图集。支持点击查看大图与全屏画廊浏览，包含第一部电影剧照、HBO《企鹅人》限定剧剧照以及第二部格拉斯哥外景拍摄路透记录。"
               : "Curated official high-resolution film photography and on-set production chronicles across The Batman Epic Crime Saga. Supports full-screen lightbox viewing, encompassing The Batman theatrical stills, HBO's The Penguin limited series, and Part II Glasgow winter set footage."}
@@ -62,17 +62,17 @@ function Gallery() {
           className="scroll-mt-28 border-t border-fg/10"
         >
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
-            <p className="font-display text-sm font-semibold tracking-[0.36em] text-blood uppercase">
+            <p className="font-display text-sm font-semibold tracking-[0.36em] text-blood-text uppercase">
               {group.kicker} / {group.titleEn}
             </p>
             <h2 className="mt-3 font-sans text-4xl font-black tracking-tight sm:text-5xl">
               {isZh ? group.title : group.titleEn}
             </h2>
-            <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-muted">
+            <p className="mt-4 max-w-[42em] text-pretty leading-relaxed text-muted">
               {isZh ? group.intro : (GALLERY_INTROS_EN[group.id] ?? group.intro)}
             </p>
             <div className="mt-10">
-              <StillGrid stills={group.stills} featuredFirst />
+              <StillGrid stills={group.stills} featuredFirst locale={locale} feedback />
             </div>
           </div>
         </section>

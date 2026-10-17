@@ -20,13 +20,13 @@ function WaitingForGothamNote() {
         <div className="mx-auto max-w-3xl px-4 pb-12 pt-28 sm:px-6 sm:pb-16 sm:pt-36">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 font-display text-[11px] font-semibold tracking-[0.18em] text-faint uppercase transition-colors hover:text-fg"
+            className="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-[0.18em] text-faint uppercase transition-colors hover:text-fg"
           >
             <ArrowLeft className="size-3.5" />
             {isZh ? "返回专题首页" : "Back to Archive"}
           </Link>
 
-          <p className="mt-12 font-display text-xs font-semibold tracking-[0.3em] text-blood uppercase">
+          <p className="mt-12 font-display text-xs font-semibold tracking-[0.3em] text-blood-text uppercase">
             Editor&apos;s Note · 2026.10.06
           </p>
           <h1 className="mt-4 text-balance font-sans text-4xl font-black leading-tight tracking-tight text-fg sm:text-6xl">
@@ -37,7 +37,7 @@ function WaitingForGothamNote() {
               ? "写在《新蝙蝠侠2》暂停制作之后"
               : "Written after production on The Batman: Part II was temporarily paused"}
           </p>
-          <p className="mt-8 font-mono text-[10px] tracking-[0.18em] text-faint uppercase">
+          <p className="mt-8 font-mono text-2xs tracking-[0.18em] text-faint uppercase">
             BatcaveCN · Semper Vigilans
           </p>
         </div>
@@ -58,7 +58,7 @@ function WaitingForGothamNote() {
             <Link
               to="/dossier"
               hash="log"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-blood transition-colors hover:text-fg"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-blood-text transition-colors hover:text-fg"
             >
               {isZh ? "查看制作日志" : "View Production Log"}
               <ArrowRight className="size-4" />

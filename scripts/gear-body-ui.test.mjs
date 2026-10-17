@@ -247,23 +247,40 @@ test(
         await batmobile.waitFor({ state: "detached" });
         await scene.locator(".gear-cave-bar button").click();
         await page.waitForFunction((x) => Math.abs(document.querySelector(".gear-cave-viewport").scrollLeft - x) < 2, origin);
-        await enterCaveArea(page, "摩托");
-        const picker = page.locator(".gear-form-picker");
-        await picker.waitFor();
-        await assertFullScreenPicker(page, viewport);
-        assert.equal(await picker.evaluate((el) => el.matches(":modal")), true);
-        assert.deepEqual(await picker.locator("[data-form-choice]").evaluateAll((els) => els.map((el) => el.dataset.formChoice)), ["batcycle", "drifter"]);
-        await picker.getByRole("button", { name: "关闭造型选择", exact: true }).click();
-        assert.equal(await scene.getAttribute("data-area"), "overview", "cancelling preserves the scene");
+        // The motorcycle bay opens on the two-bike comparison (10-17); each bike's turntable is one step further in.
         await pickCaveArea(page, "摩托");
         const motorcycleOrigin = await panorama.evaluate((el) => el.scrollLeft);
         await page.keyboard.press("Enter");
+        const compare = page.locator('[data-form-view="compare"]');
+        await compare.waitFor();
+        assert.match(page.url(), /#motorcycle-bay$/);
+        assert.equal(await compare.getAttribute("data-mode"), "pair");
+        assert.equal(await compare.locator(".gear-moto-pair img").count(), 2);
+        assert.deepEqual(await compare.locator(".gear-moto-pair img").evaluateAll((els) => els.map((el) => new URL(el.src).pathname.split("/").slice(-2).join("/"))),
+          ["batcycle-model/left-color.webp", "drifter-bike-model/left-color.webp"], "both bikes in colour, same view");
+        await compare.locator(".gear-moto-stage").focus();
+        await page.keyboard.press("ArrowRight");
+        assert.equal(await compare.getAttribute("data-view"), "rear-left", "both bikes turn together");
+        await compare.getByRole("button", { name: "叠影", exact: true }).click();
+        assert.equal(await compare.locator(".gear-moto-overlay img").count(), 2);
+        const divider = compare.getByRole("slider", { name: "对照线位置" });
+        await divider.focus();
+        await page.keyboard.press("ArrowLeft");
+        assert.equal(await divider.getAttribute("aria-valuenow"), "45");
+        await compare.getByRole("button", { name: "并排", exact: true }).click();
+        const sheetButton = compare.getByRole("button", { name: "车检单", exact: true });
+        await sheetButton.click();
+        assert.equal(await compare.locator(".gear-moto-sheet tbody tr").count(), 6);
+        await page.keyboard.press("Escape");
+        assert.equal(await compare.locator(".gear-moto-sheet").count(), 0, "Escape closes the sheet first");
+        await page.waitForFunction(el => el === document.activeElement, await sheetButton.elementHandle());
+        const footerBox = await compare.locator(".gear-stage-footer").boundingBox();
+        assert.ok(footerBox.y + footerBox.height <= viewport.height, "comparison and its tools fit on screen");
         for (const [id, title, back] of [["batcycle", "蝙蝠机车", "返回蝙蝠机车"], ["drifter", "流浪者机车", "返回流浪者摩托"]]) {
-          if (id === "drifter") await page.locator(".gear-stage-bar:visible").getByRole("button", { name: "更换车型", exact: true }).click();
-          await picker.locator(`[data-form-choice="${id}"]`).click();
+          await compare.getByRole("button", { name: `细看 ${title}`, exact: true }).click();
           const form = page.locator(`[data-form-view="${id}"]`);
           await form.waitFor();
-          assert.equal(await page.locator(".gear-dossier").count(), 0, "choosing a model stays in the showcase");
+          assert.equal(await page.locator(".gear-dossier").count(), 0, "inspecting a bike stays in the showcase");
           // The motorcycle stage names its current view on the stage itself (shared stage frame, 10-17).
           const viewName = () => form.locator(".gear-batmobile-stage").getAttribute("aria-label");
           const firstView = await viewName();
@@ -279,6 +296,182 @@ test(
           await dialog.waitFor({ state: "detached" });
           await page.waitForFunction(el => el === document.activeElement, await dossierButton.elementHandle());
           assert.ok(await dossierButton.evaluate((el) => el === document.activeElement));
+          await page.locator(".gear-stage-bar:visible").getByRole("button", { name: "返回机车对照", exact: true }).click();
+          await compare.waitFor();
+          assert.match(page.url(), /#motorcycle-bay$/);
+        }
+        await page.locator(".gear-stage-bar:visible").getByRole("button", { name: "返回蝙蝠洞", exact: true }).click();
+        await page.waitForFunction((x) => Math.abs(document.querySelector(".gear-cave-viewport").scrollLeft - x) < 2, motorcycleOrigin);
+        await enterCaveArea(page, "工作台");
+        const workbench = page.locator(".gear-workbench");
+        await workbench.waitFor();
+        const records = workbench.locator('[data-workbench-pick]:not([data-workbench-pick="gotham-journal"])');
+        assert.equal(await records.count(), 5);
+        const stageBox = await workbench.locator(".gear-workbench-stage").boundingBox();
+        for (const marker of await records.all()) {
+          const box = await marker.boundingBox();
+          assert.ok(box.x >= stageBox.x && box.x + box.width <= stageBox.x + stageBox.width + 1
+            && box.y >= stageBox.y && box.y + box.height <= stageBox.y + stageBox.height + 1, "every workbench group stays inside the fixed view");
+        }
+        const lastRecord = records.last();
+        await lastRecord.click({ position: await insidePoint(lastRecord) });
+        const archive = workbench.getByRole("button", { name: "查看档案", exact: true });
+        await archive.click();
+        await page.locator(".gear-dossier").waitFor();
+        await page.keyboard.press("Escape");
+        await page.locator(".gear-dossier").waitFor({ state: "detached" });
+        assert.equal(await archive.evaluate((el) => el === document.activeElement), true);
+        await workbench.getByRole("button", { name: "放回工作台", exact: true }).click();
+        await workbench.locator("summary").click();
+        assert.equal(await workbench.locator("nav [data-cave-record]").count(), 6);
+        await workbench.locator("summary").click();
+        await workbench.focus();
+        await page.keyboard.press("Escape");
+        await page.waitForFunction(() => !document.querySelector(".gear-workbench"));
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+        await page.close();
+      });
+    }
+
+    for (const [name, viewport] of [
+      ["desktop", { width: 1440, height: 1000 }],
+      ["mobile", { width: 390, height: 844 }],
+    ]) {
+      await t.test(`Batcave exploration on ${name}`, async () => {
+        const page = await browser.newPage({ viewport });
+        for (const entry of ["/gear#loadout", "/gear?calibrate#loadout"]) {
+          await page.goto(`${base}${entry}`, { waitUntil: "networkidle" });
+          assert.equal(await page.locator(".gear-cave-scene").getAttribute("data-area"), "overview", `${entry} starts at the panorama`);
+          assert.ok(await page.locator(".gear-cave-scene").isVisible());
+          assert.equal(await page.locator(".gear-person-mode").isVisible(), false);
+          assert.equal(await page.locator(".gear-form-picker, .gear-dossier").count(), 0);
+        }
+        await page.goto(`${base}/gear`, { waitUntil: "networkidle" });
+        const scene = page.locator(".gear-cave-scene");
+        const panorama = page.locator(".gear-cave-viewport");
+        assert.ok(await scene.isVisible());
+        assert.equal(await page.locator(".gear-person-mode").isVisible(), false);
+        assert.equal(await scene.locator("[data-cave-area]").count(), 4);
+        await panorama.scrollIntoViewIfNeeded();
+        if (name === "mobile") {
+          assert.ok(await panorama.evaluate((el) => el.scrollWidth > el.clientWidth));
+          await panorama.focus();
+          await page.keyboard.press("ArrowLeft");
+          await page.waitForFunction(() => document.activeElement?.hasAttribute("data-cave-area"));
+          assert.equal(await scene.getAttribute("data-locked"), await page.evaluate(() => document.activeElement.getAttribute("data-cave-area")), "arrow keys lock on to an area");
+          await page.keyboard.press("Escape");
+        }
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+        assert.equal(await page.locator("#tools, #vehicles, #tool-detail, #vehicle-detail, #workshop-detail").count(), 0);
+        assert.deepEqual(await page.locator(".gear-section-links a").evaluateAll((els) => els.map((el) => el.getAttribute("href"))), ["#batcave", "#related"]);
+        const info = scene.getByRole("button", { name: "蝙蝠洞信息", exact: true });
+        const infoBounds = await info.boundingBox(), panoramaBounds = await panorama.boundingBox();
+        assert.ok(infoBounds.x >= panoramaBounds.x && infoBounds.x + infoBounds.width <= panoramaBounds.x + panoramaBounds.width);
+        assert.ok(infoBounds.y >= panoramaBounds.y && infoBounds.y + infoBounds.height <= panoramaBounds.y + panoramaBounds.height);
+        const infoScroll = await page.evaluate(() => window.scrollY);
+        const infoPan = await panorama.evaluate((el) => el.scrollLeft);
+        await info.click();
+        assert.equal(await page.locator(".gear-dossier h2").textContent(), "地下车间 / 蝙蝠洞");
+        assert.equal(await scene.getAttribute("data-area"), "overview");
+        await page.keyboard.press("Escape");
+        await page.waitForFunction(() => document.activeElement?.classList.contains("gear-cave-info"));
+        assert.equal(await page.evaluate(() => window.scrollY), infoScroll);
+        assert.equal(await panorama.evaluate((el) => el.scrollLeft), infoPan);
+        const related = page.locator(".gear-related-record");
+        assert.deepEqual(await related.locator("strong").allTextContents(), ["雪佛兰 Corvette Sting Ray", "蝙蝠信号灯"]);
+        for (const title of ["雪佛兰 Corvette Sting Ray", "蝙蝠信号灯"]) {
+          const card = page.locator("#related").getByRole("button", { name: new RegExp(title) });
+          await card.click();
+          assert.equal(await page.locator(".gear-dossier h2").textContent(), title);
+          assert.equal(await scene.getAttribute("data-area"), "overview", "related cards leave the panorama in place");
+          await page.keyboard.press("Escape");
+          await page.waitForFunction(() => document.activeElement?.classList.contains("gear-related-record"));
+          assert.ok(await card.evaluate((el) => el === document.activeElement));
+        }
+        await panorama.scrollIntoViewIfNeeded();
+        await pickCaveArea(page, "蝙蝠车");
+        const origin = await panorama.evaluate((el) => el.scrollLeft);
+        await page.keyboard.press("Enter");
+        assert.equal(await scene.getAttribute("data-area"), "vehicle");
+        assert.equal(await scene.locator("[data-cave-area]").count(), 1);
+        // The engine is a part of the Batmobile, not a separate vehicle record.
+        assert.deepEqual(await scene.locator("[data-cave-record]").evaluateAll((els) => els.map((el) => el.dataset.caveRecord)), ["car"]);
+        await scene.locator('[data-cave-record="car"]').click();
+        const batmobile = page.locator(".gear-batmobile");
+        await batmobile.waitFor();
+        assert.equal(await batmobile.locator(".gear-batmobile-part-picker").getAttribute("open"), null);
+        await batmobile.locator(".gear-batmobile-part-picker summary").click();
+        await batmobile.locator(".gear-batmobile-parts").getByRole("button", { name: "后置引擎", exact: true }).click();
+        assert.equal(await batmobile.locator(".gear-batmobile-part-picker").getAttribute("open"), null, "selection closes the part index");
+        const engine = batmobile.locator(".gear-batmobile-selection").getByRole("button", { name: "查看档案", exact: true });
+        await engine.scrollIntoViewIfNeeded();
+        const scrollBeforeDossier = await page.evaluate(() => window.scrollY);
+        await engine.click();
+        const dialog = page.getByRole("dialog");
+        assert.equal(await dialog.locator("h2").textContent(), "后置引擎");
+        assert.match(page.url(), /#batmobile-engine$/);
+        assert.equal(await dialog.evaluate((el) => getComputedStyle(el).position), "fixed");
+        assert.equal(await page.evaluate(() => window.scrollY), scrollBeforeDossier);
+        await dialog.getByRole("button", { name: "返回蝙蝠车", exact: true }).click();
+        await dialog.waitFor({ state: "detached" });
+        await page.waitForFunction(el => el === document.activeElement, await engine.elementHandle());
+        assert.ok(await engine.evaluate((el) => el === document.activeElement));
+        await batmobile.getByRole("button", { name: "返回蝙蝠洞", exact: true }).click();
+        await batmobile.waitFor({ state: "detached" });
+        await scene.locator(".gear-cave-bar button").click();
+        await page.waitForFunction((x) => Math.abs(document.querySelector(".gear-cave-viewport").scrollLeft - x) < 2, origin);
+        // The motorcycle bay opens on the two-bike comparison (10-17); each bike's turntable is one step further in.
+        await pickCaveArea(page, "摩托");
+        const motorcycleOrigin = await panorama.evaluate((el) => el.scrollLeft);
+        await page.keyboard.press("Enter");
+        const compare = page.locator('[data-form-view="compare"]');
+        await compare.waitFor();
+        assert.match(page.url(), /#motorcycle-bay$/);
+        assert.equal(await compare.getAttribute("data-mode"), "pair");
+        assert.equal(await compare.locator(".gear-moto-pair img").count(), 2);
+        assert.deepEqual(await compare.locator(".gear-moto-pair img").evaluateAll((els) => els.map((el) => new URL(el.src).pathname.split("/").slice(-2).join("/"))),
+          ["batcycle-model/left-color.webp", "drifter-bike-model/left-color.webp"], "both bikes in colour, same view");
+        await compare.locator(".gear-moto-stage").focus();
+        await page.keyboard.press("ArrowRight");
+        assert.equal(await compare.getAttribute("data-view"), "rear-left", "both bikes turn together");
+        await compare.getByRole("button", { name: "叠影", exact: true }).click();
+        assert.equal(await compare.locator(".gear-moto-overlay img").count(), 2);
+        const divider = compare.getByRole("slider", { name: "对照线位置" });
+        await divider.focus();
+        await page.keyboard.press("ArrowLeft");
+        assert.equal(await divider.getAttribute("aria-valuenow"), "45");
+        await compare.getByRole("button", { name: "并排", exact: true }).click();
+        const sheetButton = compare.getByRole("button", { name: "车检单", exact: true });
+        await sheetButton.click();
+        assert.equal(await compare.locator(".gear-moto-sheet tbody tr").count(), 6);
+        await page.keyboard.press("Escape");
+        assert.equal(await compare.locator(".gear-moto-sheet").count(), 0, "Escape closes the sheet first");
+        await page.waitForFunction(el => el === document.activeElement, await sheetButton.elementHandle());
+        const footerBox = await compare.locator(".gear-stage-footer").boundingBox();
+        assert.ok(footerBox.y + footerBox.height <= viewport.height, "comparison and its tools fit on screen");
+        for (const [id, title, back] of [["batcycle", "蝙蝠机车", "返回蝙蝠机车"], ["drifter", "流浪者机车", "返回流浪者摩托"]]) {
+          await compare.getByRole("button", { name: `细看 ${title}`, exact: true }).click();
+          const form = page.locator(`[data-form-view="${id}"]`);
+          await form.waitFor();
+          assert.equal(await page.locator(".gear-dossier").count(), 0, "inspecting a bike stays in the showcase");
+          // The motorcycle stage names its current view on the stage itself (shared stage frame, 10-17).
+          const viewName = () => form.locator(".gear-batmobile-stage").getAttribute("aria-label");
+          const firstView = await viewName();
+          await form.getByRole("button", { name: "下一视角", exact: true }).click();
+          assert.notEqual(await viewName(), firstView);
+          const dossierButton = form.getByRole("button", { name: "查看档案", exact: true });
+          const actionsBox = await form.locator(".gear-stage-footer").boundingBox();
+          assert.ok(actionsBox.y + actionsBox.height <= viewport.height, "motorcycle views and dossier fit on screen");
+          await dossierButton.click();
+          assert.equal(await dialog.locator("h2").textContent(), title);
+          // The dossier returns to the motorcycle it was opened from.
+          await dialog.getByRole("button", { name: back, exact: true }).click();
+          await dialog.waitFor({ state: "detached" });
+          await page.waitForFunction(el => el === document.activeElement, await dossierButton.elementHandle());
+          assert.ok(await dossierButton.evaluate((el) => el === document.activeElement));
+          await page.locator(".gear-stage-bar:visible").getByRole("button", { name: "返回机车对照", exact: true }).click();
+          await compare.waitFor();
+          assert.match(page.url(), /#motorcycle-bay$/);
         }
         await page.locator(".gear-stage-bar:visible").getByRole("button", { name: "返回蝙蝠洞", exact: true }).click();
         await page.waitForFunction((x) => Math.abs(document.querySelector(".gear-cave-viewport").scrollLeft - x) < 2, motorcycleOrigin);
@@ -299,6 +492,7 @@ test(
         assert.equal(await dialog.count(), 0);
         await workbench.getByRole("button", { name: "返回蝙蝠洞", exact: true }).click();
         await scene.locator('[data-cave-area="body"]').click();
+        const picker = page.locator(".gear-form-picker");
         await picker.waitFor();
         const choices = picker.locator("[data-form-choice]");
         assert.deepEqual(await choices.evaluateAll((els) => els.map((el) => el.dataset.formChoice)), ["suit", "drifter-kit"]);

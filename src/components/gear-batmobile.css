@@ -150,3 +150,46 @@
   .gear-batmobile-xray-label .gear-batmobile-xray-code { font-size: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { .gear-batmobile-xray > g { transition: none; } }
+
+/* Motorcycle comparison: two 8:5 renders side by side (stacked on a phone), or one overlaid on the other. */
+.gear-moto-stage { cursor: grab; }
+.gear-moto-compare[data-mode="pair"] .gear-moto-stage { aspect-ratio: 16 / 5; width: min(100%, 211.2dvh); }
+.gear-moto-pair { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gear-moto-pair figure { position: relative; margin: 0; }
+.gear-moto-pair figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; color: #d4d9dd; pointer-events: none; }
+.gear-moto-pair figcaption button { pointer-events: auto; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 10px 0 12px; color: #e1ddd5; font-size: 12px; background: #0d1013cc; border: 1px solid #ffffff29; border-radius: 3px; cursor: pointer; }
+.gear-moto-pair figcaption button:hover { background: #1a1f24; border-color: #ffffff4d; color: #fff; }
+.gear-moto-code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; letter-spacing: .04em; color: #9a968e; }
+.gear-moto-overlay { position: absolute; inset: 0; }
+.gear-moto-split { position: absolute; top: 0; bottom: 0; width: 44px; margin-left: -22px; cursor: ew-resize; touch-action: none; outline: none; }
+.gear-moto-split span { position: absolute; left: 21px; top: 0; bottom: 0; width: 2px; background: #e1ddd5; box-shadow: 0 0 0 1px #0008; }
+.gear-moto-split span::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 6px 4px; background: #e1ddd5; color: #0d1013; font-size: 12px; white-space: nowrap; }
+.gear-moto-split:focus-visible span { box-shadow: 0 0 0 3px #e1ddd566; }
+.gear-moto-tag { position: absolute; top: 10px; font-size: 11px; color: #a8a39a; pointer-events: none; }
+.gear-moto-tag[data-side="left"] { left: 12px; }
+.gear-moto-tag[data-side="right"] { right: 12px; }
+.gear-moto-views { justify-content: center; margin-top: 4px; }
+.gear-moto-modes { display: inline-flex; border: 1px solid #ffffff29; border-radius: 3px; overflow: hidden; }
+.gear-moto-modes button { min-height: 44px; padding: 0 14px; color: #c9c5bd; font-size: 12px; background: #0d1013cc; border: 0; cursor: pointer; }
+.gear-moto-modes button + button { border-left: 1px solid #ffffff29; }
+.gear-moto-modes button[aria-pressed="true"] { background: #ffffff1f; color: #fff; }
+.gear-moto-modes button:hover { background: #1a1f24; }
+.gear-moto-sheet { position: absolute; z-index: 8; left: 24px; right: 24px; bottom: 76px; max-height: min(60%, 460px); overflow: auto; padding: 14px 16px 16px; background: #0d1013f2; border: 1px solid #ffffff29; border-radius: 3px; box-shadow: 0 12px 40px #000a; }
+.gear-moto-sheet table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.55; }
+.gear-moto-sheet caption { text-align: left; padding: 0 44px 10px 0; font-size: 14px; font-weight: 600; color: #e1ddd5; }
+.gear-moto-sheet th, .gear-moto-sheet td { padding: 8px 10px; text-align: left; vertical-align: top; border-top: 1px solid #ffffff1a; }
+.gear-moto-sheet thead th { color: #e1ddd5; font-weight: 600; }
+.gear-moto-sheet tbody th { width: 72px; color: #9a968e; font-weight: 500; white-space: nowrap; }
+.gear-moto-sheet td { color: #c9c5bd; }
+.gear-moto-sheet-close { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 44px; height: 44px; color: #c9c5bd; background: transparent; border: 0; cursor: pointer; }
+.gear-moto-open { min-height: 44px; padding: 0 12px; color: #e1ddd5; font-size: 12px; background: #0d1013; border: 1px solid #ffffff29; border-radius: 3px; cursor: pointer; }
+.gear-moto-open:hover, .gear-moto-sheet-close:hover { background: #1a1f24; color: #fff; }
+.gear-stage-footer .gear-stage-tools > button.gear-moto-sheet-toggle[aria-expanded="true"] { background: #ffffff14; border-color: #ffffff59; }
+@media (max-width: 640px) {
+  .gear-moto-compare[data-mode="pair"] .gear-moto-stage { aspect-ratio: 8 / 10; width: calc(100% + 8px); }
+  .gear-moto-pair { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 4px; }
+  .gear-moto-modes button { padding: 0 10px; font-size: 11px; }
+  .gear-moto-sheet { left: 8px; right: 8px; bottom: 112px; max-height: 62svh; padding: 12px; }
+  .gear-moto-sheet table { font-size: 12px; }
+  .gear-moto-sheet tbody th { width: 44px; padding-inline: 4px; }
+}

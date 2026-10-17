@@ -19,6 +19,7 @@ import "./gear-batmobile.css";
 
 export function GearBatcycleTurntable({
   onBack,
+  backLabel,
   onChange,
   onDossier,
   onCompare,
@@ -26,6 +27,7 @@ export function GearBatcycleTurntable({
   motorcycle = "batcycle",
 }: {
   onBack: () => void;
+  backLabel?: string;
   onChange: () => void;
   onDossier: () => void;
   onCompare: () => void;
@@ -87,6 +89,7 @@ export function GearBatcycleTurntable({
       <GearStageBackdrop />
       <GearStageBar
         onBack={onBack}
+        backLabel={backLabel}
         title={COPY.title[locale]}
         subtitle={(failed ? COPY.reference : COPY.provenance)[locale]}
         action={<button type="button" className="gear-person-form-switch" onClick={onChange}>{COPY.change[locale]}</button>}

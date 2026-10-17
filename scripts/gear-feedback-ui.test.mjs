@@ -218,12 +218,14 @@ test(
           await page.locator(".gear-cave-wheel").getByRole("option", { name: "摩托", exact: true }).click();
           await page.waitForFunction(() => document.activeElement?.hasAttribute("data-cave-area"));
           await page.keyboard.press("Enter");
+          // The bay opens on the two-bike comparison; inspecting a bike is one more history entry.
+          await page.locator('[data-form-view="compare"]').waitFor();
           const historyLength = await page.evaluate(() => history.length);
-          const choice = page.locator(`[data-form-choice="${id}"]`);
-          await choice.focus();
+          const inspect = page.getByRole("button", { name: `细看 ${id === "batcycle" ? "蝙蝠机车" : "流浪者机车"}`, exact: true });
+          await inspect.focus();
           await page.keyboard.press("Enter");
           await page.keyboard.press("Enter");
-          await page.locator(".gear-form-picker").waitFor({ state: "detached" });
+          await page.locator('[data-form-view="compare"]').waitFor({ state: "detached" });
           assert.ok(page.url().endsWith(`#${hash}`));
           assert.equal(
             await page.evaluate(() => history.length),
@@ -240,7 +242,8 @@ test(
               .locator(".gear-form-dossier")
               .evaluate((el) => el === document.activeElement),
           );
-          await form.getByRole("button", { name: "返回蝙蝠洞", exact: true }).click();
+          await form.getByRole("button", { name: "返回机车对照", exact: true }).click();
+          await page.locator('[data-form-view="compare"]').getByRole("button", { name: "返回蝙蝠洞", exact: true }).click();
         }
         await page.goto(`${base}/gear#corvette`, { waitUntil: "networkidle" });
         await page

@@ -2537,17 +2537,32 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 35796,
+      "bytes": 29342,
       "view": "front",
       "mode": "clay",
-      "sha256": "2648f9ccd368e0d564f569f32207f46e5e89e15f600265ee7e1865df2a4300c4",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "007f479da5d95e34a2fed434e8261ab5096e3c58bfa75db1af693cb0605c2cd5",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 35796
     },
     "geometryRevision": {
       "revision": "seat-v06",
       "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
       "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
       "scope": "seat objects only"
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          0.0,
+          -8.0035,
+          2.7175
+        ],
+        "orthoScale": 3.0781
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/front-clay.webp"
     }
   },
   {
@@ -2581,17 +2596,32 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 72492,
+      "bytes": 77168,
       "view": "front-left",
       "mode": "clay",
-      "sha256": "8903021be0aab2a5552ef6d2301918bb3bf5c6fb64571a6d7e991732fdeaf0a5",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "fc2cae92fbbbedc0d634a057ad7cfb21f37b2916b8b607256e106533a56209d4",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 72492
     },
     "geometryRevision": {
       "revision": "seat-v06",
       "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
       "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
       "scope": "seat objects only"
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          -5.6569,
+          -5.6604,
+          2.7175
+        ],
+        "orthoScale": 2.8582
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/front-left-clay.webp"
     }
   },
   {
@@ -2625,17 +2655,32 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 114238,
+      "bytes": 118004,
       "view": "left",
       "mode": "clay",
-      "sha256": "34edae246be8b7d415f94f435dcda7168ab7c5f61d978b72106fe6b7e988d692",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "9ce77b0b17c7457ce47767000bdd1186b9debb6fa6796387b64985faf0190527",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 114238
     },
     "geometryRevision": {
       "revision": "seat-v06",
       "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
       "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
       "scope": "seat objects only"
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          -8.0,
+          -0.0035,
+          2.7175
+        ],
+        "orthoScale": 2.5429
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/left-clay.webp"
     }
   },
   {
@@ -2669,17 +2714,32 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 77418,
+      "bytes": 79956,
       "view": "rear-left",
       "mode": "clay",
-      "sha256": "422da1a699421fa1df42888fa967de8230057b4876f954d63120ed08361ecabb",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "94a1957b39858cbf60cb7c01dfe67b0326d4c26e5089732dffbf70651d5c02f9",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 77418
     },
     "geometryRevision": {
       "revision": "seat-v06",
       "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
       "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
       "scope": "seat objects only"
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          -5.6569,
+          5.6534,
+          2.7175
+        ],
+        "orthoScale": 2.821
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/rear-left-clay.webp"
     }
   },
   {
@@ -2713,17 +2773,32 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 41192,
+      "bytes": 35810,
       "view": "rear",
       "mode": "clay",
-      "sha256": "1c438965226a1c4a0fe47819f6de53579707b9e3013324d62000044a9357247f",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "b8fcfcacbb62b849cf5e81f0a8632004a2d90797b87ef2c3746bfdf6c3fa6188",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 41192
     },
     "geometryRevision": {
       "revision": "seat-v06",
       "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
       "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
       "scope": "seat objects only"
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          -0.0,
+          7.9965,
+          2.7175
+        ],
+        "orthoScale": 3.0426
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/rear-clay.webp"
     }
   },
   {
@@ -2757,17 +2832,32 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 72264,
+      "bytes": 75414,
       "view": "rear-right",
       "mode": "clay",
-      "sha256": "e48dae8668dba2b9b20b64abca764704479002f53036a9f9203ff1b65549a140",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "d653621f76e070bf0ede32f1bd6819644f8aa7b67d4457acfbe42f3f18ec708b",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 72264
     },
     "geometryRevision": {
       "revision": "seat-v06",
       "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
       "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
       "scope": "seat objects only"
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          5.6569,
+          5.6534,
+          2.7175
+        ],
+        "orthoScale": 2.821
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/rear-right-clay.webp"
     }
   },
   {
@@ -2801,17 +2891,32 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 102414,
+      "bytes": 104000,
       "view": "right",
       "mode": "clay",
-      "sha256": "26bd5345bc4b885c02cdedcf788b413bb2db8165992c8b6519bf0773895304fc",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "f11a7c35b4243b1aff49cdc14de549a9c062faec9d16278e6d1ca0a47f5bc33a",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 102414
     },
     "geometryRevision": {
       "revision": "seat-v06",
       "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
       "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
       "scope": "seat objects only"
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          8.0,
+          -0.0035,
+          2.7175
+        ],
+        "orthoScale": 2.5429
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/right-clay.webp"
     }
   },
   {
@@ -2845,17 +2950,32 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 65868,
+      "bytes": 68848,
       "view": "front-right",
       "mode": "clay",
-      "sha256": "26e13a61044ea4adabead3890bd6b24d79d6f8c74d882937aec55f5cdfa36632",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "3153a21d4eaa09f24327bcbc3cc8eaa70e3b9ce178eb07ccb85199b526aba9bc",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 65868
     },
     "geometryRevision": {
       "revision": "seat-v06",
       "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
       "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
       "scope": "seat objects only"
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          5.6569,
+          -5.6604,
+          2.7175
+        ],
+        "orthoScale": 2.8582
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/front-right-clay.webp"
     }
   },
   {
@@ -7551,11 +7671,12 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 41310,
+      "bytes": 35478,
       "view": "front",
       "mode": "color",
-      "sha256": "ebc769e2c9ac8f735155488cc3e6d618b2798b7ea91a324c157221964d7bc86f",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "96e4adc099032463c5aa2e0900a8ddc4e8de053c21e0e767823d10a46ed5a472",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 41310
     },
     "geometryRevision": {
       "revision": "seat-v06",
@@ -7569,6 +7690,20 @@
       "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
       "geometryUnchanged": false,
       "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          0.0,
+          -8.0035,
+          2.7175
+        ],
+        "orthoScale": 3.0781
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/front-color.webp"
     }
   },
   {
@@ -7602,11 +7737,12 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 81422,
+      "bytes": 84064,
       "view": "front-left",
       "mode": "color",
-      "sha256": "7e5f9dda8eaee1c2a53a4983a12516efb1f91973ded87cce701f3bf4820cbbcb",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "bcdf046059351fd8316e3da6ec509b63c66f28aed4fd6b49192eb11c9df4f37e",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 81422
     },
     "geometryRevision": {
       "revision": "seat-v06",
@@ -7620,6 +7756,20 @@
       "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
       "geometryUnchanged": false,
       "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          -5.6569,
+          -5.6604,
+          2.7175
+        ],
+        "orthoScale": 2.8582
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/front-left-color.webp"
     }
   },
   {
@@ -7653,11 +7803,12 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 115304,
+      "bytes": 119050,
       "view": "left",
       "mode": "color",
-      "sha256": "d6fc880278b3b5080e49bf263c4d8439f0b0b5ea5930f77c366c6649c713741a",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "c86e80bfb0fe0cd256a53d617d5c0e4703852a08eb5ac5c7b85fa97fc3874efe",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 115304
     },
     "geometryRevision": {
       "revision": "seat-v06",
@@ -7671,6 +7822,20 @@
       "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
       "geometryUnchanged": false,
       "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          -8.0,
+          -0.0035,
+          2.7175
+        ],
+        "orthoScale": 2.5429
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/left-color.webp"
     }
   },
   {
@@ -7704,11 +7869,12 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 85728,
+      "bytes": 87462,
       "view": "rear-left",
       "mode": "color",
-      "sha256": "2dcbda7d64c07b1df847396d40e897ed72baa2396d2372292490735c967b275f",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "4d5fb412c77d7169b2d44b957aa1b156f18bebf339a12d0560f50dd245dde069",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 85728
     },
     "geometryRevision": {
       "revision": "seat-v06",
@@ -7722,6 +7888,20 @@
       "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
       "geometryUnchanged": false,
       "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          -5.6569,
+          5.6534,
+          2.7175
+        ],
+        "orthoScale": 2.821
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/rear-left-color.webp"
     }
   },
   {
@@ -7755,11 +7935,12 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 51104,
+      "bytes": 44124,
       "view": "rear",
       "mode": "color",
-      "sha256": "eb7d1a7e040ccf71562efdd258d3db87bcc20ba07017816c43bac60879a8f20f",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "3aebf3bd9758ba30339f4fa4baa5a56056095465766a1dd715cb3415ea942aa8",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 51104
     },
     "geometryRevision": {
       "revision": "seat-v06",
@@ -7773,6 +7954,20 @@
       "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
       "geometryUnchanged": false,
       "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          -0.0,
+          7.9965,
+          2.7175
+        ],
+        "orthoScale": 3.0426
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/rear-color.webp"
     }
   },
   {
@@ -7806,11 +8001,12 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 88498,
+      "bytes": 91772,
       "view": "rear-right",
       "mode": "color",
-      "sha256": "2512e2dc74b6e8169a94bc8e4f3302a5cb00af43ffba43dff416f755e54ec8be",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "95ed8e38f9fa84b25ca97301b81962480242a7f5e4a4df5526f2fa6d81e7211c",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 88498
     },
     "geometryRevision": {
       "revision": "seat-v06",
@@ -7824,6 +8020,20 @@
       "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
       "geometryUnchanged": false,
       "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          5.6569,
+          5.6534,
+          2.7175
+        ],
+        "orthoScale": 2.821
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/rear-right-color.webp"
     }
   },
   {
@@ -7857,11 +8067,12 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 120442,
+      "bytes": 124462,
       "view": "right",
       "mode": "color",
-      "sha256": "f8e1ff4c82049ba3d28ca7012bd052a9b52f104fea04c33c76fd54eac4a49200",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "1a32b2cce012ab43dadc864b8f37ae38047188368e99595612edce3c7ab3167c",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 120442
     },
     "geometryRevision": {
       "revision": "seat-v06",
@@ -7875,6 +8086,20 @@
       "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
       "geometryUnchanged": false,
       "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          8.0,
+          -0.0035,
+          2.7175
+        ],
+        "orthoScale": 2.5429
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/right-color.webp"
     }
   },
   {
@@ -7908,11 +8133,12 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 85238,
+      "bytes": 86038,
       "view": "front-right",
       "mode": "color",
-      "sha256": "ab3ccf44e198a79ffde409f55d1ecb56fa393943623c0289436abafdde3cbcd2",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "sha256": "33dec81b431cf4a64d4eab7a55132b839ed6bd8cf57e7cde117d7b8cc78d66c9",
+      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
+      "previousBytes": 85238
     },
     "geometryRevision": {
       "revision": "seat-v06",
@@ -7926,6 +8152,20 @@
       "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
       "geometryUnchanged": false,
       "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+    },
+    "render": {
+      "date": "2026-10-17",
+      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "camera": {
+        "location": [
+          5.6569,
+          -5.6604,
+          2.7175
+        ],
+        "orthoScale": 2.8582
+      },
+      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
+      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/front-right-color.webp"
     }
   }
 ]

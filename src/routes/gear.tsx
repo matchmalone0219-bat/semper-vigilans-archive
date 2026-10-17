@@ -3,6 +3,8 @@ import { BRUCE_JOURNALS } from "@/lib/cases";
 import { WORKBENCH_JOURNAL } from "@/lib/gear-workbench-data";
 import { GearWorkbench } from "@/components/gear-workbench";
 import { GearBatcycleTurntable } from '@/components/gear-batcycle-turntable';
+import { GearMotorcycleCompare } from '@/components/gear-motorcycle-compare';
+import { MOTORCYCLE_COMPARE_COPY } from '@/lib/gear-batcycle-data';
 import { GearBatmobileTurntable } from '@/components/gear-batmobile-turntable';
 import { GearComparison } from "@/components/gear-comparison";
 import { GearStageBackdrop, GearStageBar, GearStageFooter } from "@/components/gear-stage-frame";
@@ -293,6 +295,8 @@ function Gear() {
     ?? SUIT_OVERVIEW;
   const displayedForm = caveArea === "body" && personForm === "drifter-kit" ? PERSON_FORMS[1]
     : caveArea === "motorcycle" ? CAVE_MOTORCYCLES.find((item) => item.id === motorcycleForm) : undefined;
+  // The motorcycle bay opens on the two-bike comparison; each bike's own turntable is one step further in.
+  const motorcycleCompare = caveArea === "motorcycle" && motorcycleForm === "compare";
   const headFocused = focusedId === "cowl" || HEAD_DETAILS.includes(focusedId ?? "");
   const focusPoint = focusedId
     ? (BODY_VIEW_HOTSPOTS[bodyView]?.[headFocused ? "cowl" : focusedId] ?? null)
@@ -455,10 +459,14 @@ function Gear() {
         setCaveArea(id === "drifter-look" ? "body" : "motorcycle");
         if (id === "drifter-look") setPersonForm("drifter-kit");
         else setMotorcycleForm(id === "batcycle-look" ? "batcycle" : "drifter");
-      } else if (id === "bruce" || id === "motorcycle-bay") {
+      } else if (id === "motorcycle-bay") {
+        setFocusedId(null);
+        setCaveArea("motorcycle");
+        setMotorcycleForm("compare");
+      } else if (id === "bruce") {
         setFocusedId(null);
         setCaveArea("overview");
-        setFormPicker(id === "bruce" ? "body" : "motorcycle");
+        setFormPicker("body");
       } else if (bodyRecord) {
         selectBody(id, true);
         setDossierOpen(!bodyRegion);
@@ -520,8 +528,21 @@ function Gear() {
     });
   }
   function requestCaveArea(area: CaveArea) {
-    if (area === "body" || area === "motorcycle") showFormPicker(area);
+    if (area === "body") showFormPicker(area);
+    else if (area === "motorcycle") openMotorcycleCompare();
     else enterCaveArea(area);
+  }
+  function openMotorcycleCompare() {
+    setMotorcycleForm("compare");
+    enterCaveArea("motorcycle");
+  }
+  function inspectMotorcycle(id: "batcycle" | "drifter", replace = false) {
+    setMotorcycleForm(id);
+    window.history[replace ? "replaceState" : "pushState"](null, "", id === "batcycle" ? "#batcycle-look" : "#drifter-bike-look");
+  }
+  function backToMotorcycleCompare() {
+    setMotorcycleForm("compare");
+    window.history.pushState(null, "", "#motorcycle-bay");
   }
   function chooseForm(id: string) {
     const group = formPicker!;
@@ -586,7 +607,7 @@ function Gear() {
           records={caveArea === "vehicle" ? CAVE_VEHICLES : caveArea === "motorcycle" ? CAVE_MOTORCYCLES : CAVE_WORKSHOP}
           areaRecordIds={CAVE_AREA_RECORD_IDS}
           recordNumber={recordNumber}
-          presentationHidden={Boolean(displayedForm) || batmobileOpen || caveArea === "workshop"}
+          presentationHidden={Boolean(displayedForm) || motorcycleCompare || batmobileOpen || caveArea === "workshop"}
           onExploreBatmobile={exploreBatmobile}
           onRecord={openCaveRecord}
           customAreaPaths={customCaveOutlines}
@@ -637,6 +658,14 @@ function Gear() {
         {batmobileOpen ? <GearBatmobileTurntable onBack={() => enterCaveArea("vehicle")} onDossier={(part) => openCaveRecord(part ? `batmobile-${part}` : "car")}
           focusPart={BATMOBILE_PART_RECORDS[selectedId] ? selectedId.replace("batmobile-", "") : undefined} dialogOpen={dossierOpen}
           recordNumber={(part) => RECORD_NUMBERS.get(`batmobile-${part}`)} /> : null}
+        {motorcycleCompare ? <GearMotorcycleCompare
+          records={CAVE_MOTORCYCLES}
+          recordNumber={recordNumber}
+          onBack={() => enterCaveArea("overview")}
+          onInspect={(id) => inspectMotorcycle(id)}
+          onDossier={openCaveRecord}
+          onCompare={() => setComparison(CAVE_MOTORCYCLES)}
+          dialogOpen={dossierOpen || Boolean(comparison)} /> : null}
         {displayedForm?.id === "drifter-kit" ? <GearDrifterTurntable
           onChange={() => showFormPicker("body")}
           onBack={() => enterCaveArea("overview")}
@@ -646,8 +675,9 @@ function Gear() {
           : (displayedForm?.id === "batcycle" || displayedForm?.id === "drifter") ? <GearBatcycleTurntable
             key={displayedForm.id}
             motorcycle={displayedForm.id}
-            onChange={() => showFormPicker("motorcycle")}
-            onBack={() => enterCaveArea("overview")}
+            onChange={() => inspectMotorcycle(displayedForm.id === "batcycle" ? "drifter" : "batcycle", true)}
+            onBack={backToMotorcycleCompare}
+            backLabel={MOTORCYCLE_COMPARE_COPY.back[locale]}
             onDossier={() => openCaveRecord(displayedForm.id)}
             onCompare={() => setComparison(CAVE_MOTORCYCLES)} dialogOpen={dossierOpen} />
           : displayedForm ? <GearFormView key={displayedForm.id} item={displayedForm}
@@ -1263,6 +1293,7 @@ function Gear() {
           onClose={() => {
             setDossierOpen(false);
             if (batmobileOpen) window.history.replaceState(null, "", "#batmobile-look");
+            else if (motorcycleCompare) window.history.replaceState(null, "", "#motorcycle-bay");
             else if (displayedForm?.id === "batcycle") window.history.replaceState(null, "", "#batcycle-look");
             else if (displayedForm?.id === "drifter") window.history.replaceState(null, "", "#drifter-bike-look");
             else if (displayedForm?.id === "drifter-kit") window.history.replaceState(null, "", "#drifter-look");
@@ -1275,6 +1306,8 @@ function Gear() {
                 dossierTrigger.current.focus({ preventScroll: true });
               } else if (displayedForm) {
                 document.querySelector<HTMLElement>(".gear-form-view, .gear-batcycle")?.focus({ preventScroll: true });
+              } else if (motorcycleCompare) {
+                document.querySelector<HTMLElement>(".gear-moto-compare")?.focus({ preventScroll: true });
               } else if (caveArea === "body") {
                 bodyStage.current?.focus({ preventScroll: true });
               } else {
@@ -1294,7 +1327,7 @@ function Gear() {
           }}
           fileNo={RECORD_NUMBERS.get(selected.id) ?? "SV-EQ"}
           paper={paperAging(selected.id)}
-          returnLabel={batmobileOpen ? (locale === "zh" ? "返回蝙蝠车" : "Return to Batmobile") : displayedForm?.id === "batcycle" ? (locale === "zh" ? "返回蝙蝠机车" : "Return to Batcycle") : displayedForm?.id === "drifter" ? (locale === "zh" ? "返回流浪者摩托" : "Return to Drifter motorcycle") : caveArea === "workshop" ? (locale === "zh" ? "返回工作台" : "Return to workbench") : locale === "zh" ? (caveArea === "body" ? "返回人物" : "返回蝙蝠洞") : (caveArea === "body" ? "Return to Batman" : "Return to Batcave")}
+          returnLabel={batmobileOpen ? (locale === "zh" ? "返回蝙蝠车" : "Return to Batmobile") : motorcycleCompare ? MOTORCYCLE_COMPARE_COPY.back[locale] : displayedForm?.id === "batcycle" ? (locale === "zh" ? "返回蝙蝠机车" : "Return to Batcycle") : displayedForm?.id === "drifter" ? (locale === "zh" ? "返回流浪者摩托" : "Return to Drifter motorcycle") : caveArea === "workshop" ? (locale === "zh" ? "返回工作台" : "Return to workbench") : locale === "zh" ? (caveArea === "body" ? "返回人物" : "返回蝙蝠洞") : (caveArea === "body" ? "Return to Batman" : "Return to Batcave")}
         >
           <EquipmentRecord
             key={selected.id}

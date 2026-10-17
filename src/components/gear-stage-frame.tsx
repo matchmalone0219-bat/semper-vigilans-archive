@@ -6,14 +6,16 @@ import { ChevronLeft } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import "./gear-stage-frame.css";
 
-export function GearStageBar({ onBack, title, subtitle, action }: {
+export function GearStageBar({ onBack, backLabel, title, subtitle, action }: {
   onBack: () => void;
+  /** Defaults to returning to the Batcave; a stage entered from another stage names that one. */
+  backLabel?: string;
   title: ReactNode;
   subtitle?: ReactNode;
   action?: ReactNode;
 }) {
   const { locale } = useI18n();
-  const back = locale === "zh" ? "返回蝙蝠洞" : "Return to Batcave";
+  const back = backLabel ?? (locale === "zh" ? "返回蝙蝠洞" : "Return to Batcave");
   return (
     <div className="gear-stage-bar">
       {/* Narrow screens keep only the arrow, so the label lives on aria-label as well. */}

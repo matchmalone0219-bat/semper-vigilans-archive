@@ -392,3 +392,12 @@
   - `gear-body-ui`：宽屏改为检查目录已隐藏，并改用纸签列出和选取装备。
   - `archive-exploration-ui`：两处图片对照入口改从机车对照页进入。
   - 通过情况：`gear-body-ui`、`gear-feedback-ui`、`reading-archive-ui`、`archive-exploration-ui` 都通过；类型检查和 i18n 检查通过。
+
+## 19. 蝙蝠车进出不再经过车库层（10-17 晚，未提交）
+
+用户指出，其他展台退出后都直接回到蝙蝠洞，只有蝙蝠车还要再点一次“返回蝙蝠洞”；进入时也多一步。原来的车库层（`caveArea` 为 `vehicle`、没有打开蝙蝠车时的场景）只放了蝙蝠车这一条记录，确实是多余的一层。
+
+- **进入**：在全景或目录里选“蝙蝠车”区域，直接打开蝙蝠车展台（`requestCaveArea` 调 `exploreBatmobile`）。旧地址 `#vehicle-bay`、`#vehicles` 和蝙蝠车档案 `#car` 也会打开蝙蝠车展台，所以关掉档案后回到的是车。
+- **退出**：蝙蝠车顶栏的“返回蝙蝠洞”改为 `enterCaveArea("overview")`，和其他展台一致。
+- **白点标记**：用户提醒不要把车上方的白点弄丢。这个白点是全景里“该区域还有未看完档案”的标记（`gear-cave-ping`）。原来车辆区只统计蝙蝠车 1 条，而一进入展台就会记为已看，所以白点立刻消失。现在车辆区把 6 个部位档案也算进去（`CAVE_AREA_RECORD_IDS.vehicle`），共 7 条，白点会保留到部位档案读完为止，和人物区要读完 16 条的规则一样。全景总计数从 25 变成 31。
+- **测试**：`gear-body-ui` 两处进出改为直接进出，并检查旧链接 `#vehicles` 打开蝙蝠车。`gear-body-ui`、`gear-feedback-ui`、`archive-exploration-ui` 共 27 项通过；`site-drive-check` 两个宽度通过；类型检查和 i18n 检查通过。

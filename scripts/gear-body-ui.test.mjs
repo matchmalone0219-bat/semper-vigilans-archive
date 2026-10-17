@@ -236,14 +236,12 @@ test(
         await panorama.scrollIntoViewIfNeeded();
         await pickCaveArea(page, "蝙蝠车");
         const origin = await panorama.evaluate((el) => el.scrollLeft);
+        // The vehicle area opens the Batmobile stage directly (10-17): the bay held only this one record.
         await page.keyboard.press("Enter");
-        assert.equal(await scene.getAttribute("data-area"), "vehicle");
-        assert.equal(await scene.locator("[data-cave-area]").count(), 1);
-        // The engine is a part of the Batmobile, not a separate vehicle record.
-        assert.deepEqual(await scene.locator("[data-cave-record]").evaluateAll((els) => els.map((el) => el.dataset.caveRecord)), ["car"]);
-        await scene.locator('[data-cave-record="car"]').click();
         const batmobile = page.locator(".gear-batmobile");
         await batmobile.waitFor();
+        assert.equal(await scene.getAttribute("data-area"), "vehicle");
+        assert.match(page.url(), /#batmobile-look$/);
         assert.equal(await batmobile.locator(".gear-batmobile-part-picker").getAttribute("open"), null);
         await batmobile.locator(".gear-batmobile-part-picker summary").click();
         await batmobile.locator(".gear-batmobile-parts").getByRole("button", { name: "后置引擎", exact: true }).click();
@@ -263,7 +261,9 @@ test(
         assert.ok(await engine.evaluate((el) => el === document.activeElement));
         await batmobile.getByRole("button", { name: "返回蝙蝠洞", exact: true }).click();
         await batmobile.waitFor({ state: "detached" });
-        await scene.locator(".gear-cave-bar button").click();
+        // Leaving the Batmobile lands back on the Batcave in one step, as the other stages do.
+        assert.equal(await scene.getAttribute("data-area"), "overview");
+        assert.match(page.url(), /#batcave$/);
         await page.waitForFunction((x) => Math.abs(document.querySelector(".gear-cave-viewport").scrollLeft - x) < 2, origin);
         // The motorcycle bay opens on the two-bike comparison (10-17); each bike's turntable is one step further in.
         await pickCaveArea(page, "摩托");
@@ -427,14 +427,12 @@ test(
         await panorama.scrollIntoViewIfNeeded();
         await pickCaveArea(page, "蝙蝠车");
         const origin = await panorama.evaluate((el) => el.scrollLeft);
+        // The vehicle area opens the Batmobile stage directly (10-17): the bay held only this one record.
         await page.keyboard.press("Enter");
-        assert.equal(await scene.getAttribute("data-area"), "vehicle");
-        assert.equal(await scene.locator("[data-cave-area]").count(), 1);
-        // The engine is a part of the Batmobile, not a separate vehicle record.
-        assert.deepEqual(await scene.locator("[data-cave-record]").evaluateAll((els) => els.map((el) => el.dataset.caveRecord)), ["car"]);
-        await scene.locator('[data-cave-record="car"]').click();
         const batmobile = page.locator(".gear-batmobile");
         await batmobile.waitFor();
+        assert.equal(await scene.getAttribute("data-area"), "vehicle");
+        assert.match(page.url(), /#batmobile-look$/);
         assert.equal(await batmobile.locator(".gear-batmobile-part-picker").getAttribute("open"), null);
         await batmobile.locator(".gear-batmobile-part-picker summary").click();
         await batmobile.locator(".gear-batmobile-parts").getByRole("button", { name: "后置引擎", exact: true }).click();
@@ -454,7 +452,9 @@ test(
         assert.ok(await engine.evaluate((el) => el === document.activeElement));
         await batmobile.getByRole("button", { name: "返回蝙蝠洞", exact: true }).click();
         await batmobile.waitFor({ state: "detached" });
-        await scene.locator(".gear-cave-bar button").click();
+        // Leaving the Batmobile lands back on the Batcave in one step, as the other stages do.
+        assert.equal(await scene.getAttribute("data-area"), "overview");
+        assert.match(page.url(), /#batcave$/);
         await page.waitForFunction((x) => Math.abs(document.querySelector(".gear-cave-viewport").scrollLeft - x) < 2, origin);
         // The motorcycle bay opens on the two-bike comparison (10-17); each bike's turntable is one step further in.
         await pickCaveArea(page, "摩托");
@@ -561,6 +561,7 @@ test(
           await page.goto(`${base}/gear#${id}`, { waitUntil: "networkidle" });
           assert.equal(await scene.getAttribute("data-area"), area, "former section links open their cave area");
         }
+        assert.equal(await page.locator(".gear-batmobile").count(), 1, "the former vehicles link opens the Batmobile stage");
         // The former engine anchor now opens the engine page of the Batmobile.
         await page.goto(`${base}/gear#turbine`, { waitUntil: "networkidle" });
         await page.waitForFunction(() => document.querySelector(".gear-cave-scene")?.dataset.area === "vehicle");

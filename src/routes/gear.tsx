@@ -67,7 +67,9 @@ const CAVE_WORKSHOP = [
 ];
 // Records counted towards each area's progress in the Batcave.
 const CAVE_AREA_RECORD_IDS: Record<string, string[]> = {
-  vehicle: CAVE_VEHICLES.map((item) => item.id),
+  // The Batmobile and its part files: opening the car marks it seen, so counting the parts keeps the area's
+  // panorama marker until they have been read, as the figure's marker waits for its sixteen files.
+  vehicle: [...CAVE_VEHICLES.map((item) => item.id), ...Object.keys(BATMOBILE_PART_RECORDS)],
   body: [...new Set([...BODY_RECORDS, ...PERSON_FORMS].map((item) => item.id))],
   workshop: CAVE_WORKSHOP.map((item) => item.id),
   motorcycle: CAVE_MOTORCYCLES.map((item) => item.id),
@@ -446,7 +448,8 @@ function Gear() {
       setComparison(null);
       setFormPicker(null);
       setMotorcycleForm(null);
-      if (id !== "car") setBatmobileOpen(id === "batmobile-look" || Boolean(BATMOBILE_PART_RECORDS[id]));
+      // The vehicle bay holds only the Batmobile, so its links (and the car's own file) open the Batmobile stage.
+      setBatmobileOpen(["car", "batmobile-look", "vehicle-bay", "vehicles"].includes(id) || Boolean(BATMOBILE_PART_RECORDS[id]));
       const bodyRegion = BODY_MATERIALS.some((item) => item.id === id && item.recordId === "suit");
       const bodyRecord = bodyRegion || BODY_RECORDS.some((item) => item.id === id);
       const record = ALL_RECORDS.find((item) => item.id === id);
@@ -530,6 +533,7 @@ function Gear() {
   function requestCaveArea(area: CaveArea) {
     if (area === "body") showFormPicker(area);
     else if (area === "motorcycle") openMotorcycleCompare();
+    else if (area === "vehicle") exploreBatmobile();
     else enterCaveArea(area);
   }
   function openMotorcycleCompare() {
@@ -655,7 +659,8 @@ function Gear() {
         {caveArea === "workshop" ? <GearWorkbench records={CAVE_WORKSHOP}
           onBack={() => enterCaveArea("overview")} onRecord={openCaveRecord}
           focusId={selectedId} dialogOpen={dossierOpen || Boolean(journalEntry)} onJournal={openJournal} recordNumber={recordNumber} /> : null}
-        {batmobileOpen ? <GearBatmobileTurntable onBack={() => enterCaveArea("vehicle")} onDossier={(part) => openCaveRecord(part ? `batmobile-${part}` : "car")}
+        {/* Like every other stage, leaving the Batmobile returns to the Batcave, not to the one-record vehicle bay. */}
+        {batmobileOpen ? <GearBatmobileTurntable onBack={() => enterCaveArea("overview")} onDossier={(part) => openCaveRecord(part ? `batmobile-${part}` : "car")}
           focusPart={BATMOBILE_PART_RECORDS[selectedId] ? selectedId.replace("batmobile-", "") : undefined} dialogOpen={dossierOpen}
           recordNumber={(part) => RECORD_NUMBERS.get(`batmobile-${part}`)} /> : null}
         {motorcycleCompare ? <GearMotorcycleCompare

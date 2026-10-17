@@ -1,6 +1,8 @@
 import { GEAR_COPY, LOADOUT, SUIT_OVERVIEW, VEHICLES } from "./gear-archive";
 import { WORKSHOP } from "./gear-workshop";
 import { TOOLS } from "./gear-tools";
+import { DRIFTER_PART_RECORDS } from "./gear-drifter-records";
+import { BATMOBILE_PART_RECORDS } from "./gear-batmobile-records";
 
 export type GearItem = {
   id: string;
@@ -17,7 +19,7 @@ export type GearItem = {
 export const GEAR_INTRO = GEAR_COPY.intro.zh;
 
 export const GEAR: GearItem[] = [
-  ...[SUIT_OVERVIEW, ...LOADOUT, ...TOOLS, ...VEHICLES, ...WORKSHOP].map((item, index) => ({
+  ...[SUIT_OVERVIEW, ...LOADOUT, ...TOOLS, ...VEHICLES, ...WORKSHOP, ...Object.values(DRIFTER_PART_RECORDS), ...Object.values(BATMOBILE_PART_RECORDS)].map((item, index) => ({
     id: item.id,
     kicker: `${String(index + 1).padStart(2, "0")} / ${item.category.zh}`,
     name: item.name.zh,

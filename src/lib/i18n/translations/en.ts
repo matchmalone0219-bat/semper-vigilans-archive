@@ -105,6 +105,7 @@ export const en: TranslationDictionary = {
       seconds: "SECS",
     },
     viewDossier: "Access Dossier",
+    exploreBatcave: "Enter Batcave",
     exploreMap: "Gotham Intel Map",
     coreLinksKicker: "CORE ARCHIVES",
     coreLinksTitle: "Core Case Files",

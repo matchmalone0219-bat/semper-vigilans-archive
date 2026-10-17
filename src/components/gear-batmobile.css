@@ -1,0 +1,152 @@
+.gear-batmobile { position: relative; padding: 14px 24px 22px; background: #090c0f; color: #d4d9dd; }
+.gear-batmobile [hidden] { display: none; }
+.gear-batmobile button { min-height: 44px; padding: 8px 12px; color: inherit; background: #141a1f; border: 1px solid #354049; border-radius: 3px; font-size: 12px; cursor: pointer; }
+.gear-batmobile button:hover { background: #242d35; }
+.gear-batmobile button[aria-pressed="true"] { background: #35414b; border-color: #8796a2; }
+.gear-batmobile button:focus-visible, .gear-batmobile-stage:focus-visible, .gear-batmobile-cockpit-stage:focus-visible { outline: 2px solid #bec9d1; outline-offset: 3px; }
+.gear-batmobile-stage { position: relative; overflow: hidden; aspect-ratio: 8 / 5; width: min(100%, 105.6dvh); margin: 8px auto 0; touch-action: pan-y; user-select: none; }
+.gear-batmobile-pan, .gear-batmobile-zoom { width: 100%; height: 100%; transition: transform 180ms ease-out; }
+.gear-batmobile-stage[data-focused="true"] .gear-batmobile-zoom { transform: scale(1.45); }
+.gear-batmobile-stage img, .gear-batmobile-stage svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.gear-batmobile-stage svg path { fill: transparent; cursor: pointer; stroke: transparent; stroke-width: 1.2; stroke-linejoin: round; transition: fill 160ms ease, stroke 160ms ease; }
+/* Hover traces the part; selection keeps the trace and dims everything else on the car. */
+.gear-batmobile-stage svg path:hover, .gear-batmobile-stage svg path:focus-visible { fill: #dae5ed1f; stroke: #e1ddd599; outline: none; }
+.gear-batmobile-stage svg path[aria-pressed="true"] { fill: #dae5ed0f; stroke: #f0ede6; stroke-width: 2; filter: drop-shadow(0 0 4px #000) drop-shadow(0 0 2px #f0ede680); }
+.gear-batmobile-stage svg .gear-batmobile-scrim { fill: #05080bb3; stroke: none; pointer-events: none; filter: none; }
+.gear-batmobile-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; max-width: 650px; margin: 0 auto; padding: 8px 0; border-top: 1px solid #29323a; }
+.gear-batmobile-views { display: flex; align-items: center; gap: 2px; }
+.gear-batmobile-views span { min-width: 76px; text-align: center; font-size: 12px; color: #aeb9c2; }
+.gear-batmobile-views button { display: grid; place-items: center; width: 44px; padding: 0; border: 0; background: transparent; }
+.gear-batmobile-views button:hover { background: #ffffff0b; }
+.gear-batmobile-part-picker { position: relative; margin-left: auto; }
+.gear-batmobile-part-picker summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 8px 12px; border-radius: 3px; color: #d4d9dd; font-size: 12px; cursor: pointer; list-style: none; }
+.gear-batmobile-part-picker summary::-webkit-details-marker { display: none; }
+.gear-batmobile-part-picker summary:hover, .gear-batmobile-part-picker[open] summary { background: #ffffff0b; }
+.gear-batmobile-part-picker summary:focus-visible { outline: 2px solid #bec9d1; outline-offset: 3px; }
+.gear-batmobile-part-picker summary > svg { color: #9daab5; transition: transform 160ms ease; }
+.gear-batmobile-part-picker[open] summary > svg { transform: rotate(180deg); }
+.gear-batmobile-parts { position: absolute; z-index: 2; right: 0; bottom: calc(100% + 8px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; width: min(340px, calc(100vw - 56px)); padding: 8px; background: #141a1f; border: 1px solid #354049; border-radius: 3px; box-shadow: 0 12px 32px #0006; }
+.gear-batmobile-parts button { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; border: 0; background: transparent; color: #b8c2ca; text-align: left; line-height: 1.6; }
+.gear-batmobile-parts button:hover { background: #ffffff0a; color: #edf0f2; }
+.gear-batmobile-parts button[aria-pressed="true"] { background: #ffffff10; color: #edf0f2; }
+.gear-batmobile-parts button > svg { flex-shrink: 0; }
+.gear-batmobile-selection { display: grid; grid-template-columns: 1fr auto; gap: 8px 18px; margin: 16px auto; padding: 14px 0; max-width: 650px; border-top: 1px solid #354049; }
+.gear-batmobile-selection h3 { margin: 0 0 5px; font-size: 15px; }
+.gear-batmobile-selection p { margin: 0; color: #a1acb5; font-size: 13px; line-height: 1.75; }
+.gear-batmobile-selection > button { align-self: start; }
+.gear-batmobile-selection-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+.gear-batmobile-selection-actions button { display: inline-flex; align-items: center; gap: 6px; }
+.gear-batmobile-cockpit-stage { position: relative; width: 100%; height: min(60dvh, 620px); min-height: 260px; margin-top: 14px; overflow: hidden; touch-action: none; cursor: grab; }
+.gear-batmobile-cockpit-stage:active { cursor: grabbing; }
+.gear-batmobile-cockpit-stage canvas { width: 100%; height: 100%; display: block; }
+.gear-batmobile-cockpit-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.gear-batmobile-cockpit-status { text-align: center; min-height: 24px; color: #a1acb5; font-size: 12px; }
+@media (max-width: 640px) {
+  .gear-batmobile { padding: 10px 12px 18px; }
+  .gear-batmobile-stage { margin-inline: -4px; width: calc(100% + 8px);  }
+  .gear-batmobile-controls { gap: 4px 8px; }
+  .gear-batmobile-views { gap: 0; }
+  .gear-batmobile-views span { min-width: 64px; }
+  .gear-batmobile-part-picker summary { gap: 8px; padding-inline: 8px; }
+  .gear-batmobile-cockpit-stage { height: 55dvh; }
+}
+@media (prefers-reduced-motion: reduce) { .gear-batmobile-pan, .gear-batmobile-zoom, .gear-batmobile-part-picker summary > svg { transition: none; } }
+/* Selection dims the rest of the colour render; the scrim fades in. */
+.gear-batmobile-stage svg .gear-batmobile-scrim { animation: gear-batmobile-scrim-in 240ms ease both; }
+@keyframes gear-batmobile-scrim-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gear-batmobile-stage svg .gear-batmobile-scrim { animation: none; } }
+
+.gear-batmobile-engine-video { position: fixed; inset: 0; width: min(960px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 12px; overflow: auto; color: #d4d9dd; background: #090c0f; border: 1px solid #354049; border-radius: 3px; }
+.gear-batmobile-engine-video[open] { display: grid; gap: 12px; }
+.gear-batmobile-engine-video::backdrop { background: #000d; }
+.gear-batmobile-engine-video-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gear-batmobile-engine-video-bar h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.gear-batmobile-engine-video-bar button { display: grid; place-items: center; width: 44px; padding: 0; background: transparent; border: 0; }
+.gear-batmobile-engine-video video { display: block; width: 100%; max-height: calc(100dvh - 120px); background: #000; }
+.gear-batmobile-engine-video p { margin: 0; color: #aeb9c2; font-size: 12px; }
+
+/* Boarding: the camera pushes in on the cabin and fades to black before the cockpit shows. */
+.gear-batmobile-stage::after { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity 420ms ease-in; }
+.gear-batmobile-stage[data-boarding="true"]::after { opacity: 1; }
+.gear-batmobile-stage[data-boarding="true"] .gear-batmobile-zoom { transform-origin: var(--board-x) var(--board-y); transform: scale(2.4); transition: transform 480ms cubic-bezier(.5, 0, .9, .4); }
+
+/* Left running: a jolt on stepping out, a fine idle shake, lit headlamps and heat on the engine. */
+.gear-batmobile-stage[data-running="true"] { animation: gear-batmobile-jolt 460ms ease-out; }
+.gear-batmobile-stage[data-running="true"] img { animation: gear-batmobile-idle 90ms steps(2) infinite; }
+@keyframes gear-batmobile-jolt { 15% { transform: translate(-6px, 2px); } 30% { transform: translate(5px, -2px); } 50% { transform: translate(-3px, 1px); } 75% { transform: translate(2px, 0); } }
+@keyframes gear-batmobile-idle { 50% { transform: translateY(.6px); } }
+.gear-batmobile-running { position: absolute; inset: 0; pointer-events: none; }
+.gear-batmobile-headlight {
+  position: absolute; width: 22%; aspect-ratio: 2.2; transform: translate(-50%, -50%); mix-blend-mode: screen;
+  background: radial-gradient(ellipse, #fffbe6 0, #fff3c4cc 12%, #ffe9a333 40%, transparent 70%);
+  animation: gear-batmobile-lamp 600ms steps(1) both;
+}
+@keyframes gear-batmobile-lamp { 0% { opacity: 0; } 20% { opacity: 1; } 30% { opacity: .2; } 45% { opacity: 1; } }
+.gear-batmobile-running svg { mix-blend-mode: screen; }
+.gear-batmobile-stage .gear-batmobile-running svg path.gear-batmobile-heat { fill: #ff7a1a; stroke: none; cursor: default; animation: gear-batmobile-heat 160ms ease-in-out infinite alternate; }
+@keyframes gear-batmobile-heat { from { opacity: .28; } to { opacity: .5; } }
+.gear-batmobile-engine-state { display: inline-flex; align-items: center; gap: 10px; }
+.gear-batmobile-engine-state span { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #ffc08f; }
+.gear-batmobile-engine-state i { width: 8px; height: 8px; border-radius: 50%; background: #ff8a3d; animation: gear-batmobile-pulse 900ms ease-in-out infinite; }
+@keyframes gear-batmobile-pulse { 50% { opacity: .45; } }
+
+/* Cabin: controls laid over the cockpit view. */
+.gear-batmobile-interior { position: relative; }
+.gear-batmobile-cabin-hud { position: absolute; left: 0; right: 0; top: 14px; height: min(60dvh, 620px); min-height: 260px; pointer-events: none; }
+.gear-batmobile-cabin-hud > * { pointer-events: auto; }
+.gear-batmobile-cockpit-detail { position: absolute; left: 50%; top: 22px; z-index: 1; transform: translateX(-50%); margin: 0; font-size: 11px; color: #a1acb5; text-shadow: 0 1px 4px #000; pointer-events: none; animation: gear-batmobile-pulse 1.4s ease-in-out infinite; }
+.gear-batmobile .gear-batmobile-mute { position: absolute; top: 12px; right: 12px; background: #0d1117e6; }
+.gear-batmobile-pedal { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.gear-batmobile-pedal p { margin: 0; font-size: 11px; color: #a1acb5; text-shadow: 0 1px 4px #000; pointer-events: none; }
+.gear-batmobile .gear-batmobile-ignite, .gear-batmobile .gear-batmobile-throttle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: 200px; min-height: 60px; padding: 0 22px;
+  background: #0d1117ee; border-color: #ff8a3d88; font-size: 15px; font-weight: 600; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.gear-batmobile-ignite span { width: 26px; height: 26px; border-radius: 50%; background: conic-gradient(#ff8a3d calc(var(--charge) * 360deg), #ffffff1a 0);
+  -webkit-mask: radial-gradient(circle, transparent 7px, #000 8px); mask: radial-gradient(circle, transparent 7px, #000 8px); }
+.gear-batmobile-throttle span { position: relative; width: 70px; height: 8px; overflow: hidden; background: #ffffff1a; }
+.gear-batmobile-throttle span i { position: absolute; inset: 0 auto 0 0; width: calc(var(--rpm) * 100%); background: linear-gradient(90deg, #ff8a3d, #ffb36b 70%, #ed555b); }
+.gear-batmobile .gear-batmobile-throttle[data-redline="true"] { border-color: #ed555b; box-shadow: 0 0 0 3px #ed555b44; color: #ffd0c2; }
+.gear-batmobile-tacho { position: absolute; left: 14px; bottom: 12px; width: 130px; pointer-events: none; transition: opacity 300ms; }
+.gear-batmobile-tacho-track { fill: none; stroke: #e9e4d655; stroke-width: 3; }
+.gear-batmobile-tacho-red { fill: none; stroke: #ed555b; stroke-width: 3; }
+.gear-batmobile-tacho line { stroke: #e9e4d6aa; stroke-width: 1.2; }
+.gear-batmobile-tacho .gear-batmobile-tacho-needle { stroke: #ff8a3d; stroke-width: 2.4; stroke-linecap: round; }
+.gear-batmobile-tacho[data-redline="true"] .gear-batmobile-tacho-needle { stroke: #ed555b; }
+.gear-batmobile-tacho circle { fill: #e9e4d6; }
+.gear-batmobile-tacho text { font-size: 7px; fill: #a1acb5; text-anchor: middle; }
+@media (max-width: 640px) {
+  .gear-batmobile-cabin-hud { height: 55dvh; }
+  .gear-batmobile-tacho { display: none; }
+  .gear-batmobile-pedal { bottom: 12px; width: calc(100% - 24px); }
+  /* The button says what to do; the hint would cover the status line under the view. */
+  .gear-batmobile-pedal p { display: none; }
+  .gear-batmobile .gear-batmobile-ignite, .gear-batmobile .gear-batmobile-throttle { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gear-batmobile-stage::after, .gear-batmobile-stage[data-boarding="true"] .gear-batmobile-zoom { transition: none; }
+  .gear-batmobile-stage[data-boarding="true"] .gear-batmobile-zoom { transform: none; }
+  .gear-batmobile-stage[data-running="true"], .gear-batmobile-stage[data-running="true"] img, .gear-batmobile-headlight,
+  .gear-batmobile-stage .gear-batmobile-running svg path.gear-batmobile-heat, .gear-batmobile-engine-state i, .gear-batmobile-cockpit-detail { animation: none; }
+}
+
+/* X-ray: a film negative of the clay render with the hidden parts traced in cyan. Only those parts take clicks. */
+.gear-batmobile-stage[data-xray="true"] { cursor: crosshair; }
+.gear-batmobile-stage svg.gear-batmobile-xray, .gear-batmobile-stage svg.gear-batmobile-xray * { pointer-events: none; }
+.gear-batmobile-xray > g { transition: opacity 160ms ease; }
+.gear-batmobile-xray-film { filter: grayscale(1) invert(1) contrast(1.6) brightness(.55) sepia(1) hue-rotate(160deg) saturate(2.4); }
+.gear-batmobile-stage svg path.gear-batmobile-xray-shell { fill: #04131c99; stroke: #8fdcf555; stroke-width: 1; cursor: default; }
+.gear-batmobile-stage svg path.gear-batmobile-xray-part { fill: #8fdcf512; stroke: #8fdcf5; stroke-width: 2; cursor: pointer; filter: drop-shadow(0 0 4px #8fdcf5aa); }
+.gear-batmobile-stage svg path.gear-batmobile-xray-part[data-hover="true"], .gear-batmobile-stage svg path.gear-batmobile-xray-part:focus-visible { fill: #8fdcf540; stroke: #fff; outline: none; }
+.gear-batmobile-xray-label circle { fill: #8fdcf5; }
+.gear-batmobile-xray-label text { font-size: 26px; fill: #e8fbff; paint-order: stroke; stroke: #04131c; stroke-width: 6px; }
+.gear-batmobile-xray-label .gear-batmobile-xray-code { font-family: var(--font-mono, monospace); font-size: 18px; fill: #ed555b; }
+.gear-batmobile-stage svg circle.gear-batmobile-xray-ring { fill: none; stroke: #8fdcf5; stroke-width: 2; stroke-dasharray: 10 8; }
+.gear-batmobile .gear-batmobile-xray-toggle { display: inline-flex; align-items: center; gap: 8px; }
+.gear-batmobile-xray-toggle span { width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; }
+.gear-batmobile .gear-batmobile-xray-toggle[aria-pressed="true"] { border-color: #8fdcf5; color: #8fdcf5; background: #0c1d26; }
+@media (max-width: 640px) {
+  .gear-batmobile-xray-label text { font-size: 52px; stroke-width: 10px; }
+  .gear-batmobile-xray-label .gear-batmobile-xray-code { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .gear-batmobile-xray > g { transition: none; } }

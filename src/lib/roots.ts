@@ -106,8 +106,8 @@ export const ROOTS: RootWork[] = [
         body: "在漫画中，经历了一次打击犯罪失利的布鲁斯在洞穴中陷入幻觉，与象征原始恐惧、暴力与毁灭本能的黑影展开对话。作品通过这一具象化的心理剧，深刻探讨了义警行动的道德界限：如果为了打击罪恶而无休止地释放暴力，英雄与恶徒的界限又在哪里。",
       },
       {
-        heading: "电影的影像化呈现与蜕变弧光",
-        body: "电影将这一内省过程转化为极具质感的视听语言：布鲁斯眼眶周围残存的深黑眼妆、在昏暗车间内反复回看的第一人称镜头，均展现出其近乎强迫症般的精神自省。全片的高潮并非仅仅打倒谜语人，而是在洪水灾难中接过照明弹带领市民突围，完成从「复仇化身」向「正义图腾」的心理蜕变。",
+        heading: "电影的影像化呈现与心理转变",
+        body: "电影将这一内省过程转化为具象的视听语言：布鲁斯眼眶周围残存的深黑眼妆、在昏暗车间内反复回看的第一人称录像，均展现出其近乎偏执的精神自省。全片的高潮并非单纯击倒谜语人，而是在洪水灾难中点燃照明棒引导市民突围，完成从单纯宣泄私怨向救助城市市民的心理转变。",
       },
     ],
   },
@@ -241,12 +241,12 @@ export const ROOTS: RootWork[] = [
         film: "电影战衣放弃光滑紧身橡胶，采用俄罗斯高空飞行压力服系带、马术防摔背心分块与碳纤维防弹插板。",
       },
       {
-        comic: "强调小丑死后布鲁斯在哥谭超自然与黑暗现实夹缝中的严重精神迷失与灵魂拷问。",
-        film: "布鲁斯陷入近乎偏执的狂热与创伤自惩，全片充满心理悬疑与新黑色电影的精神压迫感。",
+        comic: "描绘小丑死后布鲁斯在哥谭超自然与黑暗现实夹缝中的精神困境与心理危机。",
+        film: "布鲁斯陷入创伤后期的心理封闭与自我消耗，呈现出新黑色电影的悬疑与心理压迫感。",
       },
       {
-        comic: "写实冷峻的重彩油画笔触，将哥谭渲染为常年阴雨、蒸汽弥漫且布满工业锈蚀的现代炼狱。",
-        film: "摄影指导弗雷泽与梅塞施密特运用定制变形宽银幕镜头与《教父》式低照度阴影，完美复现了这套冷峻质感。",
+        comic: "写实沉郁的重彩油画笔触，将哥谭描摹为常年阴雨、蒸汽弥漫且布满工业锈蚀的衰败都市。",
+        film: "摄影指导弗雷泽运用定制变形宽银幕镜头与《教父》式低照度阴影，呈现出相近的冷峻视觉质感。",
       },
     ],
     sections: [
@@ -256,11 +256,11 @@ export const ROOTS: RootWork[] = [
       },
       {
         heading: "暗黑哥特心理惊悚与硬汉侦探的交融",
-        body: "阿扎雷洛与贝尔梅霍在《诅咒》中将超级英雄叙事推向了成年人暗黑心理惊悚的极限。里夫斯电影中布鲁斯每晚手写日记的「自惩式夜巡」、深凹眼眶中的深黑眼妆以及在犯罪现场如幽灵般的压迫步态，均能在《诅咒》那令人窒息的阴郁画格中找到深层审美共鸣。",
+        body: "阿扎雷洛与贝尔梅霍在《诅咒》中探索了偏重心理惊悚的叙事路径。里夫斯电影中布鲁斯每晚手写日记的执勤记录、深凹眼眶中的眼周残妆以及在犯罪现场具有压迫感的迟缓步态，均能在《诅咒》低照度、沉郁粗粝的画格风格中找到视觉共鸣。",
       },
       {
         heading: "李·贝尔梅霍与新蝙蝠侠宇宙的官方互文",
-        body: "值得一提的是，除本作启发了电影战衣外，李·贝尔梅霍本人在 2022 年 3 月电影公映之际，亦受 DC 官方邀请为《Batman #121》专门绘制了《新蝙蝠侠》电影限定官方变体封面（该封面亦收录于本站周边档案中），形成了主创灵感汲取与漫画大师回敬的双向致敬闭环。",
+        body: "除《诅咒》直接奠定电影战衣的防暴装甲语汇外，李·贝尔梅霍在 2022 年 3 月电影公映之际，受 DC 官方特邀为《Batman #121》绘制了《新蝙蝠侠》限定变体封面，形成了从原著画风启发大银幕、到漫画大师为电影重执画笔的深层艺术互文。",
       },
     ],
   },
@@ -304,7 +304,7 @@ export const ROOTS: RootWork[] = [
       },
       {
         heading: "灾难废墟中的英雄觉醒",
-        body: "水患不仅是视觉奇观，更是推动布鲁斯角色弧光转变的关键催化剂。在两部作品中，毁灭性的洪灾都成为了试金石：面对绝境中的苦难平民，蝙蝠侠放下了单纯以暴制暴的复仇执念，毅然走向人群前线，真正成为了城市不可或缺的希望灯塔。",
+        body: "水患在叙事上推动了布鲁斯角色弧光的关键转变。在两部作品中，严重的水灾都打破了既有秩序：面对受困的市民，蝙蝠侠放下了单纯以暴制暴的执念，走向人群前线引导疏散，转向承担起保护市民安全的责任。",
       },
     ],
   },
@@ -334,11 +334,11 @@ export const ROOTS: RootWork[] = [
     parallels: [
       {
         comic: "萨满口述的蝙蝠传说并非战术指南，而是让濒死者相信自己的生命已与这只夜行生物融为一体。",
-        film: "帕丁森由此确立表演支点：穿上战衣后，布鲁斯从心底深信图腾赋予了自己超常力量，哪怕物理层面他依然只是一介凡人。",
+        film: "帕丁森由此确立表演支点：在心理层面上，布鲁斯深信蝙蝠形象所赋予的威慑力，借此克服凡人肉身面对黑暗时的恐惧。",
       },
       {
         comic: "阿拉斯加的萨满面具最终被永久留存蝙蝠洞，时刻警醒布鲁斯面具之下已被转化的自我。",
-        film: "开场在命案现场俯身勘验时，帕丁森追求的是幽灵与德鲁伊般的神秘仪式姿态，而非重装坦克般的机械战甲。",
+        film: "开场在命案现场俯身勘验时，帕丁森展现的是带有阴郁神秘感的仪式化姿态，而非传统动作片里重装战士的直白压迫。",
       },
     ],
     sections: [
@@ -348,7 +348,7 @@ export const ROOTS: RootWork[] = [
       },
       {
         heading: "帕丁森取走的部分",
-        body: "里夫斯并未直接将阿拉斯加外景或邪教犯罪搬上银幕，但帕丁森敏锐地抓取了这部冷门篇章的心理内核：穿戴蝙蝠装束并非出于精打细算的战术伪装，而更接近原始巫医对图腾服饰赋予超自然力量的狂热笃信。在他沉浸式的演绎下，这套战衣不再是冰冷的外接防弹装备，而是直接长在血肉之上的第二层皮肤。",
+        body: "里夫斯并未直接将阿拉斯加外景或邪教犯罪搬上银幕，但帕丁森敏锐地抓取了这部冷门篇章的心理内核：穿戴蝙蝠装束不仅仅是为了防弹与战术伪装，更包含着借助图腾符号建立心理防御与威慑的深层寄托。在帕丁森的演绎下，这套战衣成为了角色沉溺于义警身份、隔绝外部现实的外化延伸。",
       },
     ],
   },
@@ -364,7 +364,7 @@ export const ROOTS: RootWork[] = [
     image: "/media/roots/man-who-falls.jpg",
     imageAlt: "《Secret Origins of the World's Greatest Super-Heroes》封面，布赖恩·博兰（Brian Bolland）绘",
     thesis: "同篇访谈提及的轻量起源对照：坠入深井、周游学艺与破窗撞入的蝙蝠在十六页中一气呵成；里夫斯跳过了这些耳熟能详的开端。",
-    lede: "这是 1989 年起源选集中唯一的全新原创短篇。丹尼斯·奥尼尔将幼年跌落溶洞、双亲遇害、青年出洋学艺以及破窗蝙蝠撞入书房等经典片段熔铸为 16 页的宿命诗篇。诺兰曾在《侠影之谜》中深度借用该篇；而里夫斯与帕丁森则选择直接切入义警生涯第二年，将起源沉淀为角色的心理潜意识。",
+    lede: "这是 1989 年起源选集中唯一的全新原创短篇。丹尼斯·奥尼尔将幼年跌落溶洞、双亲遇害、青年出洋学艺以及破窗蝙蝠撞入书房等经典片段浓缩为 16 页的紧凑起源短篇。诺兰曾在《侠影之谜》中深度借用该篇；而里夫斯与帕丁森则选择直接切入义警生涯第二年，将起源沉淀为角色的心理潜意识。",
     sources: [
       {
         label: "Entertainment Weekly",
@@ -373,14 +373,14 @@ export const ROOTS: RootWork[] = [
     ],
     parallels: [
       {
-        comic: "夜蝠撞碎书房玻璃窗的瞬间，布鲁斯立下誓言；旁白宿命般地写道：他的一生将永远处于无止境的坠落之中。",
+        comic: "夜蝠撞碎书房玻璃窗的瞬间，布鲁斯立下誓言；旁白写道：他的一生将永远处于无止境的坠落之中。",
         film: "成片省略了落洞与撞窗的具体场景；帕丁森以此篇作为角色心理注脚：布鲁斯成为黑暗义警更像是一场深陷其中、无法醒来的噩梦。",
       },
     ],
     sections: [
       {
         heading: "对照，不是蓝本",
-        body: "奥尼尔用十六页篇幅梳理了经典起源的全部关键意象——深井坠落、剧场丧亲、环球学艺与撞窗蝙蝠。与诺兰在《侠影之谜》中将其作为主要改编骨架不同，里夫斯宇宙完全避开了这些已在银幕上反复呈现的经典镜头。帕丁森提及此篇，意在表明里夫斯宇宙的蝙蝠侠无须再次展示坠落的动作，因为他从登场的第一秒起，就已经身处坠落的深渊之中。",
+        body: "奥尼尔用十六页篇幅梳理了经典起源的全部关键意象——深井坠落、剧场丧亲、环球学艺与撞窗蝙蝠。与诺兰在《侠影之谜》中将其作为主要改编骨架不同，里夫斯宇宙完全避开了这些已在银幕上反复呈现的经典镜头。帕丁森提及此篇，意在表明里夫斯宇宙的蝙蝠侠无须再次展示坠落的动作，因为他从登场的第一秒起，就已经身处这种坠落与挣扎的心理状态之中。",
       },
     ],
   },
@@ -412,7 +412,7 @@ export const CINEMA_ROOTS: CinemaWork[] = [
     titleEn: "Chinatown",
     director: "罗曼·波兰斯基（Roman Polanski）",
     year: "1974 年",
-    thesis: "城市水利基础设施贪腐、私家侦探受困权贵网罗以及无法扭转的宿命悲剧。",
+    thesis: "城市水利基础设施贪腐、私家侦探受困权贵网罗以及无法挽回的悲剧结局。",
     lede: "马特·里夫斯多次公开将《唐人街》奉为第一部剧本创作的最核心灵感。从哥谭防洪大坝暗藏的黑幕，到侦探被上层阶级肆意玩弄的无力感，两部作品在结构与主旨上高度契合。",
     image: "/media/roots/chinatown.jpg",
     imageAlt: "《唐人街》1974 年美国半开张海报：杰克·尼科尔森与费·唐纳薇",
@@ -463,11 +463,11 @@ export const CINEMA_ROOTS: CinemaWork[] = [
     parallels: [
       {
         cinema: "退伍老兵特拉维斯在失眠的雨夜驾驶黄色出租车穿梭于纽约街头，通过手写日记倾泻对街头堕落与腐朽的厌恶。",
-        batman: "布鲁斯在地下车间借着昏暗台灯书写《哥谭项目》夜巡日记，画外音冷酷宣称城市在雨夜里自我吞噬。",
+        batman: "布鲁斯在地下车间借着昏暗台灯书写《哥谭项目》夜巡日记，画外音记录下城市在黑夜中的腐败与混乱。",
       },
       {
         cinema: "特拉维斯眼中的城市充斥着霓虹光晕、潮湿路面与道德沦丧，最终促使其走上极端暴力「清洗」之路。",
-        batman: "格雷格·弗雷泽运用钠黄街灯、失焦虚化与浅景深镜头，将哥谭塑造成一座布满泥泞与阴郁窒息感的异化深渊。",
+        batman: "格雷格·弗雷泽运用钠黄街灯、雨水反光与浅景深镜头，将哥谭呈现为一座潮湿泥泞、充满压抑氛围的工业城市。",
       },
       {
         cinema: "特拉维斯以军装、枪械与镜前独白完成自我武装，把自己从旁观者改造成执行者。",
@@ -594,7 +594,7 @@ export const CINEMA_ROOTS: CinemaWork[] = [
     titleEn: "The French Connection",
     director: "威廉·弗莱德金（William Friedkin）",
     year: "1971 年",
-    thesis: "摒弃绿幕特效的纯实战实拍公路追逐、引擎咆哮与粗粝纪实手持镜头。",
+    thesis: "摒弃绿幕特效的实拍公路追逐、大马力引擎声浪与粗粝纪实机位。",
     lede: "第一部中最为影迷津津乐道的战车雨夜追击企鹅人戏份，导演里夫斯与摄影弗雷泽明确以威廉·弗莱德金 1971 年的经典公路追逐为标杆，坚持全实车特技与车体机位拍摄。DC FanDome 上他把这部片子和《唐人街》放在一起，说那种「粗糙、有缺陷的人性」来自这类 70 年代街头警匪片。",
     image: "/media/roots/french-connection.jpg",
     imageAlt: "《法国贩毒网》1971 年官方海报：吉恩·哈克曼举枪冲前",
@@ -615,7 +615,7 @@ export const CINEMA_ROOTS: CinemaWork[] = [
     breakdown: [
       {
         heading: "实拍机械质感的胜利",
-        body: "在 CGI 特效泛滥的当代超英电影中，《新蝙蝠侠》反其道而行之，复活了 1970 年代新好莱坞纯粹依靠引擎马力、特技车手与硬核摄影机位的实拍美学，让战车的每一次撞击与咆哮都具备真实的物理破坏力。",
+        body: "在数字特效普遍应用的当下，《新蝙蝠侠》延续了 1970 年代依靠大马力发动机、特技车手与硬连接车体机位的实拍传统，让战车的碰撞与加速具备明确的物理冲击感与受力反馈。",
       },
     ],
   },
@@ -654,7 +654,7 @@ export const CINEMA_ROOTS: CinemaWork[] = [
       },
       {
         heading: "私刑幻影与「我是复仇」",
-        body: "幻影以更冷酷的私刑效率让蝙蝠侠显得「还不够黑」。第一部把同一命题交给谜语人与他的追随者：如果城市需要的是清洗而不是守护，蝙蝠侠的存在本身就会被复制、被极端化。洪水体育馆里那句从「复仇」转向救援的转变，是对动画里那条诅咒的一次正面回答。",
+        body: "幻影以更极端的私刑方式让蝙蝠侠直面以暴制暴的后果。第一部把同一命题交给谜语人与他的追随者：如果城市需要的是清洗而不是守护，蝙蝠侠的存在本身就会被复制、被极端化。洪水体育馆里那句从「复仇」转向救援的转变，是对动画里那条诅咒的一次正面回答。",
       },
     ],
   },
@@ -728,7 +728,7 @@ export const LORE_EASTER_EGGS: LoreEasterEgg[] = [
     discoveryEn: "Prominently featured across background billboards and industrial wall postings throughout urban Gotham.",
     comicSignificance: "在经典漫画与《蝙蝠侠动画系列》（BTAS）设定中，GothCorp 是低温冷冻生物学巨头，也是维克多·弗里斯博士（Victor Fries）遭遇事故黑化为经典反派「急冻人（Mr. Freeze）」的发源地。",
     comicSignificanceEn: "In DC lore and BTAS canon, GothCorp is the cryogenic conglomerate where Dr. Victor Fries suffered the lab disaster transforming him into Mr. Freeze.",
-    loreImpact: "导演马特·里夫斯曾多次在访谈中提到，希望在写实基调下探索急冻人的可行性，GothCorp 的实体存在为未来的冷酷反派登场埋下了极具说服力的环境伏笔。",
+    loreImpact: "导演马特·里夫斯曾多次在访谈中提到，希望在写实基调下探索急冻人的可行性，GothCorp 的实体存在为未来相关角色的登场埋下了合理的环境伏笔。",
     loreImpactEn: "Reeves has repeatedly expressed interest in grounding Mr. Freeze within this realistic world, making GothCorp's corporate footprint a compelling narrative seed.",
   },
   {
@@ -816,7 +816,7 @@ export const RIDDLE_LORE: RiddleLoreItem[] = [
     targetSceneEn: "Mayor Don Mitchell's murder scene, morgue autopsy, and the green owl card for the Batman.",
     literalMeaning: "死人断气后平躺于地或停尸床上，生理上毫无生命体征、一动不动（Lies still）。",
     literalMeaningEn: "A corpse lies motionless on the ground or the morgue slab, physically lifeless.",
-    linguisticTrap: "英语中‘Lie’具备双重释义：既是‘平躺（Lie down）’，也是‘撒谎（Tell lies）’；而‘Still’既是‘静止不动的’，也是副词‘依然、仍然’。中文翻译只能顾及其一，完全无法传达这句黑色幽默的精妙暗号。",
+    linguisticTrap: "英语中‘Lie’具备双重释义：既是‘平躺（Lie down）’，也是‘撒谎（Tell lies）’；而‘Still’既是‘静止不动的’，也是副词‘依然、仍然’。中文翻译只能顾及其一，完全无法同时传达这句双关语的双层含义。",
     linguisticTrapEn: "English 'Lie' is polysemous: both 'to recline horizontally' and 'to speak untruths'. Similarly, 'Still' means both 'motionless' and 'continually'. A single sentence yields two grammatical truths.",
     narrativeTruth: "米切尔市长虽然已被谜语人处决，但他生前参与掩盖的百亿‘新生救赎基金’黑幕、与黑帮教父法尔科内的勾结谎言，在死后依旧如毒瘤般支配着整座哥谭市，因此‘死后依然在对全城说谎’。",
     narrativeTruthEn: "Though Mayor Mitchell is dead, the colossal Renewal Fund embezzlement and his mafia collusion continue to deceive Gotham. Even in the grave, his political deceit lies still intact.",
@@ -843,7 +843,7 @@ export const RIDDLE_LORE: RiddleLoreItem[] = [
     literalMeaningEn: "The abstract moral and legal concept of societal fairness and retribution.",
     linguisticTrap: "本题完全基于西方法理成语典故：‘Blind justice’源于西方正义女神朱斯蒂提亚蒙眼执秤的雕像典故（不偏不倚但亦可沦为对罪恶视而不见的借口）；‘Poetic justice’是经典戏剧术语，特指‘善恶终有报、以其人之道还治其人之身’的讽刺性报应。",
     linguisticTrapEn: "Rooted in classical legal idioms: 'Blind justice' (Lady Justice blindfolded) and 'Poetic justice' (an ironic, deserved retribution). Translated literally, Chinese audiences miss the established idioms.",
-    narrativeTruth: "萨维奇局长充当黑帮走狗、对底层孤儿院与毒品泛滥视而不见（Blind）；谜语人用饿鼠啃噬他的面部作为最严酷的讽刺报应（Poetic & Cruel）；当体制内的正义被腐败阻断（Denied），狂暴的极端私刑便席卷哥谭。",
+    narrativeTruth: "萨维奇局长充当黑帮走狗、对底层孤儿院与毒品泛滥视而不见（Blind）；谜语人用饿鼠啃噬他的面部作为最严酷的讽刺报应（Poetic & Cruel）；当体制内的正义被腐败阻断（Denied），极端的私刑报复便席卷哥谭。",
     narrativeTruthEn: "Savage enabled Falcone's empire and ignored urban decay (blind); the Riddler devises the rat trap as ironic vengeance (poetic & cruel). Denied legitimate justice, violence erupts.",
     image: "/media/case-rat-cage.jpg",
     imageAlt: "萨维奇局长受刑头部鼠笼机关与现场迷宫卡片",
@@ -906,7 +906,7 @@ export const RIDDLE_LORE: RiddleLoreItem[] = [
     id: "bruce-manor",
     kicker: "05 / 针对韦恩家族的信件",
     kickerEn: "05 / Letter to the Wayne Legacy",
-    title: "庄园同音梗：阶级特权与世袭罪孽",
+    title: "庄园同音梗：阶级特权与家族历史阴影",
     titleEn: "In a Manor of Speaking: The Wayne Homophone Pun",
     prompt: "A man worth billions, in a manor of speaking.",
     promptEn: "A man worth billions, in a manor of speaking.",
@@ -918,7 +918,7 @@ export const RIDDLE_LORE: RiddleLoreItem[] = [
     literalMeaningEn: "A billionaire scion residing in a sprawling dynastic estate.",
     linguisticTrap: "纯粹的英语同音异形梗（Homophone）：日常用语‘in a manner of speaking’意为‘可以说是 / 在某种意义上讲’；谜语人故意将发音完全相同的‘manner（方式）’偷换为‘manor（庄园 / 韦恩庄园 Wayne Manor）’，使这句口语具有了严密的地理与身份指向。",
     linguisticTrapEn: "A pure auditory homophone pun: English idiom 'in a manner of speaking' (so to speak) is mutated into 'manor' (Wayne Manor). The phonetics are identical, embedding the target's geography directly into speech.",
-    narrativeTruth: "不仅锁定了布鲁斯·韦恩的刺杀目标，更揭露了孤儿爱德华·纳什顿与孤儿布鲁斯·韦恩的天壤之别：布鲁斯在仆人伺候、恒温暖气与豪华庄园里‘受创伤’，而孤儿院的孩子们却在老鼠咬食与寒冬暴毙中挣扎。庄园既是韦恩家族特权的符号，也是哥谭深层罪孽的温床。",
+    narrativeTruth: "不仅锁定了布鲁斯·韦恩的刺杀目标，更揭露了孤儿爱德华·纳什顿与孤儿布鲁斯·韦恩的天壤之别：布鲁斯在仆人伺候、恒温暖气与豪华庄园里‘受创伤’，而孤儿院的孩子们却在老鼠咬食与寒冬暴毙中挣扎。庄园既是韦恩家族特权的符号，也是哥谭长期权力寻租与阶级分化的温床。",
     narrativeTruthEn: "Contrasts the two orphans: Bruce mourned in heated towers and Wayne Manor with Alfred, while Nashton and orphans froze in rat-infested squalor. The manor is both sanctuary and crime scene.",
     image: "/media/case-for-batman.jpg",
     imageAlt: "印有红色火漆印与问号的致蝙蝠侠手写信封",
@@ -943,8 +943,8 @@ export const RIDDLE_LORE: RiddleLoreItem[] = [
     literalMeaningEn: "A figure clad in black armor, battered purple, about to drown in the oncoming flood.",
     linguisticTrap: "① 经典童谣字谜颠覆：全美家喻户晓的儿童谜语‘What is black and white, and red all over?（什么东西黑白相间且全红？）’答案是‘报纸（A newspaper，因 read 与 red 同音）’。谜语人将其病态魔改为‘Black and Blue’与‘Dead all over’；② 俚语‘Black and blue’：在英语中是固定成语，特指‘鼻青脸肿、遍体鳞伤（Beaten black and blue）’，兼指蝙蝠侠漫画经典黑蓝战甲与两年义警带来的创伤肉体。",
     linguisticTrapEn: "1) Subversion of the universal English nursery riddle 'What is black and white and red all over? (A newspaper, punning on read/red)', darkened into 'dead all over'; 2) Idiom 'black and blue': means severely bruised and battered from combat, perfectly matching Batman's Year Two bruised body.",
-    narrativeTruth: "此处的戏剧张力达到全片顶点：蝙蝠侠一度因对方提及‘布鲁斯·韦恩’而冷汗直流，误以为真身暴露；但谜语人随即愤怒控诉‘布鲁斯是唯一逃脱惩治的蛀虫’，证明谜语人根本不知蝙蝠侠就是布鲁斯！谜语人自认是蝙蝠侠的灵魂同盟，直到蝙蝠侠冷酷骂他‘疯子’，谜语人才精神崩溃，在绝望中撕心裂肺唱起《圣母颂》。",
-    narrativeTruthEn: "The pinnacle of misdirection: Batman freezes thinking his identity is blown when Nashton mentions Bruce Wayne, only to discover Riddler has no clue. Riddler saw Batman as his partner in vengeance; being called a psychopath shatters his delusions, prompting the chilling Ave Maria scream.",
+    narrativeTruth: "蝙蝠侠一度因对方提及‘布鲁斯·韦恩’而怀疑身份败露；但谜语人随后愤怒控诉‘布鲁斯是唯一逃脱惩处的蛀虫’，表明他并未识破蝙蝠侠的真实面目。谜语人误以为两人有着心照不宣的合作默契，当遭到蝙蝠侠断然否定后陷入情绪崩溃，唱起《圣母颂》。",
+    narrativeTruthEn: "The central misdirection: Batman freezes thinking his identity is blown when Nashton mentions Bruce Wayne, only to discover Riddler has no clue. Riddler assumed an unspoken alignment between them; being rejected by Batman prompts his emotional collapse and the Ave Maria song.",
     image: "/media/still-riddler-unmask.jpg",
     imageAlt: "阿卡姆州立医院病房隔着玻璃注视的爱德华·纳什顿",
     imageAltEn: "Edward Nashton unmasked staring through the glass at Arkham State Hospital",
@@ -956,7 +956,7 @@ export const RIDDLE_LORE: RiddleLoreItem[] = [
     id: "joker-friend",
     kicker: "07 / 阿卡姆隔壁尾声彩蛋",
     kickerEn: "07 / Arkham Adjoining Cell Epilogue",
-    title: "小丑的赠礼：废墟与深渊中的‘朋友’",
+    title: "小丑的谜题：阿卡姆牢房中的‘朋友’",
     titleEn: "A Friend: The Joker's Arkham Riddle of Solace",
     prompt: "The less of them you have, the more one is worth... What is it?",
     promptEn: "The less of them you have, the more one is worth... What is it?",
@@ -966,10 +966,10 @@ export const RIDDLE_LORE: RiddleLoreItem[] = [
     targetSceneEn: "Arkham cell epilogue: Weeping Nashton hears the manic laughter of the unseen prisoner next door.",
     literalMeaning: "千金难买、在孤独人生中屈指可数却重逾万钧的情感羁绊。",
     literalMeaningEn: "A rare emotional bond whose scarcity makes each one infinitely precious.",
-    linguisticTrap: "经典的英语哲学悖论谜题（Scarcity Value Riddle）：表面是供求关系的经济学法则（数量越少，单价越高），谜底却陡然落在感性维度的‘挚友（Friend）’。在中文里若脱离了阿卡姆绝境语境，容易被视作寻常格言。",
+    linguisticTrap: "经典的英语哲学悖论谜题（Scarcity Value Riddle）：表面是供求关系的经济学法则（数量越少，单价越高），谜底却陡然落在感性维度的‘挚友（Friend）’。在中文里若脱离了阿卡姆牢房对话的语境，容易被视作寻常格言。",
     linguisticTrapEn: "A classic scarcity-value philosophical riddle: adopts economic phrasing (less supply = higher worth) only to pivot into intimacy ('a friend').",
-    narrativeTruth: "小丑（巴里·基奥汉 饰）在阿卡姆最黑暗的隔壁牢房对谜语人唱出的赠礼。哥谭视他们为反社会畸形怪物，世人弃之如敝履；但在阿卡姆的疯人深渊中，两大超级恶棍达成了知己般的灵魂共振，标志着阿卡姆宿命罪恶同盟的正式结成。",
-    narrativeTruthEn: "Whispered by the Joker (Barry Keoghan) from the adjoining cell to comfort a despondent Riddler. Though despised by Gotham, they are bound by shared madness, cementing the rogue alliance for the sequel.",
+    narrativeTruth: "关押在阿卡姆隔壁牢房的无名囚犯（巴里·基奥汉 饰）向崩溃中的纳什顿递出的安抚。两人在隔窗对话中建立起某种扭曲的默契，小丑以标志性的狂笑回应谜底，为阿卡姆内部潜藏的危机埋下伏笔。",
+    narrativeTruthEn: "Spoken by the unseen prisoner (Barry Keoghan) from the adjoining cell to comfort a despondent Nashton. Their dialogue establishes a twisted rapport behind bars, punctuated by the Joker's signature laugh to foreshadow future unrest in Arkham.",
     image: "/media/still-riddler-lair.jpg",
     imageAlt: "谜语人藏身处俯瞰大堤爆破点与留下的狙击阵地",
     imageAltEn: "The Riddler's apartment vantage point overlooking the flooded Gotham",

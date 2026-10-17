@@ -1,9 +1,10 @@
+import { BATMOBILE_PLATES } from "./gear-batmobile-records";
 export type Bilingual = { zh: string; en: string };
 export const bilingual = (zh: string, en: string): Bilingual => ({ zh, en });
 export type GearSource = {
   source: string;
   sourceUrl: string;
-  sourceTier: "official" | "archive";
+  sourceTier: "official" | "archive" | "press";
 };
 export type GearPlate = {
   src: string;
@@ -19,7 +20,7 @@ export type GearPlate = {
   caption: Bilingual;
   stage: Bilingual;
   credit: string;
-  provenance: GearSource;
+  provenance: GearSource | { source: string; sourceTier: "archive"; sourceUrl?: undefined };
 };
 export type ArchiveGear = {
   id: string;
@@ -31,7 +32,12 @@ export type ArchiveGear = {
   filmDetails?: Bilingual[];
   designDetails?: Bilingual[];
   usageLabel?: Bilingual;
+  mounting?: Bilingual;
+  brandReferences?: Array<{ name: string; status: Bilingual; detail: Bilingual; source: GearSource }>;
   plates: GearPlate[];
+  sources?: GearSource[];
+  /** Cross-references to other parts of the archive, written as handwritten notes on the dossier. */
+  related?: Array<{ label: Bilingual; href: string }>;
   hotspot?: { x: number; y: number };
 };
 
@@ -200,9 +206,9 @@ export const SUIT_OVERVIEW: ArchiveGear = {
       "Batsuit four-view sheet with cape",
       "正视、侧视、背视与四分之三透视呈现重磅披风垂坠姿态与护甲各角度空间包络。",
       "Front, side, rear, and three-quarter perspectives show the heavy cape drape and spatial envelope of the armor.",
-      "The Batman · 用户提供图像",
+      "The Batman · 特约典藏档案 / Collector Archive Specimen",
       {
-        source: "用户提供 · 战衣四视图",
+        source: "特约典藏 · 战衣四视图 / Collector Archive Specimen",
         sourceUrl:
           "https://github.com/matchmalone0219-bat/semper-vigilans-archive/blob/main/public/media/gear-archive/turntable-cape.jpg",
         sourceTier: "archive",
@@ -277,24 +283,24 @@ export const LOADOUT: ArchiveGear[] = [
     category: bilingual("胸部", "Chest"),
     hotspot: { x: 67, y: 32 },
     summary: bilingual(
-      "嵌入胸甲凹槽的高强度磁吸蝙蝠徽记，可瞬间拔出并展开为双刃战术折叠刀（Blade 20），兼具身份图腾与重型破障功用。",
+      "嵌入胸甲凹槽的高强度磁吸蝙蝠徽记，可快速拔出并展开为双刃战术折叠刀（Blade 20），兼具胸部防护、身份标识与应急破障功用。",
       "A high-strength magnetized bat emblem recessed into the chest armor, instantly detachable and deploying into a dual-bevel folding tactical knife (Blade 20) for emergency breaching.",
     ),
     film: bilingual(
-      "哥谭广场花园终局救援中，布鲁斯从胸膛拔出这柄磁吸折刀，斩断悬垂的万伏高压落水绝缘电缆，令图腾升华为舍身救赎的工具。",
-      "In the Gotham Square Garden flood finale, Bruce unholsters this magnetized folding blade to sever a dangling live high-voltage cable, transforming the vengeance icon into an instrument of life-saving sacrifice.",
+      "哥谭广场花园终局救援中，布鲁斯从胸膛拔出这柄磁吸折刀，斩断悬垂的万伏高压落水绝缘电缆，在现场排除了二次触电险情。",
+      "In the Gotham Square Garden flood finale, Bruce unholsters this magnetized folding blade to sever a dangling live high-voltage cable, neutralizing the risk of mass electrocution.",
     ),
     design: bilingual(
-      "Glyn Dillon 将蝙蝠双翼的负空间雕琢为极度锋利的切割双刃，机加工实物样件验证了磁力定位卡槽的插拔公差与折叠铰链强度。",
-      "Glyn Dillon sharpened the negative space of the bat wings into high-angle cutting bevels, using machined physical prototypes to calibrate magnetic retention tolerances and folding hinge shear strength.",
+      "Glyn Dillon 将蝙蝠双翼的外廓线条对应折刀手柄与双侧开刃的对称结构，机加工实物样件验证了磁力定位卡槽的插拔公差与折叠铰链强度。",
+      "Glyn Dillon designed the outstretched wing profile to correspond with folding knife grips and dual cutting bevels, using machined physical prototypes to calibrate magnetic retention tolerances and folding hinge shear strength.",
     ),
     plates: [
       plate(
         "/media/gear-archive/emblem.jpg",
         "徽记与胸甲",
         "Emblem and chest armor",
-        "胸甲深槽预留卡位与双翼负空间开刃轮廓。",
-        "Recessed chest pocket retention and sharpened wing negative-space profiles.",
+        "胸甲深槽预留卡位与双翼外廓开刃轮廓。",
+        "Recessed chest pocket retention and wing edge-bevel profiles.",
         "The Art of The Batman",
         BOOK_3,
         SHEET,
@@ -327,11 +333,11 @@ export const LOADOUT: ArchiveGear[] = [
     category: bilingual("背部", "Back"),
     hotspot: { x: 84, y: 26 },
     summary: bilingual(
-      "高密度重磅垂坠披风与一体化紧急翼装滑翔系统，兼顾幽灵般的暗夜剪影与高空跳伞的生死逃逸。",
-      "A high-density draping cape integrated with an emergency wingsuit deployment system, balancing spectral nocturnal presence with a high-risk aerial escape.",
+      "高密度重磅垂坠披风与一体化紧急翼装滑翔系统，兼顾夜巡伪装轮廓与高空跳伞的紧急逃生需求。",
+      "A high-density draping cape integrated with an emergency wingsuit deployment system, balancing tactical silhouettes with a high-risk aerial escape.",
     ),
     film: bilingual(
-      "警局顶楼被重围时的亡命一跃：披风骤然绷紧为冲压式翼装掠过摩天楼峡谷，低空开伞撞击迫降将飞行的脆弱致命感推向极致。",
+      "警局顶楼被围困时的紧急脱离：披风展开为冲压式翼装掠过楼宇峡谷，低空开伞迫降体现出早期自制滑翔装置在实战中的高风险与物理冲击。",
       "A desperate plunge off the police headquarters roof: the cape snaps into a ram-air wingsuit gliding through concrete canyons, before a turbulent parachute landing lays bare the mortal hazards of flight.",
     ),
     design: bilingual(
@@ -343,8 +349,8 @@ export const LOADOUT: ArchiveGear[] = [
         "/media/gear-archive/cape-real.jpg",
         "披风服装实物",
         "Physical costume cape",
-        "电影服装实物背重视角：厚质仿真皮革与密织防水布料自立领与肩甲褶皱垂落，展现出具压迫感的暗夜幽灵剪影。",
-        "Rear view of the production film costume: heavy faux leather and dense water-resistant textile draping from the stand-up collar and shoulder pleats, presenting an imposing, spectral nocturnal silhouette.",
+        "电影服装实物背重视角：厚质仿真皮革与密织防水布料自立领与肩甲褶皱垂落，展现出厚重硬朗的战术轮廓。",
+        "Rear view of the production film costume: heavy faux leather and dense water-resistant textile draping from the stand-up collar and shoulder pleats, presenting an imposing tactical silhouette.",
         "The Batman · 电影服装档案",
         {
           source: "The Batman · 电影服装实物档案",
@@ -430,12 +436,12 @@ export const LOADOUT: ArchiveGear[] = [
     category: bilingual("腕部工具", "Wrist-mounted tool"),
     hotspot: { x: 43, y: 53 },
     summary: bilingual(
-      "藏于护臂内侧的微型高压抓钩发射器与合金鱼叉系统，赋予布鲁斯纵向穿梭摩天楼钢架与绝境攀升的机动能力。",
+      "藏于护臂内侧的微型高压抓钩发射器与合金鱼叉系统，赋予布鲁斯纵向穿梭摩天楼钢架与垂直机动的攀升能力。",
       "A high-pressure micro grapnel launcher and alloy harpoon stowed beneath the gauntlet, granting Bruce vertical ascension across skyscraper girders and structural heights.",
     ),
     film: bilingual(
-      "决战体育馆穹顶的高空纵跃与钢梁悬挂：从袖内瞬间翻出击发，线缆受力紧绷将蝙蝠侠急速拽向黑暗高处，化绝险为制胜先机。",
-      "High-altitude leaps and beam hangs across the stadium rafters: flicked from the sleeve to fire in a split second, its taught steel cable hoists Batman into darkness, seizing the tactical high ground.",
+      "决战体育馆穹顶的高空机动与钢梁悬挂：从袖内翻出击发，线缆受力紧绷将蝙蝠侠提拉至高空钢架，迅速脱离下层开火区域。",
+      "High-altitude maneuvers and beam hangs across the stadium rafters: deployed from the sleeve in a split second, its taut steel cable hoists Batman into overhead steel, disengaging from lower firing arcs.",
     ),
     design: bilingual(
       "Glyn Dillon 与 Matthew Savage 将鱼叉穿甲头、紧凑高转速收线卷盘与前臂隐蔽导轨熔铸为一体，凸显自制特种装备的精密机械质感。",
@@ -473,7 +479,7 @@ export const LOADOUT: ArchiveGear[] = [
       "A modular black tactical duty belt derived from military and SWAT standards, featuring rapid-release metal buckles, rigid pouches, and anti-slip thigh drop rigs.",
     ),
     film: bilingual(
-      "紧锁于战衣腰腹的核心收纳矩阵：随手取用投掷爆破、急救止痛与夜视侦查工具，赋予暗夜执勤持续高效的作战续航。",
+      "紧锁于战衣腰腹的核心收纳矩阵：随手取用投掷爆破、急救止痛与夜视侦查工具，赋予夜巡执勤持续的装备支持。",
       "The central storage matrix girding the torso: instant access to breaching charges, trauma medicals, and night-vision gear ensures extended operational endurance on night patrol.",
     ),
     design: bilingual(
@@ -587,57 +593,51 @@ export const VEHICLES: ArchiveGear[] = [
     name: bilingual("蝙蝠战车", "Batmobile"),
     category: bilingual("载具", "Vehicle"),
     summary: bilingual(
-      "以重型防撞通体钢梁为脊柱、外露后置双涡轮 V8 引擎与喷气推力为核心的粗粝改装肌肉战车，化身为雨夜哥谭的机械恶兽。",
-      "A brutalized custom muscle car built around a massive full-length crash steel spine, an exposed twin-turbo V8, and rear jet propulsion—manifesting as a mechanical terror through rain-slicked Gotham.",
+      "以肌肉车改装、外露后置引擎的蝙蝠战车。Reeves 要它令人恐惧、具有威慑力，也必须是能跑的肌肉车。",
+      "A reworked muscle car with an exposed rear engine. Reeves wanted it to terrify and intimidate, and to be a muscle car because it needed to perform.",
     ),
     film: bilingual(
-      "公路追击企鹅人的雨夜狂飙：低沉轰鸣与排气烈焰压碎黑夜，坚不可摧的冲撞钢梁在烈火中破空飞跃，确立哥谭最可怕的机械威慑。",
-      "The rain-slicked highway hunt for the Penguin: thunderous exhaust rumbles and jet backfires rip through the darkness, as an impenetrable crash frame punches through fireballs to establish Gotham's ultimate vehicular fear.",
+      "Reeves 把战车登场比作恐怖片：它要像战衣一样从阴影中现身，像一只从黑暗里冒出来的怪物。",
+      "Reeves framed its entrance as horror: like the suit, the car had to materialise out of the shadows, a monster emerging from darkness.",
     ),
     design: bilingual(
-      "Ash Thorp 与 James Chinlund 确立‘功能第一’的重工改装理念；实拍制作打造 4 辆特技车，兼顾跳跃冲撞与前部火焰特效机位。",
-      "Ash Thorp and James Chinlund established a 'function-first' heavy-modification doctrine; four stunt vehicles were built for production, reconciling massive jumps with front-mounted flame rigs.",
+      "美术指导 James Chinlund 设想这是布鲁斯能自己造出来的车；特效总监 Dominic Tuohy 的团队把概念做成了四辆实车。",
+      "Production designer James Chinlund imagined a car Bruce could build himself; special effects supervisor Dominic Tuohy's team turned the concept into four working vehicles.",
     ),
-    plates: [
-      plate(
-        "/media/gear-archive/batmobile-a.jpg",
-        "蝙蝠战车 · 视角一",
-        "Batmobile · view 01",
-        "低矮宽体剪影、前冲保险杠与棱角分明的重装防暴前脸。",
-        "Low-slung widebody silhouette, aggressive push-bumper, and chiseled front prow.",
-        "Ash Thorp / ALT Creative",
-        THORP,
+    usageLabel: bilingual("用途与制作", "Use & production"),
+    filmDetails: [
+      bilingual(
+        "Reeves 在设定集中说：“我希望蝙蝠战车的用途非常清楚，那就是让人恐惧、起威慑作用——而且它必须是一辆肌肉车，因为它需要有性能。”",
+        "Reeves says in the art book: “I wanted the purpose of The Batmobile to be very clear, which was that it was meant to terrify and intimidate—and it had to be a muscle car because it needed to perform.”",
       ),
-      plate(
-        "/media/gear-archive/batmobile-frame.jpg",
-        "战车车架与防滚结构",
-        "Batmobile frame and roll cage",
-        "透视草图解析从前防撞杠贯穿至车尾的巨型通体防撞钢梁与乘员舱防滚笼架。",
-        "Perspective drafts mapping the massive full-length steel crash spine and cabin roll cage.",
-        "The Art of The Batman",
-        BOOK_CAR,
-        SHEET,
-      ),
-      plate(
-        "/media/gear-archive/batmobile-rear-structure.jpg",
-        "后部承力结构与轮胎研究",
-        "Rear structure and tyre studies",
-        "工程草图推敲后悬挂行程、引擎防弹防护板、冷却间隙与特制蝙蝠纹热熔轮胎。",
-        "Drafts analyzing rear suspension travel, ballistic engine shielding, cooling clearances, and custom bat-tread tires.",
-        "The Art of The Batman",
-        BOOK_CAR,
-        SHEET,
-      ),
-      plate(
-        "/media/gear-archive/batmobile-b.jpg",
-        "蝙蝠战车 · 视角二",
-        "Batmobile · view 02",
-        "斜后方透视展现后轮上方外露双涡轮增压总成与中央喷气喷口布局。",
-        "Rear three-quarter view highlighting the twin-turbo block over the axle and central jet nozzle.",
-        "Ash Thorp / ALT Creative",
-        THORP,
+      bilingual(
+        "他提到 Stephen King 原著、John Carpenter 拍成电影的《克里斯汀》，那辆车就像一头可怕的野兽。为了突出战车的轮廓，Reeves 与摄影指导 Greig Fraser 先用小比例模型研究光线如何照到车身。",
+        "He cites Christine, the Stephen King story John Carpenter filmed, where the car was like a terrifying beast. To accentuate the silhouette, Reeves and cinematographer Greig Fraser started with small-scale models to see how light hits the car.",
       ),
     ],
+    designDetails: [
+      bilingual(
+        "Reeves 回忆在华纳片库看到历代战车：尺寸大得惊人，也更奇幻，Burton 版几乎像哥特式火箭。这一版则要更写实，是布鲁斯能亲手造出来的车。",
+        "Reeves recalls seeing the earlier Batmobiles in the Warner Bros. vault: they were huge and far more fantastical, the Burton cars almost gothic rockets. This one had to be grounded, something Bruce could feasibly build.",
+      ),
+      bilingual(
+        "Chinlund 设想，没有父亲公司的工程部门支持，布鲁斯在韦恩塔深处拿自己的一辆旧车削去车顶、重做车架。设定集正文写道，钢架和防撞杠构成了车的骨架，仿佛其余部分都是围绕它们造出来的。",
+        "Chinlund imagines Bruce, without his father's engineering department, taking an old car of his in the bowels of Wayne Tower, cutting the top off and rebuilding the frame. The book says the steel frame and bumper formed the skeleton, as if everything else had been built around them.",
+      ),
+      bilingual(
+        "Tuohy 的团队从引擎、变速箱、驱动方式、悬挂行程到车轮尺寸逐项推敲。最终造出四辆车：三辆汽油车和一辆电动车；电机让出了空间，可以把特效设备装进车头。",
+        "Tuohy's team worked through the engine, transmission, drive layout, suspension travel and wheel size. The result was four vehicles, three gasoline and one electric, whose motor left room to fit the special effects equipment in the front.",
+      ),
+    ],
+    plates: [
+      BATMOBILE_PLATES.thorpRear,
+      BATMOBILE_PLATES.frame,
+      BATMOBILE_PLATES.rearElevation,
+      BATMOBILE_PLATES.rearStructure,
+      BATMOBILE_PLATES.engine,
+      BATMOBILE_PLATES.thorpSide,
+    ],
+    sources: [BOOK_CAR],
   },
   {
     id: "batcycle",
@@ -648,8 +648,8 @@ export const VEHICLES: ArchiveGear[] = [
       "A high-mobility tactical motorcycle sharing the Batsuit's DNA, navigating Gotham's dense alleys with a compact frame, exposed mechanicals, and stark black livery.",
     ),
     film: bilingual(
-      "穿梭于常规四轮载具无法逾越的建筑缝隙与暗巷，在公路终局与瑟琳娜并辔告别，寄托蝙蝠侠在暗夜中的另一重敏捷维度。",
-      "Slicing through alley gaps and architectural choke points impassable to cars, before parting ways with Selina along sunrise roads to reveal Batman's agile persona.",
+      "穿梭于常规四轮载具无法通过的建筑缝隙与窄巷，在公路终局与瑟琳娜并排行驶告别，展现出高机动的轻量化巡航维度。",
+      "Slicing through alley gaps and architectural choke points impassable to cars, before parting ways with Selina along highway roads to demonstrate lightweight urban mobility.",
     ),
     design: bilingual(
       "Ash Thorp 将紧凑车架、倒置前叉与厚重轮胎熔铸为一体，追求贴地骑乘姿态与纯粹机械力量感。",
@@ -689,8 +689,8 @@ export const VEHICLES: ArchiveGear[] = [
       "The hooded workwear and street-custom motorcycle merge seamlessly: allowing Bruce to gather intelligence in Gotham's darkest corners as an unnoticed rider before donning the armor.",
     ),
     design: bilingual(
-      "艺术指导 James Chinlund 盛赞其为布鲁斯自制审美的核心跳动心脏；其紧凑精炼的裸露车架线条直接反哺了蝙蝠机车与战车的研发。",
-      "Production designer James Chinlund celebrated the bike as the beating heart of Bruce's design aesthetic, its lean exposed chassis directly informing the Batcycle and Batmobile.",
+      "艺术指导 James Chinlund 称其为布鲁斯自制审美最具代表性的起点；其紧凑精炼的裸露车架线条直接启发了蝙蝠机车与战车的研发。",
+      "Production designer James Chinlund pointed to the bike as the foundational starting point of Bruce's design aesthetic, its lean exposed chassis directly informing the Batcycle and Batmobile.",
     ),
     plates: [
       plate(
@@ -735,8 +735,8 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
         "This suit is Bruce's Year Two tactical prototype: far from an immaculate uniform, it is a battle-worn working kit pitted with ballistic scars, gouges, and grime. Heavy segmented plates guard the chest and vital organs—stopping point-blank shotgun blasts in hallway ambushes—while the fitted underlayer and exterior strapping sustain mobility across roof jumps, sprints, and floodwaters.",
       ),
       bilingual(
-        "影片彻底剥离了超级英雄装备的‘无敌光环’，将穿着者的生理局限转化为真实的银幕压迫感。沉重的防弹插板带来了不可避免的自重负担与迟滞钝感，每一次格挡、摔击和踉跄受创都清晰可辨，展现出一个凡人在血肉之躯与钢铁护甲夹缝中苦苦支撑的实战质感。",
-        "The film strips away all invulnerable superhero armor tropes, turning mortal physical limits into visceral screen tension. Heavy ballistic plates carry palpable mass and fatigue; every parry, bone-crunching slam, and staggering impact registers physically, portraying a mortal man operating at the bleeding edge between flesh and forged steel.",
+        "影片彻底剥离了超级英雄装备的‘无敌光环’，将穿着者的生理局限转化为真实的银幕压迫感。沉重的防弹插板带来了不可避免的自重负担与迟滞钝感，每一次格挡、摔击和踉跄受创都清晰可辨，体现出依靠物理护具抵御高强度冲击的实战负荷。",
+        "The film strips away all invulnerable superhero armor tropes, turning mortal physical limits into visceral screen tension. Heavy ballistic plates carry palpable mass and fatigue; every parry, impact, and staggering fall registers physically, reflecting the mechanical load of physical body armor under combat stress.",
       ),
     ],
     designDetails: [
@@ -757,22 +757,22 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
   cowl: {
     filmDetails: [
       bilingual(
-        "头罩精确勾勒出鼻梁、眉弓与下颌的骨骼起伏，完全剔除遮蔽情感的僵硬面具感。雨夜审讯与现场勘验中，布鲁斯的冰冷目光从深凹眼窝中直刺目标；摘下头罩后未擦拭的黑色油彩，则无缝缝合了暗夜判官与枯槁继承人之间的撕裂人格。",
-        "The cowl tightly traces the cranial ridge, brow, and jawline, doing away with the rigid stiffness of traditional hero masks. In rain-soaked interrogations and crime scenes, Bruce's gaze pierces outward from deep ocular hollows; stripped bare, his sweat-smeared black cosmetic makeup exposes the fractured psyche between urban reaper and hollowed heir.",
+        "头罩贴合鼻梁、眉弓与下颌线条，保留面部微表情。雨夜审讯与现场勘验中，布鲁斯的眼神在眼窝阴影下清晰可辨；摘下头罩后残留的黑色眼妆，直观呈现了义警身份与疲惫继承人之间的双重状态。",
+        "The cowl tightly traces the nasal bridge, brow, and jawline, preserving subtle facial expressions. In rain-soaked interrogations and crime scenes, Bruce's gaze remains distinct within deep ocular shadows; stripped of the mask, the remaining black eye makeup visually reflects the dual state of vigilante duty and exhausted civilian life.",
       ),
       bilingual(
-        "紧绷的皮革外壳在低照度街灯与枪火映照下泛出哑光质感，耳部短促尖锐的几何折角不仅构筑了辨识度极高的恐惧图腾，更在近距离头部撞击与地面缠斗中承受着直接的钝器刮蹭。",
-        "The taut leather shell yields a muted, matte sheen under sodium streetlamps and muzzle flashes. Sharp angular ear profiles cast an unmistakable terror silhouette, while the rugged hide absorbs direct scuffs and blunt abrasions during close-quarters headbutts and ground grappling.",
+        "紧绷的皮革外壳在低照度街灯与枪火映照下泛出哑光质感，耳部短促尖锐的几何折角不仅构筑了辨识度极高的头部外廓与威慑剪影，更在近距离头部撞击与地面缠斗中承受着直接的钝器刮蹭。",
+        "The taut leather shell yields a muted, matte sheen under sodium streetlamps and muzzle flashes. Sharp angular ear profiles cast an unmistakable silhouette, while the rugged hide absorbs direct scuffs and blunt abrasions during close-quarters headbutts and ground grappling.",
       ),
     ],
     designDetails: [
       bilingual(
-        "Glyn Dillon 在初始草图中直接赋予了头罩类似死神颅骨的解剖学凹陷：太阳穴深陷、眼眶开阔硬挺、颧骨折面冷峻。这种雕塑语言让头罩仿佛是从布鲁斯痛苦紧绷的面孔与恐惧意象中直接硬化而生，彻底摆脱了批量工业模具套在头上的塑料轻浮感。",
-        "In his earliest concept sketches, Glyn Dillon endowed the cowl with skull-like anatomical depressions: hollowed temples, stark orbital cutouts, and severe zygomatic planes. The sculptural form feels forged directly from Bruce's own strained bone structure and psychic terror, dispensing entirely with the buoyant plasticity of factory-molded rubber.",
+        "Glyn Dillon 在初始草图中赋予了头罩类似颅骨的解剖学轮廓：太阳穴深陷、眼眶开阔硬挺、颧骨折面清晰，紧贴面部骨骼线条，手工皮质缝线与边缘过渡呈现出明确的自制工坊痕迹。",
+        "In his earliest concept sketches, Glyn Dillon endowed the cowl with skull-like anatomical contours: hollowed temples, stark orbital cutouts, and severe zygomatic planes, mapping closely to facial bone structure with visible hand-stitched workshop seams.",
       ),
       bilingual(
-        "制作团队敲定采用厚质天然皮革进行立体分片剪裁与重磅针脚手工缝线。粗粝的手作针脚、皮革受压后的细密微皱以及边缘包边处理，赋予了这件头盔令人信服的‘车间自制’工业实体质感，忠实还原了布鲁斯在工作台上孤身打磨成型的器物灵魂。",
-        "The fabrication team committed to thick full-grain leather, sculpted through multi-panel patterning and hand-stitched with heavy industrial thread. Visible saddle stitches, natural hide grain under tension, and reinforced rolled edges endow the cowl with a convincing handmade workshop reality—embodying an artifact Bruce chiseled and stitched alone at his workbench.",
+        "制作团队敲定采用厚质天然皮革进行立体分片剪裁与重磅针脚手工缝线。粗粝的手作针脚、皮革受压后的细密微皱以及边缘包边处理，赋予了这件头盔令人信服的‘车间自制’工业实体质感，呈现出布鲁斯在工作台上亲手组装测试的实体工具属性。",
+        "The fabrication team committed to thick full-grain leather, sculpted through multi-panel patterning and hand-stitched with heavy industrial thread. Visible saddle stitches, natural hide grain under tension, and reinforced rolled edges endow the cowl with a convincing handmade workshop reality—embodying an authentic tool Bruce assembled at his workbench.",
       ),
       bilingual(
         "为了彻底解决历代银幕蝙蝠侠因一体式橡胶领无法扭头的结构痼疾，颈部创新性地引入了重叠咬合的仿生颈椎鳞片（Vertebra-like plates）。这些铰接硬片随着头部左右偏转与仰卧位自然滑移，既构筑了无懈可击的防割喉保护层，又赋予帕丁森 180 度毫无阻滞的实战观察视野。",
@@ -783,38 +783,38 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
   "chest-blade": {
     filmDetails: [
       bilingual(
-        "胸前徽记初登场时宛如战衣胸膛铸就的冷硬装甲纹章；直至体育馆穹顶崩塌的决战终局，它才爆发出真正的战术使命：面对坠向洪流、即将电击数十名市民的万伏高压落水绝缘电缆，布鲁斯毫不犹豫地自胸口拔下这柄磁吸双刃折刀，飞身凌空斩断电缆。符号在这一刹那从宣泄仇恨的恐惧印记蜕变为斩断死神的实用器械。",
-        "The chest emblem initially reads as a cold cast insignia forged into the breastplate. Only in the cathedral-like rafters of the flooded stadium does its true tactical purpose erupt: facing a snapped live high-voltage cable threatening dozens stranded below, Bruce unholsters the magnetized blade and hurls himself into the air to shear the cable. In that instant, the emblem ceases to be a symbol of vengeance and becomes a lifesaving cutting tool.",
+        "胸前徽记不仅是固定在胸甲中央的防护与标识组件，在体育馆穹顶决战中同样发挥了应急破拆作用：面对坠向积水区、威胁现场市民安全的带电绝缘电缆，布鲁斯自胸口拔出磁吸折刀，跃下切断缆线，在现场排除了二次触电险情。",
+        "The chest emblem serves both as central armor plating and an emergency breaching tool. In the stadium flood finale, facing a live high-voltage cable threatening stranded civilians below, Bruce unholsters the magnetized blade and severs the line to eliminate the electrocution hazard.",
       ),
       bilingual(
-        "这种将身份图腾与应急求生工具合二为一的实战哲学，彻底瓦解了以往蝙蝠标志仅具被动象征意义的刻板印象。它是一件在危急关头能被戴着厚重手套的大手瞬间抽离、贴身破障割绳的高碳钢部件，每一寸金属倒角都服务于最残酷的物理破坏力。",
-        "This philosophy of merging identity with emergency extraction shatters the convention of passive superhero crests. It is a high-carbon steel component designed to be wrenched loose by heavily gloved hands to hack lines and breach barricades under extreme duress, with every beveled edge calculated for raw physical shearing power.",
+        "这种将标识与随身工具合一的设计，改变了传统蝙蝠徽章主要作为视觉符号的用法。它是一件在危急关头戴厚重战术手套即可快速抽离、用于贴身破障割绳的金属部件，倒角与开刃均服务于实用的切削与破拆需求。",
+        "Integrating identification with emergency extraction reimagines the traditional bat emblem as functional gear. Designed to be rapidly drawn by gloved hands to hack lines and breach barricades under duress, every beveled edge serves practical cutting and prying needs.",
       ),
     ],
     designDetails: [
       bilingual(
-        "主概念设计师 Glyn Dillon 认为，布鲁斯绝不会在战衣上缝制毫无意义的皮革软标。他敏锐地捕捉到蝙蝠双翼的外扩轮廓天然具备折刀手柄与双刃锋刃的对称几何，将双翼展开的负空间推向内凹开刃的战术刀锋。它必须在百米开外呈现令人战栗的蝙蝠剪影，而在近距离掌中则是一柄毫无花哨的机械凶器。",
-        "Lead concept artist Glyn Dillon reasoned that Bruce would never stitch a decorative soft badge onto combat gear. He noted that the outstretched bat wings naturally mirrored the symmetrical geometry of folding knife grips and dual cutting bevels, grinding the negative wing space into keen inner edges. It reads as a chilling bat silhouette from afar and an uncompromising mechanical weapon in the hand.",
+        "主概念设计师 Glyn Dillon 认为，布鲁斯不会在战衣上使用纯装饰性软标。他在设计中利用蝙蝠双翼的外廓线条，对应折刀手柄与双侧开刃的对称结构，使徽记在贴胸状态下作为胸部防护与身份标识，拔出展开后即可作为双刃折叠战术刀使用。",
+        "Lead concept artist Glyn Dillon reasoned that Bruce would not use a purely decorative badge on combat gear. He designed the outstretched wings to align with the symmetric profile of a folding knife, allowing the emblem to sit flush as chest protection and an identifier, while deploying directly into a dual-edged tactical knife when drawn.",
       ),
       bilingual(
         "徽记折刀（工程代号 Blade 20）通过精密高强磁吸底座牢靠嵌合在胸甲中央深槽中，在疾速冲刺与近身中弹时纹丝不动，但在手指扣紧刀脊施加特定角度拉力时即可顺畅出鞘。Blade 20 迭代手稿重点攻关了刀脊加强筋、指槽防滑纹路与折叠转轴自锁销，使蝙蝠双翼在贴胸状态下平整如甲，拔出后迅速锁死为刚性长刃。",
         "The folding emblem knife (designated Blade 20) docks flush into a recessed cavity via high-strength magnets—remaining rigidly locked during sprints and ballistic impacts, yet releasing cleanly when gripped at a calibrated angle. The Blade 20 technical sheets refined spine gussets, ergonomic jimping, and folding detent locks, ensuring the wings lie flat as armor on the chest yet lock rigidly into a formidable cutting instrument.",
       ),
       bilingual(
-        "设定集收录的机加工实物样板详尽呈现了其从 2D 矢量标志到金属硬质构件的研发历程：边缘倒角、减重开孔与铰链转轴均经过数控铣削验证，并对比了氧化发黑与战术拉丝涂层的抗反光性能。这是一件经过严格工程验证的实体装备，而非仅仅停留在概念图上的虚构摆设。",
-        "Machined physical samples in the art book document the engineering evolution from 2D vector logo to tactile metal hardware: CNC-milled edge bevels, skeletonized lightening holes, and pivot pins were stress-tested alongside matte black oxide and brushed tactical coatings to eliminate specular glare. It is a rigorously vetted mechanical component rather than conceptual set dressing.",
+        "机加工实物样板详尽呈现了其从 2D 矢量标志到金属硬质构件的研发历程：边缘倒角、减重开孔与铰链转轴均经过数控铣削验证，并系统比对了氧化发黑与战术拉丝涂层的抗反光性能。",
+        "Machined physical samples document the engineering evolution from 2D vector logo to tactile metal hardware: CNC-milled edge bevels, skeletonized lightening holes, and pivot pins were stress-tested alongside matte black oxide and brushed tactical coatings to eliminate specular glare.",
       ),
     ],
   },
   cape: {
     filmDetails: [
       bilingual(
-        "在常规的夜间潜行与站立镜头中，重磅特制织物披风自肩背垂直倾泻而下，巧妙遮覆了部分侧腹与后腰装具，在哥谭雨雾中勾勒出如鬼魅般的巨大三角剪影。布料吸饱雨水后的沉重垂坠感与行走时的迟滞拖曳，赋予了蝙蝠侠一种宛如哥特雕像复活般的厚重体量感。",
-        "In routine night stalking, the heavy specialized weave cascades vertically from the shoulders and back, shrouding side-torso and belt equipment to forge a spectral triangular silhouette through Gotham's drizzle. The dragging heft of water-soaked fabric lends Batman the imposing physical presence of an awakened Gothic gargoyle.",
+        "在常规的夜间潜行与站立镜头中，重磅特制织物披风自肩背垂直倾泻而下，巧妙遮覆了部分侧腹与后腰装具，在哥谭雨雾中勾勒出规整的三角剪影。布料吸饱雨水后的沉重垂坠感与行走时的迟滞拖曳，赋予了角色清晰可感的物理分量。",
+        "In routine night patrol, the heavy specialized weave hangs vertically from the shoulders and back, shrouding side-torso and belt equipment to form a defined triangular silhouette through Gotham's drizzle. The dragging weight of water-soaked fabric lends Batman a tangible physical presence.",
       ),
       bilingual(
-        "而在市警局天台遭特警重围时，这件戏剧化的幽灵外袍被瞬间切换为机械极限逃生装置：布鲁斯拽下拉环，披风内层骨架与束带瞬间绷紧为翼装翼面，载着他在摩天楼峡谷间高速俯冲滑翔。在穿过高架桥底打开减速伞时，剧烈的高速撞击、翻滚重创与踉跄逃逸，彻底打破了传统披风滑翔‘宛如魔术’的轻盈幻想，呈现出近乎自杀式极限运动的生死搏命。",
-        "Cornered on the GCPD roof, this phantom mantle instantaneously transforms into a mechanical escape rig: pulling deployment lanyards, the internal harness tensioning snaps the fabric into a taut wingsuit that hurtles through concrete canyons. Deploying a parachute beneath an overpass, the violent high-speed collision, rolling impact, and staggering limping escape shatter all illusions of magical gliding, revealing the raw mortality of extreme BASE jumping.",
+        "而在市警局天台遭特警包围时，披风切换为紧急翼装滑翔构型：布鲁斯拉动胸前拉环，披风内层织带与骨架迅速绷紧形成滑翔翼面，助其在摩天楼峡谷间滑翔突围。在穿过高架桥底打开减速伞时，剧烈的气流颠簸与迫降撞击，呈现出缺乏精密动力辅助下的高风险逃生过程。",
+        "Cornered on the GCPD roof, the cape transforms into an emergency wingsuit configuration: pulling deployment lanyards, the internal webbing snaps into a taut wingsuit to glide through concrete corridors. Deploying a parachute beneath an overpass, turbulent buffeting and violent landing impact illustrate the harsh physical risks of unpowered emergency gliding.",
       ),
     ],
     designDetails: [
@@ -831,12 +831,12 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
   gauntlet: {
     filmDetails: [
       bilingual(
-        "护臂是蝙蝠战衣在近战视线焦点中最具破坏力的装具。在走廊和夜总会的狭窄空间肉搏中，厚重的淬火合金外壳屡次直接架开暴徒的铁棍重击与刺刀劈刺；沉重的合金棱角与手套指节在出拳时连成一体，将每一记直拳转化为具备破骨杀伤力的重锤。",
-        "The gauntlets are the most destructive visual component of the Batsuit in hand-to-hand combat. In claustrophobic hallway and nightclub scuffles, the hardened alloy shell repeatedly deflects iron pipes and knife slashes; the heavy chiseled angles work seamlessly with armored glove knuckles to deliver bone-shattering blunt-force strikes.",
+        "护臂是蝙蝠战衣在近战中最关键的防御与打击装具之一。在走廊和夜总会的狭窄空间肉搏中，厚重的淬火合金外壳多次直接架开暴徒的铁棍重击与刺刀劈刺；沉重的合金棱角与手套指节在出拳时连成一体，增强了打击动量与防冲击能力。",
+        "The gauntlets are a core protective and offensive component in close-quarters combat. In hallway and nightclub scuffles, the hardened alloy shell deflects iron pipes and knife slashes; the heavy chiseled angles work seamlessly with armored glove knuckles to deliver maximum kinetic impact and shock absorption.",
       ),
       bilingual(
-        "两臂护甲的外观完全继承了整套战衣的实用战术语言：暗黑哑光涂层、工业级防滑滚花与防暴绑带，使护臂与大腿战术袋、重型作战靴形成严密的视觉统一。它不是华而不实的科幻臂铠，而是一套历经成百上千次街头血战反复加固的自制战术护件。",
-        "Their surface treatment continues the suit's utilitarian ethos: matte black finish, industrial knurling, and riot-control strapping unify the forearms with thigh rigs and heavy boots. These are not ornamental sci-fi bracers, but field-tested armor plates rebuilt and reinforced through hundreds of brutal street encounters.",
+        "两臂护甲的外观完全继承了整套战衣的实用战术语言：暗黑哑光涂层、工业级防滑滚花与防暴绑带，使护臂与大腿战术袋、重型作战靴形成严密的视觉统一。它不是装饰性护件，而是经历实战排查与近身对抗反复调整加固的自制战术护具。",
+        "Their surface treatment continues the suit's utilitarian ethos: matte black finish, industrial knurling, and riot-control strapping unify the forearms with thigh rigs and heavy boots. These are not ornamental bracers, but field-tested armor plates reinforced through repeated street operations.",
       ),
     ],
     designDetails: [
@@ -853,12 +853,12 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
   grapnel: {
     filmDetails: [
       bilingual(
-        "抓钩发射器将蝙蝠侠的作战维度从二维泥泞街道强行提升至哥谭摩天建筑的立体空域。在终局体育馆激战中，面对居高临下的步枪齐射，布鲁斯抬腕击发抓钩，倒钩利刃瞬间贯穿顶棚角钢，高扭力微型马达在轰鸣中将他的重装身躯猛烈提拉离地，逆转了地对空的致命被动。",
+        "抓钩发射器为蝙蝠侠提供了在哥谭建筑立体空间内的快速垂直机动能力。在终局体育馆场景中，面对居高临下的步枪射击，布鲁斯抬腕击发抓钩，锚爪锁紧顶棚角钢，高扭矩微型马达迅速将他提拉至高空钢架，摆脱了处于低处的被动劣势。",
         "The grapnel hoists Batman's tactical domain from muddy two-dimensional streets into the towering vertical airspace of Gotham architecture. Facing rifle crossfire in the stadium finale, Bruce fires upward: the barbed harpoon bites deep into overhead structural steel, and a high-torque miniature motor yanks his armored frame aloft, reversing lethal high-ground disadvantage.",
       ),
       bilingual(
-        "影片对抓钩的展现毫无超现实的违和轻巧，每一次攀升都伴随着绞盘承受上百公斤自重的刺耳金属啸叫、手臂肌肉承受拉力的剧烈颤抖以及线缆摆动撞向横梁的沉重回弹。这是凡人借助冷硬机械向重力发起的殊死挑战。",
-        "The film depicts grapnel ascents with visceral physics rather than effortless superhero fantasy: every climb is accompanied by the screech of a stressed winch supporting hundreds of pounds, strained tendon vibrations, and jarring pendulum impacts against steel girders. It is a mortal defying gravity through unforgiving industrial engineering.",
+        "影片中的抓钩发射与攀升呈现出真实的机械负荷：高压绞盘承载全身负重，收线时伴随线缆紧绷与金属受力声，展现出纯机械牵引装置在垂直机动中的真实物理受力。",
+        "The film depicts grapnel ascents with tangible mechanical physics: the high-torque winch supports full body weight under line tension and metal strain, capturing the realistic physical loads of an unassisted mechanical ascender.",
       ),
     ],
     designDetails: [
@@ -875,12 +875,12 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
   belt: {
     filmDetails: [
       bilingual(
-        "这条战术腰带与大腿侧装具构成了蝙蝠战衣唯一的移动武器库。在连续数小时的街头猎凶与雨夜搜捕中，布鲁斯无需任何外部后勤补给，仅凭腰间触手可及的特种附包即可完成破门突入、近距制服、线索取证与紧急止血，展现出孤狼执法者的战备自足。",
+        "这条战术腰带与大腿侧装具构成了蝙蝠战衣核心的随身携行系统。在连续数小时的街头排查与雨夜搜捕中，布鲁斯无需外部后勤补给，依靠腰间配置的模块化附包即可完成破拆、近身制服、物证取样与紧急止血，体现出独行侦查的高自足性。",
         "This tactical belt and thigh sub-loads constitute the Batsuit's sole mobile armory. Over continuous hours of nocturnal hunting and wet alley sweeps, Bruce requires zero supply drops, accessing breaching charges, non-lethal restraints, forensic swabs, and trauma meds from belt pouches to maintain lone-wolf operational independence.",
       ),
       bilingual(
-        "在全身镜头中，哑光黑的装具包、厚实金属五金件与沉重大腿系带紧紧包裹着臀腿线条，将超级英雄的华丽幻想彻底拉回了特警突击队员上街执行高危反恐任务的冷峻现实情境之中。",
-        "In wide shots, matte black pouches, utilitarian metal hardware, and heavy drop-leg straps hug the thighs and waist, wrenching superhero fantasy into the grim reality of a lone SWAT breacher mounting high-risk urban counter-terror entries.",
+        "在全身镜头中，哑光黑的装具包、厚实金属五金件与沉重大腿系带紧紧包裹着臀腿线条，呈现出接近特警突击装备的务实功能取向。",
+        "In wide shots, matte black pouches, utilitarian metal hardware, and heavy drop-leg straps hug the thighs and waist, emphasizing the pragmatic functional language of tactical assault rigs.",
       ),
     ],
     designDetails: [
@@ -889,20 +889,20 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
         "Glyn Dillon established a strict 'surplus sourcing and custom modding' doctrine from day one. Rejecting the bright yellow sci-fi capsule belts of earlier adaptations, he researched retired SWAT tactical rigs, combining abrasion-resistant heavy leather with military-spec webbing and rapid-release buckles to prevent pouch bounce during dead sprints.",
       ),
       bilingual(
-        "3D 三维概念图版与工具展开图详尽展示了空间的严苛微积分：三联装黏弹快拔夹、折叠双节棍套、抗冲击医用药筒、紫外线取证笔与高容量便携存储卡各安其位。所有附包的外沿尺寸与手指开合行程均经过人机工程学精密校准，确保戴手套时单手盲操准确率达到极致。",
-        "3D concept models and equipment plates map out strict spatial ergonomics: a three-round magnetic charge caddy, folding nunchuck holster, shockproof medical syringe sheath, forensic UV pen, and high-capacity flash storage docks each occupy dedicated sectors. Every pouch lid and retention clasp is calibrated for flawless blind one-handed manipulation while wearing heavy combat gloves.",
+        "3D 概念图版与工具展开图详尽展示了紧凑的空间布局规划：三联装黏弹快拔夹、折叠双节棍套、抗冲击医用药筒、紫外线取证笔与高容量便携存储卡各安其位。所有附包的外沿尺寸与手指开合行程均经过人机工程学校准，确保戴手套时依然能保持顺畅的单手盲操。",
+        "3D concept models and equipment plates map out strict spatial ergonomics: a three-round magnetic charge caddy, folding nunchuck holster, shockproof medical syringe sheath, forensic UV pen, and high-capacity flash storage docks each occupy dedicated sectors. Every pouch lid and retention clasp is calibrated for reliable one-handed manipulation while wearing heavy combat gloves.",
       ),
     ],
   },
   "contact-lens": {
     filmDetails: [
       bilingual(
-        "这套记录隐形眼镜将布鲁斯的暗夜侦探行动提升为高维度的协同侦查。当瑟琳娜戴着镜片潜入冰山俱乐部贵宾包厢时，布鲁斯在场外监听车内同步接收她眼中的每一帧画面——面部生物识别算法瞬时比对出腐败法官、警界内鬼与黑帮头目，将微型视网膜镜片化为刺入哥谭罪恶权力核心的手术刀。",
-        "These recording contact lenses elevate Bruce's detective work into a synchronized remote recon operation. As Selina slips into the Iceberg Lounge's inner sanctum wearing the lenses, Bruce monitors her direct optical feed from his surveillance perch—biometric algorithms instantly unmasking corrupt judges, compromised cops, and mobsters, turning the retinal glass into a scalpel piercing Gotham's syndicate.",
+        "这套记录隐形眼镜让布鲁斯能够进行远程协同侦查。当瑟琳娜戴着镜片潜入冰山俱乐部贵宾包厢时，布鲁斯在车内同步接收实时画面——人脸识别系统快速比对出在场的法官、警员与帮派头目，将微型镜片转化为直接获取关键线索的侦查工具。",
+        "These recording contact lenses allow Bruce to conduct remote reconnaissance. As Selina enters the Iceberg Lounge's inner rooms wearing the lenses, Bruce monitors the live video stream—facial recognition algorithms identifying officials, police officers, and syndicate figures, turning the optic into an indispensable tool for evidence gathering.",
       ),
       bilingual(
-        "它在全片中重新定义了‘看见’的权力：不仅记录当下的罪证，更在夜深人静的地下车间内被反复逐帧回放、交叉索引。布鲁斯通过他人的双眼凝视深渊，使物证收集超越了常规物理探查的局限。",
-        "The lenses redefine ocular power across the film: rather than merely observing crimes, footage is logged, indexed, and scrutinized frame-by-frame back in the underground workshop. Bruce gazes into the abyss through surrogate eyes, transcending the physical boundaries of conventional police forensics.",
+        "不仅记录当下的现场画面，录像更在地下车间内被反复逐帧回放、交叉索引。布鲁斯借由视网膜镜片的客观视角审视调查对象，使物证收集拓展至常规物理探查所不及的隐秘社交圈层。",
+        "Rather than just capturing fleeting moments, footage is cataloged and indexed back in the underground workshop. Reviewing key feeds frame-by-frame allows Bruce to analyze targets beyond the immediate boundaries of on-foot investigation.",
       ),
     ],
     designDetails: [
@@ -933,7 +933,7 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
         "Concept designer Jamie Wilkinson dissected the pneumatic core in annotated drafts: a high-pressure micro-canister chamber sits atop the receiver, flanked by parallel gas-feed conduits and pressure regulators; the ergonomic grip borrows from competition air pistols, pairing a double-action safety sear with a thick-walled launch tube.",
       ),
       bilingual(
-        "设定集图版展示了从机械零件线稿到哑光黑硬质着色方案的转化。机匣表面的滚花防滑纹理、侧面外露管线与高对比度警示刻度，摒弃了一切流线型科幻装饰，使其宛如重工业车床加工出的专用破障工业母机，散发着冷酷的致命工业美感。",
+        "设定集图版展示了从机械零件线稿到哑光黑硬质着色方案的转化。机匣表面的滚花防滑纹理、侧面外露管线与高对比度警示刻度，摒弃了流线型科幻装饰，呈现出纯粹实用主义的硬核工业质感。",
         "The art-book sheets illustrate the transition from mechanical breakdown schematics to matte-black industrial renders. Knurled receiver textures, exposed high-pressure tubing, and high-visibility measurement scales abandon sleek sci-fi aesthetics in favor of a lathe-turned industrial breaching tool.",
       ),
     ],
@@ -941,11 +941,11 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
   car: {
     filmDetails: [
       bilingual(
-        "在冰山俱乐部后巷的雨夜狂飙中，蝙蝠战车完成震撼全片的登场。在引擎点火之前，低沉如困兽咆哮的排气轰鸣、双涡轮增压泄压阀的锐啸与车尾喷出的幽蓝烈焰，首先在心理层面摧垮了企鹅人的防线；而在随后逆行公路上的疯狂碰撞中，战车更是凭借碾碎一切的重装吨位逆向穿透重重火海，完成犹如恶魔觉醒般的破空飞跃。",
+        "在冰山俱乐部后巷的雨夜追逐中，蝙蝠战车完成首次正式亮相。点火前，双涡轮增压排气阀泄压声与后置引擎喷出的火焰直接给企鹅人带来强烈的威慑；在随后的逆行公路追逐中，战车凭借重型钢管防撞架与大马力推进穿透火海，完成了冲出爆炸火圈的飞跃镜头。",
         "In the rain-soaked alleys behind the Iceberg Lounge, the Batmobile executes a legendary cinematic entrance. Before moving an inch, the guttural roar of its exhaust, twin-turbo blow-off whistles, and blue jet afterburner flame terrorize the Penguin psychologically; during the reverse-flow highway carnage that follows, its sheer unyielding tonnage punches clean through wall-of-fire tanker explosions.",
       ),
       bilingual(
-        "这辆战车绝非纤尘不染的高科技超跑，而是一台充满机油味、钣金焊缝与狂暴扭矩的工业巨兽。车头凹陷的刮痕、后轮甩起的泥浆与外露排气管的高温热浪，生动诠释了布鲁斯在地下车间耗时数百个不眠之夜亲手锻造出的复仇利刃。",
+        "这辆战车区别于以往银幕上的流线型超跑，呈现出重型机油质感、手工钣金焊缝与大扭矩动力特征。车头凹陷的刮痕、后轮甩起的泥浆与外露排气管的高温热浪，直观体现出布鲁斯在地下车间亲手组装调试的自制机械属性。",
         "This machine is no pristine supercar; it is an industrial beast reeking of motor oil, unground welds, and savage torque. Dents across the prow, mud flung by rear slicks, and shimmering heatwaves off exposed manifolds manifest hundreds of sleepless nights Bruce spent fabricating his vengeance tool in the subterranean dark.",
       ),
     ],
@@ -955,7 +955,7 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
         "Production designer James Chinlund and concept artist Ash Thorp anchored the vehicle around a defining structural backbone: a massive heavy-duty tubular steel spine running unbroken from the front push-bumper to the rear tail. This central spine acts as the primary impact absorption beam, ensuring the cabin roll-cage survives brutal high-speed collisions and structural landings intact.",
       ),
       bilingual(
-        "后置引擎舱的布局是设计团队攻关的机械焦点：后轮上方悬置大排量裸露双涡轮 V8 发动机，外侧紧邻粗大散热管道架与中央喷气推进推力喷口。手绘旁注详实记录了前后轴荷分配、发动机后方防弹保护、传动轴贯通乘员舱以及极端排气散热等现实机械难题，最终将所有工程妥协转化为充满攻击性的暴力美学。",
+        "后置引擎舱的布局是设计团队攻关的机械焦点：后轮上方悬置大排量裸露双涡轮 V8 发动机，外侧紧邻粗大散热管道架与中央喷气推进推力喷口。手绘旁注详实记录了前后轴荷分配、发动机后方防弹保护、传动轴贯通乘员舱以及极端排气散热等现实机械难题，将工程结构妥协转化为力量感鲜明的机械外观。",
         "The exposed mid-rear engine bay represented the ultimate mechanical challenge: a massive twin-turbo V8 mounted directly over the rear axle, flanked by heavy cooling conduit trusses and a central jet thruster nozzle. Handwritten engineering notes debate axle weight distribution, ballistic protection for the rear block, cabin conduit packaging, and thermal management, transforming structural packaging constraints into aggressive, purposeful aesthetics.",
       ),
       bilingual(
@@ -967,17 +967,17 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
   batcycle: {
     filmDetails: [
       bilingual(
-        "蝙蝠机车是布鲁斯在哥谭最复杂的拥堵路网中保持机动的利刃。它摒弃了战车庞大车身带来的通行局限，能够以极高车速在废弃铁轨、施工管道与狭窄回廊中穿梭自如；紧凑轴距与低重心设计让蝙蝠侠能够将身躯紧贴油箱，化身为一道融入柏油路面的黑色闪电。",
+        "蝙蝠机车是布鲁斯在哥谭拥堵路网与狭窄空间中保持快速机动的交通工具。相较于战车庞大的车身体积，机车能够穿行于废弃铁轨、施工管道与狭窄回廊；紧凑轴距与低重心设计让蝙蝠侠能够将身体紧贴油箱，在低照度夜色中保持极低的迎风面积与视线轮廓。",
         "The Batcycle is Bruce's surgical instrument for cutting through Gotham's congested grid. Free from the dimensional footprint of the Batmobile, it rockets through abandoned rail beds, construction tunnels, and narrow arcades; its compact wheelbase and dropped center of gravity allow Batman to tuck tightly over the tank like a streak of black lightning.",
       ),
       bilingual(
-        "在影片尾声破晓时分的公路段落中，蝙蝠机车与瑟琳娜的座驾并辔疾驰，在晨雾中分道扬镳。两辆机车的引擎轰鸣在空旷公路上共振，将冷酷的执法机器沉淀为角色之间心照不宣的情感见证。",
+        "在影片尾声破晓时分的公路段落中，蝙蝠机车与瑟琳娜的座驾并排行驶，在晨雾中分道扬镳。两辆机车在空旷公路上各自驶向不同的路口，见证了两人最终不得不分道扬镳的抉择。",
         "In the dawn highway sequence near the finale, the Batcycle cruises wheel-to-wheel with Selina's bike before diverging into the morning mist. Their twin engine notes resonate across empty asphalt, transforming a cold combat weapon into a silent witness to unvoiced parting.",
       ),
     ],
     designDetails: [
       bilingual(
-        "Ash Thorp 在概念探索中聚焦于机车车架、宽扁轮胎与骑手人机三角的极致平衡。车体前脸采用了几乎没有装饰的纯几何装甲护板，车把、倒置减震与仪表盘高度紧缩，营造出一种紧绷、俯冲且极具压迫感的进攻性骑姿。",
+        "Ash Thorp 在概念探索中聚焦于机车车架、宽扁轮胎与骑手人机三角的紧凑工程布局。车体前脸采用了几乎没有装饰的纯几何装甲护板，车把、倒置减震与仪表盘高度紧缩，营造出一种紧绷、俯冲且极具压迫感的进攻性骑姿。",
         "Ash Thorp's conceptual studies focused on the ergonomic rider triangle between frame, wide tires, and controls. The minimalist front cowl features stark geometric armor plate, while clip-on handlebars and inverted forks tuck tightly into the chassis to establish an aggressive, forward-crouching attack posture.",
       ),
       bilingual(
@@ -993,14 +993,14 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
         "The Drifter bike serves as Bruce's urban stealth transport. Shedding cape and armor for oversized workwear to traverse crowded plazas and docks, this unassuming street machine disguises him among thousands of blue-collar commuters, drawing neither police scrutiny nor mob suspicion toward the Wayne billionaire lineage.",
       ),
       bilingual(
-        "这种平民化移动方式在叙事上构成了布鲁斯从‘凡人观察者’向‘暗夜判官’转变的缓冲地带。后座背包内沉甸甸地装着蝙蝠战衣，他驾驶这辆机车静静注视着城市的罪恶流动，并在暗巷深处完成致命身份的瞬间蜕变。",
-        "This civilian mobility creates a narrative threshold between mortal observer and nocturnal vigilante. With his Batsuit stowed in a heavy canvas backpack strapped behind him, he surveys the city's corrupt currents before pulling into an alley to complete his dark metamorphosis.",
+        "这种平民化移动方式在叙事上构成了布鲁斯从‘日常侦查’向‘义警出击’转变的过渡带。后座背包内装着折叠收纳的蝙蝠战衣，他驾驶这辆机车在街巷中观察排查线索，并在隐蔽处换装投入行动。",
+        "This civilian mobility provides a narrative transition between routine reconnaissance and active vigilante deployment. With his Batsuit stowed in a heavy pack behind him, he surveys the streets before moving into cover to gear up.",
       ),
     ],
     designDetails: [
       bilingual(
-        "艺术指导 James Chinlund 明确指出，这辆基于本田 Honda CB750 车架打造的 Café Racer 是布鲁斯工程审美的跳动心脏：‘功能第一、便于维修’。布鲁斯背弃家族显赫财富，在地下车间全凭双手打造所有工具，因此他必须选择一辆部件完全外露、结构坚固且能随时随地更换火花塞与机油的实用机械。",
-        "Production designer James Chinlund highlighted that this Café Racer, built around a Honda CB750 chassis, represents the beating heart of Bruce's design philosophy: 'function first, easily repairable.' Having turned his back on family luxury, Bruce builds everything with his bare hands, requiring an unpretentious platform with exposed mechanicals where spark plugs, carburetors, and lines can be maintained anywhere.",
+        "艺术指导 James Chinlund 明确指出，这辆基于本田 Honda CB750 车架打造的 Café Racer 体现了布鲁斯自制装备的核心准则：‘功能第一、便于维修’。布鲁斯在地下车间全凭双手改装所有工具，因此他选择了一辆部件完全外露、结构坚固且能随时随地更换火花塞与机油的实用机械。",
+        "Production designer James Chinlund highlighted that this Café Racer, built around a Honda CB750 chassis, reflects Bruce's core engineering principle: 'function first, easily repairable.' Fabricating his equipment by hand in the underground workshop, Bruce chose an unpretentious platform with exposed mechanicals where spark plugs and lines can be serviced anywhere.",
       ),
       bilingual(
         "长形扁平油箱、手工缝线复古座垫与外露双摇篮车架构建了其极其紧凑精炼的机械线条。Chinlund 透露，正是这辆 Drifter 身上展现出的剥离装饰、裸露机械与工业骨架的设计语汇，深度反哺并启发了后续蝙蝠机车（Batcycle）与蝙蝠战车（Batmobile）的开发，使三款载具统一在同一个硬核改装者的精神内核之下。",
@@ -1041,9 +1041,9 @@ export const GEAR_COPY = {
     "从重载通体防撞钢梁的肌肉战车，到极简自制街头机车，全景解构哥谭巡逻载具的动力与车架工程。",
     "From the heavy crash-spined muscle car to stripped-down street motorcycles, deconstructing the powertrain and chassis engineering of Gotham patrol vehicles.",
   ),
-  related: bilingual("车间与关联档案", "Workshop & related records"),
+  related: bilingual("关联档案", "Related records"),
   relatedIntro: bilingual(
-    "深入战车后置双涡轮 V8 动力总成、蝙蝠洞弹道与机械试射台、布鲁斯私人跑车及哥谭夜空的警报图腾。",
-    "Examining the Batmobile's rear twin-turbo V8 powertrain, Batcave ballistics and projectile test rigs, Bruce's civilian sports car, and the Bat-Signal.",
+    "布鲁斯的科尔维特跑车与哥谭夜空中的蝙蝠信号灯。",
+    "Bruce's Corvette and the Bat-Signal above Gotham.",
   ),
 };

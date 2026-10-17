@@ -104,6 +104,7 @@ export interface TranslationDictionary {
       seconds: string;
     };
     viewDossier: string;
+    exploreBatcave: string;
     exploreMap: string;
     coreLinksKicker: string;
     coreLinksTitle: string;

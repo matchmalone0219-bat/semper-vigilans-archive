@@ -5,13 +5,11 @@ const book = (sourceUrl: string): GearSource => ({
   sourceUrl,
   sourceTier: "archive",
 });
-const ENGINE = book("https://alextoons.com/blog/thebatmobile");
 const CARS = book("https://alextoons.com/blog/brucewaynethebatman");
 const CAVE = book("https://alextoons.com/blog/2022/9/28/the-art-of-the-batman-pt7");
 const PREVIEWS: Record<string, string> = {
   "/media/gear-archive/ballistics-bench.jpg": "/media/gear-archive/ballistics-bench-preview.jpg",
   "/media/gear-archive/batarang-launcher.jpg": "/media/gear-archive/batarang-launcher-preview.jpg",
-  "/media/gear-archive/engine-layout.jpg": "/media/gear-archive/engine-layout-preview.jpg",
   "/media/gear-archive/corvette-sheet.jpg": "/media/gear-archive/corvette-sheet-preview.jpg",
   "/media/gear-archive/cave-station.jpg": "/media/gear-archive/cave-station-preview.jpg",
   "/media/gear-archive/cave-workshop.jpg": "/media/gear-archive/cave-workshop-preview.jpg",
@@ -43,62 +41,6 @@ function plate(
 
 export const WORKSHOP: ArchiveGear[] = [
   {
-    id: "turbine",
-    name: bilingual("战车后置引擎", "Rear engine design"),
-    category: bilingual("引擎与传动", "Engine and drivetrain"),
-    summary: bilingual(
-      "后置双涡轮增压大排量 V8 引擎与中央喷气推力喷口的狂暴动力总成，以滚烫排气、烈焰回火与野兽低吼构成战车的动力心脏。",
-      "A savage mid-rear twin-turbo V8 powertrain paired with a central jet afterburner, driving the Batmobile with searing exhaust, backfire flames, and predatory rumble.",
-    ),
-    film: bilingual(
-      "暴雨暗巷中先声夺人的压迫狂潮：双涡轮泄压阀锐啸与车尾喷薄而出的炽烈火光，将改装野兽的冲刺加速烙印在企鹅人恐惧的瞳孔中。",
-      "Psychological shock in the rain-soaked alley: screaming turbo blow-off valves and erupting jet flames brand the charging beast into the Penguin's terrified gaze.",
-    ),
-    design: bilingual(
-      "结构草图深入推敲后轴上方动力总成布置、高导热冷却管线走位、大截面支撑加强梁以及侵入乘员舱的变速箱包络空间。",
-      "Layout drafts analyze powertrain packaging over the rear axle, high-capacity cooling conduits, heavy chassis trusses, and cabin-encroaching transmission clearance.",
-    ),
-    filmDetails: [
-      bilingual(
-        "在冰山俱乐部后巷，蝙蝠战车以引擎声浪作为先发制人的心理兵器。在车辆尚未起步前，沉重低沉的怠速回响与双涡轮增压器吸入冷空气的尖锐啸叫在砖墙间剧烈回荡；随后，中央喷气推进器在黑暗中猛然点火，一道湛蓝与炽橘交织的烈焰撕裂雨幕，将企鹅人及其保镖的防御意志彻底碾碎，随即爆发出冲撞一切的毁灭级扭矩。",
-        "Outside the Iceberg Lounge, the Batmobile deploys its acoustic powertrain as psychological artillery. Before wheel slip occurs, idling V8 bass notes and screaming twin-turbo compressor whistles resonate off wet masonry; then the central jet ignites, a blue-orange inferno ripping through rain sheets to break the mob's nerve before unleashing devastating torque.",
-      ),
-      bilingual(
-        "车尾结构完全摒弃了平整的外覆件，粗大弯曲的不锈钢排气管、外露中冷导管、减震器塔顶与重载发动机悬置支架在雨水与泥浆中肆意蒸腾着高温白雾。每一次公路急加速与火海穿行，都伴随着排气尾管喷出的剧烈回火，将实战改装车的暴力机械美学推向顶峰。",
-        "The rear chassis discards cosmetic body panels, leaving mandrel-bent stainless exhaust manifolds, intercooler pipes, and structural engine trusses sizzling in hot steam through mud and spray. Every snap of the throttle vents violent backfire flames, elevating the raw kinematics of a purpose-built combat machine to screen legend.",
-      ),
-    ],
-    designDetails: [
-      bilingual(
-        "概念草图通过严谨的俯视与侧视图深入推敲了这套怪兽级引擎的空间布局：手绘旁注明确指出将巨大引擎重心直接压在后轴上方（Engine sits over axle），以最大化后轮抓地力，但随即引发了后桥过载与全车配重平衡的严峻工程挑战；为此，Chinlund 特别设计了横跨车体肩部的重型加强横梁，死死锁紧后悬挂支点与动力总成。",
-        "Concept blueprints analyze spatial packaging through rigorous orthographic drafts: handwritten notes dictate placing the heavy block directly over the rear axle to maximize launch traction, immediately introducing severe axle loading challenges; Chinlund countered this by integrating heavy tubular crossmembers tying the rear suspension uprights to the chassis spine.",
-      ),
-      bilingual(
-        "另一组手绘注释重点攻坚了极度苛刻的热管理与传动通道布局：为了让大功率引擎在连续极端狂飙中迅速降温，设计团队将粗壮的冷却管道直接排布在副驾驶乘员舱侧壁（Cooling conduit next to passenger section），甚至允许部分传动系统与变速箱外壳侵入座舱后部空间。这些为了追求纯粹性能而妥协的硬核工程痕迹，构成了战车无可替代的硬核工业质感。",
-        "Further technical notes tackle extreme cooling and transmission clearance: to prevent thermal meltdown under sustained boost, massive coolant lines route alongside the passenger cell, with oversized gearbox housings encroaching directly into the rear cabin. These uncompromising packaging solutions endow the Batmobile with visceral, authentic racing engineering.",
-      ),
-    ],
-    plates: [
-      plate(
-        "/media/engine.jpg",
-        bilingual("战车后置双涡轮 V8 动力总成", "Batmobile rear twin-turbo V8 powertrain"),
-        bilingual(
-          "车尾喷气推力喷口火光照亮外露机械，蝙蝠侠伫立在战车旁。",
-          "Jet afterburner flames light exposed machinery as Batman stands beside the car.",
-        ),
-      ),
-      plate(
-        "/media/gear-archive/engine-layout.jpg",
-        bilingual("后置引擎结构布局与热管理草图", "Rear engine layout and thermal management drafts"),
-        bilingual(
-          "俯视与侧视图推敲引擎后轴重心、乘员舱冷却管道及支撑横梁。",
-          "Top and side drafts analyzing axle loading, cabin coolant lines, and support crossmembers.",
-        ),
-        ENGINE,
-      ),
-    ],
-  },
-  {
     id: "corvette",
     name: bilingual("雪佛兰 Corvette Sting Ray", "Chevrolet Corvette Sting Ray"),
     category: bilingual("布鲁斯的私人座驾", "Bruce's civilian car"),
@@ -111,16 +53,16 @@ export const WORKSHOP: ArchiveGear[] = [
       "A solitary dark silhouette arriving through the downpour: long low-slung lines gliding through flashing cameras and police barricades, framing Bruce's brooding public persona.",
     ),
     design: bilingual(
-      "修长的隆起发动机盖、肌肉感轮拱与传世分体式后窗，与地下车间粗粝外露的蝙蝠战车形成文明与野性的极具张力对偶。",
+      "修长的隆起发动机盖、肌肉感轮拱与传世分体式后窗，与地下车间亲手改装的粗粝战车形成鲜明对照。",
       "The sculpted hood, flared fenders, and historic split rear glass stand in deliberate contrast to the exposed, savage Batmobile in the subterranean garage.",
     ),
     filmDetails: [
       bilingual(
-        "市长追悼会是布鲁斯在全片中罕见以真实身份暴露于公众强光之下的关键场景。这辆光亮如墨的黑色 Corvette Sting Ray 缓缓滑停在市政大厅外的拥挤长街上，布鲁斯身着修长黑风衣从车中步出，在刺眼的记者闪光灯、低语的政客与警惕的警员注视下默默穿行。这辆充满古典尊贵气质的跑车，成为了这位遗世独立豪门孤儿最体面的公开护甲。",
+        "市长追悼会是布鲁斯在全片中罕见以真实身份暴露于公众强光之下的关键场景。这辆光亮如墨的黑色 Corvette Sting Ray 缓缓滑停在市政大厅外的拥挤长街上，布鲁斯身着修长黑风衣从车中步出，在刺眼的记者闪光灯、低语的政客与警惕的警员注视下默默穿行。这辆线条经典的跑车，构成了布鲁斯在公开场合体面而疏离的外在掩护。",
         "The mayor's memorial is the rare instance where Bruce steps into the blinding glare of public scrutiny. This glossy obsidian Corvette Sting Ray glides to the curb outside city hall, Bruce emerging in tailored black wool to walk a gauntlet of flashing cameras, whispering officials, and uneasy cops. The classical pedigree of the automobile acts as formal armor shielding a wounded recluse.",
       ),
       bilingual(
-        "这辆私人座驾与地下车间内由他亲手改造的蝙蝠战车在叙事中构成了深刻的双重镜像：前者是一件线条流丽、保存完好但被束之高阁的顶级工业艺术遗产，代表着他试图逃避的韦恩家族名望；后者则是布鲁斯割裂优雅文明、以重锤钢管拼凑出的暴力复仇图腾。同一位车主，驾驭着两台分处哥谭光明与黑暗两极的黑色机械。",
+        "这辆私人座驾与地下车间内由他亲手改装的蝙蝠战车在叙事中构成了两副截然不同的功能镜像：前者线条流丽、保存完好，代表着他试图疏离的韦恩家族公开身份；后者则是布鲁斯使用钢管车架与重载零件亲手打造的硬核执勤载具。同一位车主，在日间公开露面与夜间街头执勤中选择了完全不同的机械语言。",
         "The civilian sports car and the handmade Batmobile form a poignant psychological mirror: the Corvette is an immaculate, flowing sculpture inherited from a gilded dynasty he avoids; while the Batmobile is a savage weapon forged from welded steel and fury. A single driver operating two black machines at opposite poles of Gotham's soul.",
       ),
     ],
@@ -130,7 +72,7 @@ export const WORKSHOP: ArchiveGear[] = [
         "Art-book spreads document the 1963 Split-Window Coupe selected for filming: an elongated hood reflecting deep ink-like gloss under overcast skies, twin front fenders arching like tensed sinew, and a pinched waist tapering back to delicate round taillights and chrome accents that epitomize the pinnacle of 1960s American grand touring elegance.",
       ),
       bilingual(
-        "最富盛名的中央立柱分体式后车窗（Split Rear Window）在街景特写中格外醒目。前后两重视角的摄影并列，不仅确立了布鲁斯在公开场合高贵而克制的品位，更与蝙蝠战车外露管路、宽幅赛车热熔胎和粗暴钢架形成了强烈的美学对撞，直观呈现了角色内心撕裂的精神图景。",
+        "最富盛名的中央立柱分体式后车窗（Split Rear Window）在街景特写中格外醒目。前后两重视角的摄影并列，不仅确立了布鲁斯在公开场合高贵而克制的品位，更与蝙蝠战车外露管路、宽幅赛车热熔胎和粗暴钢架形成了强烈的美学对撞，直观呈现了角色在两种身份状态下的不同取向。",
         "The famed split rear window takes center stage in street-level cinematography. Paired front and rear photographs establish Bruce's aristocratic restraint, setting up a visceral aesthetic counterpoint against the exposed plumbing and crash bars of the Batmobile to embody his fractured internal duality.",
       ),
     ],
@@ -172,8 +114,8 @@ export const WORKSHOP: ArchiveGear[] = [
     ),
     filmDetails: [
       bilingual(
-        "地下车间是布鲁斯从暗夜杀戮回到现实沉淀的唯一据点。沿着幽深的废弃铁路线骑行潜入，映入眼帘的是哥谭百年前旧铁路站台高耸宏大的红砖拱顶与锈蚀轨道。在这片尘封的地下遗迹中，战车维修平台、多联装工业监视器阵列与重型机床错落铺展，构筑起集载具维护、弹道试验与法医情报研判于一体的战备心脏。",
-        "The underground workshop is Bruce's sole sanctuary after long nocturnal hunts. Gliding in along abandoned rail lines, the vast brick vaults and rusted tracks of Gotham's decommissioned private terminal rise overhead. Embedded within this industrial ruin sit vehicle lifts, surveillance display walls, and heavy machine benches—a unified nerve center for vehicle fabrication, ballistics, and forensic synthesis.",
+        "地下车间是布鲁斯从长夜巡视回到现实的据点。沿着幽深的废弃铁路线骑行潜入，映入眼帘的是哥谭百年前旧铁路站台高耸宏大的红砖拱顶与锈蚀轨道。在这片尘封的地下遗迹中，战车维修平台、多联装工业监视器阵列与重型机床错落铺展，构筑起集载具维护、弹道试验与情报研判于一体的改装工坊。",
+        "The underground workshop is Bruce's sanctuary after long nocturnal vigils. Gliding in along abandoned rail lines, the vast brick vaults and rusted tracks of Gotham's decommissioned private terminal rise overhead. Embedded within this industrial space sit vehicle lifts, surveillance display banks, and heavy benches—a unified workspace for vehicle maintenance, ballistics, and forensic synthesis.",
       ),
       bilingual(
         "这个空间绝非一尘不染的高科技科幻基地，而处处弥漫着机油、冷却液、焊渣与湿冷地气的真实车间质感。在这里，阿尔弗雷德与布鲁斯并肩伫立在微光屏幕前破解谜语人的密码信件，地面上随处可见散落的扳手、测试凝胶与防弹板样品，见证着这个年轻义警在孤独中逐步构筑整套自研装备的漫长历程。",
@@ -186,7 +128,7 @@ export const WORKSHOP: ArchiveGear[] = [
         "Production designer James Chinlund established an architectural concept of 'parasitic construction': the gargantuan scale of the old railway terminal dwarfs Bruce's actual working footprint, so he erected compact steel catwalks and lifts over the central rail bed, leaving distant arched galleries shrouded in shadow to create vast spatial depth.",
       ),
       bilingual(
-        "车间照明系统遵循严密的功能分区：悬挂式高流明工作射灯精准聚焦于车辆机舱与调查台面，其余广阔区域则维持低照度自然暗光。纵横交错的供电电缆、压缩空气气管沿立柱与金属梁随意捆扎延展，这种未经雕饰的工业粗粝感，完美映射出出勤第二年蝙蝠侠仍在不断迭代、未臻完美的行动体系。",
+        "车间照明系统遵循严密的功能分区：悬挂式高流明工作射灯精准聚焦于车辆机舱与调查台面，其余广阔区域则维持低照度自然暗光。纵横交错的供电电缆、压缩空气气管沿立柱与金属梁随意捆扎延展，这种未经雕饰的工业粗粝感，直接体现了第二年蝙蝠侠仍在不断迭代、未臻成熟的行动体系。",
         "The lighting layout adheres to strict functional zoning: hanging high-lumen floodlights pool sharply over vehicle bays and investigation terminals, leaving the surrounding perimeter in ambient twilight. Bundled high-voltage power lines and pneumatic conduits clamp across stone columns, an unfinished industrial footprint reflecting a Year Two vigilante system still under construction.",
       ),
     ],
@@ -228,7 +170,7 @@ export const WORKSHOP: ArchiveGear[] = [
       "A vintage industrial searchlight on an abandoned rooftop fitted with a heavy torch-cut steel bat mask, projecting Gordon's summons onto the low cloud deck.",
     ),
     film: bilingual(
-      "划破哥谭阴霾长夜的恐惧利剑：无需出现在每条街道，悬于苍穹的蝙蝠徽记已让黑暗角落中的罪犯胆战心惊、草木皆兵。",
+      "投射在哥谭夜空中的威慑标识：无需出现在每条街道，悬于云层上的蝙蝠徽记即可让街头罪犯对阴影产生防备与忌惮。",
       "A sword of terror slicing through Gotham's murky sky: without patrolling every alley, the crest burned into the clouds turns every shadow into a perceived strike.",
     ),
     design: bilingual(
@@ -247,11 +189,11 @@ export const WORKSHOP: ArchiveGear[] = [
     ],
     designDetails: [
       bilingual(
-        "概念图纸与特写镜头揭示了这盏信号灯令人震撼的实体细节：它直接脱胎于二战时期的重型防空碳弧探照灯，灯罩前方并非精细注模的塑料片，而是一块由厚重角钢通过粗糙焊点固定在防护网前的厚碳钢蝙蝠遮板。边缘带有明显的气割灼烧毛刺与工业打磨痕迹，散发着戈登在暗中艰难攒造的战术粗粝感。",
+        "概念图纸与特写镜头展示了这盏信号灯具体的实体细节：它直接脱胎于二战时期的重型防空碳弧探照灯，灯罩前方并非精细注模的塑料片，而是一块由厚重角钢通过粗糙焊点固定在防护网前的厚碳钢蝙蝠遮板。边缘带有明显的气割灼烧毛刺与工业打磨痕迹，散发着戈登在暗中艰难攒造的战术粗粝感。",
         "Concept drawings and macro footage reveal the tangible construction: adapted from a surplus wartime carbon-arc searchlight, its face mounts a heavy carbon-steel bat silhouette torch-cut by hand and welded across the protective wire grille. Slag marks along the cut edges ground the beacon in Gordon's clandestine urban improvisation.",
       ),
       bilingual(
-        "铸铁基座、外露转向手摇齿轮、剥落的工业油漆与常年淋雨留下的锈迹斑斑，使其与哥谭灰暗湿冷的城市基调融为一体。近景中它是触手可及的沉重机械器械，远景中则是横贯天际的超现实图腾，完美串联起微观机械装置与宏观城市视觉两重任务。",
+        "铸铁基座、外露转向手摇齿轮、剥落的工业油漆与常年淋雨留下的锈迹斑斑，使其与哥谭灰暗湿冷的城市基调融为一体。近景中它是触手可及的沉重机械器械，远景中则是投射在夜空中的视觉标志，完美串联起微观机械装置与宏观城市视觉两重任务。",
         "The cast-iron yoke, exposed geared traverse wheels, peeling enamel, and rain-induced patina integrate the light directly into Gotham's decaying concrete texture. Up close it is a heavy mechanical appliance; from afar, a colossal atmospheric brand uniting micro-mechanical engineering with city-scale iconography.",
       ),
     ],
@@ -276,7 +218,7 @@ export const WORKSHOP: ArchiveGear[] = [
       "The Batcave ballistics bench layout: heavy worktables, multi-station clamps, repurposed weapon rests, and ballistic gel target frames for impact testing.",
     ),
     film: bilingual(
-      "蝙蝠洞内战备研发的真实注脚：在实战出勤前测试胸甲防弹极限、测定枪弹侵彻力与校准自制抛射武器的杀伤散布。",
+      "蝙蝠洞内战备研发的真实注脚：在实战出勤前测试胸甲防弹极限、测定枪弹侵彻力与校准自制抛射武器的弹道与落点散布。",
       "An authentic glimpse into Batcave R&D: stress-testing armor plate tolerances, bullet penetration, and calibrating bespoke projectile dispersions.",
     ),
     design: bilingual(
@@ -289,8 +231,8 @@ export const WORKSHOP: ArchiveGear[] = [
         "This ballistics testing station elevates the Wayne Tower garage into a military-grade R&D laboratory. Confronting diverse ballistic threats on Gotham's streets, Bruce mounts chronographs and gel blocks to simulate tissue trauma, testing how chest armor tiles handle point-blank buckshot and rifle rounds to anchor every patrol in empirical survival data.",
       ),
       bilingual(
-        "工作台上散落的测量标尺、变形弹头、高速摄像记录仪与高压气管接头，展现出一个凡人为了弥补肉体脆弱所付出的近乎偏执的努力。他必须确切知晓每一块凯夫拉衬垫和钛合金插板的屈服极限，才能在枪林弹雨的走廊交火中冷静迎着火舌发起反击。",
-        "Calipers, deformed slugs, high-speed camera mounts, and pneumatic lines scattered across the heavy bench testify to Bruce's obsessive efforts to reinforce his mortal vulnerability. Only by knowing the exact yield limits of every Kevlar insert and titanium plate can he advance into hallway crossfire with cold tactical certainty.",
+        "工作台上摆放着测量标尺、变形弹头、高速记录仪与测试气管接头，记录着对装甲材料抗弹性能的实测验证。他需要确切掌握每块凯夫拉衬垫和钛合金插板的防护极限，以便在走廊交火等近距离冲突中判断战术防御阈值。",
+        "Calipers, deformed slugs, high-speed camera mounts, and pneumatic lines on the heavy bench document empirical trials of armor performance. Knowing the exact yield limits of each Kevlar insert and titanium plate allows him to operate in close-quarters crossfire with calibrated tactical confidence.",
       ),
     ],
     designDetails: [
@@ -334,11 +276,11 @@ export const WORKSHOP: ArchiveGear[] = [
     ),
     filmDetails: [
       bilingual(
-        "这套试射台架见证了经典武器‘蝙蝠镖’（Batarang）在出勤第二年漫长而严谨的研发演进。在将蝙蝠镖作为随身常态化装备之前，布鲁斯必须在地下车间内测试多种翼形切角、配重中心与双翼负空间开孔对飞掷姿态的影响，通过恒定弹簧推力反复激发，排除任何气动偏航与自旋失稳隐患。",
+        "这套试射台架见证了经典武器‘蝙蝠镖’（Batarang）在出勤第二年漫长而严谨的研发演进。在将蝙蝠镖作为随身常态化装备之前，布鲁斯必须在地下车间内测试多种翼形切角、配重中心与双翼镂空开孔对飞掷姿态的影响，通过恒定弹簧推力反复激发，排除任何气动偏航与自旋失稳隐患。",
         "This test rig captures the methodical evolution of the classic Batarang during Bruce's second year. Prior to standardizing the weapon in his belt loadout, he systematically evaluated wing bevels, center of mass, and negative cutouts under consistent mechanical spring thrust, eliminating aerodynamic yaw and rotational instability.",
       ),
       bilingual(
-        "它与胸前磁吸可拆卸蝙蝠徽记折刀构成了蝙蝠图腾武器的双向研发路径：一端是用于徒手切割、重击与自卫的多功能近战刀具，另一端则是经过严格弹道风洞式机械测试的远程投掷飞镖。两者共同展示了布鲁斯将恐惧象征转化为实用武器的工程全貌。",
+        "它与胸前磁吸可拆卸蝙蝠徽记折刀构成了蝙蝠形制装具的双向研发路径：一端是用于应急切割与近身防护的战术折刀，另一端则是经过发射台架校准落点的远程投掷飞镖。两者共同展现了布鲁斯将标识符号与战备功能融于一体的装备逻辑。",
         "The rig represents a twin track alongside the chest emblem knife: one branch forging a close-quarters utility blade for cutting cables and self-defense; the other perfecting an aerodynamic standoff throwing dart through bench testing. Together they showcase Bruce's obsessive drive to weaponize his symbol of fear.",
       ),
     ],

@@ -32,7 +32,7 @@ test("equipment archive preserves existing search anchors and adds a separate Dr
     "grapnel",
     "sticky-bomb-gun",
     "car",
-    "turbine",
+    "batmobile-engine",
     "batcycle",
     "corvette",
     "cave",
@@ -164,14 +164,32 @@ test("body equipment is distributed across visible angles", () => {
   assert.deepEqual(Object.keys(BODY_VIEW_HOTSPOTS[0]).sort(), [
     "adrenaline-injector",
     "belt",
+    "boots",
+    "cape",
+    "chest-armor",
     "chest-blade",
+    "contact-lens",
     "cowl",
+    "finger-taser",
+    "forearm-armor",
+    "grapnel",
     "magnetic-charge",
+    "shoulder-armor",
+    "surveillance-earpiece",
+    "undersuit",
   ]);
+  for (const angle of [0, 1]) {
+    for (const id of ["surveillance-earpiece", "contact-lens", "finger-taser"]) {
+      assert.ok(BODY_VIEW_HOTSPOTS[angle][id]);
+    }
+    assert.ok(BODY_VIEW_HOTSPOTS[angle]["finger-taser"].x < 50, "anatomical right hand is on the viewer's left");
+  }
   assert.ok(BODY_VIEW_HOTSPOTS[1].gauntlet);
   assert.ok(BODY_VIEW_HOTSPOTS[1]["throwing-spikes"]);
-  assert.deepEqual(Object.keys(BODY_VIEW_HOTSPOTS[2]), ["grapnel"]);
-  assert.deepEqual(Object.keys(BODY_VIEW_HOTSPOTS[3]), ["cape", "light-flare", "sticky-bomb-gun"]);
+  for (const angle of [0, 1]) assert.ok(BODY_VIEW_HOTSPOTS[angle].grapnel.x < 50, "grapnel sits inside the anatomical right forearm");
+  assert.deepEqual(Object.keys(BODY_VIEW_HOTSPOTS[2]).sort(), ["belt", "boots", "cape", "chest-armor", "chest-blade", "cowl", "forearm-armor", "shoulder-armor", "throwing-spikes", "undersuit"]);
+  // Back view: the cape, plus the armour regions visible with the cape hidden (and head, cuffs and boots around it).
+  assert.deepEqual(Object.keys(BODY_VIEW_HOTSPOTS[3]).sort(), ["belt", "boots", "cape", "cowl", "forearm-armor", "light-flare", "shoulder-armor", "sticky-bomb-gun", "undersuit"]);
   assert.ok(BODY_TURNTABLE_VIEWS[3].src.endsWith("turntable-cape.jpg"));
   for (const item of LOADOUT.filter((record) => record.hotspot)) {
     assert.ok(
@@ -188,8 +206,10 @@ test("body equipment is distributed across visible angles", () => {
 
 test("each visible body attachment has a contour and sheet annotations stay within the page", () => {
   const { BODY_VIEW_OUTLINES } = jiti(join(root, "src/lib/gear-turntable-assets.ts"));
+  const { BODY_REGION_OUTLINES } = jiti(join(root, "src/lib/gear-body-regions.ts"));
   for (const [view, hotspots] of Object.entries(BODY_VIEW_HOTSPOTS)) {
-    assert.deepEqual(Object.keys(BODY_VIEW_OUTLINES[view]).sort(), Object.keys(hotspots).sort());
+    const outlined = new Set([...Object.keys(BODY_VIEW_OUTLINES[view]), ...Object.keys(BODY_REGION_OUTLINES[view] ?? {})]);
+    assert.deepEqual([...outlined].sort(), Object.keys(hotspots).sort());
   }
   const blade = LOADOUT.find((item) => item.id === "chest-blade");
   const sheet = blade.plates.find((p) => p.annotation);
@@ -202,4 +222,70 @@ test("each visible body attachment has a contour and sheet annotations stay with
     assert.ok(x + width <= 100 && y + height <= 100);
   }
   assert.ok(note.text.zh.includes("磁吸") && note.text.en.includes("Magnets"));
+});
+
+
+test("every selectable garment has its own bilingual dossier, plates and sources", () => {
+  const { BODY_MATERIALS } = jiti(join(root, "src/lib/gear-front-materials.ts"));
+  const { BODY_PART_RECORDS } = jiti(join(root, "src/lib/gear-body-records.ts"));
+  const ids = [...new Set(BODY_MATERIALS.map((part) => part.id))].sort();
+  assert.equal(ids.length, 9, "eight front parts plus the back cape");
+  assert.deepEqual(Object.keys(BODY_PART_RECORDS).sort(), ids);
+  for (const id of ids) {
+    const item = BODY_PART_RECORDS[id];
+    assert.equal(item.id, id);
+    for (const key of ["name", "category", "summary", "film", "design"]) {
+      for (const locale of ["zh", "en"]) assert.ok(item[key][locale].trim(), `${id} ${key} ${locale}`);
+    }
+    assert.notEqual(item.film.zh, item.design.zh);
+    assert.equal(item.plates.length, 2, `${id}: one physical photo and one art-book concept`);
+    assert.equal(item.plates[0].stage.en, "Physical photograph");
+    assert.equal(item.plates[1].stage.en, "Art-book plate");
+    assert.match(item.plates[0].title.zh, /^实物图/);
+    assert.match(item.plates[1].title.zh, /^设定集图/);
+    assert.match(item.plates[1].credit, /The Art of The Batman/);
+    assert.match(item.plates[1].provenance.sourceUrl, /^https:\/\/alextoons\.com\//);
+    if (["cowl", "belt", "chest-blade", "boots"].includes(id)) {
+      assert.equal(item.plates[0].credit, "用户提供");
+      assert.equal(item.plates[0].provenance.sourceUrl, undefined, "user photos have no invented web attribution");
+    }
+    for (const plate of item.plates) assert.ok(existsSync(join(root, "public", plate.src)), plate.src);
+    assert.ok(item.sources.length);
+    assert.equal(new Set(item.sources.map((source) => source.sourceUrl)).size, item.sources.length);
+    for (const source of item.sources) {
+      assert.ok(source.source.trim());
+      assert.match(source.sourceUrl, /^https:\/\//);
+      assert.ok(["official", "archive", "press"].includes(source.sourceTier));
+    }
+  }
+  assert.match(BODY_PART_RECORDS.undersuit.design.zh, /俄罗斯增压服/);
+  assert.match(BODY_PART_RECORDS.cowl.design.zh, /聚氨酯橡胶/);
+  assert.match(BODY_PART_RECORDS.boots.design.en, /Austrian combat boots/);
+  assert.match(BODY_PART_RECORDS["chest-blade"].summary.zh, /银色.*橙色/);
+});
+
+test("Batmobile parts follow the art book and each has its own dossier page", () => {
+  const { BATMOBILE_PARTS, BATMOBILE_REGIONS } = jiti(join(root, "src/lib/gear-batmobile-data.ts"));
+  const { BATMOBILE_PART_RECORDS, BATMOBILE_RECORD_ALIASES } = jiti(join(root, "src/lib/gear-batmobile-records.ts"));
+  const parts = BATMOBILE_PARTS.map((item) => item.id);
+  assert.deepEqual(parts, ["body", "frame", "cage", "engine", "wheels", "cockpit"]);
+  assert.ok(!parts.includes("fins"), "the tail fins belong to the bodywork");
+  assert.ok(!parts.includes("glass"), "the windshield is part of the body, not a separate target");
+  for (const [view, regions] of Object.entries(BATMOBILE_REGIONS)) {
+    for (const id of Object.keys(regions)) assert.ok(parts.includes(id), `${view}: ${id}`);
+    for (const id of ["body", "frame", "cage", "engine", "wheels"]) assert.ok(regions[id], `${view} shows ${id}`);
+  }
+  for (const id of parts) {
+    const record = BATMOBILE_PART_RECORDS[`batmobile-${id}`];
+    assert.ok(record, id);
+    assert.equal(record.sources[0].sourceUrl, "https://alextoons.com/blog/thebatmobile");
+    assert.ok(record.designDetails[0] === record.design, `${id} shows its lead design paragraph`);
+    assert.ok(record.plates.length > 0, id);
+  }
+  assert.equal(BATMOBILE_RECORD_ALIASES.turbine, "batmobile-engine");
+  assert.equal(BATMOBILE_RECORD_ALIASES["batmobile-fins"], "batmobile-body");
+  assert.match(BATMOBILE_PART_RECORDS["batmobile-body"].designDetails.map((p) => p.zh).join(""), /尾鳍.*Ash Thorp/);
+  assert.ok(!WORKSHOP.some((record) => record.id === "turbine"));
+  assert.match(BATMOBILE_PART_RECORDS["batmobile-wheels"].design.zh, /蝙蝠胎纹/);
+  assert.match(BATMOBILE_PART_RECORDS["batmobile-cage"].designDetails[1].en, /100% durability/);
 });

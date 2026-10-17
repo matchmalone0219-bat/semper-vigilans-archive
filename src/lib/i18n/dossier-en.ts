@@ -490,6 +490,12 @@ export const LOG_EN: Record<
     source: "Deadline · Warner Bros. / DC Studios statement",
     locationLabel: "Production status · Temporarily paused",
   },
+  "log-2026-10-16-soderbergh-assist": {
+    title: "Steven Soderbergh Steps In to Help Finish The Batman Part II Shoot; Matt Reeves & DC Studios Clarify He Remains Director",
+    body: `Warner Bros. and DC Studios confirmed that Oscar-winning director Steven Soderbergh has stepped in with DC Studios' full support to assist writer-director Matt Reeves in completing the final weeks of principal photography on The Batman: Part II. Reeves temporarily stepped away from physical sets to attend to an ongoing family matter, while remaining actively engaged remotely to guide cast and crew according to his established vision. Once filming wraps, Reeves will resume full control over post-production. Soderbergh praised Reeves' first film as stunning and rigorously coherent, emphasizing that his goal is to seamlessly capture the remaining footage so Reeves can properly finish his own film. Reeves also clarified on social media that he is not departing the project. The ${FILM.releaseLabelEn} theatrical release date remains unchanged.`,
+    source: "Deadline · Warner Bros. / DC Studios statement",
+    locationLabel: "Production status · Principal photography wrap assist",
+  },
   "log-2028-02-18": {
     title: "Theatrical Release Across North America",
     body: "The Batman: Part II opens nationwide in premium formats including IMAX and Dolby Cinema.",

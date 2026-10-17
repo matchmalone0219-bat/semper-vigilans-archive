@@ -1,0 +1,213 @@
+import { useEffect, useId, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Crosshair, Expand, Minimize2 } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
+import { GearStageBackdrop, GearStageBar, GearStageFooter } from "./gear-stage-frame";
+import { DRIFTER_REGIONS, DRIFTER_TURNTABLE, DRIFTER_VIEWS } from "@/lib/gear-drifter-turntable";
+
+import { DRIFTER_HELMET_REGIONS, DRIFTER_HELMET_TURNTABLE, DRIFTER_HELMET_VIEWS } from "@/lib/gear-drifter-helmet";
+import { DRIFTER_PRECISE_PATHS } from "@/lib/gear-drifter-masks";
+
+// Small head pieces appear only after the head is selected; the camera stays on the parent.
+const HEAD_PARENT = { hood: "hood", helmet: "helmet" } as const;
+const HEAD_DETAILS: Record<"hood" | "helmet", readonly string[]> = { hood: ["cap", "eyes", "face-cover"], helmet: ["visor"] };
+
+export function GearDrifterTurntable({ onChange, onBack, onDossier, onCompare, initialVariant = "hood" }: {
+  initialVariant?: "hood" | "helmet";
+  onChange: () => void; onBack: () => void; onDossier: (id: string) => void; onCompare: () => void;
+}) {
+  const { locale } = useI18n();
+  const prefix = useId().replace(/:/g, "");
+  const stage = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
+  const drag = useRef<{ x: number; y: number; view: number; horizontal: boolean } | null>(null);
+  const suppressClick = useRef(false);
+  const [viewIndex, setViewIndex] = useState(0);
+  const [focused, setFocused] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [indexOpen, setIndexOpen] = useState(false);
+  const [variant, setVariant] = useState<"hood" | "helmet">(initialVariant);
+  const turntable = variant === "helmet" ? DRIFTER_HELMET_TURNTABLE : DRIFTER_TURNTABLE;
+  const regions = variant === "helmet" ? DRIFTER_HELMET_REGIONS : DRIFTER_REGIONS;
+  const views = variant === "helmet" ? DRIFTER_HELMET_VIEWS : DRIFTER_VIEWS;
+  const sourceView = views[viewIndex];
+  const view = {
+    ...sourceView,
+    regions: Object.fromEntries(Object.entries(sourceView.regions).map(([id, shape]) => [id, {
+      ...shape, path: DRIFTER_PRECISE_PATHS[variant][sourceView.id][id], exclude: undefined,
+    }])),
+  };
+  const headParent = HEAD_PARENT[variant];
+  const headDetails = HEAD_DETAILS[variant];
+  const headFocused = focused === headParent || headDetails.includes(focused ?? "");
+  const headCover = headFocused ? [] : headDetails.filter((id) => view.regions[id]);
+  const region = regions.find((item) => item.id === focused);
+  const focus = focused ? view.regions[headFocused ? headParent : focused]?.focus : undefined;
+  const focusPoint = focus ? {
+    x: (focus[0] - view.centerX + turntable.canvasWidth / 2) / turntable.canvasWidth * 100,
+    y: focus[1] / turntable.height * 100,
+  } : null;
+  const available = regions.filter((item) => view.regions[item.id]);
+  useEffect(() => { root.current?.focus({ preventScroll: true }); }, []);
+  function resetFocus() {
+    const previous = headFocused ? headParent : focused;
+    setFocused(null);
+    setHovered(null);
+    requestAnimationFrame(() => {
+      (stage.current?.querySelector<SVGElement>(`[data-equipment="drifter-${previous}"]`) ?? stage.current)?.focus({ preventScroll: true });
+    });
+  }
+  function changeView(next: number) {
+    setViewIndex(Math.max(0, Math.min(views.length - 1, next)));
+    setFocused(null);
+    setHovered(null);
+  }
+  function selectRegion(id: string) {
+    setFocused(id);
+    setHovered(null);
+    setIndexOpen(false);
+  }
+  return (
+    <section ref={root} className="gear-drifter-turntable" data-form-view="drifter-kit" data-variant={variant} data-focused={Boolean(focusPoint)} tabIndex={-1}
+      aria-label={locale === "zh" ? "流浪者形态" : "The Drifter"}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        event.preventDefault(); event.stopPropagation();
+        if (indexOpen) setIndexOpen(false);
+        else if (focused && headDetails.includes(focused)) {
+          selectRegion(headParent);
+          requestAnimationFrame(() => stage.current?.querySelector<SVGElement>(`[data-equipment="drifter-${headParent}"]`)?.focus({ preventScroll: true }));
+        } else if (focused) resetFocus();
+        else onBack();
+      }}>
+      <GearStageBar onBack={onBack} title={locale === "zh" ? "流浪者形态" : "The Drifter"} subtitle={turntable.provenance[locale]}
+        action={<button type="button" className="gear-person-form-switch" onClick={onChange}>{locale === "zh" ? "更换造型" : "Change form"}</button>} />
+      <div className="gear-drifter-variants" role="group" aria-label={locale === "zh" ? "流浪者造型切换" : "Drifter outfit variants"}>
+        {(["hood", "helmet"] as const).map((id) => <button key={id} type="button" aria-pressed={variant === id}
+          onClick={() => {
+            setVariant(id); setFocused(null); setHovered(null); setIndexOpen(false);
+            drag.current = null; suppressClick.current = false;
+          }}>{id === "hood" ? (locale === "zh" ? "兜帽" : "Hood") : (locale === "zh" ? "摩托头盔" : "Motorcycle helmet")}</button>)}
+      </div>
+      <GearStageBackdrop />
+      <figure className="gear-body">
+        <div ref={stage} className="gear-body-stage gear-drifter-stage" role="group" tabIndex={0}
+          aria-label={locale === "zh" ? "流浪者视角，使用左右方向键切换" : "Drifter views, use left and right arrow keys to change angle"}
+          data-view={view.id} data-focused={Boolean(focusPoint)} data-focus-region={focused ?? undefined}
+          onKeyDown={(event) => {
+            if (["ArrowLeft", "ArrowRight"].includes(event.key) && !focused) {
+              event.preventDefault(); changeView(viewIndex + (event.key === "ArrowRight" ? 1 : -1));
+            }
+          }}
+          onPointerDown={(event) => {
+            if (!event.isPrimary || event.button !== 0) return;
+            suppressClick.current = false;
+            if (focused) return;
+            drag.current = { x: event.clientX, y: event.clientY, view: viewIndex, horizontal: false };
+          }}
+          onPointerMove={(event) => {
+            const start = drag.current;
+            if (!start || focused) return;
+            const dx = event.clientX - start.x, dy = event.clientY - start.y;
+            if (!start.horizontal && Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { drag.current = null; return; }
+            if (!start.horizontal) {
+              if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+              start.horizontal = true; suppressClick.current = true;
+              event.currentTarget.setPointerCapture(event.pointerId);
+            }
+            const threshold = Math.max(38, Math.min(64, event.currentTarget.clientWidth * 0.12));
+            changeView(start.view - (Math.abs(dx) >= threshold ? Math.sign(dx) : 0));
+          }}
+          onPointerUp={() => { drag.current = null; }}
+          onPointerCancel={() => { drag.current = null; }}
+          onLostPointerCapture={() => { drag.current = null; }}
+          onClickCapture={(event) => {
+            if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; }
+          }}
+          onClick={(event) => {
+            if (focused && !(event.target as Element).closest("[data-equipment], button")) resetFocus();
+          }}>
+          <div className="gear-body-pan" style={{ transform: focusPoint ? `translate(${50 - focusPoint.x}%, ${50 - focusPoint.y}%)` : "translate(0, 0)" }}>
+            <div className="gear-body-zoom" style={{ transformOrigin: focusPoint ? `${focusPoint.x}% ${focusPoint.y}%` : "50% 50%" }}>
+              <svg className="gear-drifter-sheet" viewBox={`${view.centerX - turntable.canvasWidth / 2} 0 ${turntable.canvasWidth} ${turntable.height}`}
+                role="group" aria-label={`${locale === "zh" ? "流浪者" : "The Drifter"} · ${view.name[locale]} · ${turntable.provenance[locale]}`}>
+                <defs>
+                  <clipPath id={`${prefix}-crop`}><rect x={view.crop[0]} y={0} width={view.crop[1] - view.crop[0]} height={turntable.height} /></clipPath>
+                  {available.map((item) => {
+                    const shape = view.regions[item.id];
+                    return <g key={item.id}>
+                      <clipPath id={`${prefix}-hit-${item.id}`}><path d={shape.path} fillRule="evenodd" clipRule="evenodd" /></clipPath>
+                      <mask id={`${prefix}-${item.id}`} maskUnits="userSpaceOnUse" x={0} y={0}
+                      width={turntable.width} height={turntable.height} style={{ maskType: "luminance" }}>
+                      <path d={shape.path} fill="white" fillRule="evenodd" />
+                      {item.id === headParent ? headCover.map((id) => <path key={id} d={view.regions[id].path} fill="white" fillRule="evenodd" />) : null}
+                    </mask></g>;
+                  })}
+                </defs>
+                <g clipPath={`url(#${prefix}-crop)`}>
+                  <image className="gear-drifter-base" href={turntable.modelSrc} width={turntable.width} height={turntable.height} />
+                  {available.map((item) => <image key={`hover-${item.id}`} className="gear-drifter-hover-layer" href={turntable.modelSrc}
+                    width={turntable.width} height={turntable.height} mask={`url(#${prefix}-${item.id})`}
+                    data-material={item.id} data-hovered={hovered === item.id && focused !== item.id} />)}
+                  {available.map((item) => <image key={item.id} className="gear-drifter-color-layer" href={turntable.src}
+                    width={turntable.width} height={turntable.height} mask={`url(#${prefix}-${item.id})`}
+                    data-material={item.id} data-selected={focused === item.id} data-hovered={hovered === item.id} />)}
+                  {Object.keys(view.regions).filter((id) => headFocused || !headDetails.includes(id))
+                    .sort((a, b) => Number(headDetails.includes(a)) - Number(headDetails.includes(b))).map((id) => {
+                    const item = regions.find((entry) => entry.id === id)!;
+                    const shape = view.regions[id];
+                    const path = shape.path;
+                    return <g key={id} className="gear-outline" data-selected={focused === id} data-hovered={hovered === id}
+                      onMouseEnter={() => setHovered(id)} onMouseLeave={() => setHovered(null)}>
+                      {id === headParent ? headCover.map((detail) => <path key={detail} className="gear-outline-hit" d={view.regions[detail].path} fillRule="evenodd"
+                        clipPath={`url(#${prefix}-hit-${detail})`} aria-hidden="true" data-equipment-halo={`drifter-${id}`} onClick={() => selectRegion(id)} />) : null}
+                      <path className="gear-outline-hit" d={path} fillRule="evenodd" clipPath={`url(#${prefix}-hit-${id})`} role="button" tabIndex={0} aria-label={item.name[locale]}
+                        aria-pressed={focused === id} data-equipment={`drifter-${id}`}
+                        onClick={() => selectRegion(id)} onFocus={() => setHovered(id)} onBlur={() => setHovered(null)}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); event.stopPropagation(); selectRegion(id); }
+                        }}><title>{item.name[locale]}</title></path>
+                      <path className="gear-outline-visible" d={path} vectorEffect="non-scaling-stroke" />
+                    </g>;
+                  })}
+                </g>
+              </svg>
+            </div>
+          </div>
+          {focused ? <button type="button" className="gear-focus-reset" onClick={resetFocus}>
+            <Minimize2 size={14} aria-hidden="true" />{locale === "zh" ? "返回全景" : "Full view"}
+          </button> : null}
+        </div>
+        <figcaption>
+          {region ? <div className="gear-focus-card" role="region" aria-label={locale === "zh" ? "当前装备" : "Selected equipment"}>
+            <strong aria-live="polite">{region.name[locale]}</strong>
+            <button type="button" aria-haspopup="dialog" onClick={() => onDossier(`drifter-${region.id === "visor" ? "helmet" : region.id}`)}>{locale === "zh" ? "查看档案" : "View dossier"}<Expand size={13} aria-hidden="true" /></button>
+          </div> : null}
+          <div className="gear-form-view-actions gear-drifter-actions" hidden={Boolean(focused)}>
+            <div className="gear-view-controls" aria-label={locale === "zh" ? "造型视角" : "Form views"}>
+              <button type="button" onClick={() => changeView(viewIndex - 1)} disabled={viewIndex === 0}
+                aria-label={locale === "zh" ? "上一视角" : "Previous angle"}><ChevronLeft size={14} aria-hidden="true" /></button>
+              <span aria-live="polite">{view.name[locale]}</span>
+              <button type="button" onClick={() => changeView(viewIndex + 1)} disabled={viewIndex === views.length - 1}
+                aria-label={locale === "zh" ? "下一视角" : "Next angle"}><ChevronRight size={14} aria-hidden="true" /></button>
+            </div>
+          </div>
+        </figcaption>
+      </figure>
+      <GearStageFooter hint={<><Crosshair size={13} aria-hidden="true" />
+        {locale === "zh" ? "左右拖动切换视角 · 点击轮廓探索装备" : "Drag to rotate · Select an outline to explore"}</>}>
+        <nav className="gear-index gear-drifter-index" aria-label={locale === "zh" ? "流浪者部件" : "Drifter regions"} data-open={indexOpen}>
+          <button type="button" className="gear-index-toggle" aria-expanded={indexOpen}
+            aria-controls={`${prefix}-index`} onClick={() => setIndexOpen(!indexOpen)}>
+            {locale === "zh" ? "装备目录" : "Equipment index"}
+          </button>
+          <div id={`${prefix}-index`} className="gear-drifter-index-items" hidden={!indexOpen}>
+            {available.map((item) => <button key={item.id} type="button" aria-pressed={focused === item.id}
+              onClick={() => selectRegion(item.id)}>{item.name[locale]}</button>)}
+          </div>
+        </nav>
+        <button type="button" className="gear-person-compare" aria-haspopup="dialog" hidden={Boolean(focused)} onClick={onCompare}>{locale === "zh" ? "图片对照" : "Compare images"}</button>
+        <button type="button" className="gear-form-dossier" aria-haspopup="dialog" hidden={Boolean(focused)} onClick={() => onDossier("drifter-kit")}>{locale === "zh" ? "查看档案" : "View dossier"}<Expand size={14} aria-hidden="true" /></button>
+      </GearStageFooter>
+    </section>
+  );
+}

@@ -3,12 +3,14 @@ import type { GearItem } from "@/lib/gear";
 import { GEAR_COPY, LOADOUT, SUIT_OVERVIEW, VEHICLES } from "@/lib/gear-archive";
 import { WORKSHOP } from "@/lib/gear-workshop";
 import { TOOLS } from "@/lib/gear-tools";
+import { DRIFTER_PART_RECORDS } from "@/lib/gear-drifter-records";
+import { BATMOBILE_PART_RECORDS } from "@/lib/gear-batmobile-records";
 
 export const GEAR_INTRO_EN = GEAR_COPY.intro.en;
 type EnglishGear = Pick<GearItem, "kicker" | "name" | "seen" | "imageAlt" | "lede" | "body">;
 export const GEAR_EN: Record<string, EnglishGear> = {
   ...Object.fromEntries(
-    [SUIT_OVERVIEW, ...LOADOUT, ...TOOLS, ...VEHICLES, ...WORKSHOP].map((item, index) => [
+    [SUIT_OVERVIEW, ...LOADOUT, ...TOOLS, ...VEHICLES, ...WORKSHOP, ...Object.values(DRIFTER_PART_RECORDS), ...Object.values(BATMOBILE_PART_RECORDS)].map((item, index) => [
       item.id,
       {
         kicker: `${String(index + 1).padStart(2, "0")} / ${item.category.en}`,

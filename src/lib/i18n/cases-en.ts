@@ -29,17 +29,22 @@ export const CASE_FILES_EN: Record<string, CaseFileEn> = {
       "ev-01-card": {
         name: "First Riddle Card for the Batman",
         type: "Encrypted Document",
-        desc: "Custom green envelope left at the scene inscribed 'To the Batman'. Inside card reads: 'What does a liar do when he's dead? He lies still.' Accompanied by the first sequence of geometric cipher symbols.",
+        desc: "Dark green envelope recovered from the scene, handwritten 'To the Batman'. Inside was a folded greeting card with an owl illustration reading 'From your secret friend. Who? Haven't a clue? Let's play a game, just me and you.' alongside cipher text revealed under UV light.",
       },
       "ev-01-knife": {
-        name: "Industrial Duct Tape & Heavy Carpet Cutter",
-        type: "Murder Tool",
-        desc: "Heavy-duty industrial duct tape used to asphyxiate the mayor and scrawl blood text, alongside a carpet blade used for wire cutting. Recovered with zero latent prints.",
+        name: "Carpet Tucker & Duct Tape",
+        type: "Breach & Bludgeon Tool",
+        desc: "Multiple layers of silver industrial duct tape bound around the victim's head, along with a chrome-plated carpet tucker tool with ruler markings left at the scene, functioning as both blunt-force bludgeon and precise tape cutter.",
+      },
+      "ev-01-shears": {
+        name: "Blood-Stained Poultry Shears (Embedded in Tire)",
+        type: "Mutilation & Breach Tool",
+        desc: "Heavy-duty stainless steel poultry shears used to sever Mayor Mitchell's right thumb while alive. Left embedded in the flat tire of the mayor's Aston Martin in the underground garage, coated in dried blood to guide investigators toward the USB drive inside the vehicle.",
       },
       "ev-01-thumb": {
-        name: "Severed Thumb with Encrypted USB Drive",
-        type: "Digital Forensic Evidence",
-        desc: "Found inside the mayor's vehicle in his garage. The assailant severed Mitchell's right thumb attached to a USB flash drive (a pun on 'Thumb Drive'). Decryption revealed covert photos of Mitchell exiting the Iceberg Lounge with Annika.",
+        name: "Severed Right Thumb with Encrypted USB Flash Drive",
+        type: "Digital Evidence",
+        desc: "Recovered inside the mayor's garage vehicle. The victim's right thumb was surgically severed and attached to a USB flash drive via a metal ring (a literal 'thumb drive'). Decrypted files exposed surveillance photos of Mitchell leaving the Iceberg Lounge with Annika.",
       },
     },
   },
@@ -48,22 +53,32 @@ export const CASE_FILES_EN: Record<string, CaseFileEn> = {
     victim: "Pete Savage",
     victimRole: "Gotham City Police Commissioner",
     date: "November 1st · Day After Halloween",
-    location: "Abandoned Water Treatment Facility",
+    location: "Abandoned Water Treatment Facility Sublevel",
     summary:
-      "Commissioner Savage was tased and abducted after leaving GCPD headquarters. The killer strapped him to an execution rig with a wired maze cage containing hungry rats fitted over his head, leaving an accusatory placard hanging over his chest as the rats gnawed through.",
-    method: "Taser abduction · Mechanical rat trap rig · Asphyxiation and gnawing trauma · Broadcast video confession",
+      "Commissioner Savage was tased and abducted outside GCPD headquarters. The perpetrator bound him in an execution rig inside a decommissioned water treatment facility, enclosing his head in a custom wire rat maze to inflict lethal trauma from starved rats. Accusatory placards were hung from the corpse.",
+    method: "Taser ambush · Custom mechanical rodent rig · Blunt and gnawing trauma · Broadcast video confession",
     revelation:
-      "Confirmed that the highest tier of GCPD leadership had been co-opted by Carmine Falcone, with senior officers receiving illegal kickbacks for decades.",
+      "Confirmed that GCPD's top command was compromised by Carmine Falcone, with high-ranking officers receiving illicit narcotic kickbacks for decades.",
     evidences: {
       "ev-02-cage": {
-        name: "Custom Rat Maze Headgear Mechanism",
+        name: "Dual-Chamber Rat Maze Headgear Mechanism",
         type: "Lethal Trap Instrument",
-        desc: "Hand-welded wire mesh head cage engineered with one-way baffles and bait funnels, mocking GCPD leadership as 'rats' (undercover informants for the mob).",
+        desc: "Hand-welded wire mesh head cage equipped with clear plexiglass viewing panels and twin side conduits. One-way baffles and bait funnels forced starved rats toward the victim's face.",
       },
-      "ev-02-tape": {
-        name: "Bribery Video Tape & Second Cipher",
-        type: "Audiovisual Evidence",
-        desc: "Tape recovered at the scene recording Commissioner Savage receiving illicit narcotics kickbacks from the Falcone family; cipher letter directed investigators toward the history of the Gotham Orphanage.",
+      "ev-02-card": {
+        name: "Second Riddle Card: Mad Scientist",
+        type: "Encrypted Document",
+        desc: "Illustrated card recovered at the scene depicting a cartoon mad scientist captioned 'I'm MAD about you!'. Inside text reads: 'What does a commissioner do when he is caught? He squeals.', accompanied by cipher characters.",
+      },
+      "ev-02-rataalada": {
+        name: "Spanish Pun Cipher Manuscript",
+        type: "Cryptographic Analysis",
+        desc: "Decrypted card manuscript solved by Batman and Gordon, exploiting the Spanish pun 'You are el' (URL) and 'Rata Alada' (winged rat), leading investigators to the dark-web portal rataalada.com and the identity of the informant.",
+      },
+      "ev-02-envelope": {
+        name: "Morgue Forensic Purple \"To the Batman\" Envelope",
+        type: "Evidence Packaging",
+        desc: "Handcrafted purple envelope recovered beside the rat maze apparatus on the morgue examination table. Under ultraviolet illumination, the handwritten inscription 'To the Batman' is visible in bold black marker, containing the second riddle card and cipher puzzle.",
       },
     },
   },
@@ -74,20 +89,30 @@ export const CASE_FILES_EN: Record<string, CaseFileEn> = {
     date: "November 2nd · Mayor's Memorial Service",
     location: "Gotham City Hall Cathedral Memorial Hall",
     summary:
-      "Colson was fitted with a timed C4 explosive collar, his mouth taped shut, and forced to crash an SUV directly into Mayor Mitchell's memorial service. A phone rigged to his chest connected to the Riddler, who demanded answers to three riddles exposing judicial corruption. Colson refused the final question out of fear of Falcone retaliating against his family, and the collar detonated.",
-    method: "C4 collar mechanism · Vehicular breach into congregation · Livestreamed trial · Timed detonation",
+      "DA Gil Colson was incapacitated with sedatives in an underground parking garage. Fitted with an anti-tamper C4 collar bomb and his mouth taped shut, he was forced to drive an SUV into Mayor Mitchell's memorial service. The Riddler conducted a livestreamed interrogation via a phone on Colson's chest. When Colson refused the third answer out of fear for his family, the collar detonated.",
+    method: "Chemical sedation · Vehicular breach into public congregation · C4 collar lock · Livestreamed remote execution",
     revelation:
-      "Colson confessed before dying that as DA, he repeatedly suppressed criminal investigations and money laundering indictments targeting the Gotham Renewal Fund.",
+      "Colson confessed before detonating that the District Attorney's office systematically suppressed grand jury indictments and money laundering investigations against the Gotham Renewal Fund.",
     evidences: {
       "ev-03-collar": {
         name: "C4 Explosive Collar Mechanism",
         type: "Explosive Device",
-        desc: "Heavy industrial collar embedded with military-grade plastic explosives and an LCD countdown, rigged with anti-tamper mercury tilt switches.",
+        desc: "Industrial steel locking collar rigged with military-grade C4 plastic explosives, a three-digit keypad, an active digital countdown LED, and an anti-tamper mercury tilt sensor.",
+      },
+      "ev-03-envelope": {
+        name: "Chest-Taped 'To the Batman' Envelope",
+        type: "Evidence Packaging",
+        desc: "Green envelope taped horizontally across the victim's suit jacket with yellow packing tape, handwritten 'TO THE BATMAN', enclosing interrogation instructions.",
       },
       "ev-03-phone": {
-        name: "Livestream Mobile & Interrogation Audio",
+        name: "Livestream iPhone & Two-Way Audio Feed",
         type: "Communications Evidence",
-        desc: "Handset taped to Colson's chest. Riddles inquired into: 1) the definition of bribery; 2) the Drops narcotic ring; 3) the true identity of the informant who sold out Salvatore Maroni.",
+        desc: "Smartphone taped to the victim's chest with an active encrypted FaceTime feed broadcasting modulated audio of the Riddler demanding answers over speakerphone.",
+      },
+      "ev-03-matrix": {
+        name: "Three-Riddle Question Cards Matrix",
+        type: "Encrypted Document",
+        desc: "Physical triad of handwritten riddle cards targeting: 1) the legal definition of bribery; 2) the Drops narcotic distribution network; 3) the true identity of the informant who turned state's evidence on Salvatore Maroni.",
       },
     },
   },
@@ -96,27 +121,32 @@ export const CASE_FILES_EN: Record<string, CaseFileEn> = {
     victim: "Annika Kosolov",
     victimRole: "Iceberg Lounge Hostess · Roommate to Selina Kyle",
     date: "November 4th",
-    location: "Trunk of Abandoned Vehicle, Pier 39",
+    location: "Trunk of Abandoned Vehicle, Pier 40",
     summary:
-      "Annika was abducted from her apartment and discovered strangled inside the trunk of a car. Investigations confirmed Annika inadvertently overheard while accompanying Mayor Mitchell that Carmine Falcone himself was the confidential police informant ('the rat'), prompting Falcone to personally silence her.",
-    method: "Forcible abduction · Manual strangulation · Trunk concealment and disposal",
+      "Annika Kosolov was abducted from her shared apartment. Her body was later discovered concealed in the trunk of an abandoned vehicle at Pier 40. Autopsy confirmed death by manual strangulation. While accompanying Mayor Mitchell, Annika had learned that Carmine Falcone was the GCPD's secret informant ('the rat'), prompting Falcone to murder her personally.",
+    method: "Residential breach & abduction · Manual strangulation · Vehicle trunk disposal",
     revelation:
-      "Completely shattered Falcone's facade as a 'legitimate businessman', provoking Selina Kyle's armed vendetta and causing Falcone to step out into street crosshairs.",
+      "Shattered Carmine Falcone's public veneer as a legitimate entrepreneur, proving he was the underworld informant behind the Maroni bust and provoking Selina Kyle's armed confrontation.",
     evidences: {
-      "ev-04-passport": {
-        name: "Forged Detroit Passport & Escape Notes",
-        type: "Personal Effects",
-        desc: "Recovered from a hidden compartment in Selina's apartment. Travel itinerary and forged ID prepared by Annika in terror of mob retaliation.",
+      "ev-04-portrait": {
+        name: "Victim Identification File: Annika Kosolov",
+        type: "Identification Record",
+        desc: "Immigration and employment profile of Annika Kosolov, hostess in the 44 Below VIP lounge at the Iceberg Lounge and flatmate of Selina Kyle.",
       },
-      "ev-04-voicemail": {
-        name: "44 Below Secret Voicemail",
-        type: "Audio Recording",
-        desc: "Voicemail left for Selina with ambient audio clearly recording the mayor divulging that Falcone is the real ruler and informant of Gotham.",
+      "ev-04-lounge": {
+        name: "44 Below VIP Lounge Covert Optical Footage",
+        type: "Audiovisual Evidence",
+        desc: "Undercover footage recorded via Selina's contact lens camera inside the basement 44 Below lounge, capturing corrupt civic officials and narcotics transactions.",
       },
-      "ev-04-prints": {
-        name: "Latent Neck Fingerprints of Carmine Falcone",
-        type: "Forensic Evidence",
-        desc: "Latent prints lifted from the victim's neck matching Carmine Falcone, confirming he personally choked her to death.",
+      "ev-04-safe": {
+        name: "Mayor's Drilled Safe & Seized Passport",
+        type: "Physical Evidence",
+        desc: "Photographic record of Mayor Mitchell's home safe breached by Selina with diamond drill tools, recovering Annika's illegally confiscated passport and escape funds.",
+      },
+      "ev-04-trunk": {
+        name: "Pier 40 Vehicle Trunk Forensic Examination",
+        type: "Disposal Scene",
+        desc: "Forensic recovery of the victim's body from the trunk of a sedan at Pier 40. Bruising patterns across the larynx confirmed fatal manual asphyxiation.",
       },
     },
   },
@@ -127,25 +157,30 @@ export const CASE_FILES_EN: Record<string, CaseFileEn> = {
     date: "November 5th · Election Night",
     location: "Gotham Perimeter Seawalls / Gotham Square Garden Arena",
     summary:
-      "Though imprisoned in Arkham, the Riddler coordinated armed cultists via rataalada.com to detonate explosive-laden vans at seven key structural points along the seawall, inundating the city. Snipers perched on the catwalks of Gotham Square Garden fired upon evacuating refugees and Mayor-Elect Bella Reál.",
-    method: "Seven synchronized vehicular detonations · Seawall destruction · Citywide inundation · Catwalk sniper ambush",
+      "Though confined in Arkham State Hospital, the Riddler orchestrated online acolytes via rataalada.com to detonate seven explosive-laden vans at critical structural stress points along the seawalls, inundating the metropolitan center. Snipers positioned on catwalks above Gotham Square Garden fired down into fleeing civilians and Mayor-Elect Bella Reál.",
+    method: "Seven synchronized vehicular detonations · Seawall structural demolition · Citywide inundation · Catwalk sniper ambush",
     revelation:
-      "Plunged Gotham into an unprecedented humanitarian catastrophe, collapsing the old power regime. In the deluge, Batman completed his metamorphosis from 'vengeance incarnate' into a protector of hope.",
+      "Subjected Gotham to unprecedented metropolitan flooding and administrative collapse, dismantling the old mob-backed political order and shifting vigilante focus from retribution to mass civilian rescue.",
     evidences: {
       "ev-05-blueprint": {
-        name: "Seawall Structural Demolition Blueprint",
+        name: "Seawall Demolition Engineering Blueprint",
         type: "Engineering Document",
-        desc: "Municipal seawall construction blueprint discovered beneath the carpet in the Riddler's apartment, marking seven stress nodes and explosive yields.",
+        desc: "Structural municipal seawall plan discovered beneath the floorboards in the Riddler's apartment, marking seven stress nodes and timed detonation coordinates.",
       },
-      "ev-05-rifle": {
-        name: "Cultist Sniper Rifles & Military Gas Masks",
+      "ev-05-confession": {
+        name: "Final Confession Folded Riddle Card",
+        type: "Encrypted Document",
+        desc: "Card discovered beside a sugar dispenser at the diner scene, inscribed with 'My Confession.' on the cover, detailing the mobilization manifesto for the seawall attack.",
+      },
+      "ev-05-mask": {
+        name: "Cultist Combat Respirator & Sniper Rifle",
         type: "Paramilitary Ordnance",
-        desc: "Standardized gear seized from catwalk snipers, including military gas masks, hunting scopes, and high-caliber rifles.",
+        desc: "Tactical gear seized from acolytes atop the arena catwalks, including US winter combat gas masks, protective goggles, and scoped hunting rifles.",
       },
       "ev-05-flare": {
         name: "Severed High-Voltage Cable & Emergency Flare Remnants",
         type: "Rescue Forensic Evidence",
-        desc: "Remnants of the downed high-voltage cable severed by Batman's chest blade to prevent electrocution, along with spent red highway flares used to guide citizens out of floodwaters.",
+        desc: "Severed terminal of the downed 10,000-volt power cable cut by Batman to prevent mass electrocution, alongside spent red road flares used to lead survivors through the floodwaters.",
       },
     },
   },

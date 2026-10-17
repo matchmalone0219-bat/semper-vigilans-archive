@@ -45,9 +45,16 @@ function plate(
 
 const USE = b("用途与构想", "Use & concept");
 
+const HOT_TOYS_CARRY = { source: "Hot Toys MMS641 · 1/6 收纳说明", sourceUrl: "https://sideshow-prod-media.s3.amazonaws.com/admin-media/assets/documents/24d04b22-ed2e-4d7d-b370-c8071342f32e_product-instructions-910596-hot-toys-batman-and-bat-signal-set_pdf_658617c76266c.pdf", sourceTier: "official" as const };
+const INART_CARRY = { source: "INART · The Batman 1/6 展示图", sourceUrl: "https://global.inart.studio/products/the-batman-2022", sourceTier: "official" as const };
+
+
 export const TOOLS: ArchiveGear[] = [
   {
     id: "light-flare",
+    mounting: b("后腰右侧双插套；长短照明工具分别收纳。", "Rear right belt: paired sleeves for the long and short lighting tools."),
+    sources: [HOT_TOYS_CARRY, INART_CARRY],
+    related: [{ label: b("人物挂载位置", "Batsuit carry region"), href: "/gear#belt" }],
     name: b("照明与信号棒", "Light & flare"),
     category: b("照明工具", "Lighting"),
     usageLabel: USE,
@@ -56,8 +63,8 @@ export const TOOLS: ArchiveGear[] = [
       "A compact telescoping baton combining high-intensity white inspection illumination and red emergency signaling, holstered on the tactical duty belt.",
     ),
     film: b(
-      "洪灾救援深渊中的希望灯塔：布鲁斯高擎猩红照明棒涉水领路，指引受困民众走出黑暗废墟。",
-      "A beacon of salvation amidst flooded ruins: Bruce hoists a blazing crimson flare through waist-deep waters, guiding stranded survivors out of the dark.",
+      "洪灾搜救现场的引导标识：布鲁斯点燃高亮度红色照明棒涉水领路，指引受困民众撤离积水区域。",
+      "A guidance beacon amidst flooded ruins: Bruce wades through surging waters with a red signal flare, leading stranded survivors toward safety.",
     ),
     design: b(
       "设定集图版拆解了高压电筒与化学信号棒的双重结构，通过滚花防滑握把与伸缩套管满足执勤携带要求。",
@@ -69,8 +76,8 @@ export const TOOLS: ArchiveGear[] = [
         "The belt lighting kit serves as an essential search asset in routine crime-scene sweeps. The tactical belt integrates forensic UV lights alongside zip-tie cuffs, spanning chemical trace forensics and subject containment; while this compact baton provides wide-angle flood lighting in subterranean dark.",
       ),
       b(
-        "在体育馆穹顶坠落后的洪灾救援高潮中，布鲁斯点燃猩红照明棒，在齐腰深的水流中高高举起。跳跃的红光划破绝望的深渊，布鲁斯从带来恐惧的暗夜义警彻底蜕变为带领绝望人群走出死亡阴影的引领者，赋予了这一实用工具深刻的救赎隐喻。",
-        "In the flooded stadium aftermath, Bruce strikes the crimson flare, holding it aloft through surging waters. The flickering red blaze pierces absolute despair: Batman ceases to be an engine of nocturnal vengeance and emerges as a protector leading the trapped toward daylight, charging this utilitarian tool with profound emotional resonance.",
+        "在体育馆穹顶坍塌后的洪灾搜救中，布鲁斯点燃红色照明棒，在齐腰深的水流中高高举起引领被困市民撤离。在叙事层面上，这一情节标志着他从最初纯粹制造恐惧的复仇义警，转变为在灾难中引导受灾者的救助者。",
+        "In the flooded stadium aftermath, Bruce strikes the red flare, holding it aloft through surging waters to guide trapped citizens. Narratively, this marks his transition from an agent of fear and vengeance to a protector aiding those in peril.",
       ),
     ],
     designDetails: [
@@ -96,6 +103,9 @@ export const TOOLS: ArchiveGear[] = [
   },
   {
     id: "adrenaline-injector",
+    mounting: b("腰前右侧长袋，对应注射器式小工具的收纳位置。", "Front right belt: the long pouch matching the injector-shaped utility tool."),
+    sources: [HOT_TOYS_CARRY, INART_CARRY],
+    related: [{ label: b("人物挂载位置", "Batsuit carry region"), href: "/gear#belt" }],
     name: b("急救注射器", "Emergency injector"),
     category: b("急救工具", "Emergency equipment"),
     summary: b(
@@ -103,7 +113,7 @@ export const TOOLS: ArchiveGear[] = [
       "A rapid auto-injector holstered on the belt, primed with emergency adrenaline to reboot cardiopulmonary drive and combat reflex under catastrophic trauma.",
     ),
     film: b(
-      "体育馆高空角斗中近距离中弹濒死，布鲁斯拔出注射器强行扎入大腿，在药剂狂暴泵入中嘶吼反杀暴徒。",
+      "体育馆高空钢架搏斗中中弹受创，布鲁斯拔出注射器扎入大腿急救，在药剂刺激下迅速恢复行动能力并压制持枪者。",
       "Taking point-blank buckshot in the stadium climax, a fading Bruce drives the injector into his thigh, roaring back to consciousness in a savage chemical surge.",
     ),
     design: b(
@@ -112,11 +122,11 @@ export const TOOLS: ArchiveGear[] = [
     ),
     filmDetails: [
       b(
-        "在哥谭广场花园顶棚的惨烈搏杀中，布鲁斯遭到步枪近距离重创，仰面跌落高悬的横梁命悬一线。在意识即将溃散的绝境下，他艰难掏出这枚装满亮绿色药剂的应急注射器，反手刺破战衣扎入大腿肌肉。狂暴的药剂泵入血管，剧烈的心跳与神经脉冲将他从死亡边缘强行拉回，爆发出惊人的肉体搏击力量。",
+        "在哥谭广场花园顶棚的搏斗中，布鲁斯遭到近距离枪击重创，悬在钢梁边缘。在体力严重透支的情况下，他取出这枚装有亮绿色药剂的应急注射器扎入大腿肌肉。药剂迅速刺激神经与心血管系统，促使他迅速摆脱休克状态并恢复近身压制能力。",
         "In the ferocious catwalk struggle atop Gotham Square Garden, Bruce absorbs a devastating close-quarters blast, hanging over the abyss near cardiac arrest. Fighting slipping consciousness, he wrenches this emerald-fluid injector from his belt and drives the needle through his suit into femoral muscle. The chemical surge jolts his cardiovascular system awake, igniting an adrenaline-fueled final assault.",
       ),
       b(
-        "这个生死攸关的施药瞬间将超级英雄的‘血肉之躯’刻画得淋漓尽致：蝙蝠侠会流血、会骨折、会陷入休克，他依靠的不是超越常理的超自然体魄，而是准备周密的创伤医学装具与摧折不灭的钢铁意志。",
+        "这个施药瞬间直观展现了写实设定下的身体负荷：蝙蝠侠同样会骨折与陷入休克，必须依赖准备周密的创伤急救装具来维持生理机能。",
         "This harrowing self-injection underscores the brutal physical mortality at the core of Batman: he bleeds, breaks ribs, and goes into shock. He survives not through superhuman immunity, but through rigorous trauma medical preparation and sheer indomitable will.",
       ),
     ],
@@ -143,6 +153,9 @@ export const TOOLS: ArchiveGear[] = [
   },
   {
     id: "magnetic-charge",
+    mounting: b("腰前左侧备弹夹，位于扣具左侧。", "Front left belt: ammunition clip beside the buckle."),
+    sources: [HOT_TOYS_CARRY, INART_CARRY],
+    related: [{ label: b("人物挂载位置", "Batsuit carry region"), href: "/gear#belt" }],
     name: b("磁吸黏弹与腰带夹", "Magnetic charges & belt clip"),
     category: b("爆破工具", "Breaching equipment"),
     usageLabel: USE,
@@ -160,7 +173,7 @@ export const TOOLS: ArchiveGear[] = [
     ),
     filmDetails: [
       b(
-        "这套圆形磁吸黏弹将破障作业推向极致的高效与可控。扁平圆盘底座内嵌高强钕铁硼磁铁，能牢固吸附在任何钢铁门轴、通风锁扣或机械连杆上；顶端中央设有一触式按压激活钮，配合外圈环形倒计时灯带，让布鲁斯在分秒必争的突入行动中直观掌控安全撤离时间。",
+        "这套圆形磁吸黏弹提升了破障作业的效率与可控性。扁平圆盘底座内嵌高强钕铁硼磁铁，能牢固吸附在任何钢铁门轴、通风锁扣或机械连杆上；顶端中央设有一触式按压激活钮，配合外圈环形倒计时灯带，让布鲁斯在分秒必争的突入行动中直观掌控安全撤离时间。",
         "These circular magnetic charges bring demolition down to surgical precision. High-grade neodymium magnets in the base latch securely onto structural iron beams, vault hinges, or steel grates; a central tactile arming plunger and outer circular LED dial give Bruce immediate visual feedback on detonation timing under heavy fire.",
       ),
       b(
@@ -194,47 +207,20 @@ export const TOOLS: ArchiveGear[] = [
   {
     id: "compact-nunchucks",
     name: b("紧凑双节棍", "Compact nunchucks"),
-    category: b("近战装具", "Close-combat equipment"),
+    category: b("概念装备", "Concept equipment"),
     usageLabel: USE,
-    summary: b(
-      "收纳为一体化实心短棍、旋转解锁后拉出内置高抗拉链条的紧凑双节棍（Nunchucks），专为狭窄空间非致命格斗而设。",
-      "A close-combat weapon stowing as a continuous solid baton that twists to unlock an internal high-tensile chain (compact nunchucks) for non-lethal strikes in confined spaces.",
-    ),
-    film: b(
-      "收纳于腰带侧后方的高隐蔽近战兵器构想：在走廊与车厢等狭窄死角中瞬间变招，以沉重合金挥击瓦解持械暴徒。",
-      "A high-concealment melee concept stowed at the rear belt: twisting open in tight corridors and vehicles to disarm armed assailants with devastating kinetic momentum.",
-    ),
-    design: b(
-      "手绘线稿研究了双柄自锁卡榫、内部弹簧收线与链条伸展力学，使一件高烈度打击器械完美伪装在腰带的几何线条中。",
-      "Sketches explore dual-handle detents, internal spring retractors, and chain kinematics, camouflaging a high-impact kinetic striking weapon within the belt's geometry.",
-    ),
-    filmDetails: [
-      b(
-        "这件双节棍（nunchucks）设计为布鲁斯在面对多名近身持械暴徒时提供了更具破坏力的非致命制敌手段。平素紧凑合拢为一根毫无多余外露件的短金属警棍插在腰间，一旦遭遇近身围堵，手腕轻拧即可顺畅解开轴心卡榫，在呼啸破风声中抽拉出高强度金属链节，凭借杠杆重击瓦解刀斧攻击。",
-        "This compact nunchucks weapon grants Bruce explosive non-lethal stopping power against multiple armed assailants in confined quarters. Carried on the belt as a seamless, rigid short baton, a flick of the wrist releases internal retention catches to draw out the steel chain, generating tremendous kinetic whip to shatter blades and blunt trauma defenses.",
-      ),
-      b(
-        "在狭窄巷道、楼梯转角或车厢内部等无法大幅度挥舞长兵器的死角，双节棍的变向打击与柔性绞杀特性能瞬间克制持械手腕。它与蝙蝠侠不使用火器的自设底线深度契合，是纯粹依靠体能、技巧与动能守恒压制罪恶的物理延伸。",
-        "In stairwells and tight entryways where long weapons foul on walls, the articulated chain offers instantaneous angles of attack and joint entanglements to neutralize armed wrists. Deeply aligned with Bruce's refusal to use firearms, the weapon is a pure mechanical amplifier of human biomechanics and kinetic skill.",
-      ),
-    ],
-    designDetails: [
-      b(
-        "概念手稿着重攻关了‘短棍到双截棍’的无缝形变工程：两段棍身在中部通过高精度四分之一圈旋转卡扣（Quarter-turn twist lock）咬合；拉开时，内置的高抗拉特种钢链与阻尼导套顺畅滑出，棍身内壁设有防缠绕自回位限位器，杜绝链环在高速挥击时产生死结。",
-        "Concept drawings engineer a flawless transformation from baton to flail: the two handles lock flush via a quarter-turn twist-detent mechanism; upon separation, heavy welded steel chain links and swivel bushings deploy smoothly from internal recesses, engineered with anti-twist limits to eliminate chain knotting during high-velocity whips.",
-      ),
-      b(
-        "着色图版展现了精细的表面人机工程学：棍体两端加工有菱形交叉滚花与指槽凹痕，提供高摩擦力握持；深沉哑光黑与端部抛光钛合金保护箍形成鲜明对比，在满足腰带紧凑横向挂载空间的同时，展现出韦恩私制格斗装备的严密工业美感。",
-        "Render plates showcase fine tactical ergonomics: diamond knurling and shallow finger grooves maximize traction across both handles; matte black coating contrasts with heat-treated titanium end caps, fitting cleanly into the utility belt's horizontal carry envelope with uncompromising bespoke industrial precision.",
-      ),
-    ],
+    summary: b("设定集中的紧凑双节棍设计，包含并拢收纳与链节展开两种形态。", "A compact nunchuck concept showing closed storage and extended chain configurations."),
+    film: b("近战装具设计构想，作为工作台上的结构研究样品。", "A close-combat design concept displayed as a workshop study."),
+    design: b("图版研究双柄、连接链和紧凑收纳的外形关系。", "The plate studies the two handles, connecting chain and compact storage form."),
+    filmDetails: [b("紧凑双节棍属于设定集中的近战装具构想。", "The compact nunchucks belong to the art book close-combat concepts."), b("桌面模型呈现双柄与连接链的展开关系。", "The workshop model shows the paired handles and connecting chain.")],
+    designDetails: [b("图版并列展示收纳短棍与双节展开形态。", "The plate pairs the stowed baton and extended nunchuck configurations."), b("该设计保留为独立结构样品。", "The design remains an independent workshop specimen.")],
     plates: [
       plate(
         "/media/gear-archive/nunchucks.jpg",
         b("双节棍收纳短棍与链条展开姿态", "Nunchucks stowed baton and deployed chain configuration"),
         b(
-          "四分之一圈旋转解脱榫、内置高抗拉特种钢链与腰带横置挂载方案。",
-          "Quarter-turn twist detent, internal high-tensile steel chain, and horizontal belt carriage.",
+          "双柄并拢收纳、连接链与展开形态。",
+          "Paired handles, connecting chain, and closed and extended configurations.",
         ),
       ),
     ],
@@ -249,21 +235,21 @@ export const TOOLS: ArchiveGear[] = [
       "Micro high-voltage arc discharge electrodes embedded in tactical glove tips, leaving palms and finger pads unhindered for forensic trace recovery.",
     ),
     film: b(
-      "近身锁喉与贴身制敌时的致命弱点打击：指尖触碰瞬间释放脉冲电流使目标肌肉痉挛，同时不剥夺搜查细小线索的指间触感。",
+      "近身控制与贴身制敌时的要害打击：指尖触碰瞬间释放脉冲电流使目标肌肉痉挛，同时不剥夺搜查细小线索的指间触感。",
       "Precision electroshock delivered during close-quarters grappling: pulsed arcs paralyze target musculature on contact without compromising tactile sensitivity for minute clues.",
     ),
     design: b(
-      "设定集图版展示了指尖电极嵌入、手背导线排布与实物道具手套，实现了格斗致残与物证勘验的精密共存。",
+      "设定集图版展示了指尖电极嵌入、手背导线排布与实物道具手套，实现了近身制敌与物证勘验的相互兼顾。",
       "Art-book plates pair fingertip electrodes and dorsal wire routings with prop photography, achieving an elegant coexistence of incapacitating combat and forensic dexterity.",
     ),
     filmDetails: [
       b(
-        "指部电击器将近距瘫痪手段无缝融入蝙蝠侠的手部格斗技。在近身缠斗或锁喉擒拿时，指尖微型电极可在触及目标神经丛或颈动脉窦的瞬间释放高频电弧脉冲，在零距离令暴徒神经中枢骤停、肌肉剧烈痉挛而失去抵抗，省去了拔取外部电击枪的繁琐动作。",
+        "指部电击器将近距瘫痪手段无缝融入蝙蝠侠的手部格斗技。在近身缠斗或锁喉擒拿时，指尖微型电极可在触及目标神经丛或颈动脉窦的瞬间释放高频电弧脉冲，在零距离破坏目标行动能力并引起肌肉痉挛而失去抵抗，省去了拔取外部电击枪的繁琐动作。",
         "The finger taser integrates silent incapacitation straight into Batman's hand-to-hand combat system. In close clinch grappling or chokes, micro-electrodes at the fingertips discharge high-voltage pulsed currents into neural clusters or carotid arteries, incapacitating hostiles instantly without needing to draw an external stun gun.",
       ),
       b(
-        "更为关键的是其对侦探工作的兼顾：布鲁斯是暗夜侦探，需要拾取凶案现场极其微小的字条、细绳与化学残渣。设计团队将电击电极严格限制在指甲外缘与指尖顶端，指腹依然保留高敏度触觉感知与抓握摩擦力，使执法武力与精细勘查完美共存。",
-        "Critically, the tool never compromises detective tradecraft: Bruce must collect fragile cipher slips, severed cords, and chemical traces. By keeping electrodes strictly on nail margins and fingertips, the pulp of his fingers retains high tactile fidelity, letting lethal combat capability coexist with delicate crime-scene handling.",
+        "更为关键的是其对侦探工作的兼顾：布鲁斯需要进行现场侦查，拾取凶案现场极其微小的字条、细绳与化学残渣。设计团队将电击电极严格限制在指甲外缘与指尖顶端，指腹依然保留高敏度触觉感知与抓握摩擦力，使近身制敌手段与精细勘查得以兼顾。",
+        "Critically, the tool never compromises detective tradecraft: Bruce must collect fragile cipher slips, severed cords, and chemical traces. By keeping electrodes strictly on nail margins and fingertips, the pulp of his fingers retains high tactile fidelity, letting combat capability coexist with delicate crime-scene handling.",
       ),
     ],
     designDetails: [
@@ -289,6 +275,9 @@ export const TOOLS: ArchiveGear[] = [
   },
   {
     id: "throwing-spikes",
+    mounting: b("前臂外侧成排储架；掌侧为抓钩发射机构。", "Outer forearm racks; the grapnel sits on the palm side."),
+    sources: [HOT_TOYS_CARRY, INART_CARRY],
+    related: [{ label: b("人物挂载位置", "Batsuit carry region"), href: "/gear#forearm-armor" }],
     name: b("护臂投掷短刺", "Forearm throwing spikes"),
     category: b("前臂挂载", "Forearm fittings"),
     usageLabel: USE,
@@ -297,7 +286,7 @@ export const TOOLS: ArchiveGear[] = [
       "High-tensile steel throwing rods (Bō-Shuriken) mounted on the outer gauntlet rack, secured in quick-release tension clips.",
     ),
     film: b(
-      "出勤随身远距压制飞行道具：自前臂外侧顺势拔出甩掷，精准破坏探照灯源、击落危险引信或致残敌方持械手腕。",
+      "出勤随身远距压制飞行道具：自前臂外侧顺势拔出甩掷，击毁光源、破坏引信或击落对手手中的武器。",
       "A carried projectile for standoff suppression: drawn effortlessly from the outer forearm to shatter floodlights, sever cords, or disable armed wrists.",
     ),
     design: b(
@@ -345,45 +334,18 @@ export const TOOLS: ArchiveGear[] = [
   {
     id: "zip-tie-cuffs",
     name: b("束带式手铐", "Zip-tie cuffs"),
-    category: b("腰带工具", "Belt equipment"),
+    category: b("概念工具", "Concept tool"),
     usageLabel: USE,
-    summary: b(
-      "参考现代特警执勤标准的高强度聚合物束带式手铐，轻质折叠收纳于腰带附包，专供群体制服与快速拘押。",
-      "High-strength polymer zip-tie cuffs modeled on modern SWAT duty gear, folded into belt pouches for rapid multiple-suspect restraint.",
-    ),
-    film: b(
-      "现场调查与瓦解犯罪链条的控制装具：在突袭后将失去抵抗的暴徒迅速约束，确保现场物证与人证处于可控状态。",
-      "Tactical restraint hardware: swiftly binding subdued suspects after dynamic entries to secure suspects and preserve forensic integrity.",
-    ),
-    design: b(
-      "摒弃笨重金属手铐，选用柔性特种尼龙双联环束带，完美呼应出勤第二年强调机动性、自足性与现实执法质感的装备体系。",
-      "Rejecting bulky steel handcuffs in favor of flexible dual-loop nylon ties, matching the mobility and realism of Year Two street-level policing.",
-    ),
-    filmDetails: [
-      b(
-        "束带式手铐是蝙蝠侠执法工具链中不可或缺的控制环节。在突袭地下赌场、废弃码头或走廊遭遇战中，面对多名被击倒失去抵抗的嫌疑人，布鲁斯从腰带侧袋抽出轻巧的双联环高强度束带，单手即可完成双腕反剪死锁，彻底切断暴徒反扑或销毁证据的可能。",
-        "Zip-tie cuffs form the vital restraint phase of Batman's operational loop. Following dynamic sweeps through illicit dens, flooded basements, or dockside warehouses, Bruce strips lightweight dual-loop ties from his belt pouches, binding suspects' wrists behind their backs in seconds to freeze the scene.",
-      ),
-      b(
-        "相较于传统沉重的金属钢铐，这种高强度工业尼龙束带几乎不占重量与腰带空间，使布鲁斯能够随身携带多达数十副，在不依赖 GCPD 巡警支援的情况下独自完成整间屋子的人员控制，彰显了这位独行侠冷静冷酷的专业执法素养。",
-        "Unlike bulky steel chain cuffs, high-tensile nylon flex-cuffs add negligible weight and bulk, allowing Bruce to pack dozens of restraints. He can secure an entire room of subdued hostiles single-handedly without waiting for police backup, epitomizing the ruthless procedural discipline of a solo vigilante.",
-      ),
-    ],
-    designDetails: [
-      b(
-        "设计团队深入调研了美国一线特警与特种部队在城市反恐中携带的现役执勤装备（Duty Gear）。腰带收纳袋采用哑光黑色粗帆布与加厚皮革拼接而成，内部设有分隔收纳插槽，使折叠成扁平‘U’型的双环束带能像战术弹匣一样顺畅插拔，绝不在行动中卡带。",
-        "The design department studied frontline SWAT and special operations duty kit. Belt pouches combine matte black heavy canvas and reinforced leather with internal divider sleeves, stowing flat U-folded zip-cuffs like magazines for snag-free deployment.",
-      ),
-      b(
-        "设定集图版强调了整条腰带的系统化配重：束带式手铐与紫外线取证笔、多用途工具钳等非杀伤性工具统一分配在左侧战术袋中，与右侧重型穿甲短刺、黏弹发射器形成严格的重力与功能平衡，反映出布鲁斯在装备配置上极度理性的战术逻辑。",
-        "Art-book loadout spreads emphasize calculated belt weight distribution: flex-cuffs, UV forensics, and multi-tools populate the left-hand pouches to counterbalance heavy breaching charges and the grapnel on the right, evidencing Bruce's rigorous tactical discipline.",
-      ),
-    ],
+    summary: b("柔性双环束带式约束工具构想，作为桌面设计样品陈列。", "A flexible double-loop restraint concept displayed as a desktop design specimen."),
+    film: b("该束带形式的具体随身袋位尚未定位。", "A specific carry pouch for this flex-cuff design has not been located."),
+    design: b("腰带图版提供装具与附包布局参考；Hot Toys 的配件清单另列手铐，未细分为本图中的双环束带。", "The belt plate supplies pouch-layout context. Hot Toys lists handcuffs separately without identifying them as this double-loop flex-cuff design."),
+    filmDetails: [b("桌面陈列的是双环束带式约束工具构想。", "The desktop specimen is a double-loop flex-cuff concept."), b("该形式的具体随身袋位尚未定位。", "A specific carry pouch for this form has not been located.")],
+    designDetails: [b("腰带图版提供闭合附包与扣具的外形参考。", "The belt plate provides closed-pouch and buckle reference."), b("Hot Toys 1/6 清单列有手铐，但未将其细分为这件双环束带。", "The Hot Toys 1/6 list includes handcuffs without identifying them as this double-loop flex-cuff form.")],
     plates: [
       plate(
         "/media/gear-archive/belt.jpg",
         b("腰带多功能装具矩阵布局", "Multi-role duty belt matrix layout"),
-        b("哑光黑粗帆布分隔附包、双联环特警高强度束带与快拆金属锁扣。", "Matte black canvas divider pouches, dual-loop SWAT flex-cuffs, and rapid buckles."),
+        b("黑色皮革腰带、闭合附包与金属扣具的外形参考。", "Black leather belt, closed pouches, and metal buckle reference."),
         4,
       ),
     ],
@@ -445,7 +407,7 @@ export const TOOLS: ArchiveGear[] = [
       "A miniature bone-conduction covert in-ear transceiver pairing with recording lenses to enable live POV tracking and whispered tactical comms.",
     ),
     film: b(
-      "瑟琳娜卧底潜入时的暗中护航生命线：布鲁斯在场外通过耳机实时指引逃脱路线与应对话术，化解一次次致命试探。",
+      "瑟琳娜卧底潜入时的暗中联络工具：布鲁斯在场外通过耳机实时指引观察路线与应对话术，提供场外侦查支援。",
       "The covert lifeline during Selina's undercover infiltration: Bruce whispers escape routes and conversational counters into her ear, dodging lethal mob interrogations.",
     ),
     design: b(
@@ -454,12 +416,12 @@ export const TOOLS: ArchiveGear[] = [
     ),
     filmDetails: [
       b(
-        "这枚隐形监听耳机是布鲁斯与瑟琳娜在深入虎穴时的战术生命线。当瑟琳娜穿梭于充斥着持枪保镖与嗜血政客的贵宾包厢时，布鲁斯的冷静指令通过微型耳机直接送入她的耳道——无论是提醒她身后逼近的保镖，还是教她在法官面前虚与委蛇，这件道具在悄无声息中化解了一次次致命危机。",
+        "这枚隐形监听耳机是布鲁斯与瑟琳娜暗中联络的关键通讯工具。当瑟琳娜穿梭于充斥着保镖与涉案权贵的贵宾包厢时，布鲁斯的冷静指令通过微型耳机直接送入她的耳道——无论是提醒她身后逼近的保镖，还是提示她应对盘问的交谈策略，这件装备为现场侦查提供了及时的场外预警。",
         "This covert in-ear transceiver serves as Selina's lifeline behind enemy lines. As she maneuvers through VIP lounges crawling with mob enforcers, Bruce whispers steady tactical directions into her ear canal—spotting trailing muscle and feeding counter-lines to disarm suspicious officials.",
       ),
       b(
-        "声音与画面的精密同步彻底改变了潜入行动的节奏：布鲁斯在车间通过视网膜镜片‘看她所看’，通过微型耳机‘语其所言’。两件微型道具让身处暗处的蝙蝠侠如同幽灵般如影随形，实现了跨越物理隔绝的深度控场。",
-        "Flawless audio-visual synchrony redefines undercover infiltration: Bruce sees what Selina sees via the retinal lens, directing her movements through the earpiece. The paired microsystems project Batman's phantom presence across walls, controlling the encounter from afar.",
+        "声音与画面的实时回传改变了侦查潜入的协作方式：布鲁斯在车内通过视网膜镜片同步观察现场，并通过微型耳机向瑟琳娜提供即时指示，实现了场外与现场的协同配合。",
+        "Real-time audio-visual transmission changes the operational dynamic: Bruce views the scene through the retinal feed and supplies immediate instructions via the earpiece, coordinating off-site analysis with frontline infiltration.",
       ),
     ],
     designDetails: [
@@ -468,8 +430,8 @@ export const TOOLS: ArchiveGear[] = [
         "Concept drawings engineer precise auricular fit: cast in skin-safe matte black medical resin shaped to human concha anatomy, the earpiece seats invisibly and resists expulsion during running; an integrated bone-conduction receiver and noise-filtering mic capture faint whispers with crystal fidelity.",
       ),
       b(
-        "该图版将微型个人耳塞与更庞大的远程光学侦查设备并列于同一张纸面上：从几毫米大小的入耳单元，到带有散热格栅、重型镜头筒与精密微调旋钮的三脚架远程基站，生动展示了布鲁斯在暗夜中从微观单兵互联到宏观城市监视的完整技术储备。",
-        "The sheet pairs the micro in-ear bud with heavy tripod-mounted optical surveillance stations: from millimeter-scale covert transducers to heavy zoom lenses with cooling ribs, illustrating Bruce's comprehensive spectrum of technological capability from micro-comms to citywide reconnaissance.",
+        "该图版将微型个人耳塞与更庞大的远程光学侦查设备并列于同一张纸面上：从几毫米大小的入耳单元，到带有散热格栅、重型镜头筒与精密微调旋钮的三脚架远程基站，展示了从单兵实时通讯到远程定点监视的技术设备。",
+        "The sheet pairs the micro in-ear bud with heavy tripod-mounted optical surveillance stations: from millimeter-scale covert transducers to heavy zoom lenses with cooling ribs, illustrating equipment spanning tactical comms to fixed optical surveillance.",
       ),
     ],
     plates: [
@@ -487,48 +449,23 @@ export const TOOLS: ArchiveGear[] = [
     id: "drifter-kit",
     name: b("流浪者侦查装束", "Drifter surveillance outfit"),
     category: b("便装侦查", "Undercover surveillance"),
-    summary: b(
-      "兜帽工装外套、重型耐磨帆布裤、暗面骑行头盔与收纳战衣的双肩包，构筑布鲁斯遁入哥谭市井平民人群的流浪者装束（Drifter Kit）。",
-      "A hooded workwear jacket, heavy canvas trousers, dark helmet, and backpack stowing the Batsuit, composing the Drifter surveillance outfit for vanishing into Gotham crowds.",
-    ),
-    film: b(
-      "游走于豪门阔少与披甲义警之间的第三身份：在市长遇刺后的混乱街头低调勘查，用血丝双眼与随身日记记录哥谭溃烂的肌理。",
-      "A third identity suspended between reclusive billionaire and armored specter: walking crime-scene perimeters to log Gotham's rot in a leather journal.",
-    ),
-    design: b(
-      "罗伯特·帕丁森与服装设计师 Jacqueline Durran 深入调研曼哈顿码头工人工装；化妆师 Naomi Donne 以疲惫真实的病态阴郁妆容剥离一切明星光环。",
-      "Robert Pattinson and Jacqueline Durran drew directly on Manhattan dock worker uniforms; Naomi Donne crafted an unpolished, hollow-eyed makeup that strips away heroic glamour.",
-    ),
-    filmDetails: [
-      b(
-        "‘流浪者’是布鲁斯在韦恩家族显赫继承人与披甲暗夜义警之间构筑的第三重人格。在穿上沉重战衣之前，他身披宽大洗褪色的深色工装外套，兜帽深压遮蔽冷峻眉目，骑着平民机车自如穿梭于犯罪现场周边的封锁线与底层集市。他像一个无家可归的街头幽灵般隐入人群，冷静观察着警察、记者与市民的微表情，将所见所思密密麻麻记录在随身日记之中。",
-        "The 'Drifter' is the vital third identity Bruce inhabits between the recluse billionaire and the armored vigilante. Before donning the heavy Batsuit, he slips into an oversized faded workwear jacket, hood pulled low over shadowed eyes, gliding through police cordons on a civilian bike. Vanishing into crowds like an urban phantom, he studies the faces of cops and mobsters, noting observations in his journal.",
-      ),
-      b(
-        "这种极具生活质感的侦查装束解决了‘如何将重装战衣带至战场’的现实难题：沉重的蝙蝠战衣被严密折叠打包进背后的磨损重磅帆布双肩包内。正如帕丁森所言，这就像是‘粗粝肮脏版的超人钻进电话亭’，在肮脏逼仄的暗巷深处完成由疲惫流浪者向可怖复仇化身的蜕变。",
-        "This grounded surveillance attire solves the logistical puzzle of hauling heavy combat gear into the field: the Batsuit travels rolled inside a scuffed canvas backpack. As Pattinson described it, the sequence is 'the grimy version of Superman going into the phone box,' transforming in damp alley corners from an exhausted vagrant into an engine of vengeance.",
-      ),
-    ],
-    designDetails: [
-      b(
-        "服装设计总监 Jacqueline Durran 透露，帕丁森深度主导了这套服装的研发逻辑：‘在现代人群中隐形的终极方式，就是穿上一套随处可见的工装制服。’帕丁森特别指出纽约曼哈顿码头工人耐磨工装（Dock Workers' Workwear）的粗糙质感，深蓝与炭灰色重磅水洗帆布、宽大下摆以及毫无辨识度的大众款式，让任何监视者都会在扫视人流时直接将其忽略。",
-        "Costume designer Jacqueline Durran revealed that Pattinson drove the conceptual evolution of the disguise: 'What makes you invisible in a modern crowd is wearing some sort of uniform.' Pattinson specifically cited the workwear of Manhattan dock workers—faded navy and charcoal canvas, relaxed utilitarian silhouettes, and utterly generic cuts that allow a watcher to sweep over him unnoticed.",
-      ),
-      b(
-        "化妆设计总监 Naomi Donne 更是坚决摒弃了一切好莱坞传统男主角的精致妆造，为流浪者布鲁斯设计了凹陷眼窝、苍白皮肤与暗黑疲惫眼妆，散发着终年缺乏阳光照射与深陷创伤执念的悲凉质感；搭配一顶毫无特征的磨砂全盔，完美实现了从步行穿越人潮到疾速驾车脱险的无缝潜伏闭环。",
-        "Makeup designer Naomi Donne deliberately discarded all flattering leading-man aesthetics, crafting sunken eye hollows, pallid skin, and smudged black makeup reflecting perpetual sunlight deprivation and obsessive trauma; paired with a featureless matte motorcycle helmet, the disguise creates a seamless loop from walking the streets to rapid motorized extraction.",
-      ),
-    ],
+    summary: b("飞行夹克、重磅连帽衫、外挂袋重型工装裤与战术背包组成布鲁斯游荡哥谭街头的便装；鸭舌帽与改装全盔分别对应隐匿步行与高速机车骑行。", "A heavy bomber jacket, dark hoodie, multi-pocket work trousers, and tactical backpack assemble Bruce’s street surveillance outfit, switching between cap and customized helmet for walking and riding."),
+    film: b("布鲁斯以流浪者装束刺探哥谭底层脉动，在披上重甲战衣前完美隐没于城市人流与阴影之中。", "Bruce navigates Gotham's criminal underworld as the Drifter, dissolving into crowds and alley shadows before donning the Batsuit."),
+    design: b("军规制服与劳工服饰的混搭、多重织物遮蔽以及残存的眼周炭黑残痕，共同构筑出处于双重身份夹缝中的布鲁斯·韦恩。", "Utilitarian military surplus, blue-collar workwear, tiered fabric concealment, and lingering cowl eye black together portray Bruce Wayne suspended in the rift between two identities."),
+    filmDetails: [b("蝙蝠侠与深居简出的布鲁斯·韦恩代表着两个极端，人物亟需一个游走于两极边缘的中间状态，使他能够毫无破绽地混入哥谭拥挤的街头。马特·里夫斯由此借用了弗兰克·米勒《蝙蝠侠：元年》的核心概念：布鲁斯在穿上战衣之前，以“流浪者”作为另一副伪装身份游荡，在日记里暗中记录整座城市的脉动，并将战衣随身压缩在背包里。帕丁森表示：“然后他变身成蝙蝠侠，去面对它。我一直很喜欢这个点子，有点像肮脏版的超人钻进电话亭。”", "With Batman at one end and the reclusive Bruce Wayne at the other, the character required a grounded middle ground capable of blending into Gotham's crowded streets unrecognised. Reeves drew upon Frank Miller's Year One, where prior to adopting the suit Bruce moves through the underworld as an alter ego: the drifter, logging the city's pulse in a journal with the Batsuit stowed in a backpack. Pattinson: “Then he transforms into Batman and . . . he confronts it. I always liked the idea, kind of the grimy version of Superman going into the phone box.”"), b("流浪者装束构成了布鲁斯在街头活动的隐形盔甲。MA-1 飞行夹克、重磅连帽内搭、耐磨工装裤与战术背包，不仅隔绝了外界对他上层名流身份的辨识，更巧妙提供了随身携带沉重战衣的掩护。", "The Drifter attire functions as Bruce's invisible street armor. A bomber, hoodie, work trousers, and backpack form an understated outfit for observing the city and carrying his Batsuit."), b("步行状态由鸭舌帽、兜帽和战术围巾层叠遮盖，仅露出带有顽固炭黑残妆的眼周；跨上机车后，定制全盔与内置暗色镜片接替织物遮挡，使整套装束在潜行侦查与高速突围间流畅切换。", "The walking look layers a cap, hood and scarf around smudged black eye makeup. For riding, a motorcycle helmet replaces the cap and raised hood; the jacket, trousers and backpack remain.")],
+    designDetails: [b("服装设计总监杰奎琳·杜兰（Jacqueline Durran）阐释流浪者装束的双重源流：“一是《元年》，二是一个想法：在现代人群里怎样才能隐形。那么你要穿什么？”罗伯特·帕丁森深度参与了这套装束的推导：“他很想往工装方向推，认为在现代人群里最能让你隐形的，是穿某种制服。他特别提到了曼哈顿的码头工人和他们穿的那种工装，你从人群里经过，没人会注意。”", "Costume designer Jacqueline Durran says there were two influences on the Drifter costume: “One was Year One, and one was just the idea of how you are invisible in a modern crowd. So, what do you wear?” She says Pattinson was involved in its evolution: “He really wanted to push the workwear, and the idea that what makes you most invisible in a modern crowd is if you're wearing some sort of uniform. He specifically spoke about the dock workers in Manhattan and the kind of workwear they wear, and you just pass in the crowd unnoticed.”"), b("杜兰与帕丁森深入推导了实用工装构想：宽松剪裁的厚实夹克、CAT 风格的外挂工具袋与补强裁片，贴合城市体力劳动者的着装轮廓，使身形矫健的布鲁斯得以毫无违和地匿迹于哥谭码头与建筑工地的人潮中。", "Jacqueline Durran and Pattinson explored workwear as a way for Bruce to blend into a modern crowd. The roomy jacket, hanging tool pockets and reinforced trousers give the outfit an everyday worker’s silhouette."), b("化妆设计总监内奥米·唐恩（Naomi Donne）则通过真实佩戴测试，确立了脱下头罩后眼周残妆（cowl residue）的疲惫晕染质感。这套装束在步行软质遮蔽与骑行硬质头盔之间无缝流转，在着装与视觉层面呈现了布鲁斯在双重身份夹缝中的过渡状态。", "Naomi Donne retained a grounded, tired appearance for Bruce. Walking and riding share the clothing, while soft head coverings give way to the motorcycle helmet, shield and chin bar.")],
+    related: [{ label: b("见 人物档案：布鲁斯·韦恩", "See the person file: Bruce Wayne"), href: "/people#file-bruce" }],
     plates: [
-      plate(
-        "/media/gear-archive/drifter-outfit.jpg",
-        b("曼哈顿码头工人工装与流浪者伪装", "Manhattan dock workwear and Drifter disguise"),
-        b(
-          "水洗耐磨粗帆布兜帽外套、战衣收纳双肩包与去明星化的真实疲惫妆容。",
-          "Washed heavy canvas workwear, suit-carrying backpack, and unpolished realistic makeup.",
-        ),
-        8,
-      ),
+      plate("/media/gear-archive/drifter-outfit.jpg", b("流浪者步行装束", "Drifter walking outfit"), b("低檐帽深嵌于兜帽内，围巾掩住下半张脸；重磅夹克袖袋与外挂工具袋轮廓分明。", "The cap nests beneath the heavy hood with a scarf masking the lower face; sleeve pocket and utility cargo pouches clearly visible."), 8),
+      {
+        src: "/media/gear-archive/dossier-drifter-helmet.webp",
+        title: b("骑行头盔正面截帧", "Riding helmet, front view"),
+        caption: b("电影实景截帧：按扣式短帽檐、三处圆形固定件、深色内置镜片与越野风格护颏。", "Film frame showing the snap-on peak, three round fasteners, dark inner shield, and scrambler chin bar."),
+        stage: b("电影画面截帧", "Film frame"),
+        credit: "Warner Bros. / DC · via Spotern",
+        provenance: { source: "The Batman · film frame via Spotern", sourceUrl: "https://medias.spotern.com/spots/w640/383/383390-1672495654.jpg", sourceTier: "archive" },
+      },
     ],
+    sources: [{ source: "The Art of The Batman · Alextoons", sourceUrl: "https://alextoons.com/blog/brucewaynethebatman", sourceTier: "archive" }],
   },
 ];

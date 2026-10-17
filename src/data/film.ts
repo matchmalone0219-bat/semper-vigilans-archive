@@ -11,11 +11,19 @@ export const FILM = {
   releaseLabelEn: "February 18, 2028",
   releaseIso: "2028-02-18T05:00:00.000Z",
   format: "史诗犯罪传奇",
+  /** Current production status shown on the home hero and signals hub; points at the log entry that set it. */
+  status: {
+    zh: "主体拍摄收尾",
+    en: "Final weeks of principal photography",
+    date: "2026.10.16",
+    logId: "log-2026-10-16-soderbergh-assist",
+  },
 } as const;
 
 export const CONTENT_REVIEWED_AT = "2026.09.27";
 
 export const FACTS: {
+  film?: "predecessor";
   label: string;
   value: string;
   source?: string;
@@ -72,6 +80,7 @@ export const FACTS: {
     sourceTier: "official",
   },
   {
+    film: "predecessor",
     label: "前作全球票房",
     value: "$770,836,163（约 7.71 亿美元）。北美本土票房 $369,345,583（47.9%），海外国际票房 $401,490,580（52.1%）；制作预算约 $1.85 亿–$2.0 亿美元；院线上映 45 天后登陆 HBO Max，创下首周 410 万户观看的平台纪录。",
     source: "Box Office Mojo / Warner Bros.",
@@ -79,6 +88,7 @@ export const FACTS: {
     sourceTier: "official",
   },
   {
+    film: "predecessor",
     label: "电影工业与学院奖项",
     value: "荣获第 95 届奥斯卡金像奖 3 项大奖提名（最佳化妆与发型设计、最佳视觉效果、最佳音效）；第 76 届英国电影学院奖（BAFTA）4 项提名（最佳摄影、最佳艺术指导、最佳化妆发型、最佳特技视效）；第 50 届土星奖最佳服装设计奖；美国电影摄影师协会（ASC）最佳长片摄影提名。",
     source: "Academy of Motion Picture Arts and Sciences / BAFTA",
@@ -86,6 +96,7 @@ export const FACTS: {
     sourceTier: "official",
   },
   {
+    film: "predecessor",
     label: "实体蓝光与重磅特辑",
     value: "已发行 4K Ultra HD、蓝光与数字典藏版。核心特别收录包括长达 53 分钟的官方制作长片纪录片《Vengeance In The Making》、导演马特·里夫斯全片逐帧解说音轨、两段未公映删减片段（Scene 52 阿卡姆小丑对谈、Scene 56 猫女冰山俱乐部对峙），以及科林·法瑞尔 4 小时翻模特效化妆特辑《A Transformation: The Penguin》、雨夜追车解构《Anatomy of the Car Chase》等。",
     source: "Warner Bros. Home Entertainment",
@@ -416,11 +427,11 @@ export const CAST: {
     status: "confirmed",
   },
   {
-    role: "小丑 (未正式定名)",
+    role: "小丑",
     roleEn: "Joker",
     name: "巴里·基奥甘",
     nameEn: "Barry Keoghan",
-    note: "阿卡姆疯人院神秘囚犯。第一部结尾曾与谜语人展开对话，续集回归状态待定。",
+    note: "阿卡姆疯人院神秘囚犯。第一部结尾曾隔墙与谜语人展开对话，并在删减片段中与蝙蝠侠交锋。",
     status: "rumor",
     personId: "joker",
   },
@@ -1284,7 +1295,7 @@ export const LOG: LogEntry[] = [
     id: "log-2026-10-05-production-pause",
     iso: "2026-10-05",
     title: "《新蝙蝠侠2》制作暂时暂停，马特·里夫斯因家庭事务离开片场",
-    body: "华纳兄弟与 DC Studios 确认，《新蝙蝠侠2》制作已暂时暂停，导演马特·里夫斯暂时离开制作工作处理家庭事务。片方表示里夫斯得到 DC Studios 的全力支持，并期待不久后继续制作。官方尚未公布复工日期，也未宣布新的档期调整；目前判断此次停工是否会影响 2028 年 2 月 18 日北美档期仍为时过早。",
+    body: `华纳兄弟与 DC Studios 确认，《新蝙蝠侠2》制作已暂时暂停，导演马特·里夫斯暂时离开制作工作处理家庭事务。片方表示里夫斯得到 DC Studios 的全力支持，并期待不久后继续制作。官方尚未公布复工日期，北美公映档期维持 ${FILM.releaseLabel}。`,
     kind: "production",
     locationLabel: "制作状态 · 暂时暂停",
     source: "Deadline · Warner Bros. / DC Studios 声明",
@@ -1305,6 +1316,20 @@ export const LOG: LogEntry[] = [
     verifiedAt: "2026.10.07",
     href: "/interviews",
     hash: "stan-hsc-2026-reeves",
+  },
+  {
+    date: "2026.10.16",
+    id: "log-2026-10-16-soderbergh-assist",
+    iso: "2026-10-16",
+    title: "史蒂文·索德伯格进组协助完成《新蝙蝠侠2》最后实拍，马特·里夫斯与 DC 影业澄清其并未退出",
+    body: `华纳兄弟与 DC Studios 正式宣布，奥斯卡名导史蒂文·索德伯格（Steven Soderbergh）在 DC Studios 的全力支持下进组，协助编剧兼导演马特·里夫斯完成《新蝙蝠侠2》最后数周的主体拍摄。里夫斯因持续处理家庭突发事务暂时离开现场一线，但仍通过远程连线全程把控拍摄，演员与剧组紧密配合贯彻其既定视听风格；待实拍杀青后，里夫斯将重掌全部后期剪辑与制作。索德伯格公开发表声明盛赞第一部《新蝙蝠侠》精准严苛，表态此行目标纯粹是配合团队产出无缝契合的素材，帮助里夫斯完成完全属于他自己的电影。里夫斯亦亲自在社媒辟谣澄清并未退出。北美公映档期维持 ${FILM.releaseLabel} 不变。`,
+    kind: "production",
+    locationLabel: "制作状态 · 冲刺阶段协助实拍",
+    source: "Deadline · Warner Bros. / DC Studios 声明",
+    sourceUrl: "https://deadline.com/2026/10/the-batman-part-ii-steven-soderbergh-assists-matt-reeves-1237156902/",
+    sourceTier: "press",
+    verifiedAt: "2026.10.16",
+    image: "/media/log/p2-soderbergh-assist.jpg",
   },
   {
     date: "2028.02.18",

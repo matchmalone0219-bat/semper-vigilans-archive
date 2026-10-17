@@ -75,6 +75,8 @@
 .gear-workbench-card-actions button:last-child { margin-left: auto; }
 
 .gear-workbench-catalogue { position: relative; }
+/* The tags already list every piece by name on wider screens; phones fold them to numbered pins and keep the catalogue. */
+@media (min-width: 641px) { .gear-workbench-catalogue { display: none; } }
 .gear-workbench-catalogue summary {
   display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; list-style: none;
   color: #e1ddd5; font-size: 12px; background: #0d1013cc; border: 1px solid #ffffff29; border-radius: 3px; cursor: pointer;

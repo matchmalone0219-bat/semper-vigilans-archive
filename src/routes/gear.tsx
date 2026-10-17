@@ -679,7 +679,7 @@ function Gear() {
             onBack={backToMotorcycleCompare}
             backLabel={MOTORCYCLE_COMPARE_COPY.back[locale]}
             onDossier={() => openCaveRecord(displayedForm.id)}
-            onCompare={() => setComparison(CAVE_MOTORCYCLES)} dialogOpen={dossierOpen} />
+            dialogOpen={dossierOpen} />
           : displayedForm ? <GearFormView key={displayedForm.id} item={displayedForm}
           onChange={() => showFormPicker(caveArea === "body" ? "body" : "motorcycle")}
           onBack={() => enterCaveArea("overview")}

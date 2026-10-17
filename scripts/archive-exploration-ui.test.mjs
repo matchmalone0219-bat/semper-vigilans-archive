@@ -116,14 +116,17 @@ test("connected reading paths and independent full-screen gear comparisons", { t
       await dialog.waitFor({ state: "detached" });
       await page.waitForFunction(() => document.activeElement?.matches(".gear-person-mode .gear-stage-footer .gear-person-compare"));
       assert.equal(await stage.getAttribute("data-view"), "three-quarter");
-      await page.goto(`${base}/gear#batcycle-look`, { waitUntil: "networkidle" });
-      const motorcycle = page.locator('[data-form-view="batcycle"]');
-      await motorcycle.locator(".gear-person-compare").click();
+      // The motorcycle bay's comparison stage holds the design-art comparison (10-17); a single bike no longer repeats it.
+      await page.goto(`${base}/gear#motorcycle-bay`, { waitUntil: "networkidle" });
+      const bay = page.locator('[data-form-view="compare"]');
+      await bay.locator(".gear-person-compare").click();
       await dialog.waitFor();
       assert.ok((await images.nth(0).getAttribute("src")).includes("batcycle-a"));
       assert.ok((await images.nth(1).getAttribute("src")).includes("drifter"));
       await close.click();
-      assert.ok(await motorcycle.isVisible());
+      assert.ok(await bay.isVisible());
+      await page.goto(`${base}/gear#batcycle-look`, { waitUntil: "networkidle" });
+      const motorcycle = page.locator('[data-form-view="batcycle"]');
       await motorcycle.getByRole("button", { name: en ? "View dossier" : "查看档案", exact: true }).click();
       const dossier = page.locator(".gear-dossier");
       await dossier.locator(".gear-person-compare").click();
@@ -144,8 +147,8 @@ test("connected reading paths and independent full-screen gear comparisons", { t
     const page = await newPage(320, "en", "no-preference");
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto(`${base}/gear#batsuit-look`, { waitUntil: "networkidle" });
-    await page.evaluate(() => { location.hash = "drifter-bike-look"; });
-    const form = page.locator('[data-form-view="drifter"]');
+    await page.evaluate(() => { location.hash = "motorcycle-bay"; });
+    const form = page.locator('[data-form-view="compare"]');
     await form.waitFor();
     await form.locator(".gear-person-compare").click();
     const dialog = page.locator(".gear-comparison");

@@ -163,9 +163,13 @@ test(
         await page.locator(".gear-dossier").waitFor({ state: "detached" });
         assert.equal(await archive.evaluate((el) => el === document.activeElement), true);
         await workbench.getByRole("button", { name: "放回工作台", exact: true }).click();
-        await workbench.locator("summary").click();
-        assert.equal(await workbench.locator("nav [data-cave-record]").count(), 6);
-        await workbench.locator("summary").click();
+        // The catalogue repeats the tags, so wider screens hide it; phones (numbered pins) keep it.
+        if (viewport.width > 640) assert.equal(await workbench.locator(".gear-workbench-catalogue").isVisible(), false);
+        else {
+          await workbench.locator("summary").click();
+          assert.equal(await workbench.locator("nav [data-cave-record]").count(), 6);
+          await workbench.locator("summary").click();
+        }
         await workbench.focus();
         await page.keyboard.press("Escape");
         await page.waitForFunction(() => !document.querySelector(".gear-workbench"));
@@ -350,9 +354,13 @@ test(
         await page.locator(".gear-dossier").waitFor({ state: "detached" });
         assert.equal(await archive.evaluate((el) => el === document.activeElement), true);
         await workbench.getByRole("button", { name: "放回工作台", exact: true }).click();
-        await workbench.locator("summary").click();
-        assert.equal(await workbench.locator("nav [data-cave-record]").count(), 6);
-        await workbench.locator("summary").click();
+        // The catalogue repeats the tags, so wider screens hide it; phones (numbered pins) keep it.
+        if (viewport.width > 640) assert.equal(await workbench.locator(".gear-workbench-catalogue").isVisible(), false);
+        else {
+          await workbench.locator("summary").click();
+          assert.equal(await workbench.locator("nav [data-cave-record]").count(), 6);
+          await workbench.locator("summary").click();
+        }
         await workbench.focus();
         await page.keyboard.press("Escape");
         await page.waitForFunction(() => !document.querySelector(".gear-workbench"));
@@ -506,13 +514,13 @@ test(
         await enterCaveArea(page, "工作台");
         const workbench = page.locator(".gear-workbench");
         await workbench.waitFor();
-        await workbench.locator("summary").click();
-        assert.equal(await workbench.locator("[data-cave-record]").count(), 6);
-        const workbenchIds = await workbench.locator("[data-cave-record]").evaluateAll((els) => els.map((el) => el.dataset.caveRecord));
+        // Tags are the workbench's list on every screen (the catalogue only shows on phones).
+        assert.equal(await workbench.locator("[data-workbench-tag]").count(), 6);
+        const workbenchIds = await workbench.locator("[data-workbench-tag]").evaluateAll((els) => els.map((el) => el.dataset.workbenchTag));
         for (const id of ["drifter-kit", "cave", "signal", "finger-taser", "surveillance-earpiece"]) {
           assert.ok(!workbenchIds.includes(id), `${id} stays in its dedicated entry`);
         }
-        await workbench.locator('[data-cave-record="lens-reader"]').click();
+        await workbench.locator('[data-workbench-tag="lens-reader"]').click();
         await workbench.getByRole("button", { name: "查看档案", exact: true }).click();
         assert.match(await dialog.locator("h2").textContent(), /镜片读取器/);
         await page.keyboard.press("Escape");

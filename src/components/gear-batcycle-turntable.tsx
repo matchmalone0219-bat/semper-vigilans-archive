@@ -22,7 +22,6 @@ export function GearBatcycleTurntable({
   backLabel,
   onChange,
   onDossier,
-  onCompare,
   dialogOpen,
   motorcycle = "batcycle",
 }: {
@@ -30,7 +29,6 @@ export function GearBatcycleTurntable({
   backLabel?: string;
   onChange: () => void;
   onDossier: () => void;
-  onCompare: () => void;
   dialogOpen: boolean;
   motorcycle?: "batcycle" | "drifter";
 }) {
@@ -220,9 +218,6 @@ export function GearBatcycleTurntable({
         </button>
       </div>
       <GearStageFooter hint={COPY.hint[locale]}>
-        <button type="button" className="gear-person-compare" aria-haspopup="dialog" onClick={onCompare}>
-          {COPY.compare[locale]}
-        </button>
         <button type="button" className="gear-form-dossier" aria-haspopup="dialog" onClick={onDossier}>
           {COPY.archive[locale]}
         </button>

@@ -39,7 +39,6 @@ export const BATCYCLE_COPY = {
   },
   change: { zh: "更换车型", en: "Change motorcycle" },
   archive: { zh: "查看档案", en: "View dossier" },
-  compare: { zh: "图片对照", en: "Compare images" },
   hint: {
     zh: "左右拖动切换视角，Home 复位",
     en: "Drag left or right to change view; Home resets",
@@ -134,7 +133,8 @@ export const MOTORCYCLE_COMPARE_COPY = {
   },
   open: { zh: "调阅档案", en: "Open dossier" },
   back: { zh: "返回机车对照", en: "Back to comparison" },
-  compare: { zh: "图片对照", en: "Compare images" },
+  // The stage already compares the two models; this opens their design art side by side.
+  compare: { zh: "设定图对照", en: "Compare design art" },
   previous: { zh: "上一视角", en: "Previous view" },
   next: { zh: "下一视角", en: "Next view" },
 } as const;

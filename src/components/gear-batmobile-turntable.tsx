@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Crosshair, Expand, Play, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Crosshair, Expand, X } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { BATMOBILE_COPY as COPY, BATMOBILE_PARTS, BATMOBILE_MEDIA, BATMOBILE_REGIONS, BATMOBILE_VIEWS, type BatmobilePartId } from '@/lib/gear-batmobile-data';
 import { CRANK_MS, GearBatmobileTachometer, IDLE_RPM, REV_SECONDS, useCrankSound, useEngineVoice } from './gear-batmobile-engine';
@@ -373,8 +373,6 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
         <div><h3>{part.name[locale]}</h3><p>{part.summary[locale]}</p></div>
         <button type="button" aria-label={locale === 'zh' ? '取消部位选择' : 'Clear part selection'} onClick={cancelSelection}><X size={16} aria-hidden="true" /></button>
         <div className="gear-batmobile-selection-actions">
-          {selected === 'engine' ? <button type="button" className="gear-batmobile-engine-play" aria-haspopup="dialog" onClick={openEngineVideo}><Play size={15} aria-hidden="true" />{locale === 'zh' ? '点击感受轰鸣' : 'Watch the engine roar'}</button> : null}
-          {selected === 'cockpit' ? <button type="button" className="gear-batmobile-enter" onClick={enterCockpit}>{COPY.enter[locale]}</button> : null}
           <button type="button" aria-haspopup="dialog" onClick={() => onDossier(part.id)}>{locale === 'zh' ? '查看档案' : 'View dossier'}<Expand size={13} aria-hidden="true" /></button>
         </div>
       </div> : null}

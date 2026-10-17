@@ -1,14 +1,16 @@
+import { GothamTimeline } from "@/components/gotham-timeline";
+import { useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BOARD, GOTHAM, RECAPS, TIMELINE } from "@/data/recap";
+import { BOARD, RECAPS, TIMELINE } from "@/data/recap";
 import { PLACES } from "@/lib/places";
 import { ROOTS, ROOT_KIND } from "@/lib/roots";
 import { pageTitle } from "@/lib/film";
+import { ChapterNav } from "@/components/chapter-nav";
 import { useI18n } from "@/lib/i18n";
 import { getLocalizedPlace } from "@/lib/i18n/places-en";
 import {
   RECAP_HEADER_EN,
   TIMELINE_BEATS_EN,
-  GOTHAM_ERAS_EN,
   BOARD_EN,
 } from "@/lib/i18n/recap-en";
 
@@ -22,9 +24,19 @@ export const Route = createFileRoute("/recap")({
 function Recap() {
   const { locale } = useI18n();
   const isZh = locale === "zh";
+  const chapters = useMemo(() => [
+    { href: "#gotham-timeline", label: locale === "zh" ? "哥谭时间线" : "Gotham Timeline" },
+    { href: "#places", label: locale === "zh" ? "哥谭地点" : "Gotham Locations" },
+    ...RECAPS.map((work) => ({
+      href: `#${work.id}`,
+      label: locale === "zh" ? work.title : (TIMELINE_BEATS_EN[work.id]?.title ?? work.titleEn),
+    })),
+    { href: "#roots", label: locale === "zh" ? "原著渊源" : "Comic Roots" },
+    { href: "#board", label: locale === "zh" ? "续集各方格局" : "Part II Status Board" },
+  ], [locale]);
 
   return (
-    <main>
+    <main className="archive-refined archive-long-page">
       <header className="relative isolate overflow-hidden border-b border-fg/10">
         <img
           src="/media/universe-hero.jpg"
@@ -39,7 +51,7 @@ function Recap() {
           <h1 className="mt-4 font-sans text-5xl font-black leading-none tracking-tight sm:text-7xl">
             {isZh ? "前作回顾与时间线" : RECAP_HEADER_EN.title}
           </h1>
-          <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-muted">
+          <p className="mt-4 max-w-[42em] text-pretty leading-relaxed text-muted">
             {isZh ? (
               <>
                 梳理《新蝙蝠侠》犯罪传奇的故事时间线：从韦恩家族旧案、谜语人事件、大洪水到《企鹅人》的黑道重组，再接到第二部的凛冬时期。现实世界中的立项、演员、档期与拍摄记录，请查阅{" "}
@@ -69,15 +81,14 @@ function Recap() {
         </div>
       </header>
 
+      <ChapterNav label={isZh ? "世界观回顾章节" : "Recap Chapters"} items={chapters} />
+
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <section id="gotham-timeline" className="scroll-mt-24 pb-16 sm:pb-24">
-          <p className="font-display text-sm font-semibold tracking-[0.32em] text-blood uppercase">
-            00 / Gotham Timeline
-          </p>
           <h2 className="mt-3 font-sans text-3xl font-black tracking-tight sm:text-4xl">
             {isZh ? "哥谭故事时间线" : RECAP_HEADER_EN.timelineTitle}
           </h2>
-          <p className="mt-2 max-w-2xl text-pretty text-sm text-muted">
+          <p className="mt-2 max-w-[42em] text-pretty text-sm text-muted">
             {isZh ? (
               <>
                 按故事发生顺序排列韦恩旧案、谜语人事件、大洪水、《企鹅人》与第二部凛冬节点。现实世界中的立项、演员、档期与拍摄记录，请查阅{" "}
@@ -98,7 +109,7 @@ function Recap() {
           </p>
 
           <div className="mt-10">
-            <div className="rounded-none border border-fg/10 bg-surface/30 p-4">
+            <div className="border-y border-fg/10 py-4">
               <p className="text-xs font-semibold tracking-wider text-blood uppercase">
                 {isZh ? "作品快捷导航" : RECAP_HEADER_EN.quickNavTitle}
               </p>
@@ -130,80 +141,16 @@ function Recap() {
               </ol>
             </div>
 
-            <div className="mt-12 space-y-14">
-              {GOTHAM.map((block, eraIndex) => {
-                const eraEn = GOTHAM_ERAS_EN[eraIndex];
-                const eraTitle = isZh ? block.era : (eraEn?.era ?? block.era);
-                const eraNote = isZh ? block.note : (eraEn?.note ?? block.note);
-                return (
-                  <section key={block.era}>
-                    <div className="border-b border-blood/40 pb-3">
-                      <h3 className="font-sans text-2xl font-black tracking-tight">{eraTitle}</h3>
-                      <p className="mt-1 text-sm text-faint">{eraNote}</p>
-                    </div>
-                    <ol>
-                      {block.beats.map((beat, beatIndex) => {
-                        const beatEn = eraEn?.beats[beatIndex];
-                        const beatWhen = isZh ? beat.when : (beatEn?.when ?? beat.when);
-                        const beatTitle = isZh ? beat.title : (beatEn?.title ?? beat.title);
-                        const beatLine = isZh ? beat.line : (beatEn?.line ?? beat.line);
-                        const beatSource = isZh ? beat.source : (beatEn?.source ?? beat.source);
-
-                        const sourceEl = beat.href ? (
-                          <Link
-                            to={beat.href}
-                            hash={beat.hash}
-                            className="text-faint underline-offset-4 hover:text-fg hover:underline"
-                          >
-                            {beatSource}
-                          </Link>
-                        ) : beat.recapId ? (
-                          <a
-                            href={`#${beat.recapId}`}
-                            className="text-faint underline-offset-4 hover:text-fg hover:underline"
-                          >
-                            {beatSource}
-                          </a>
-                        ) : (
-                          <span className="text-faint">{beatSource}</span>
-                        );
-                        return (
-                          <li
-                            key={beat.title}
-                            className="grid gap-1 border-b border-fg/10 py-5 sm:grid-cols-12 sm:gap-6"
-                          >
-                            <p className="font-display text-sm font-semibold tracking-[0.12em] text-blood sm:col-span-3">
-                              {beatWhen}
-                            </p>
-                            <div className="sm:col-span-9">
-                              <p className="font-sans text-lg font-black tracking-tight">
-                                {beatTitle}
-                                <span className="ml-2 text-sm font-medium tracking-normal">
-                                  [{sourceEl}]
-                                </span>
-                              </p>
-                              <p className="mt-2 text-pretty text-muted leading-relaxed">{beatLine}</p>
-                            </div>
-                          </li>
-                        );
-                      })}
-                    </ol>
-                  </section>
-                );
-              })}
-            </div>
+            <GothamTimeline />
           </div>
         </section>
 
         {/* Places Section */}
         <section id="places" className="scroll-mt-24 border-t border-fg/10 py-16 sm:py-24">
-          <p className="font-display text-sm font-semibold tracking-[0.32em] text-blood uppercase">
-            01 / Places
-          </p>
           <h2 className="mt-3 font-sans text-3xl font-black tracking-tight sm:text-4xl">
             {isZh ? "关键地标" : "Key Landmarks"}
           </h2>
-          <p className="mt-3 max-w-2xl text-pretty text-sm text-muted">
+          <p className="mt-3 max-w-[42em] text-pretty text-sm text-muted">
             {isZh
               ? "时间轴涉及的核心建筑与重要据点，点击卡片可查看关联人物与历史背景。"
               : "Key architectural landmarks anchored along the timeline. Click any card for character files and lore."}
@@ -308,19 +255,19 @@ function Recap() {
                   ))}
                 </ul>
               </div>
+              <a href={`#${work.id}`} className="mt-6 inline-flex min-h-11 items-center text-sm text-blood underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg">
+                {isZh ? "返回本篇开头" : "Back to this recap"}
+              </a>
             </article>
           ))}
         </div>
 
         {/* Comic Roots */}
         <section id="roots" className="scroll-mt-24 border-t border-fg/10 py-16 sm:py-24">
-          <p className="font-display text-sm font-semibold tracking-[0.32em] text-blood uppercase">
-            02 / Comic Roots
-          </p>
           <h2 className="mt-3 font-sans text-3xl font-black tracking-tight sm:text-4xl">
             {isZh ? "原著渊源与致敬考据" : "Comic Roots & Film Homages"}
           </h2>
-          <p className="mt-3 max-w-2xl text-pretty text-sm text-muted">
+          <p className="mt-3 max-w-[42em] text-pretty text-sm text-muted">
             {isZh ? (
               <>
                 深度解析《蝙蝠侠：自我》、《漫长的万圣节》、《元年》与《零年》四大基石，收录帕丁森专访点名的《萨满》与《坠落之人》对照；影史拉片另纳《出租车司机》《幻影的面具》《克里斯汀》等电影渊源。完整专题请查阅{" "}
@@ -354,7 +301,7 @@ function Recap() {
                         className="max-h-full object-contain transition-opacity duration-150 group-hover:opacity-90"
                       />
                     </div>
-                    <p className="mt-2 font-display text-[10px] tracking-[0.2em] text-faint uppercase">
+                    <p className="mt-2 font-display text-2xs tracking-[0.2em] text-faint uppercase">
                       {kindBadge}
                     </p>
                     <p className="font-sans font-black tracking-tight">{isZh ? work.title : work.titleEn}</p>
@@ -367,14 +314,11 @@ function Recap() {
         </section>
 
         {/* Strategic Landscape */}
-        <section className="pt-16 sm:pt-24">
-          <p className="font-display text-sm font-semibold tracking-[0.32em] text-blood uppercase">
-            03 / Strategic Landscape
-          </p>
+        <section id="board" className="pt-16 sm:pt-24">
           <h2 className="mt-3 font-sans text-3xl font-black tracking-tight sm:text-4xl">
             {isZh ? "步入第二部的各方格局" : RECAP_HEADER_EN.boardTitle}
           </h2>
-          <p className="mt-4 max-w-2xl text-pretty text-muted">
+          <p className="mt-4 max-w-[42em] text-pretty text-muted">
             {isZh
               ? "综合主创访谈、已播剧集暗线与高能片场谍照，前瞻解析步入第二部后的哥谭凛冬势力新变局："
               : RECAP_HEADER_EN.boardLede}

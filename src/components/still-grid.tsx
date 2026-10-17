@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Still } from "@/lib/gallery";
 import { Lightbox } from "@/components/lightbox";
 import { cn } from "@/lib/cn";
@@ -6,10 +6,15 @@ import { cn } from "@/lib/cn";
 export function StillGrid({
   stills,
   featuredFirst = false,
+  locale = "zh",
+  feedback = false,
 }: {
   stills: Still[];
   featuredFirst?: boolean;
+  locale?: "zh" | "en";
+  feedback?: boolean;
 }) {
+  const thumbnail = useRef<HTMLImageElement | null>(null);
   const [open, setOpen] = useState<number | null>(null);
 
   return (
@@ -20,9 +25,9 @@ export function StillGrid({
             <figure>
               <button
                 type="button"
-                onClick={() => setOpen(i)}
+                onClick={(event) => { thumbnail.current = event.currentTarget.querySelector("img"); setOpen(i); }}
                 className="block w-full text-left"
-                aria-label={`查看大图：${still.title}`}
+                aria-label={locale === "zh" ? `查看大图：${still.title}` : `View image: ${still.title}`}
               >
                 <div
                   className={cn(
@@ -51,7 +56,7 @@ export function StillGrid({
         ))}
       </ul>
       {open !== null ? (
-        <Lightbox items={stills} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />
+        <Lightbox thumbnail={feedback ? thumbnail.current : undefined} items={stills} index={open} onClose={() => setOpen(null)} onIndex={setOpen} locale={locale} />
       ) : null}
     </>
   );

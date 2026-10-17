@@ -82,7 +82,9 @@ export function ChapterNav({
     if (!activeId) return;
     const tabEl = tabRefs.current.get(activeId);
     if (tabEl && containerRef.current) {
-      tabEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      const container = containerRef.current;
+      const left = container.scrollLeft + tabEl.getBoundingClientRect().left - container.getBoundingClientRect().left - (container.clientWidth - tabEl.offsetWidth) / 2;
+      container.scrollTo({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }
   }, [activeId]);
 
@@ -129,7 +131,7 @@ export function ChapterNav({
               onClick={() => handleTabClick(item.href)}
               aria-current={isActive ? "true" : undefined}
               className={cn(
-                "relative shrink-0 flex items-center gap-1.5 px-3.5 py-2 font-display text-xs font-semibold tracking-[0.16em] uppercase transition-all duration-150 rounded-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood",
+                "relative shrink-0 flex min-h-11 items-center gap-1.5 px-3.5 py-2 font-display text-xs font-semibold tracking-[0.16em] uppercase transition-all duration-150 motion-reduce:transition-none rounded-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood",
                 isActive
                   ? "bg-surface text-fg shadow-sm after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-blood"
                   : "text-muted hover:bg-surface/50 hover:text-fg",

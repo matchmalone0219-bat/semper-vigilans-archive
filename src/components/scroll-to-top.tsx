@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useI18n } from "@/lib/i18n";
 
 export function ScrollToTop() {
+  const { locale } = useI18n();
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -37,8 +39,9 @@ export function ScrollToTop() {
   function scrollToTop() {
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
+    document.getElementById("site-main-content")?.focus({ preventScroll: true });
   }
 
   // Circular progress calculations
@@ -46,14 +49,19 @@ export function ScrollToTop() {
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (progress / 100) * circumference;
 
+  const label = locale === "zh" ? `返回顶部（已阅读 ${progress}%）` : `Back to top (${progress}% read)`;
+
   return (
     <button
       type="button"
       onClick={scrollToTop}
-      aria-label={`返回顶部（已阅读 ${progress}%）`}
-      title={`返回顶部（已阅读 ${progress}%）`}
+      aria-label={label}
+      title={label}
+      tabIndex={visible ? 0 : -1}
+      aria-hidden={!visible}
+      inert={!visible}
       className={cn(
-        "group fixed bottom-5 right-5 z-40 flex size-12 items-center justify-center rounded-none border border-fg/15 bg-bg/90 text-fg shadow-xl backdrop-blur-md transition-all duration-300 hover:border-blood hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood sm:bottom-7 sm:right-7",
+        "group fixed bottom-5 right-5 z-40 flex size-12 items-center justify-center rounded-none border border-fg/15 bg-bg/90 text-fg shadow-xl backdrop-blur-md transition-all duration-300 motion-reduce:transition-none hover:border-blood hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood sm:bottom-7 sm:right-7",
         visible ? "translate-y-0 opacity-100 scale-100" : "pointer-events-none translate-y-3 opacity-0 scale-95",
       )}
     >
@@ -73,7 +81,7 @@ export function ScrollToTop() {
           cx="22"
           cy="22"
           r={radius}
-          className="stroke-blood transition-all duration-100 ease-out"
+          className="stroke-blood transition-all duration-100 ease-out motion-reduce:transition-none"
           strokeWidth="2.5"
           strokeDasharray={circumference}
           strokeDashoffset={offset}
@@ -84,8 +92,8 @@ export function ScrollToTop() {
 
       {/* Center Icon and Percentage Hover Flip */}
       <div className="relative flex size-full items-center justify-center">
-        <ArrowUp className="size-4 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:text-blood" />
-        <span className="sr-only">返回顶部</span>
+        <ArrowUp className="size-4 text-muted transition-transform duration-200 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 group-hover:-translate-y-0.5 group-hover:text-blood" />
+        <span className="sr-only">{locale === "zh" ? "返回顶部" : "Back to top"}</span>
       </div>
     </button>
   );

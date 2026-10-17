@@ -239,12 +239,16 @@ function SearchPage() {
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
       if (results.length > 0) {
-        setSelectedIndex((prev) => (prev + 1) % results.length);
+        const next = (selectedIndex + 1) % results.length;
+        setSelectedIndex(next);
+        document.getElementById(`archive-search-result-${next}`)?.scrollIntoView({ block: "nearest", behavior: "instant" });
       }
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       if (results.length > 0) {
-        setSelectedIndex((prev) => (prev - 1 + results.length) % results.length);
+        const next = (selectedIndex - 1 + results.length) % results.length;
+        setSelectedIndex(next);
+        document.getElementById(`archive-search-result-${next}`)?.scrollIntoView({ block: "nearest", behavior: "instant" });
       }
     } else if (e.key === "Enter") {
       e.preventDefault();
@@ -260,14 +264,14 @@ function SearchPage() {
   const suggestedTags = isEn ? SUGGESTED_TAGS_EN : SUGGESTED_TAGS_ZH;
 
   return (
-    <main>
+    <main className="archive-refined">
       <header className="relative isolate overflow-hidden border-b border-fg/10 bg-elevated">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-8 px-4 py-12 sm:px-6 sm:py-16">
           <div className="relative z-10 min-w-0 flex-1">
             <p className="font-display text-sm font-semibold tracking-[0.36em] text-blood uppercase">
               SEARCH ARCHIVE
             </p>
-            <h1 className="mt-4 font-sans text-4xl font-black leading-none tracking-tight whitespace-nowrap sm:text-5xl lg:text-6xl">
+            <h1 className="mt-4 font-sans text-4xl font-black leading-none tracking-tight sm:text-5xl lg:text-6xl">
               {isEn ? "Archive Search" : "全站档案检索"}
             </h1>
             <p className="mt-4 max-w-xl text-pretty leading-relaxed text-muted">
@@ -289,18 +293,26 @@ function SearchPage() {
       </header>
 
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
-        <div className="border border-fg/20 bg-surface" onKeyDown={onKeyDown}>
+        <div className="border border-fg/20 bg-surface">
           {/* Search Input Bar */}
           <div className="flex items-center gap-3 border-b border-fg/10 px-4 py-3 sm:px-5">
             <Search className="size-5 shrink-0 text-blood" aria-hidden="true" />
+            <label htmlFor="archive-search-input" className="sr-only">{isEn ? "Search the archive" : "检索全站档案"}</label>
             <input
+              id="archive-search-input"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={results.length > 0}
+              aria-controls={results.length ? "archive-search-results" : undefined}
+              aria-activedescendant={results.length ? `archive-search-result-${selectedIndex}` : undefined}
+              onKeyDown={onKeyDown}
               ref={inputRef}
               data-site-search-input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={isEn ? "Search people, places, gear, logs, clues..." : "搜索人物、地点、装备、日志、线索……"}
-              className="h-9 min-w-0 flex-1 bg-transparent text-base text-fg outline-none placeholder:text-faint sm:text-lg"
+              className="h-9 min-w-0 flex-1 bg-transparent text-base text-fg outline-none placeholder:text-faint focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg sm:text-lg"
               autoComplete="off"
               autoCorrect="off"
               spellCheck={false}
@@ -312,7 +324,7 @@ function SearchPage() {
                   setQuery("");
                   inputRef.current?.focus();
                 }}
-                className="px-2 py-1 font-mono text-xs text-faint hover:text-fg"
+                className="min-h-11 px-2 py-1 font-mono text-xs text-faint hover:text-fg"
               >
                 {isEn ? "Clear" : "清空"}
               </button>
@@ -321,7 +333,7 @@ function SearchPage() {
 
           {/* Category Tabs */}
           <div className="flex items-center gap-1.5 overflow-x-auto border-b border-fg/10 px-3 py-2 scrollbar-none sm:px-4">
-            <span className="mr-1 shrink-0 font-display text-[10px] font-semibold tracking-wider text-faint uppercase">
+            <span className="mr-1 shrink-0 font-display text-2xs font-semibold tracking-wider text-faint uppercase">
               {isEn ? "CATEGORY:" : "分类:"}
             </span>
             {CATEGORIES.map((cat) => {
@@ -331,10 +343,11 @@ function SearchPage() {
                   key={cat.id}
                   type="button"
                   onClick={() => setActiveCategory(cat.id)}
+                  aria-pressed={isActive}
                   className={cn(
-                    "shrink-0 px-2.5 py-1 text-xs font-mono transition-colors whitespace-nowrap",
+                    "archive-choice shrink-0 text-xs font-mono whitespace-nowrap",
                     isActive
-                      ? "bg-blood font-bold text-bg"
+                      ? "font-bold"
                       : "text-muted hover:bg-elevated/80 hover:text-fg",
                   )}
                 >
@@ -358,7 +371,7 @@ function SearchPage() {
                       <button
                         type="button"
                         onClick={clearHistory}
-                        className="font-mono text-[11px] text-faint hover:text-blood"
+                        className="font-mono text-xs text-faint hover:text-blood"
                       >
                         {isEn ? "Clear History" : "清空历史"}
                       </button>
@@ -418,38 +431,43 @@ function SearchPage() {
                 </p>
               </div>
             ) : results.length ? (
-              <ul className="space-y-1">
+              <div>
                 {!trimmed && (
-                  <li className="border-b border-fg/5 px-3 py-1.5 font-mono text-[11px] text-faint">
+                  <p className="border-b border-fg/5 px-3 py-1.5 font-mono text-xs text-faint">
                     {isEn
                       ? `Browsing "${currentCategory.labelEn}" category archives (enter keywords to filter directly)`
                       : `正在浏览「${currentCategory.labelZh}」分类档案（输入关键词可直接过滤）`}
-                  </li>
+                  </p>
                 )}
+                <ul id="archive-search-results" role="listbox" aria-label={isEn ? "Search results" : "搜索结果"} className="space-y-1">
                 {results.map((result, idx) => {
                   const isSelected = idx === selectedIndex;
                   const kindLabel = isEn ? (KIND_MAP_EN[result.kind] ?? result.kind) : result.kind;
 
                   return (
-                    <li key={`${result.kind}-${result.href}-${result.title}`}>
+                    <li role="presentation" key={`${result.kind}-${result.href}-${result.title}`}>
                       <button
                         type="button"
+                        id={`archive-search-result-${idx}`}
+                        role="option"
+                        aria-selected={isSelected}
+                        tabIndex={-1}
                         onClick={() => handleSelect(result)}
                         className={cn(
-                          "grid w-full grid-cols-[4.5rem_1fr] items-start gap-3 px-3 py-3 text-left transition-colors",
+                          "grid w-full grid-cols-[3.5rem_minmax(0,1fr)] sm:grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-3 px-3 py-3 text-left transition-colors",
                           isSelected
                             ? "bg-elevated text-fg"
                             : "hover:bg-elevated/60",
                         )}
                       >
-                        <span className="pt-0.5 font-display text-[10px] font-bold tracking-[0.16em] text-blood uppercase">
+                        <span className="break-words pt-0.5 font-display text-xs font-bold tracking-[0.16em] text-blood uppercase">
                           {kindLabel}
                         </span>
                         <span className="min-w-0">
-                          <span className="block truncate font-sans font-bold tracking-tight text-fg">
+                          <span className="block line-clamp-2 font-sans font-bold tracking-tight text-fg">
                             {result.title}
                           </span>
-                          <span className="mt-0.5 block truncate text-xs text-muted">
+                          <span className="mt-1 block line-clamp-2 text-sm leading-relaxed text-muted">
                             {result.subtitle}
                           </span>
                         </span>
@@ -457,7 +475,8 @@ function SearchPage() {
                     </li>
                   );
                 })}
-              </ul>
+                </ul>
+              </div>
             ) : (
               <div className="px-4 py-10 text-center text-sm text-muted">
                 {isEn ? (
@@ -513,8 +532,8 @@ function SearchPage() {
             </div>
           ) : null}
 
-          <div className="flex items-center justify-between border-t border-fg/10 px-4 py-2.5 font-mono text-[11px] text-faint">
-            <span>
+          <div className="flex items-center justify-between border-t border-fg/10 px-4 py-2.5 font-mono text-xs text-faint">
+            <span role="status" aria-live="polite" aria-atomic="true">
               {isEn
                 ? `${matches.length} matching · showing ${results.length}`
                 : `共 ${matches.length} 条匹配 · 已显示 ${results.length} 条`}

@@ -81,7 +81,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
       null,
     );
     await input.fill("缄默");
-    const hush = page.getByRole("button").filter({ hasText: "缄默" }).first();
+    const hush = page.getByRole("option").filter({ hasText: "缄默" }).first();
     await hush.waitFor({ state: "visible" });
     await hush.click();
     await page.waitForURL(/\/dossier#debunked-hush-main-villain/);
@@ -105,7 +105,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
     await page.waitForURL(/\/search\/?(?:\?.*)?$/);
     const input = page.getByPlaceholder("搜索人物、地点、装备、日志、线索……");
     await input.fill("蝙蝠战车");
-    await assert.notEqual(await page.getByRole("listitem").count(), 0);
+    await assert.notEqual(await page.getByRole("option").count(), 0);
     await page.close();
   });
 
@@ -115,7 +115,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
       `${BASE}/search?q=${encodeURIComponent("蝙蝠侠")}&category=log&shown=10000`,
       { waitUntil: "networkidle" },
     );
-    const historicalResult = page.getByRole("button").filter({
+    const historicalResult = page.getByRole("option").filter({
       hasText: "马特·里夫斯接任导演与编剧",
     });
     await historicalResult.waitFor({ state: "visible" });
@@ -128,7 +128,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
     await page.goto(`${BASE}/search`, { waitUntil: "networkidle" });
     const input = page.locator("[data-site-search-input]");
     await input.fill("缄默");
-    await page.getByRole("button").filter({ hasText: "缄默" }).first().waitFor();
+    await page.getByRole("option").filter({ hasText: "缄默" }).first().waitFor();
     for (const init of [
       { key: "Enter", isComposing: true },
       { key: "ArrowDown", isComposing: true },
@@ -243,7 +243,8 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
     page.setDefaultTimeout(10000);
 
     await page.goto(BASE, { waitUntil: "networkidle" });
-    const shootLinks = page.locator('main a[href^="/dossier#log-"]');
+    // This case covers the signals hub cards.
+    const shootLinks = page.locator('main .signals-hub a[href^="/dossier#log-"]');
     assert.ok((await shootLinks.count()) >= 2, "Expected latest and recent shoot links");
     const latestHref = await shootLinks.first().getAttribute("href");
     const latestId = latestHref?.split("#")[1];
@@ -256,11 +257,11 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
     }, latestId);
 
     await page.goto(BASE, { waitUntil: "networkidle" });
-    const recentHref = await page.locator('main a[href^="/dossier#log-"]').nth(1).getAttribute("href");
+    const recentHref = await page.locator('main .signals-hub a[href^="/dossier#log-"]').nth(1).getAttribute("href");
     const recentId = recentHref?.split("#")[1];
     assert.match(recentId ?? "", /^log-/);
     assert.notEqual(recentId, latestId, "Recent dispatch should open a different log entry");
-    await page.locator('main a[href^="/dossier#log-"]').nth(1).click();
+    await page.locator('main .signals-hub a[href^="/dossier#log-"]').nth(1).click();
     await page.waitForURL(new RegExp("#" + recentId + "$"));
     const waitForExpandedTarget = () => page.waitForFunction((id) => {
       const target = document.getElementById(id);
@@ -334,7 +335,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
     for (const entry of [
       { category: "interviews", query: "incredibly dense", href: "/interviews#pattinson-collider-2026-dense-script" },
       { category: "cases", query: "市长唐·米切尔官邸遇害案", href: "/cases#case-01-mitchell" },
-      { category: "cases", query: "希望的火种", href: "/cases#journal-nov-06" },
+      { category: "cases", query: "希望的火种", href: "/gear#journal-nov-06" },
     ]) {
       await page.goto(`${BASE}/search?q=${encodeURIComponent(entry.query)}&category=${entry.category}`, {
         waitUntil: "networkidle",

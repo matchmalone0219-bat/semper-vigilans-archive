@@ -173,6 +173,18 @@ export default defineConfig(({ command, isPreview, mode }) => {
       strictPort: true,
     },
     resolve: { tsconfigPaths: true },
+    // Pre-bundle the three.js add-ons used by lazily loaded 3D views; otherwise the
+    // dev server discovers them on first visit, re-optimizes, and serves a stale
+    // "504 Outdated Optimize Dep" that crashes /places until a forced restart.
+    optimizeDeps: {
+      include: [
+        "three",
+        "three/addons/controls/OrbitControls.js",
+        "three/addons/utils/BufferGeometryUtils.js",
+        "three/addons/loaders/GLTFLoader.js",
+        "three/addons/environments/RoomEnvironment.js",
+      ],
+    },
     plugins: [
       pgliteBootstrapPlugin(),
       // Before tanstackStart so /auth/popup never falls through to the SPA.

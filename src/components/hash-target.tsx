@@ -1,14 +1,19 @@
-import { useEffect } from "react";
-import { useRouterState } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
+import { useRouter, useRouterState } from "@tanstack/react-router";
 
 /** Resolve anchors after lazy routes and controlled disclosures have rendered. */
 export function HashTarget() {
-  const { pathname, hash, status } = useRouterState({
-    select: (state) => ({ pathname: state.location.pathname, hash: state.location.hash, status: state.status }),
+  const router = useRouter();
+  const restoringHistory = useRef(false);
+  useEffect(() => router.history.subscribe(({ action }) => {
+    restoringHistory.current = action.type === "BACK" || action.type === "FORWARD" || action.type === "GO";
+  }), [router]);
+  const { pathname, hash, status, hashScroll } = useRouterState({
+    select: (state) => ({ pathname: state.location.pathname, hash: state.location.hash, status: state.status, hashScroll: state.location.state.__hashScrollIntoViewOptions }),
   });
 
   useEffect(() => {
-    if (!hash || status !== "idle") return;
+    if (!hash || status !== "idle" || hashScroll === false) return;
     let frame = 0;
     let completed = false;
     let highlighted: HTMLElement | null = null;
@@ -37,7 +42,8 @@ export function HashTarget() {
       completed = true;
       observer.disconnect();
       document.removeEventListener("transitionend", schedule, true);
-      target.scrollIntoView({ block: "start", behavior: "auto" });
+      // The router restores the reading position on history traversal.
+      if (!restoringHistory.current) target.scrollIntoView({ block: "start", behavior: "auto" });
       target.classList.add("ring-2", "ring-blood");
       highlighted = target;
       clearHighlight = setTimeout(() => target.classList.remove("ring-2", "ring-blood"), 2500);
@@ -57,7 +63,7 @@ export function HashTarget() {
       clearTimeout(clearHighlight);
       highlighted?.classList.remove("ring-2", "ring-blood");
     };
-  }, [pathname, hash, status]);
+  }, [pathname, hash, status, hashScroll]);
 
   return null;
 }

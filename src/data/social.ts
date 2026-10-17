@@ -27,6 +27,27 @@ export type SocialDrop = {
 
 export const SOCIAL_DROPS: SocialDrop[] = [
   {
+    id: "reeves-soderbergh-assist-2026",
+    authorId: "reeves",
+    authorName: "马特·里夫斯",
+    authorNameEn: "Matt Reeves",
+    authorHandle: "@mattreevesLA",
+    authorRole: "导演 / 编剧 / 制片人",
+    authorRoleEn: "Director / Writer / Producer",
+    avatar: "/media/cast/reeves.jpg",
+    platform: "x",
+    platformLabel: "X (Twitter)",
+    date: "2026.10.16",
+    iso: "2026-10-16",
+    url: "https://x.com/mattreevesLA",
+    textZh: "在此澄清，我并没有离开《新蝙蝠侠2》。在这段艰难时期，史蒂文能赶来伸出援手协助我完成主体拍摄，我对此深怀感激。感谢所有人的关心与祝福。",
+    textEn: "Just to be clear, I am not leaving The Batman Part II. I am profoundly grateful to Steven for coming to my aid during this challenging time to help me finish principal photography. Thank you to all for your concern and well wishes.",
+    sourceKind: "creator",
+    contextZh: "在史蒂文·索德伯格进组协助代班的消息公布后，马特·里夫斯在 X 发文澄清自己并未退出该片，确认自己仍将全权负责后期剪辑制作，并对索德伯格的协助深表感谢。",
+    contextEn: "Following news that Steven Soderbergh stepped in to help complete filming, Matt Reeves clarified on X that he is not departing The Batman: Part II and expressed deep gratitude for Soderbergh's assistance.",
+    verified: true,
+  },
+  {
     id: "perez-london-2026",
     authorId: "martinez",
     authorName: "吉尔·佩雷斯-亚伯拉罕",

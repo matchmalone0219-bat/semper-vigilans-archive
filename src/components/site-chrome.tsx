@@ -1,12 +1,13 @@
-import { Fragment, type ReactNode, useEffect, useMemo, useState } from "react";
+import { Fragment, lazy, Suspense, type ReactNode, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { Bookmark, ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { FILM } from "@/data/film";
 import { rootsNavSection } from "@/lib/roots";
 import { SiteSearchButton } from "@/components/site-search";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { LanguageToggle } from "@/components/language-toggle";
+import { ArchiveModal } from "@/components/archive-modal";
 import { useI18n, type TranslationDictionary } from "@/lib/i18n";
 
 const BATCAVECN_URL = "https://www.batcavecn.com/";
@@ -92,7 +93,6 @@ function getNav(t: TranslationDictionary): NavItem[] {
         { to: "/merch", hash: "miniatures", label: t.nav.miniatures },
       ],
     },
-    { to: "/rataalada", label: t.nav.cipher },
   ];
 }
 
@@ -107,6 +107,20 @@ function navActive(item: NavItem, pathname: string, hash: string) {
   return paths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
 }
 
+// The reading archive labels every record on the site, so its data stays out of the
+// first-load bundle; a same-looking placeholder holds its place until the chunk lands.
+const ReadingArchiveButton = lazy(() =>
+  import("@/components/reading-archive").then((module) => ({ default: module.ReadingArchiveButton })),
+);
+
+function ReadingArchivePlaceholder({ label }: { label: string }) {
+  return (
+    <button type="button" className="reading-archive-trigger" aria-label={label} title={label} aria-haspopup="dialog" aria-expanded={false} disabled>
+      <Bookmark size={18} aria-hidden="true" />
+    </button>
+  );
+}
+
 export function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const hash = useRouterState({ select: (s) => s.location.hash });
@@ -114,6 +128,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
   const { locale, t } = useI18n();
   const navItems = useMemo(() => getNav(t), [t]);
   const [open, setOpen] = useState(false);
+  const [expandedMenu, setExpandedMenu] = useState<string | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const isHome = pathname === "/";
   const isRata = pathname.startsWith("/rataalada");
@@ -150,6 +165,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.isComposing || event.repeat || isRata || document.querySelector('[role="dialog"][aria-modal="true"], dialog[open]')) return;
       const target = event.target as HTMLElement | null;
       const typing =
         target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.isContentEditable;
@@ -170,17 +186,19 @@ export function SiteChrome({ children }: { children: ReactNode }) {
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isSearch, navigate]);
+  }, [isSearch, isRata, navigate]);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname, hash]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
+    closeOnDesktop();
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
   }, [open]);
 
   if (isRata) {
@@ -189,6 +207,17 @@ export function SiteChrome({ children }: { children: ReactNode }) {
 
   return (
     <div className="relative min-h-svh">
+      <a
+        href="#site-main-content"
+        className="fixed left-4 top-2 z-[130] -translate-y-20 bg-fg px-4 py-3 text-sm font-semibold text-bg focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-fg"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("site-main-content")?.focus({ preventScroll: true });
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }}
+      >
+        {locale === "zh" ? "跳至正文" : "Skip to content"}
+      </a>
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color] duration-200",
@@ -200,7 +229,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6">
           <Link
             to="/"
-            className="font-display text-sm font-extrabold tracking-[0.16em] text-blood uppercase sm:text-lg"
+            className="min-w-0 truncate max-sm:max-w-[5.5rem] max-sm:whitespace-normal max-sm:leading-tight font-display text-sm font-extrabold tracking-[0.16em] text-blood uppercase sm:text-lg"
           >
             {FILM.siteName}
           </Link>
@@ -256,13 +285,21 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             >
               BATCAVECN ↗
             </a>
-            <SiteSearchButton />
-            <LanguageToggle />
+            <SiteSearchButton compact />
+            <Suspense fallback={<ReadingArchivePlaceholder label={locale === "zh" ? "我的档案" : "My archive"} />}>
+              <ReadingArchiveButton />
+            </Suspense>
+            <LanguageToggle className="min-h-11 min-w-11 max-sm:justify-center max-sm:px-2 max-sm:gap-0 max-sm:[&>svg]:hidden max-sm:[&>span]:hidden max-sm:[&>span.font-bold]:inline" />
             <button
               type="button"
               className="relative grid size-11 place-items-center text-fg md:hidden"
               aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls={open ? "site-mobile-menu" : undefined}
+              onClick={() => {
+                setExpandedMenu(navItems.find((item) => navActive(item, pathname, hash))?.to ?? null);
+                setOpen((v) => !v);
+              }}
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -277,70 +314,70 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       </header>
 
       {open ? (
-        <div className="fixed inset-0 z-30 overflow-y-auto bg-surface pt-16 md:hidden">
-          <div className="border-b border-fg/10 p-4">
-            <LanguageToggle variant="full" />
-            <a
-              href={BATCAVECN_URL}
-              className="mt-3 inline-flex font-display text-xs font-semibold tracking-[0.16em] text-blood uppercase"
-            >
-              {locale === "zh" ? "← 返回 Batman小站" : "← Back to BatcaveCN"}
-            </a>
-          </div>
-          <nav className="flex flex-col gap-1 px-6 py-6">
-            {navItems.map((item) => (
-              <div key={item.to} className="border-b border-fg/10 py-3 last:border-0">
-                <Link
-                  to={item.to}
-                  className={cn(
-                    "font-sans text-2xl font-black tracking-tight",
-                    navActive(item, pathname, hash) ? "text-blood" : "text-muted",
-                  )}
-                >
-                  {item.label}
-                </Link>
-                {item.children && item.children.length > 0 ? (
-                  <div className="mt-2.5 flex flex-wrap gap-2">
-                    {item.children.map((child) => {
-                      const isSelected =
-                        pathname.replace(/\/$/, "") === child.to && hash.replace(/^#/, "") === (child.hash ?? "");
-                      const key = `${child.to}-${child.hash ?? child.label}`;
-                      return (
-                        <Fragment key={key}>
-                          {child.dividerBefore ? (
-                            <div className="my-1 basis-full border-t border-fg/10" aria-hidden="true" />
-                          ) : null}
-                          <Link
-                            to={child.to}
-                            hash={child.hash}
-                            data-selected={isSelected}
-                            activeOptions={{ exact: true, includeHash: true }}
-                            className={cn(
-                              "archive-nav-link inline-flex items-center border px-2.5 py-1.5 text-xs font-medium tracking-[0.08em] transition-colors focus-visible:outline-2 focus-visible:outline-fg",
-                              isSelected
-                                ? "border-blood/60 bg-blood/10 font-semibold text-fg"
-                                : "border-fg/10 bg-fg/[0.03] text-muted hover:border-fg/25 hover:bg-fg/[0.08] hover:text-fg",
-                            )}
-                          >
-                            {child.label}
-                          </Link>
-                        </Fragment>
-                      );
-                    })}
-                  </div>
-                ) : null}
+        <ArchiveModal label={locale === "zh" ? "站点导航" : "Site navigation"} onClose={() => setOpen(false)}>
+          <div id="site-mobile-menu" className="fixed inset-0 z-[100] flex flex-col bg-surface md:hidden">
+            <div className="flex h-14 shrink-0 items-center justify-between border-b border-fg/10 px-4 sm:h-16 sm:px-6">
+              <span className="font-display text-sm font-extrabold tracking-[0.16em] text-fg">{FILM.siteName}</span>
+              <button type="button" data-modal-close onClick={() => setOpen(false)} aria-label={t.nav.closeMenu}
+                className="grid size-11 place-items-center text-fg focus-visible:outline-2 focus-visible:outline-fg">
+                <X className="size-5" />
+              </button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-8 sm:px-6">
+              <div className="border-b border-fg/10 py-4">
+                <LanguageToggle variant="full" />
+                <a href={BATCAVECN_URL} className="mt-2 flex min-h-11 items-center text-sm font-semibold text-fg">
+                  {locale === "zh" ? "← 返回 Batman小站" : "← Back to BatcaveCN"}
+                </a>
               </div>
-            ))}
-          </nav>
-        </div>
+              <nav aria-label={locale === "zh" ? "主要栏目" : "Main sections"} className="py-3">
+                {navItems.map((item) => {
+                  const expanded = expandedMenu === item.to;
+                  const sectionId = `mobile-nav-${item.to.slice(1)}`;
+                  return (
+                    <div key={item.to} className="border-b border-fg/10 py-2 last:border-0">
+                      <div className="flex items-center justify-between gap-3">
+                        <Link to={item.to} onClick={() => setOpen(false)} className={cn("flex min-h-11 flex-1 items-center font-sans text-xl font-black tracking-tight", navActive(item, pathname, hash) ? "text-fg" : "text-muted")}>{item.label}</Link>
+                        {item.children?.length ? (
+                          <button type="button" aria-expanded={expanded} aria-controls={sectionId}
+                            aria-label={locale === "zh" ? `${expanded ? "收起" : "展开"}${item.label}子目录` : `${expanded ? "Collapse" : "Expand"} ${item.label} sections`}
+                            onClick={() => setExpandedMenu(expanded ? null : item.to)}
+                            className="grid size-11 shrink-0 place-items-center text-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-fg">
+                            <ChevronDown className={cn("size-5", expanded && "rotate-180")} />
+                          </button>
+                        ) : null}
+                      </div>
+                      {item.children?.length ? (
+                        <div id={sectionId} hidden={!expanded} className="pb-2 pt-1">
+                          {item.children.map((child) => {
+                            const isSelected = pathname.replace(/\/$/, "") === child.to && hash.replace(/^#/, "") === (child.hash ?? "");
+                            return (
+                              <Fragment key={`${child.to}-${child.hash ?? child.label}`}>
+                                {child.dividerBefore ? <div className="my-2 border-t border-fg/10" aria-hidden="true" /> : null}
+                                <Link to={child.to} hash={child.hash} onClick={() => setOpen(false)} data-selected={isSelected} activeOptions={{ exact: true, includeHash: true }}
+                                  className={cn("archive-nav-link flex min-h-11 items-center px-3 text-sm transition-colors hover:bg-fg/5 focus-visible:outline-2 focus-visible:outline-fg", isSelected ? "bg-fg/5 font-semibold text-fg" : "text-muted hover:text-fg")}>
+                                  {child.label}
+                                </Link>
+                              </Fragment>
+                            );
+                          })}
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </nav>
+            </div>
+          </div>
+        </ArchiveModal>
       ) : null}
 
-      <div className={cn(!isHome && "pt-14 sm:pt-16")}>{children}</div>
+      <div id="site-main-content" tabIndex={-1} className={cn("outline-none", !isHome && "pt-14 sm:pt-16")}>{children}</div>
 
       <footer className="border-t border-fg/10 px-4 py-10 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-col gap-8 text-sm text-muted sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="font-display text-lg font-extrabold tracking-[0.16em] text-blood uppercase">
+            <p className="font-display text-xl font-extrabold tracking-[0.16em] text-blood uppercase">
               {FILM.siteName}
             </p>
             <p className="mt-1">
@@ -348,7 +385,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             </p>
             <a
               href={BATCAVECN_URL}
-              className="mt-3 inline-flex font-display text-xs font-semibold tracking-[0.14em] text-blood uppercase transition-colors hover:text-fg"
+              className="mt-3 inline-flex font-display text-xs font-semibold tracking-[0.14em] text-blood-text uppercase transition-colors hover:text-fg"
             >
               {locale === "zh" ? "← 返回 Batman小站" : "← Back to BatcaveCN"}
             </a>

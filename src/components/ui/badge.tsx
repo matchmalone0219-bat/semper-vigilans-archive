@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/cn";
 
 export const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-none font-mono text-[10px] uppercase tracking-wider transition-colors select-none",
+  "inline-flex items-center gap-1.5 rounded-none font-mono text-2xs uppercase tracking-wider transition-colors select-none",
   {
     variants: {
       variant: {
@@ -30,11 +30,11 @@ export const badgeVariants = cva(
         debunked:
           "border border-blood/40 bg-blood/10 px-2 py-0.5 text-blood line-through decoration-blood/60",
         classified:
-          "classified-stamp text-[10px] py-0.5 px-2 font-display",
+          "classified-stamp text-2xs py-0.5 px-2 font-display",
       },
       size: {
-        sm: "text-[9px] px-1.5 py-0.2",
-        md: "text-[10px] px-2 py-0.5",
+        sm: "text-2xs px-1.5 py-0.2",
+        md: "text-2xs px-2 py-0.5",
         lg: "text-xs px-2.5 py-1",
       },
     },

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
@@ -39,12 +40,6 @@ export const Route = createRootRoute({
     links: [
       { rel: "icon", type: "image/svg+xml", href: `${BASE_URL}favicon.svg` },
       { rel: "canonical", href: PUBLIC_URL },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap",
-      },
       { rel: "stylesheet", href: appCss },
       ...(!IS_STATIC_BUILD
         ? [
@@ -57,13 +52,18 @@ export const Route = createRootRoute({
   component: RootDocument,
 });
 
-function RootDocument() {
+/** Marks the document once React owns it, so UI tests never act on inert server HTML. */
+function HydrationMarker() {
+  useEffect(() => {
+    document.documentElement.dataset.hydrated = "true";
+  }, []);
+  return null;
+}
+
+function AppShell() {
   return (
-    <html lang="zh-CN" className="antialiased" suppressHydrationWarning>
-      <head>
-        <HeadContent />
-      </head>
-      <body className="bg-bg font-sans text-fg">
+    <>
+        <HydrationMarker />
         <PreviewHostBridge />
         <AuthProvider>
           <HashTarget />
@@ -79,6 +79,29 @@ function RootDocument() {
             className: "!bg-surface !text-fg !border-border !shadow-none font-sans",
           }}
         />
+    </>
+  );
+}
+
+function RootDocument() {
+  // Static builds mount into index.html's #root, which already owns <html>/<body>.
+  // Rendering a second document shell there makes React loop forever on some
+  // focus/click events (frozen tab on /search and when opening dialogs).
+  if (IS_STATIC_BUILD) {
+    return (
+      <>
+        <HeadContent />
+        <AppShell />
+      </>
+    );
+  }
+  return (
+    <html lang="zh-CN" className="antialiased" suppressHydrationWarning>
+      <head>
+        <HeadContent />
+      </head>
+      <body className="bg-bg font-sans text-fg">
+        <AppShell />
         <Scripts />
       </body>
     </html>

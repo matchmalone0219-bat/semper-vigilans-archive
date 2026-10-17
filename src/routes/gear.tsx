@@ -654,7 +654,7 @@ function Gear() {
         />
         {caveArea === "workshop" ? <GearWorkbench records={CAVE_WORKSHOP}
           onBack={() => enterCaveArea("overview")} onRecord={openCaveRecord}
-          focusId={selectedId} dialogOpen={dossierOpen || Boolean(journalEntry)} onJournal={openJournal} /> : null}
+          focusId={selectedId} dialogOpen={dossierOpen || Boolean(journalEntry)} onJournal={openJournal} recordNumber={recordNumber} /> : null}
         {batmobileOpen ? <GearBatmobileTurntable onBack={() => enterCaveArea("vehicle")} onDossier={(part) => openCaveRecord(part ? `batmobile-${part}` : "car")}
           focusPart={BATMOBILE_PART_RECORDS[selectedId] ? selectedId.replace("batmobile-", "") : undefined} dialogOpen={dossierOpen}
           recordNumber={(part) => RECORD_NUMBERS.get(`batmobile-${part}`)} /> : null}

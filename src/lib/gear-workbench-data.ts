@@ -18,7 +18,28 @@ export const WORKBENCH_COPY = {
   reset: { zh: "复位装备", en: "Reset equipment" },
   loadingError: { zh: "工作台图像暂时无法显示，请从目录选择装备。", en: "The workbench image is unavailable. Select equipment from the catalogue." },
   reference: { zh: "设定参考", en: "Design reference" },
+  // Work tags and the inspection mat (10-17).
+  benchHint: { zh: "点工签或装备，取到检视台", en: "Pick a tag or a piece to take it to the inspection mat" },
+  inspected: { zh: "已检视", en: "Inspected" },
+  nextPiece: { zh: "下一件", en: "Next piece" },
+  card: { zh: "工单", en: "Work order" },
+  category: { zh: "类别", en: "Category" },
+  summary: { zh: "概要", en: "Summary" },
+  design: { zh: "设计", en: "Design" },
+  read: { zh: "阅读", en: "Read" },
+  angle: { zh: "视角", en: "View" },
 } as const;
+
+// Where each paper tag hangs (x, y of its top centre) and the point its string ties to, in the 1600 x 1000 main render.
+// Tags sit in empty parts of the scene: the corners above the tables and the band below the main desk.
+export const WORKBENCH_TAGS: Record<string, { tag: [number, number]; anchor: [number, number] }> = {
+  "ballistics-bench": { tag: [170, 70], anchor: [420, 330] },
+  "lens-reader": { tag: [840, 40], anchor: [840, 205] },
+  "batarang-launcher": { tag: [1420, 90], anchor: [1300, 420] },
+  "gotham-journal": { tag: [430, 840], anchor: [575, 530] },
+  "zip-tie-cuffs": { tag: [730, 860], anchor: [714, 545] },
+  "compact-nunchucks": { tag: [1010, 840], anchor: [926, 603] },
+};
 
 export const WORKBENCH_JOURNAL: ArchiveGear = {
   id: "gotham-journal", name: { zh: "《哥谭项目》夜巡日记", en: "The Gotham Project journal" },

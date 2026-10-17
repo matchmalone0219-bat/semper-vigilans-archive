@@ -19,6 +19,13 @@ for (const record of gear) {
   for (const link of record.related ?? []) texts.push(link.label.zh, link.label.en);
 }
 for (const dossier of Object.values(people.PERSON_DOSSIERS)) for (const link of dossier.links) texts.push(link.label.zh, link.label.en);
+// Workbench paper tags: each tagged piece's name and category, plus the tag stamp.
+const workshop = await jiti.import("../src/lib/gear-workshop.ts");
+const bench = await jiti.import("../src/lib/gear-workbench-data.ts");
+for (const record of [bench.WORKBENCH_JOURNAL, ...tools.TOOLS, ...workshop.WORKSHOP]) {
+  if (bench.WORKBENCH_TAGS[record.id]) texts.push(record.name.zh, record.name.en, record.category.zh, record.category.en);
+}
+texts.push(bench.WORKBENCH_COPY.inspected.zh, bench.WORKBENCH_COPY.inspected.en);
 // Fixed strings rendered in the hand by person-dossier.tsx.
 texts.push("→ 完整人物页：出场、关系与地点", "Full person page: appearances, relations, places");
 

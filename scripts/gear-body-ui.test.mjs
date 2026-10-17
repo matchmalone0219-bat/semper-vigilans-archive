@@ -134,12 +134,26 @@ test(
         await workbench.waitFor();
         const records = workbench.locator('[data-workbench-pick]:not([data-workbench-pick="gotham-journal"])');
         assert.equal(await records.count(), 5);
-        const stageBox = await workbench.locator(".gear-workbench-stage").boundingBox();
+        // Phones pan the bench sideways, so the outlines are checked against the whole fixed render.
+        const stageBox = await workbench.locator(".gear-workbench-scene").boundingBox();
         for (const marker of await records.all()) {
           const box = await marker.boundingBox();
           assert.ok(box.x >= stageBox.x && box.x + box.width <= stageBox.x + stageBox.width + 1
             && box.y >= stageBox.y && box.y + box.height <= stageBox.y + stageBox.height + 1, "every workbench group stays inside the fixed view");
         }
+        // Paper tags (10-17): one per piece, each a keyboard stop that takes its piece to the inspection mat.
+        const tags = workbench.locator("[data-workbench-tag]");
+        assert.equal(await tags.count(), 6);
+        assert.match(await workbench.locator(".gear-workbench-count").textContent(), /已检视 \d \/ 6/);
+        await workbench.locator('[data-workbench-tag="lens-reader"]').focus();
+        await page.keyboard.press("Enter");
+        assert.equal(await workbench.getAttribute("data-selected"), "lens-reader");
+        assert.match(await workbench.locator(".gear-workbench-card h3").textContent(), /镜片读取器/);
+        await workbench.getByRole("button", { name: "下一件", exact: true }).click();
+        assert.equal(await workbench.getAttribute("data-selected"), "ballistics-bench", "next piece follows the tag order");
+        await page.keyboard.press("Escape");
+        assert.equal(await workbench.getAttribute("data-selected"), "");
+        await page.waitForFunction(() => document.activeElement?.dataset.workbenchTag === "lens-reader");
         const lastRecord = records.last();
         await lastRecord.click({ position: await insidePoint(lastRecord) });
         const archive = workbench.getByRole("button", { name: "查看档案", exact: true });
@@ -307,12 +321,26 @@ test(
         await workbench.waitFor();
         const records = workbench.locator('[data-workbench-pick]:not([data-workbench-pick="gotham-journal"])');
         assert.equal(await records.count(), 5);
-        const stageBox = await workbench.locator(".gear-workbench-stage").boundingBox();
+        // Phones pan the bench sideways, so the outlines are checked against the whole fixed render.
+        const stageBox = await workbench.locator(".gear-workbench-scene").boundingBox();
         for (const marker of await records.all()) {
           const box = await marker.boundingBox();
           assert.ok(box.x >= stageBox.x && box.x + box.width <= stageBox.x + stageBox.width + 1
             && box.y >= stageBox.y && box.y + box.height <= stageBox.y + stageBox.height + 1, "every workbench group stays inside the fixed view");
         }
+        // Paper tags (10-17): one per piece, each a keyboard stop that takes its piece to the inspection mat.
+        const tags = workbench.locator("[data-workbench-tag]");
+        assert.equal(await tags.count(), 6);
+        assert.match(await workbench.locator(".gear-workbench-count").textContent(), /已检视 \d \/ 6/);
+        await workbench.locator('[data-workbench-tag="lens-reader"]').focus();
+        await page.keyboard.press("Enter");
+        assert.equal(await workbench.getAttribute("data-selected"), "lens-reader");
+        assert.match(await workbench.locator(".gear-workbench-card h3").textContent(), /镜片读取器/);
+        await workbench.getByRole("button", { name: "下一件", exact: true }).click();
+        assert.equal(await workbench.getAttribute("data-selected"), "ballistics-bench", "next piece follows the tag order");
+        await page.keyboard.press("Escape");
+        assert.equal(await workbench.getAttribute("data-selected"), "");
+        await page.waitForFunction(() => document.activeElement?.dataset.workbenchTag === "lens-reader");
         const lastRecord = records.last();
         await lastRecord.click({ position: await insidePoint(lastRecord) });
         const archive = workbench.getByRole("button", { name: "查看档案", exact: true });

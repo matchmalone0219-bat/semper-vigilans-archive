@@ -168,7 +168,8 @@ test("local archive saves positions and explicitly resumes reading without chang
     await panel.locator('a[href="/gear#workbench"]').click();
     await page.waitForURL(url => url.pathname === "/gear" && url.hash === "#workbench");
     await panel.waitFor({ state: "detached" });
-    await page.waitForFunction(() => !!document.querySelector('[data-cave-record="light-flare"]'));
+    // The light flare moved to the suit's kit layer; the lens reader is still on the workbench.
+    await page.waitForFunction(() => !!document.querySelector('[data-workbench-tag="lens-reader"]'));
     await noOverflow(page);
     await page.close();
   });

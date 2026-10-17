@@ -1,0 +1,212 @@
+/* Case file: a GCPD redweld folder on the dark page. Same vocabulary as the gear and person
+   dossiers (numbered tab, typed fields, red stamp, taped prints); the redweld colour tells
+   the case files apart from the manila gear folders and the grey kraft person files. */
+.cf-case {
+  --cf-folder: #8a5a42;
+  --cf-folder-edge: #6f4532;
+  --cf-sheet: #ece3cc;
+  --cf-ink: #1f1b15;
+  --cf-muted: #4a4030;
+  --cf-label: #6b5b40;
+  --cf-red: #9e2a1f;
+  --cf-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --cf-mottle: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='23'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .1 0 0 0 .5 -.18'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>");
+  color: var(--cf-ink);
+}
+.archive-refined .cf-case { border-top: 0; }
+
+/* Tabs: the case number (copies the case link) and the file kind. */
+.cf-tabs { display: flex; align-items: flex-end; gap: 8px; margin-left: clamp(12px, 3vw, 40px); }
+.cf-tab {
+  min-height: 44px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 10px 10px 0 0;
+  background: var(--cf-grain), var(--cf-folder);
+  color: #f3e9d4;
+  font: 500 14px var(--font-mono);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.cf-tab-copy { color: #e3d1b4b3; font-size: 12px; letter-spacing: 0; }
+.cf-tab:hover .cf-tab-copy { color: #f3e9d4; }
+.cf-tab:focus-visible { outline: 2px solid #f3e9d4; outline-offset: 2px; }
+.cf-tab-kind {
+  height: 34px;
+  padding: 0 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px 8px 0 0;
+  background: var(--cf-grain), var(--cf-folder-edge);
+  color: #e9dcc3;
+  font: 600 12px var(--font-sans);
+  letter-spacing: 0.3em;
+}
+
+.cf-folder {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  grid-template-areas: "sheet photo" "evidence evidence";
+  gap: 36px 40px;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 0 6px 6px 6px;
+  background-color: var(--cf-folder);
+  background-image: var(--cf-grain), var(--cf-mottle);
+  background-size: auto, 900px 900px;
+  box-shadow: 0 24px 50px #0008, inset 0 0 90px #3a1e1255;
+}
+
+/* The typed case sheet. */
+.cf-sheet {
+  grid-area: sheet;
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 34px 34px 30px;
+  background-color: var(--cf-sheet);
+  background-image: var(--cf-grain), repeating-linear-gradient(0deg, #3c2d140a 0 1px, transparent 1px 26px);
+  box-shadow: 0 2px 0 #2a1e0a29, inset 0 0 40px #7a501a2e;
+  transform: rotate(-0.3deg);
+}
+.cf-sheet h3 {
+  margin: 0;
+  padding-right: 110px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 900;
+  line-height: 1.25;
+}
+.cf-title-en { margin: -12px 0 0; color: var(--cf-label); font: 13px var(--font-mono); }
+.cf-stamp {
+  position: absolute;
+  top: 30px;
+  right: 26px;
+  transform: rotate(-9deg);
+  padding: 4px 12px;
+  border: 3px solid var(--cf-red);
+  border-radius: 4px;
+  color: var(--cf-red);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  opacity: 0.78;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.cf-fields {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  row-gap: 6px;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px dashed #221d165c;
+  font: 14px/1.6 var(--font-mono);
+}
+.cf-fields dt { color: var(--cf-label); }
+.cf-fields dd { margin: 0; color: var(--cf-ink); }
+.cf-fields dd span { display: block; color: var(--cf-muted); font-size: 13px; }
+.cf-section { display: flex; flex-direction: column; gap: 10px; }
+.cf-section h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #221d1640;
+  font: 500 14px var(--font-mono);
+  letter-spacing: 0.04em;
+}
+.cf-section h4 span { color: var(--cf-red); }
+.cf-section p { margin: 0; font-size: 15px; line-height: 1.95; text-wrap: pretty; }
+
+/* Scene photograph taped beside the sheet. */
+.cf-photo {
+  grid-area: photo;
+  align-self: start;
+  position: relative;
+  margin: 18px 0 0;
+  padding: 12px 12px 14px;
+  background: #f4f0e6;
+  box-shadow: 0 10px 22px #1a0e0880;
+  transform: rotate(var(--cf-tilt, -1.2deg));
+}
+.cf-photo::before,
+.cf-exhibit-print::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -13px;
+  left: 50%;
+  width: 104px;
+  height: 26px;
+  margin-left: -52px;
+  background: #eee4c4c7;
+  transform: rotate(3deg);
+  pointer-events: none;
+}
+.cf-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(0.3) contrast(1.04); }
+.cf-photo figcaption { margin-top: 10px; color: var(--cf-muted); font: 13px var(--font-mono); }
+
+/* Evidence inventory: each exhibit is a taped print with a typed evidence tag. */
+.cf-evidence { grid-area: evidence; min-width: 0; }
+.cf-evidence h4 {
+  margin: 0 0 22px;
+  color: #f3e9d4;
+  font: 500 14px var(--font-mono);
+  letter-spacing: 0.06em;
+}
+.cf-evidence ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 28px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cf-exhibit { min-width: 0; display: flex; flex-direction: column; transform: rotate(var(--cf-tilt, 0deg)); }
+.cf-exhibit-print {
+  position: relative;
+  padding: 10px 10px 12px;
+  background: #f4f0e6;
+  box-shadow: 0 6px 14px #1a0e0873;
+}
+.cf-exhibit-print img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; filter: grayscale(0.25); }
+.cf-exhibit-tag {
+  flex: 1;
+  margin-top: -2px;
+  padding: 14px 16px 16px;
+  background-color: var(--cf-sheet);
+  background-image: var(--cf-grain);
+  box-shadow: 0 4px 10px #1a0e0859;
+}
+.cf-exhibit-print + .cf-exhibit-tag { margin: -6px 10px 0; }
+.cf-exhibit-no { color: var(--cf-red); font: 500 12px var(--font-mono); letter-spacing: 0.04em; }
+.cf-exhibit-tag h5 { margin: 6px 0 0; font-size: 16px; font-weight: 900; line-height: 1.4; }
+.cf-exhibit-en { margin: 2px 0 0; color: var(--cf-label); font: 12px var(--font-mono); }
+.cf-exhibit-tag p:last-child { margin: 8px 0 0; color: var(--cf-muted); font-size: 13px; line-height: 1.8; }
+
+/* The explorer stays on the dark page below the folder, in the page's own ink. */
+.cf-case > .archive-explorer { margin-top: 20px; color: var(--color-fg); }
+
+@media (max-width: 900px) {
+  .cf-folder { grid-template-columns: minmax(0, 1fr); grid-template-areas: "sheet" "photo" "evidence"; }
+  .cf-photo { margin: 0 8px; }
+}
+@media (max-width: 600px) {
+  .cf-tabs { margin-left: 8px; }
+  .cf-tab { padding: 0 14px; font-size: 12px; gap: 8px; }
+  .cf-tab-kind { display: none; }
+  .cf-folder { padding: 14px 10px 24px; border-radius: 0 6px 6px 6px; }
+  .cf-sheet { padding: 22px 18px 24px; transform: none; }
+  .cf-sheet h3 { padding-right: 0; padding-top: 34px; }
+  .cf-stamp { top: 14px; right: 14px; font-size: 14px; padding: 2px 8px; }
+  .cf-fields { grid-template-columns: 56px 1fr; font-size: 13px; }
+  .cf-exhibit { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-photo, .cf-exhibit { transform: none; }
+}

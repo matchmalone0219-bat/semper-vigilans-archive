@@ -1,13 +1,13 @@
-import { useState } from "react";
+import { ArchiveExplorer } from "@/components/archive-explorer";
+import { useEffect, useState, type CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ARKHAM_SCENE, BRUCE_JOURNALS, CASE_FILES } from "@/lib/cases";
 import { pageTitle } from "@/lib/film";
 import { ChapterNav } from "@/components/chapter-nav";
+import "@/components/case-file.css";
 import {
   useI18n,
-  CASES_INTRO_EN,
   CASE_FILES_EN,
-  BRUCE_JOURNALS_EN,
   ARKHAM_SCENE_EN,
 } from "@/lib/i18n";
 
@@ -34,10 +34,10 @@ function CaseNumberButton({ caseNo, id, isEn }: { caseNo: string; id: string; is
       type="button"
       onClick={handleCopy}
       title={isEn ? "Click to copy permanent case anchor link" : "点击复制案卷永久锚点链接"}
-      className="group/btn inline-flex items-center gap-2 font-display text-xs font-semibold tracking-[0.2em] text-blood uppercase transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blood"
+      className="cf-tab"
     >
       <span>{caseNo}</span>
-      <span className="font-mono text-[10px] tracking-normal text-faint transition-colors group-hover/btn:text-muted">
+      <span className="cf-tab-copy">
         {copied ? (isEn ? "[COPIED]" : "[已复制锚点]") : isEn ? "[COPY LINK]" : "[复制链接]"}
       </span>
     </button>
@@ -47,9 +47,18 @@ function CaseNumberButton({ caseNo, id, isEn }: { caseNo: string; id: string; is
 function Cases() {
   const { locale } = useI18n();
   const isEn = locale === "en";
+  useEffect(() => {
+    const forwardJournal = () => {
+      const id = window.location.hash.slice(1);
+      if (id === "journal" || BRUCE_JOURNALS.some((entry) => entry.id === id)) window.location.replace(`/gear#${id}`);
+    };
+    forwardJournal(); window.addEventListener("hashchange", forwardJournal);
+    return () => window.removeEventListener("hashchange", forwardJournal);
+  }, []);
+
 
   return (
-    <main>
+    <main className="archive-refined cases-page">
       <header className="relative isolate overflow-hidden border-b border-fg/10">
         <img
           src="/media/still-lair.jpg"
@@ -69,13 +78,13 @@ function Cases() {
           </h1>
           <p className="mt-3 font-display text-lg tracking-[0.12em] text-muted uppercase">
             {isEn
-              ? "Five Case Evidence Lockers · Bruce Wayne's Opening & Closing Journals · Arkham Interrogation"
-              : "五大凶案物证室 · 布鲁斯开场与终局日记 · 阿卡姆审讯纪要"}
+              ? "Five Case Evidence Lockers · Arkham Interrogation"
+              : "五大凶案物证室 · 阿卡姆审讯纪要"}
           </p>
-          <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-muted">
+          <p className="mt-4 max-w-[42em] text-pretty leading-relaxed text-muted">
             {isEn
-              ? CASES_INTRO_EN
-              : "以严密法医物证与警局侦查卷宗视角，全面复盘第一部连环暗杀大案的现场线索、致命凶器、录像密码与终局大坝决堤物证；同时收录电影开场与终局两段布鲁斯·韦恩《哥谭项目》日记旁白，以及阿卡姆 5 分钟删减审讯解析。"}
+              ? "Crime scenes, evidence and the Arkham interrogation from The Batman."
+              : "以严密法医物证与警局侦查卷宗视角，全面复盘第一部连环暗杀大案的现场线索、作案工具、录像密码与终局大坝决堤物证；并收录阿卡姆 5 分钟删减审讯解析。"}
           </p>
         </div>
       </header>
@@ -86,11 +95,6 @@ function Cases() {
             href: "#case-files",
             label: isEn ? "Five Case Files" : "五大凶案卷宗",
             count: CASE_FILES.length,
-          },
-          {
-            href: "#journal",
-            label: isEn ? "Gotham Project Journal" : "夜巡日记手稿",
-            count: BRUCE_JOURNALS.length,
           },
           {
             href: "#arkham",
@@ -129,177 +133,83 @@ function Cases() {
               const revelation = isEn && enCase ? enCase.revelation : c.revelation;
 
               return (
-                <article
-                  key={c.id}
-                  id={c.id}
-                  className="scroll-mt-28 border border-fg/15 bg-surface/30 p-6 sm:p-8 crimson-glow-card evidence-tape"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-fg/10 pb-4">
-                    <div>
-                      <CaseNumberButton caseNo={c.caseNo} id={c.id} isEn={isEn} />
-                      <h3 className="mt-1 font-sans text-2xl font-black tracking-tight sm:text-3xl">
-                        {title}
-                      </h3>
-                      <p className="mt-0.5 text-xs text-muted">{c.titleEn}</p>
-                    </div>
-                    <div className="text-right text-xs">
-                      <p className="text-fg font-medium">{date}</p>
-                      <p className="text-faint">{location}</p>
-                    </div>
+                // Each case is a GCPD redweld file: numbered tab, typed case sheet with the scene photo
+                // taped beside it, and the evidence inventory pinned underneath as tagged prints.
+                <article key={c.id} id={c.id} className="archive-record cf-case scroll-mt-28">
+                  <div className="cf-tabs">
+                    <CaseNumberButton caseNo={c.caseNo} id={c.id} isEn={isEn} />
+                    <span className="cf-tab-kind" aria-hidden="true">{isEn ? "Case file" : "重案卷宗"}</span>
                   </div>
-
-                  <figure className="mt-6 overflow-hidden border border-fg/10 bg-bg">
-                    <img
-                      src={c.image}
-                      alt={c.imageAlt}
-                      className="aspect-[16/9] w-full object-cover"
-                    />
-                  </figure>
-
-                  <div className="mt-6 grid gap-6 sm:grid-cols-3 text-sm">
-                    <div>
-                      <p className="text-xs text-faint uppercase tracking-wider">
-                        {isEn ? "Victim / Target" : "受害者 / 目标"}
-                      </p>
-                      <p className="mt-1 font-bold text-fg">{victim}</p>
-                      <p className="text-xs text-muted">{victimRole}</p>
+                  <div className="cf-folder">
+                    <div className="cf-sheet">
+                      <span className="cf-stamp" aria-hidden="true">{isEn ? "Confidential" : "机密"}</span>
+                      <h3>{title}</h3>
+                      {isEn ? null : <p className="cf-title-en">{c.titleEn}</p>}
+                      <dl className="cf-fields">
+                        <dt>{isEn ? "Date" : "日期"}</dt><dd>{date}</dd>
+                        <dt>{isEn ? "Place" : "地点"}</dt><dd>{location}</dd>
+                        <dt>{isEn ? "Victim" : "受害者"}</dt><dd>{victim}<span>{victimRole}</span></dd>
+                      </dl>
+                      <section className="cf-section">
+                        <h4><span>01</span>{isEn ? "Case briefing" : "案情简述"}</h4>
+                        <p>{summary}</p>
+                      </section>
+                      <section className="cf-section">
+                        <h4><span>02</span>{isEn ? "Modus operandi & signatures" : "作案手段与作案特征"}</h4>
+                        <p>{method}</p>
+                      </section>
+                      <section className="cf-section">
+                        <h4><span>03</span>{isEn ? "Forensic & historical revelations" : "司法与历史揭秘"}</h4>
+                        <p>{revelation}</p>
+                      </section>
                     </div>
-                    <div className="sm:col-span-2">
-                      <p className="text-xs text-faint uppercase tracking-wider">
-                        {isEn ? "Modus Operandi & Signatures" : "作案手段与作案特征"}
-                      </p>
-                      <p className="mt-1 text-muted leading-relaxed">{method}</p>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 border-t border-fg/10 pt-4">
-                    <p className="text-xs text-faint uppercase tracking-wider">
-                      {isEn ? "Case Briefing" : "案情简述"}
-                    </p>
-                    <p className="mt-2 text-pretty leading-relaxed text-fg/90">{summary}</p>
-                  </div>
-
-                  <div className="mt-8 border-t border-fg/10 pt-6">
-                    <h4 className="font-display text-xs font-semibold tracking-[0.24em] text-blood uppercase">
-                      {isEn
-                        ? `Key Evidence Inventory (${c.evidences.length})`
-                        : `现场提取关键物证清单 (${c.evidences.length})`}
-                    </h4>
-                    <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                      {c.evidences.map((ev) => {
-                        const enEv = enCase?.evidences[ev.id];
-                        const evName = isEn ? ev.nameEn : ev.name;
-                        const evType = isEn && enEv ? enEv.type : ev.type;
-                        const evDesc = isEn && enEv ? enEv.desc : ev.desc;
-
-                        return (
-                          <li key={ev.id} className="overflow-hidden border border-fg/10 bg-bg">
-                            {ev.image ? (
-                              <img
-                                src={ev.image}
-                                alt={ev.imageAlt ?? ev.name}
-                                className="aspect-[16/10] w-full object-cover"
-                              />
-                            ) : null}
-                            <div className="p-4">
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="font-display text-[10px] tracking-widest text-blood uppercase">
-                                  {evType}
+                    <figure className="archive-image cf-photo" style={{ "--cf-tilt": `${c.caseNo.charCodeAt(c.caseNo.length - 1) % 2 ? 1.2 : -1.4}deg` } as CSSProperties}>
+                      <img src={c.image} alt={c.imageAlt} />
+                      <figcaption>{isEn ? "Attached still" : `附图 · ${c.imageAlt.replace(/^剧照：/, "")}`}</figcaption>
+                    </figure>
+                    <section className="cf-evidence" aria-labelledby={`${c.id}-evidence`}>
+                      <h4 id={`${c.id}-evidence`}>
+                        {isEn ? `Key evidence inventory · ${c.evidences.length}` : `现场提取关键物证 · ${c.evidences.length} 件`}
+                      </h4>
+                      <ul>
+                        {c.evidences.map((ev, index) => {
+                          const enEv = enCase?.evidences[ev.id];
+                          const evName = isEn ? ev.nameEn : ev.name;
+                          const evType = isEn && enEv ? enEv.type : ev.type;
+                          const evDesc = isEn && enEv ? enEv.desc : ev.desc;
+                          return (
+                            <li key={ev.id} className="cf-exhibit" style={{ "--cf-tilt": `${index % 2 ? 0.9 : -0.8}deg` } as CSSProperties}>
+                              {ev.image ? (
+                                <div className="cf-exhibit-print">
+                                  <img src={ev.image} alt={ev.imageAlt ?? ev.name} loading="lazy" decoding="async" />
+                                </div>
+                              ) : null}
+                              <div className="cf-exhibit-tag">
+                                <span className="cf-exhibit-no">
+                                  {isEn ? "Exhibit" : "证物"} {String.fromCharCode(65 + index)} · {evType}
                                 </span>
+                                <h5>{evName}</h5>
+                                {isEn ? null : <p className="cf-exhibit-en">{ev.nameEn}</p>}
+                                <p>{evDesc}</p>
                               </div>
-                              <h5 className="mt-2 font-sans text-base font-black tracking-tight">
-                                {evName}
-                              </h5>
-                              <p className="text-[11px] text-faint">{ev.nameEn}</p>
-                              <p className="mt-2 text-pretty text-xs leading-relaxed text-muted">
-                                {evDesc}
-                              </p>
-                            </div>
-                          </li>
-                        );
-                      })}
-                    </ul>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </section>
                   </div>
-
-                  <div className="mt-6 border-t border-fg/10 pt-4 text-xs text-faint">
-                    <span className="font-semibold text-fg">
-                      {isEn ? "Forensic & Historical Revelations: " : "司法与历史揭秘："}
-                    </span>{" "}
-                    {revelation}
-                  </div>
+                  <ArchiveExplorer origin={`case:${c.id}`} />
                 </article>
               );
             })}
           </div>
         </section>
 
-        {/* Section 02: Bruce's Journal */}
-        <section id="journal" className="scroll-mt-24 border-t border-fg/10 pt-16 sm:pt-24">
-          <div className="border-b border-blood/40 pb-4">
-            <p className="font-display text-sm font-semibold tracking-[0.32em] text-blood uppercase">
-              02 / The Gotham Project
-            </p>
-            <h2 className="mt-2 font-sans text-3xl font-black tracking-tight sm:text-4xl">
-              {isEn ? "Bruce Wayne's Nocturnal Journal: The Gotham Project" : "布鲁斯·韦恩夜巡日记《哥谭项目》"}
-            </h2>
-            <p className="mt-2 text-sm text-muted">
-              {isEn
-                ? "The two Bruce Wayne journal voiceovers heard at the film's opening and conclusion, presented in Chinese and English."
-                : "收录电影开场与终局两段布鲁斯日记旁白：万圣节夜巡与洪灾后的希望独白（中英对照）。"}
-            </p>
-          </div>
-
-          <div className="mt-10 space-y-12">
-            {BRUCE_JOURNALS.map((j) => {
-              const enJ = BRUCE_JOURNALS_EN[j.id];
-              const title = isEn && enJ ? enJ.title : j.title;
-              const day = isEn && enJ ? enJ.day : j.day;
-              const context = isEn && enJ ? enJ.context : j.context;
-
-              return (
-                <article key={j.id} id={j.id} className="scroll-mt-28 border border-fg/10 bg-surface/20 p-6 sm:p-8 crimson-glow-card">
-                  <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-fg/10 pb-3">
-                    <div>
-                      <span className="font-display text-xs font-semibold tracking-[0.2em] text-blood uppercase">
-                        {day}
-                      </span>
-                      <h3 className="mt-1 font-sans text-2xl font-black tracking-tight">{title}</h3>
-                    </div>
-                    <p className="font-display text-xs text-faint">{j.date}</p>
-                  </div>
-                  <div className="mt-6 grid gap-6 lg:grid-cols-2">
-                    <div className="space-y-2">
-                      <p className="text-[11px] uppercase tracking-wider text-faint">
-                        {isEn ? "Chinese Voiceover Text" : "中文独白文本"}
-                      </p>
-                      <blockquote className="text-pretty text-sm leading-relaxed text-fg italic">
-                        {j.excerptZh}
-                      </blockquote>
-                    </div>
-                    <div className="space-y-2">
-                      <p className="text-[11px] uppercase tracking-wider text-faint">Original Screenplay English</p>
-                      <blockquote className="text-pretty text-xs leading-relaxed text-muted font-mono">
-                        {j.excerptEn}
-                      </blockquote>
-                    </div>
-                  </div>
-                  <p className="mt-6 border-t border-fg/10 pt-4 text-xs text-faint leading-relaxed">
-                    <span className="font-semibold text-fg">
-                      {isEn ? "Scene Context & Analysis: " : "背景场景剖析："}
-                    </span>{" "}
-                    {context}
-                  </p>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Section 03: Arkham Deleted Scene */}
+        {/* Section 02: Arkham Deleted Scene */}
         <section id="arkham" className="scroll-mt-24 border-t border-fg/10 pt-16 sm:pt-24">
           <div className="border-b border-blood/40 pb-4">
             <p className="font-display text-sm font-semibold tracking-[0.32em] text-blood uppercase">
-              03 / Arkham Dossier
+              02 / Arkham Dossier
             </p>
             <h2 className="mt-2 font-sans text-3xl font-black tracking-tight sm:text-4xl">
               {isEn ? ARKHAM_SCENE_EN.title : ARKHAM_SCENE.title}
@@ -309,7 +219,7 @@ function Cases() {
             </p>
           </div>
 
-          <div className="mt-8 border border-fg/10 bg-surface/30 p-6 sm:p-8">
+          <div className="archive-record mt-8 pt-8">
             <div className="grid gap-8 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <img
@@ -344,7 +254,7 @@ function Cases() {
           </div>
         </section>
 
-        <p className="max-w-2xl text-sm leading-relaxed text-faint">
+        <p className="max-w-[42em] text-sm leading-relaxed text-faint">
           {isEn ? "To explore Gotham chronological history, visit " : "查阅哥谭历史发展全景，请前往 "}
           <Link to="/recap" className="text-muted underline-offset-4 hover:text-fg hover:underline">
             {isEn ? "Recap & Universe" : "前作与宇宙回顾"}

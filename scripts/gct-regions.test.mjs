@@ -100,7 +100,13 @@ test("urban footprints follow street parcels and keep parks and landmark sites c
   assert.equal(buildings.landmarkSha256, sha(await readFile(new URL("src/data/gotham-landmarks.json", root))));
   for (const [id, geometry] of Object.entries(buildings.regions)) {
     const region = data.regions[id];
-    assert.ok(geometry.buildings.length > 500);
+    // Thinned 2026-10-16: open plots and courtyards, about 60% of the earlier frontage fill.
+    assert.ok(geometry.buildings.length > 300 && geometry.buildings.length < 600);
+    // Inferred land use: every zone is flagged as inferred, and each landmark site keeps a forecourt.
+    assert.ok(geometry.zones.length && geometry.zones.every((zone) => zone.evidence === "inferred-from-station-name"));
+    assert.ok(geometry.grounds.some((ground) => ground.kind === "forecourt"));
+    // Each borough shows at least one neighbour's coastline for context.
+    assert.ok(geometry.context.length >= 1 && geometry.context.every((item) => item.region !== id && item.polygons.length));
     assert.ok(geometry.roads.length);
     assert.ok(new Set(geometry.buildings.map((building) => building.height)).size > 20);
     assert.equal(new Set(geometry.buildings.map((building) => building.roof)).size, 4);

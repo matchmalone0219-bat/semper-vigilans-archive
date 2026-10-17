@@ -75,6 +75,16 @@ export const GCT_LANDMARKS: Record<GCTRegionId, Record<string, LandmarkPlan>> = 
   },
 };
 
+// Inferred ground surfaces (see the generator): paved squares and landmark forecourts,
+// concrete dock and freight yards, gardens. Shared by the flat plan and the 3D ground texture.
+export const GCT_GROUND_STYLE = {
+  plaza: { fill: "#6b675b", stroke: "#8f8a78" },
+  forecourt: { fill: "#6b675b", stroke: "#8f8a78" },
+  yard: { fill: "#474d50", stroke: "#5f676b" },
+  garden: { fill: "#43513e", stroke: "#7f936c" },
+} as const;
+export type GCTGroundKind = keyof typeof GCT_GROUND_STYLE;
+
 export function gctModelGeometry(regionId: GCTRegionId) {
   return {
     aspect: regions.regions[regionId].frame[3] / regions.regions[regionId].frame[2],
@@ -82,6 +92,19 @@ export function gctModelGeometry(regionId: GCTRegionId) {
       outline: polygon.map((point) => gctPoint(regionId, point)),
       holes: [],
     })),
+    context: geometry.regions[regionId].context.map((neighbour) => ({
+      region: neighbour.region as GCTRegionId,
+      polygons: neighbour.polygons.map((polygon) => polygon.map((point) => gctPoint(regionId, point))),
+      // Name sits on the neighbour's own land in 3D (no frame to clip it).
+      centroid: gctPoint(regionId, [
+        neighbour.polygons[0].reduce((sum, point) => sum + point[0], 0) / neighbour.polygons[0].length,
+        neighbour.polygons[0].reduce((sum, point) => sum + point[1], 0) / neighbour.polygons[0].length,
+      ]),
+    })),
+    water: {
+      lanes: geometry.regions[regionId].water.lanes.map((lane) => lane.map((point) => gctPoint(regionId, point))),
+      buoys: geometry.regions[regionId].water.buoys.map((buoy) => ({ ...buoy, point: gctPoint(regionId, buoy.point) })),
+    },
     footprints: geometry.regions[regionId].buildings.map((building) => ({
       ...building,
       polygon: building.polygon.map((point) => gctPoint(regionId, point)),
@@ -119,6 +142,7 @@ export function drawGCTGround(
   region.features.forEach((feature) =>
     path(feature.polygon, feature.kind === "inferred-campus" ? "#4e4840" : "#43513e"),
   );
+  model.grounds.forEach((ground) => path(ground.polygon, GCT_GROUND_STYLE[ground.kind as GCTGroundKind].fill));
   model.roads.forEach((road) => path(road.polygon, "#76766c", road.holes));
   model.buildings.forEach((building) => path(building.polygon, "#727469"));
   drawLandmarkPlans(ctx, width, height, GCT_LANDMARKS[regionId]);

@@ -1,3 +1,4 @@
+import { ArchiveExplorer } from "@/components/archive-explorer";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, MapPin, Shuffle } from "lucide-react";
 import { PLACE_MAP, PLACES } from "@/lib/places";
@@ -67,15 +68,15 @@ function PlacePage() {
   );
 
   return (
-    <main>
+    <main className="archive-refined archive-detail-page">
       <header className="relative isolate overflow-hidden border-b border-fg/10">
         <img src={place.image} alt="" className="absolute inset-0 size-full object-cover opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/70 to-bg/40" />
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-24">
           <p className="font-display text-sm font-semibold tracking-[0.28em] text-blood uppercase">
             {place.status} · {place.nameEn}
           </p>
-          <h1 className="mt-4 font-sans text-5xl font-black tracking-tight sm:text-6xl">
+          <h1 className="mt-4 font-sans text-4xl font-black tracking-tight [overflow-wrap:anywhere] sm:text-6xl">
             {place.name}
           </h1>
           <p className="mt-3 text-lg text-muted">{place.also}</p>
@@ -102,26 +103,26 @@ function PlacePage() {
 
       <nav
         aria-label={locale === "zh" ? "地点档案浏览" : "Location dossier navigation"}
-        className="border-b border-fg/10 bg-surface/50"
+        className="archive-dossier-nav border-b border-fg/10 bg-surface/50"
       >
         <div className="mx-auto grid max-w-6xl grid-cols-2 px-4 sm:grid-cols-[1fr_auto_1fr] sm:px-6">
           <Link
             to="/places/$id"
             params={{ id: previous.id }}
-            className="flex items-center gap-3 border-r border-fg/10 py-4 pr-4 hover:text-blood"
+            className="archive-row-link flex min-w-0 items-center gap-3 py-4 pr-4"
           >
             <ArrowLeft className="size-4 shrink-0" />
             <span className="min-w-0">
-              <span className="block text-[10px] tracking-[0.18em] text-faint uppercase">
+              <span className="block text-xs tracking-[0.12em] text-faint uppercase">
                 {locale === "zh" ? "上一地点" : "Previous"}
               </span>
-              <span className="block truncate font-sans text-sm font-black">{prevName}</span>
+              <span className="block font-sans text-sm font-black">{prevName}</span>
             </span>
           </Link>
           <button
             type="button"
             onClick={openRandomPlace}
-            className="order-3 col-span-2 flex items-center justify-center gap-2 border-t border-fg/10 px-6 py-3 text-xs tracking-[0.16em] text-muted uppercase hover:text-fg sm:order-none sm:col-span-1 sm:border-x sm:border-t-0"
+            className="archive-row-link order-3 col-span-2 flex min-h-11 items-center justify-center gap-2 border-t border-fg/10 px-6 py-3 text-xs tracking-[0.16em] text-muted uppercase sm:order-none sm:col-span-1 sm:border-t-0"
           >
             <Shuffle className="size-4" />
             {locale === "zh" ? "随机地点" : "Random Place"}
@@ -129,13 +130,13 @@ function PlacePage() {
           <Link
             to="/places/$id"
             params={{ id: next.id }}
-            className="flex items-center justify-end gap-3 py-4 pl-4 text-right hover:text-blood"
+            className="archive-row-link flex min-w-0 items-center justify-end gap-3 py-4 pl-4 text-right"
           >
             <span className="min-w-0">
-              <span className="block text-[10px] tracking-[0.18em] text-faint uppercase">
+              <span className="block text-xs tracking-[0.12em] text-faint uppercase">
                 {locale === "zh" ? "下一地点" : "Next"}
               </span>
-              <span className="block truncate font-sans text-sm font-black">{nextName}</span>
+              <span className="block font-sans text-sm font-black">{nextName}</span>
             </span>
             <ArrowRight className="size-4 shrink-0" />
           </Link>
@@ -143,6 +144,7 @@ function PlacePage() {
       </nav>
 
       <div className="mx-auto max-w-6xl space-y-16 px-4 py-12 sm:px-6 sm:py-16">
+        <ArchiveExplorer key={rawPlace.id} origin={`place:${rawPlace.id}`} />
         <section className="max-w-3xl space-y-5">
           {place.body.map((p) => (
             <p key={p.slice(0, 20)} className="text-pretty leading-relaxed text-muted">
@@ -156,11 +158,11 @@ function PlacePage() {
             <h2 className="font-display text-sm font-semibold tracking-[0.28em] text-blood uppercase">
               {locale === "zh" ? "地上与地下" : "Above and Below Ground"}
             </h2>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
               {(aboveGround ? [aboveGround] : undergroundPlaces).map((entry) => {
                 const related = getLocalizedPlace(entry, locale);
                 return (
-                  <Link key={entry.id} to="/places/$id" params={{ id: entry.id }} className="block border border-fg/10 bg-surface/40 p-5 hover:border-blood">
+                  <Link key={entry.id} to="/places/$id" params={{ id: entry.id }} className="archive-record archive-row-link block min-w-0 py-5 [overflow-wrap:anywhere]">
                     <span className="block text-xs text-blood">
                       {aboveGround ? (locale === "zh" ? "上方建筑" : "Building Above") : (locale === "zh" ? "正下方的地下空间" : "Directly Beneath")}
                     </span>
@@ -178,9 +180,9 @@ function PlacePage() {
             <h2 className="font-display text-sm font-semibold tracking-[0.28em] text-blood uppercase">
               {locale === "zh" ? "楼内空间" : "Within the Building"}
             </h2>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
               {(below ? [below] : upperPlaces).map((entry) => (
-                <Link key={entry.id} to="/places/$id" params={{ id: entry.id }} className="block border border-fg/10 bg-surface/40 p-5 hover:border-blood">
+                <Link key={entry.id} to="/places/$id" params={{ id: entry.id }} className="archive-record archive-row-link block min-w-0 py-5 [overflow-wrap:anywhere]">
                   <span className="block text-xs text-blood">{below ? (locale === "zh" ? "下方场所" : "Venue Below") : (locale === "zh" ? "顶部豪宅" : "Penthouse Above")}</span>
                   <span className="mt-2 block font-sans text-lg font-black">{getLocalizedPlace(entry, locale).name}</span>
                 </Link>
@@ -194,7 +196,7 @@ function PlacePage() {
             <h2 className="font-display text-sm font-semibold tracking-[0.28em] text-blood uppercase">
               {locale === "zh" ? "相关人物" : "Connected Characters"}
             </h2>
-            <ul className="mt-6 grid gap-px bg-border sm:grid-cols-2">
+            <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
               {people.map((p) => {
                 if (!p) return null;
                 const enPerson = PEOPLE_EN[p.id];
@@ -203,24 +205,24 @@ function PlacePage() {
                 const pStatus = locale === "zh" ? STATUS_LABEL[p.status] : t.meta.status[p.status];
 
                 return (
-                  <li key={p.id} className="bg-bg">
+                  <li key={p.id} className="archive-record min-w-0">
                     <Link
                       to="/people/$id"
                       params={{ id: p.id }}
-                      className="flex items-center gap-4 p-5 hover:bg-surface/60"
+                      className="archive-row-link flex h-full min-w-0 items-center gap-4 py-5"
                     >
                       {p.portrait ? (
                         <img
                           src={p.portrait.src}
                           alt=""
                           className={cn(
-                            "size-16 object-cover",
+                            "size-16 shrink-0 object-cover",
                             (p.status === "dead" || p.status === "rumor") && "grayscale",
                           )}
                         />
                       ) : null}
-                      <span>
-                        <p className="font-display text-xs font-semibold tracking-[0.18em] text-faint uppercase">
+                      <span className="min-w-0 [overflow-wrap:anywhere]">
+                        <p className="font-display text-xs font-semibold tracking-[0.12em] text-faint uppercase">
                           {pStatus}
                         </p>
                         <p className="mt-1 font-sans text-xl font-black tracking-tight">{pName}</p>
@@ -236,31 +238,31 @@ function PlacePage() {
 
         {filmingLocations.length > 0 ? (
           <section>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
               <h2 className="font-display text-sm font-semibold tracking-[0.28em] text-blood uppercase">
                 {locale === "zh" ? "英国实景取景巡礼" : "UK Real-World Filming Locations"}
               </h2>
               <Link
                 to="/craft"
                 hash="map"
-                className="inline-flex items-center gap-1 text-xs text-muted hover:text-fg"
+                className="archive-row-link inline-flex min-h-11 items-center gap-1 text-xs text-muted"
               >
                 <MapPin className="size-3.5" />
                 {locale === "zh" ? "查看完整巡礼地图" : "View Full Location Map"}
               </Link>
             </div>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            <ul className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
               {filmingLocations.map((loc) => (
                 <li
                   key={loc.id}
-                  className="border border-fg/10 bg-surface/40 p-5 transition-colors hover:border-fg/25"
+                  className="archive-record min-w-0"
                 >
-                  <Link to="/craft" hash={loc.id} className="group block">
-                    <div className="flex items-start justify-between gap-2">
+                  <Link to="/craft" hash={loc.id} className="archive-row-link group block h-full py-5 [overflow-wrap:anywhere]">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
                       <span className="font-display text-xs font-semibold tracking-wider text-blood uppercase">
                         {locale === "zh" ? `${loc.cityName} · ${loc.cityEn}` : loc.cityEn}
                       </span>
-                      <span className="font-mono text-[10px] text-faint">{loc.work}</span>
+                      <span className="font-mono text-xs text-faint">{loc.work}</span>
                     </div>
                     <h3 className="mt-2 font-sans text-lg font-black tracking-tight group-hover:text-blood">
                       {locale === "zh" ? loc.name : loc.nameEn}
@@ -274,7 +276,7 @@ function PlacePage() {
                     <p className="mt-3 line-clamp-3 text-pretty text-xs leading-relaxed text-muted">
                       {loc.body}
                     </p>
-                    <p className="mt-3 text-[11px] text-faint">📍 {loc.visit}</p>
+                    <p className="mt-3 text-xs leading-relaxed text-faint">📍 {loc.visit}</p>
                   </Link>
                 </li>
               ))}

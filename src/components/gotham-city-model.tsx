@@ -4,6 +4,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { DOWNTOWN_MODEL } from "@/data/gotham-model";
 import { createLandmarkModel } from "@/components/gotham-landmark-model";
+import { createSea } from "@/components/gotham-sea";
 import GCT_DATA from "@/data/gct-regions.json";
 import { GCT_LANDMARKS, gctPoint, gctModelGeometry, drawGCTGround } from "@/lib/gct-building-plan";
 
@@ -170,13 +171,45 @@ export default function GothamCityModel(props: Props) {
         scene.add(coast);
       }
     }
-    const water = new THREE.Mesh(
-      new THREE.PlaneGeometry(40, 40),
-      new THREE.MeshStandardMaterial({ color: 0x141c22, roughness: 0.65, metalness: 0.2 }),
-    );
-    water.rotation.x = -Math.PI / 2;
-    water.position.y = -0.3;
-    scene.add(water);
+    // Neighbouring boroughs: low, dark slabs in their real position, without buildings,
+    // with a dashed coastline and the borough name.
+    const contextMaterial = new THREE.MeshBasicMaterial({ color: 0x191e20 });
+    const contextLine = new THREE.LineDashedMaterial({ color: 0x5d5f58, dashSize: 0.12, gapSize: 0.08 });
+    const contextTextures: THREE.Texture[] = [];
+    for (const neighbour of footprints.context) {
+      for (const polygon of neighbour.polygons) {
+        const slab = new THREE.Mesh(extrude(polygon, landHeight * 0.5), contextMaterial);
+        slab.rotation.x = -Math.PI / 2;
+        scene.add(slab);
+        const edge = new THREE.LineLoop(
+          new THREE.BufferGeometry().setFromPoints(polygon.map(([x, y]) => position(x, y, landHeight * 0.5 + 0.01))),
+          contextLine,
+        );
+        edge.computeLineDistances();
+        scene.add(edge);
+      }
+      const names = { uptown: ["上城区", "UPTOWN"], midtown: ["中城区", "MIDTOWN"], downtown: ["下城区", "DOWNTOWN"] };
+      const canvas = document.createElement("canvas");
+      canvas.width = 256;
+      canvas.height = 64;
+      const context2d = canvas.getContext("2d");
+      if (context2d) {
+        context2d.font = "600 34px 'Noto Sans SC', sans-serif";
+        context2d.textAlign = "center";
+        context2d.textBaseline = "middle";
+        context2d.fillStyle = "#8d9089";
+        context2d.fillText(names[neighbour.region][props.isZh ? 0 : 1], 128, 32);
+      }
+      const labelTexture = new THREE.CanvasTexture(canvas);
+      contextTextures.push(labelTexture);
+      const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture, transparent: true }));
+      label.position.copy(position(neighbour.centroid[0], neighbour.centroid[1], landHeight + 0.4));
+      label.scale.set(2.4, 0.6, 1);
+      scene.add(label);
+    }
+    const sea = createSea(scene, position, footprints.water);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    sea.update(0, !reducedMotion.matches);
     const backgroundGeometries: THREE.BufferGeometry[] = [];
     const reliefMaterial = ground.clone();
     reliefMaterial.color.setHex(0xe5e3d9);
@@ -439,12 +472,39 @@ export default function GothamCityModel(props: Props) {
     };
     const onLost = (event: Event) => {
       event.preventDefault();
+      renderer.setAnimationLoop(null);
       current.current.onUnavailable();
     };
     renderer.domElement.addEventListener("pointerdown", onDown);
     renderer.domElement.addEventListener("pointerup", onUp);
     renderer.domElement.addEventListener("pointercancel", onCancel);
     renderer.domElement.addEventListener("webglcontextlost", onLost);
+    // The sea only moves while the model is on screen, the tab is visible and motion is allowed;
+    // otherwise the scene renders on demand as before.
+    const clock = new THREE.Clock(false);
+    let onScreen = false;
+    function animate() {
+      const active = onScreen && document.visibilityState === "visible" && !reducedMotion.matches && !disposed;
+      if (active && !clock.running) {
+        clock.start();
+        renderer.setAnimationLoop(() => {
+          sea.update(clock.getElapsedTime());
+          renderer.render(scene, camera);
+        });
+      } else if (!active && clock.running) {
+        clock.stop();
+        renderer.setAnimationLoop(null);
+        sea.update(clock.elapsedTime, !reducedMotion.matches);
+        if (!disposed) renderer.render(scene, camera);
+      }
+    }
+    const visibility = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      animate();
+    });
+    visibility.observe(element);
+    document.addEventListener("visibilitychange", animate);
+    reducedMotion.addEventListener("change", animate);
     actions.current = {
       sync,
       reset,
@@ -480,6 +540,10 @@ export default function GothamCityModel(props: Props) {
       renderer.domElement.removeEventListener("pointerup", onUp);
       renderer.domElement.removeEventListener("pointercancel", onCancel);
       renderer.domElement.removeEventListener("webglcontextlost", onLost);
+      renderer.setAnimationLoop(null);
+      visibility.disconnect();
+      document.removeEventListener("visibilitychange", animate);
+      reducedMotion.removeEventListener("change", animate);
       const geometries = new Set<THREE.BufferGeometry>();
       const materials = new Set<THREE.Material>();
       scene.traverse((object) => {
@@ -494,11 +558,12 @@ export default function GothamCityModel(props: Props) {
       materials.forEach((material) => material.dispose());
       texture.dispose();
       landmarkTextures.forEach((item) => item.dispose());
+      contextTextures.forEach((item) => item.dispose());
       renderer.dispose();
       renderer.forceContextLoss();
       renderer.domElement.remove();
     };
-  }, [props.markers, props.floodPoints, props.regionId]);
+  }, [props.markers, props.floodPoints, props.regionId, props.isZh]);
 
   useEffect(() => {
     actions.current?.sync();
@@ -540,7 +605,7 @@ export default function GothamCityModel(props: Props) {
           aria-expanded={props.selectedId === marker.placeId}
           aria-controls="map-detail-card"
           onClick={(event) => props.onSelect(marker.placeId, event.currentTarget)}
-          className={`absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap border px-2 py-2 font-sans text-[10px] font-semibold shadow-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg sm:text-xs ${props.selectedId === marker.placeId ? "border-blood bg-blood text-fg" : "border-fg/25 bg-bg/90 text-fg hover:border-blood hover:text-blood"}`}
+          className={`absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap border px-2 py-2 font-sans text-[10px] font-semibold shadow-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg sm:text-xs ${props.selectedId === marker.placeId ? "border-blood bg-blood text-fg" : "border-fg/25 bg-bg/90 text-fg hover:border-blood hover:text-blood-text"}`}
         >
           <span
             className="mr-1.5 inline-block size-1.5 rounded-full bg-current"
@@ -565,7 +630,7 @@ export default function GothamCityModel(props: Props) {
             else signals.current.delete(index);
           }}
           hidden={!props.flood}
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-full border border-blood bg-bg/90 px-2 py-1 font-mono text-xs text-blood"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-full border border-blood bg-bg/90 px-2 py-1 font-mono text-xs text-blood-text"
         >
           {String(index + 1).padStart(2, "0")} ×
         </span>

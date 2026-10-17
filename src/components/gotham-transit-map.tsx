@@ -1,5 +1,5 @@
 import data from "@/data/gct-regions.json";
-import { GCT_BUILDINGS, GCT_LANDMARKS } from "@/lib/gct-building-plan";
+import { GCT_BUILDINGS, GCT_GROUND_STYLE, GCT_LANDMARKS, type GCTGroundKind } from "@/lib/gct-building-plan";
 import { planSurfaces } from "@/lib/gotham-plan";
 
 export type TransitRegionId = keyof typeof data.regions;
@@ -17,7 +17,21 @@ type Props = {
   selectedId: string | null;
   transit?: boolean;
   onSelect: (id: string, trigger: HTMLElement | SVGElement) => void;
+  onRegionSelect?: (id: TransitRegionId) => void;
 };
+
+const REGION_NAMES: Record<TransitRegionId, [zh: string, en: string]> = {
+  uptown: ["上城区", "Uptown"],
+  midtown: ["中城区", "Midtown"],
+  downtown: ["下城区", "Downtown"],
+};
+
+// Arrow toward the frame edge the neighbouring borough lies beyond.
+function edgeArrow(frame: number[], [x, y]: number[]) {
+  const [left, top, width, height] = frame;
+  const distances = { "←": x - left, "→": left + width - x, "↑": y - top, "↓": top + height - y };
+  return (Object.entries(distances) as [string, number][]).sort((a, b) => a[1] - b[1])[0][0];
+}
 
 function points(polygon: number[][]) {
   return polygon.map((point) => point.join(",")).join(" ");
@@ -39,7 +53,7 @@ export function TransitLineBadges({ station, isZh }: { station: TransitStation; 
   );
 }
 
-export function GothamTransitMap({ regionId, isZh, selectedId, onSelect, transit = true }: Props) {
+export function GothamTransitMap({ regionId, isZh, selectedId, onSelect, onRegionSelect, transit = true }: Props) {
   const region = data.regions[regionId];
   const hatchId = `gct-campus-${regionId}`;
   return (
@@ -64,6 +78,16 @@ export function GothamTransitMap({ regionId, isZh, selectedId, onSelect, transit
           <rect width="5" height="5" fill="#4e4840" />
           <path d="M 0 0 V 5" stroke="#777263" strokeWidth="0.6" />
         </pattern>
+        <pattern
+          id={`${hatchId}-context`}
+          width="6"
+          height="6"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <rect width="6" height="6" fill="#1b2125" />
+          <path d="M 0 0 V 6" stroke="#2b3134" strokeWidth="1.2" />
+        </pattern>
       </defs>
       <rect
         x={region.frame[0]}
@@ -72,6 +96,37 @@ export function GothamTransitMap({ regionId, isZh, selectedId, onSelect, transit
         height={region.frame[3]}
         fill="#11191e"
       />
+      {/* Chart-style depth contours off every coast (illustrative). */}
+      <g data-water-contours={regionId} fill="none" strokeLinejoin="round" aria-hidden="true">
+        {GCT_BUILDINGS[regionId].water.contours.map((level, depth) =>
+          level.map((line, index) => (
+            <polyline
+              key={`${depth}-${index}`}
+              points={points(line)}
+              stroke="#4f6a78"
+              strokeOpacity={[0.42, 0.26, 0.14][depth]}
+              strokeWidth="0.7"
+              strokeDasharray={depth === 2 ? "3 3" : undefined}
+            />
+          )),
+        )}
+      </g>
+      {/* Neighbouring boroughs in their real position, dimmed, so the districts read as one city. */}
+      {GCT_BUILDINGS[regionId].context.map((neighbour) => (
+        <g key={neighbour.region} data-context-region={neighbour.region}>
+          {neighbour.polygons.map((polygon, index) => (
+            <polygon
+              key={index}
+              points={points(polygon)}
+              fill={`url(#${hatchId}-context)`}
+              stroke="#5d5f58"
+              strokeWidth="0.8"
+              strokeDasharray="4 3"
+              strokeLinejoin="round"
+            />
+          ))}
+        </g>
+      ))}
       {region.land.map((polygon, index) => (
         <polygon
           key={index}
@@ -110,6 +165,18 @@ export function GothamTransitMap({ regionId, isZh, selectedId, onSelect, transit
           ) : null}
         </g>
       ))}
+      <g data-ground-plan={regionId}>
+        {GCT_BUILDINGS[regionId].grounds.map((ground, index) => (
+          <polygon
+            key={index}
+            data-ground={ground.kind}
+            points={points(ground.polygon)}
+            fill={GCT_GROUND_STYLE[ground.kind as GCTGroundKind].fill}
+            stroke={GCT_GROUND_STYLE[ground.kind as GCTGroundKind].stroke}
+            strokeWidth="0.4"
+          />
+        ))}
+      </g>
       <g data-building-plan={regionId}>
         {GCT_BUILDINGS[regionId].roads.map((road, index) => (
           <path
@@ -324,6 +391,72 @@ export function GothamTransitMap({ regionId, isZh, selectedId, onSelect, transit
           N
         </text>
       </g>
+      <g data-water-buoys={regionId} aria-hidden="true">
+        {GCT_BUILDINGS[regionId].water.buoys.map((buoy, index) => (
+          <circle
+            key={index}
+            cx={buoy.point[0]}
+            cy={buoy.point[1]}
+            r="2"
+            fill={buoy.colour === "red" ? "#c4413b" : "#4c9a5c"}
+            stroke="#11191e"
+            strokeWidth="0.8"
+          />
+        ))}
+      </g>
+      {GCT_BUILDINGS[regionId].context.map((neighbour) => {
+        const id = neighbour.region as TransitRegionId;
+        const arrow = edgeArrow(region.frame, neighbour.label);
+        const name = REGION_NAMES[id][isZh ? 0 : 1];
+        const text = arrow === "←" || arrow === "↑" ? `${arrow} ${name}` : `${name} ${arrow}`;
+        const width = [...text].reduce((sum, char) => sum + (/[\u3000-\u9fff]/.test(char) ? 9.6 : 5.6), 12);
+        const [left, top, frameWidth, frameHeight] = region.frame;
+        const x = Math.min(Math.max(neighbour.label[0], left + width / 2 + 6), left + frameWidth - width / 2 - 6);
+        const y = Math.min(Math.max(neighbour.label[1], top + 14), top + frameHeight - 14);
+        return (
+          <g
+            key={neighbour.region}
+            data-context-label={id}
+            role={onRegionSelect ? "button" : undefined}
+            tabIndex={onRegionSelect ? 0 : undefined}
+            aria-label={onRegionSelect ? (isZh ? `切换到${name}` : `Switch to ${name}`) : undefined}
+            onPointerDown={onRegionSelect ? (event) => event.stopPropagation() : undefined}
+            onClick={onRegionSelect ? () => onRegionSelect(id) : undefined}
+            onKeyDown={
+              onRegionSelect
+                ? (event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      onRegionSelect(id);
+                    }
+                  }
+                : undefined
+            }
+            className={onRegionSelect ? "cursor-pointer outline-none [&:focus-visible>rect]:stroke-fg" : undefined}
+          >
+            <rect
+              x={x - width / 2}
+              y={y - 8}
+              width={width}
+              height="16"
+              fill="#11191e"
+              fillOpacity="0.88"
+              stroke="#6b6e66"
+              strokeWidth="0.8"
+            />
+            <text
+              x={x}
+              y={y + 3.5}
+              textAnchor="middle"
+              fontSize="9.5"
+              fontWeight="600"
+              fill="#c9cbbf"
+            >
+              {text}
+            </text>
+          </g>
+        );
+      })}
     </svg>
   );
 }
@@ -368,18 +501,18 @@ export function GothamTransitIndex({ regionId, isZh, selectedId, onSelect }: Pro
                   {getTransitStationDisplayName(station, isZh)}
                 </span>
                 {isZh ? (
-                  <span className="mt-1 block text-[10px] text-faint">{station.nameEn}</span>
+                  <span className="mt-1 block text-2xs text-faint">{station.nameEn}</span>
                 ) : null}
-                <span className="mt-2 block text-[10px] text-muted">
+                <span className="mt-2 block text-2xs text-muted">
                   <TransitLineBadges station={station} isZh={isZh} />
                 </span>
                 {station.external ? (
-                  <span className="mt-1 block text-[10px] text-faint">
+                  <span className="mt-1 block text-2xs text-faint">
                     {isZh ? "跨河接续站" : "Cross-river connection"}
                   </span>
                 ) : null}
                 {station.uncertain ? (
-                  <span className="mt-1 block text-[10px] text-faint">
+                  <span className="mt-1 block text-2xs text-faint">
                     {isZh ? "图中字样较模糊" : "Map lettering partially obscured"}
                   </span>
                 ) : null}

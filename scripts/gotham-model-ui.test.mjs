@@ -1,13 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
+import { waitForHydrationOnGoto } from "./ui-test-helpers.mjs";
 
 const BASE = "http://127.0.0.1:4181";
+const GCT_BUILDINGS = JSON.parse(readFileSync(new URL("../src/data/gct-buildings.json", import.meta.url))).regions;
 
 test(
   "Downtown model preserves landmark navigation and degrades to the flat map",
-  { timeout: 120000 },
+  // 13 WebGL subtests; on CI/headless machines without a GPU, SwiftShader renders each
+  // model in 10-17 s, so 120 s cancelled the run midway and failed every later subtest.
+  { timeout: 300000 },
   async (t) => {
     const server = spawn(
       process.execPath,
@@ -47,7 +52,7 @@ test(
       }
       throw error;
     }
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const page = waitForHydrationOnGoto(await browser.newPage({ viewport: { width: 1280, height: 900 } }));
     page.setDefaultTimeout(15000);
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -88,6 +93,7 @@ test(
         await landmark.focus();
         await page.keyboard.press("Enter");
         await page.getByRole("heading", { name: "哥谭市政厅", exact: true }).waitFor();
+        await page.waitForFunction(el => el === document.activeElement, await page.getByRole("button", { name: "关闭地点介绍" }).elementHandle());
         assert.equal(
           await page
             .getByRole("button", { name: "关闭地点介绍" })
@@ -95,6 +101,7 @@ test(
           true,
         );
         await page.keyboard.press("Escape");
+        await page.waitForFunction(el => el === document.activeElement, await landmark.elementHandle());
         assert.equal(await landmark.evaluate((el) => el === document.activeElement), true);
         await landmark.click();
         await page.getByRole("link", { name: "调阅完整地点档案" }).click();
@@ -313,7 +320,7 @@ test(
       "GCT index, pan and zoom work on narrow screens with closed-route details",
       async () => {
         await page.setViewportSize({ width: 390, height: 844 });
-        await page.getByRole("button", { name: /中城区/ }).click();
+        await page.getByRole("button", { name: /^(?!切换到).*中城区/ }).click();
         const map = page.locator("[data-transit-map=midtown]");
         const index = page.locator("[data-transit-index=midtown]");
         await index.getByRole("button", { name: /韦恩塔站/ }).click();
@@ -349,7 +356,7 @@ test(
         await dialog.getByRole("link", { name: "调阅关联地点档案" }).click();
         await page.waitForURL(/\/places\/wayne-tower\/?$/);
         await page.goBack();
-        await page.getByRole("button", { name: /中城区/ }).click();
+        await page.getByRole("button", { name: /^(?!切换到).*中城区/ }).click();
         await page.getByRole("button", { name: "Switch to English", exact: true }).click();
         await page.locator("[data-transit-station=wayne-tower]").press("Enter");
         await page.getByRole("heading", { name: "Wayne Tower (Closed)", exact: true }).waitFor();
@@ -362,7 +369,7 @@ test(
         await page.keyboard.press("Escape");
         await page.getByRole("button", { name: "切换为中文", exact: true }).click();
         await page.setViewportSize({ width: 1280, height: 900 });
-        await page.getByRole("button", { name: /下城区/ }).click();
+        await page.getByRole("button", { name: /^(?!切换到).*下城区/ }).click();
         await model.locator("canvas").waitFor();
       },
     );
@@ -370,8 +377,9 @@ test(
       "new borough models retain the building plan, optional transit layer and dossier links",
       async () => {
         for (const [region, count] of [
-          ["Uptown", 716],
-          ["Midtown", 729],
+          // The flat plan draws every generated footprint.
+          ["Uptown", GCT_BUILDINGS.uptown.buildings.length],
+          ["Midtown", GCT_BUILDINGS.midtown.buildings.length],
         ]) {
           const id = region.toLowerCase();
           await page.getByRole("button", { name: new RegExp(region) }).click();
@@ -398,6 +406,7 @@ test(
           await page.getByRole("button", { name: "向右旋转沙盘", exact: true }).click();
           await page.getByRole("button", { name: "GCT 交通图层", exact: true }).click();
           await page.getByRole("button", { name: "平面图", exact: true }).click();
+          await page.waitForFunction(({id, count}) => document.querySelectorAll(`[data-transit-map="${id}"] [data-building-footprint]`).length === count, {id, count});
           assert.equal(await flat.locator("[data-building-footprint]").count(), count);
           assert.ok((await flat.locator("[data-transit-station]").count()) > 20);
         }
@@ -407,6 +416,7 @@ test(
     );
     await t.test("flood mode shows seven markers and flat view can be restored", async () => {
       await page.getByRole("button", { name: "谜语人洪灾计划", exact: true }).click();
+      await page.waitForFunction(() => document.querySelectorAll('[data-city-model="downtown"] > span').length === 7);
       assert.equal(await model.locator(":scope > span:visible").count(), 7);
       assert.equal(await model.locator(":scope > button:visible").count(), 0);
       await page.keyboard.press("Escape");

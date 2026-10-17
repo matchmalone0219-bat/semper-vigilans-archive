@@ -418,7 +418,7 @@ export function GothamPlacesMap() {
   return (
     <main className="min-h-svh bg-bg">
       <header className="mx-auto max-w-7xl px-4 pb-3 pt-4 sm:px-6 sm:pb-8 sm:pt-10">
-        <p className="font-display text-sm font-semibold tracking-[0.36em] text-blood uppercase">
+        <p className="font-display text-sm font-semibold tracking-[0.36em] text-blood-text uppercase">
           Gotham Places / Interactive Map
         </p>
         <div className="mt-3 flex flex-col gap-3 sm:gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -426,7 +426,7 @@ export function GothamPlacesMap() {
             <h1 className="font-sans text-4xl font-black tracking-tight sm:text-5xl">
               {isZh ? "哥谭地点" : "Gotham Landmarks"}
             </h1>
-            <p className="mt-3 hidden max-w-3xl text-pretty text-base leading-relaxed text-muted sm:block">
+            <p className="mt-3 hidden max-w-[42em] text-pretty text-base leading-relaxed text-muted sm:block">
               {isZh
                 ? "探索哥谭三城区的平面地图与 3D 沙盘，查看地标建筑、交通线路和关联地点档案。"
                 : "Explore Gotham’s three boroughs in plan and 3D, with landmark buildings, transit routes and linked location dossiers."}
@@ -511,7 +511,7 @@ export function GothamPlacesMap() {
           <div>
             <div className="mb-3 flex flex-col gap-3 sm:mb-4 sm:flex-row sm:items-end sm:justify-between">
               <div className="max-w-3xl">
-                <p className="hidden font-display text-xs font-semibold tracking-[0.22em] text-blood uppercase sm:block">
+                <p className="hidden font-display text-xs font-semibold tracking-[0.22em] text-blood-text uppercase sm:block">
                   Map of Gotham City {region.name}
                 </p>
                 <div className="hidden flex-wrap items-baseline gap-x-3 gap-y-1 sm:mt-1 sm:flex">
@@ -590,7 +590,7 @@ export function GothamPlacesMap() {
                     className={`flex h-11 items-center gap-2 border px-2 font-sans text-sm font-semibold transition-colors ${
                       floodPlan
                         ? "border-blood bg-blood text-fg"
-                        : "border-fg/10 bg-bg text-muted hover:border-blood hover:text-blood"
+                        : "border-fg/10 bg-bg text-muted hover:border-blood hover:text-blood-text"
                     } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/70`}
                   >
                     <Bomb className="size-4" />
@@ -680,7 +680,7 @@ export function GothamPlacesMap() {
                   transformOrigin: "center",
                 }}
               >
-                <GothamTransitMap regionId={regionId} isZh={isZh} selectedId={selectedTransitId} onSelect={openTransit} transit={transitLayer && !floodPlan} />
+                <GothamTransitMap regionId={regionId} isZh={isZh} selectedId={selectedTransitId} onSelect={openTransit} onRegionSelect={selectRegion} transit={transitLayer && !floodPlan} />
                 {(!floodPlan || regionId !== "downtown") &&
                   markers.map((marker) => {
                     const rawPlace = PLACE_MAP[marker.placeId];
@@ -701,7 +701,7 @@ export function GothamPlacesMap() {
                       >
                         {active ? (
                           <span
-                            className="pointer-events-none absolute inset-0 -m-3 animate-ping rounded-full border border-blood bg-blood/25"
+                            className="pointer-events-none absolute inset-0 -m-3 animate-ping rounded-full [animation-iteration-count:3] motion-reduce:animate-none border border-blood bg-blood/25"
                             aria-hidden="true"
                           />
                         ) : null}
@@ -716,7 +716,7 @@ export function GothamPlacesMap() {
                           />
                         </span>
                         <span
-                          className={`absolute left-1/2 top-10 hidden -translate-x-1/2 whitespace-nowrap border border-fg/15 bg-bg/95 px-2 py-1 font-sans text-[10px] font-bold text-fg shadow-xl group-hover:block ${
+                          className={`absolute left-1/2 top-10 hidden -translate-x-1/2 whitespace-nowrap border border-fg/15 bg-bg/95 px-2 py-1 font-sans text-2xs font-bold text-fg shadow-xl group-hover:block ${
                             active ? "sm:block" : ""
                           }`}
                         >
@@ -734,7 +734,7 @@ export function GothamPlacesMap() {
                         aria-hidden="true"
                       >
                         <span
-                          className="absolute inset-0 animate-ping border border-blood/80 bg-blood/20"
+                          className="absolute inset-0 animate-ping border border-blood/80 [animation-iteration-count:3] motion-reduce:animate-none bg-blood/20"
                           style={{ animationDelay: `${index * 160}ms` }}
                         />
                         <span className="relative font-display text-2xl font-black leading-none text-blood drop-shadow-[0_0_5px_rgba(190,24,35,0.9)]">
@@ -754,7 +754,7 @@ export function GothamPlacesMap() {
                     : isZh
                       ? "拖动地图 · 滚轮或双指缩放" : "Drag to pan · Scroll or pinch to zoom"}
                 </p>
-                <p className="mt-0.5 font-mono text-[9px] tracking-wider text-faint uppercase">
+                <p className="mt-0.5 font-mono text-2xs tracking-wider text-faint uppercase">
                   {modelView
                     ? isZh
                       ? regionId === "downtown" ? "DOWNTOWN · 城市沙盘" : `${region.name.toUpperCase()} · 城市沙盘`
@@ -763,7 +763,7 @@ export function GothamPlacesMap() {
                 </p>
               </div>
               {regionId === "downtown" && floodPlan ? (
-                <p className="pointer-events-none absolute bottom-3 right-3 bg-blood px-2 py-1 font-display text-[10px] font-semibold tracking-[0.14em] text-fg uppercase">
+                <p className="pointer-events-none absolute bottom-3 right-3 bg-blood px-2 py-1 font-display text-2xs font-semibold tracking-[0.14em] text-fg uppercase">
                   7 points / film reconstruction
                 </p>
               ) : null}
@@ -783,7 +783,7 @@ export function GothamPlacesMap() {
                     onWheel={(event) => event.stopPropagation()}
                   >
                     <div className="relative h-24 overflow-hidden bg-elevated sm:h-28">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={localizedSelectedPlace.image}
                         alt={localizedSelectedPlace.imageAlt}
                         className="size-full object-cover"
@@ -792,7 +792,7 @@ export function GothamPlacesMap() {
                         <PlaceMark id={localizedSelectedPlace.id} className="size-10" />
                       </span>
                       <span
-                        className={`absolute bottom-3 left-3 px-2 py-1 font-display text-[10px] font-semibold tracking-[0.16em] uppercase ${EVIDENCE[selectedMarker.evidence].className}`}
+                        className={`absolute bottom-3 left-3 px-2 py-1 font-display text-2xs font-semibold tracking-[0.16em] uppercase ${EVIDENCE[selectedMarker.evidence].className}`}
                       >
                         {isZh ? EVIDENCE[selectedMarker.evidence].label : EVIDENCE[selectedMarker.evidence].labelEn}
                       </span>
@@ -800,14 +800,14 @@ export function GothamPlacesMap() {
                         ref={panelCloseRef}
                         type="button"
                         onClick={closePanel}
-                        className="absolute right-3 top-3 grid size-8 place-items-center border border-fg/20 bg-bg/90 text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/80"
+                        className="absolute right-3 top-3 grid size-11 place-items-center border border-fg/20 bg-bg/90 text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/80"
                         aria-label={isZh ? "关闭地点介绍" : "Close landmark details"}
                       >
                         <X className="size-4" />
                       </button>
                     </div>
                     <div className="p-4">
-                      <p className="font-display text-[10px] font-semibold tracking-[0.2em] text-blood uppercase">
+                      <p className="font-display text-2xs font-semibold tracking-[0.2em] text-blood-text uppercase">
                         {localizedSelectedPlace.nameEn}
                       </p>
                       <h3
@@ -824,7 +824,7 @@ export function GothamPlacesMap() {
                       <Link
                         to="/places/$id"
                         params={{ id: localizedSelectedPlace.id }}
-                        className="mt-4 flex items-center justify-between border border-blood bg-blood px-3 py-2.5 font-display text-[10px] font-semibold tracking-[0.18em] text-fg uppercase hover:bg-blood/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/80"
+                        className="mt-4 flex items-center justify-between border border-blood bg-blood px-3 py-2.5 font-display text-2xs font-semibold tracking-[0.18em] text-fg uppercase hover:bg-blood/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/80"
                       >
                         {isZh ? "调阅完整地点档案" : "Open Landmark Dossier →"}
                         <LocateFixed className="size-4" />
@@ -833,7 +833,7 @@ export function GothamPlacesMap() {
                         const rooftop = getLocalizedPlace(place, locale);
                         return (
                           <Link key={place.id} to="/places/$id" params={{ id: place.id }} className="mt-3 block border border-fg/15 bg-surface p-3 hover:border-blood">
-                            <span className="block text-[10px] tracking-wider text-blood uppercase">{isZh ? "顶部空间 · 影片定位" : "Above · On-screen Location"}</span>
+                            <span className="block text-2xs tracking-wider text-blood-text uppercase">{isZh ? "顶部空间 · 影片定位" : "Above · On-screen Location"}</span>
                             <span className="mt-1 block text-sm font-semibold">{rooftop.name}</span>
                             <span className="mt-1 block text-xs text-muted">{isZh ? "冰山俱乐部顶部的私人豪宅" : "Private penthouse above the Iceberg Lounge"}</span>
                           </Link>
@@ -863,7 +863,7 @@ export function GothamPlacesMap() {
                   >
                     {localizedArchivePlace ? (
                       <div className="relative h-24 overflow-hidden bg-elevated sm:h-28">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={localizedArchivePlace.image}
                           alt={localizedArchivePlace.imageAlt}
                           className="size-full object-cover"
@@ -873,7 +873,7 @@ export function GothamPlacesMap() {
                         </span>
                         {archiveEvidence ? (
                           <span
-                            className={`absolute bottom-3 left-3 px-2 py-1 font-display text-[10px] font-semibold tracking-[0.16em] uppercase ${archiveEvidence.className}`}
+                            className={`absolute bottom-3 left-3 px-2 py-1 font-display text-2xs font-semibold tracking-[0.16em] uppercase ${archiveEvidence.className}`}
                           >
                             {isZh ? archiveEvidence.label : archiveEvidence.labelEn}
                           </span>
@@ -882,7 +882,7 @@ export function GothamPlacesMap() {
                           ref={panelCloseRef}
                           type="button"
                           onClick={closePanel}
-                          className="absolute right-3 top-3 grid size-8 place-items-center border border-fg/20 bg-bg/90 text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/80"
+                          className="absolute right-3 top-3 grid size-11 place-items-center border border-fg/20 bg-bg/90 text-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/80"
                           aria-label={isZh ? "关闭交通地点介绍" : "Close transit details"}
                         >
                           <X className="size-4" />
@@ -893,14 +893,14 @@ export function GothamPlacesMap() {
                         ref={panelCloseRef}
                         type="button"
                         onClick={closePanel}
-                        className="absolute right-3 top-3 grid size-8 place-items-center border border-fg/20 text-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-fg"
+                        className="absolute right-3 top-3 grid size-11 place-items-center border border-fg/20 text-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-fg"
                         aria-label={isZh ? "关闭交通地点介绍" : "Close transit details"}
                       >
                         <X className="size-4" />
                       </button>
                     )}
                     <div className="p-4">
-                      <p className="pr-8 font-display text-[10px] tracking-[0.2em] text-blood">
+                      <p className="pr-12 font-display text-2xs tracking-[0.2em] text-blood-text">
                         GCT CITYPASS · {region.name.toUpperCase()}
                       </p>
                       <h3 id="map-detail-title" className="mt-2 pr-8 text-lg font-black">
@@ -950,7 +950,7 @@ export function GothamPlacesMap() {
                             params={{ id: place.id }}
                             className="mt-3 block border border-fg/15 bg-surface p-3 hover:border-blood focus-visible:outline-2 focus-visible:outline-fg"
                           >
-                            <span className="block text-[10px] tracking-wider text-blood uppercase">
+                            <span className="block text-2xs tracking-wider text-blood-text uppercase">
                               {isZh ? "地下空间 · 影片定位" : "Below Ground · On-screen Location"}
                             </span>
                             <span className="mt-1 block text-sm font-semibold">{underground.name}</span>
@@ -976,13 +976,13 @@ export function GothamPlacesMap() {
                     ref={panelCloseRef}
                     type="button"
                     onClick={closePanel}
-                    className="absolute right-3 top-3 grid size-8 place-items-center border border-blood/50 text-blood hover:bg-blood hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/80"
+                    className="absolute right-3 top-3 grid size-11 place-items-center border border-blood/50 text-blood hover:bg-blood hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/80"
                     aria-label={isZh ? "关闭洪灾计划介绍" : "Close flood plan details"}
                   >
                     <X className="size-4" />
                   </button>
                   <Bomb className="size-10 text-blood" strokeWidth={1.4} />
-                  <p className="mt-4 font-display text-[10px] font-semibold tracking-[0.2em] text-blood uppercase">
+                  <p className="mt-4 font-display text-2xs font-semibold tracking-[0.2em] text-blood-text uppercase">
                     A Real Change / Final Plan
                   </p>
                   <h3
@@ -994,11 +994,11 @@ export function GothamPlacesMap() {
                   <div className="mt-4 grid grid-cols-2 gap-2 text-center">
                     <div className="border border-fg/10 bg-surface p-2">
                       <p className="font-display text-lg font-black text-blood">07</p>
-                      <p className="text-[10px] text-faint">{isZh ? "爆破车辆" : "Bomb Vans"}</p>
+                      <p className="text-2xs text-faint">{isZh ? "爆破车辆" : "Bomb Vans"}</p>
                     </div>
                     <div className="border border-fg/10 bg-surface p-2">
                       <p className="font-display text-lg font-black text-blood">SEA WALL</p>
-                      <p className="text-[10px] text-faint">{isZh ? "目标设施" : "Target Facility"}</p>
+                      <p className="text-2xs text-faint">{isZh ? "目标设施" : "Target Facility"}</p>
                     </div>
                   </div>
                   <p className="mt-4 text-xs leading-relaxed text-muted">
@@ -1010,7 +1010,7 @@ export function GothamPlacesMap() {
                     href="https://movies.fandom.com/wiki/The_Batman/Transcript"
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-4 flex items-center justify-between border border-blood px-3 py-2.5 font-display text-[10px] font-semibold tracking-[0.18em] text-blood uppercase hover:bg-blood hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/80"
+                    className="mt-4 flex items-center justify-between border border-blood px-3 py-2.5 font-display text-2xs font-semibold tracking-[0.18em] text-blood-text uppercase hover:bg-blood hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/80"
                   >
                     {isZh ? "查看电影文字稿" : "View Film Transcript"}
                     <LocateFixed className="size-4" />
@@ -1035,7 +1035,7 @@ export function GothamPlacesMap() {
         <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-12">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="font-display text-xs font-semibold tracking-[0.22em] text-blood uppercase">
+              <p className="font-display text-xs font-semibold tracking-[0.22em] text-blood-text uppercase">
                 Unlocated Files
               </p>
               <h2 className="mt-1 font-sans text-2xl font-black tracking-tight">
@@ -1068,17 +1068,17 @@ export function GothamPlacesMap() {
                       <PlaceMark id={localizedPlace.id} className="size-7" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate font-sans text-sm font-black tracking-tight group-hover:text-blood">
+                      <span className="block truncate font-sans text-sm font-black tracking-tight group-hover:text-blood-text">
                         {localizedPlace.name}
                       </span>
                       {UNLOCATED_CATEGORIES[place.id] ? (
-                        <span className="mt-1 inline-block border border-fg/10 bg-bg/80 px-1.5 py-0.5 font-display text-[9px] font-semibold tracking-wider text-blood uppercase">
+                        <span className="mt-1 inline-block border border-fg/10 bg-bg/80 px-1.5 py-0.5 font-display text-2xs font-semibold tracking-wider text-blood-text uppercase">
                           {isZh
                             ? UNLOCATED_CATEGORIES[place.id].zh
                             : UNLOCATED_CATEGORIES[place.id].en}
                         </span>
                       ) : null}
-                      <span className="mt-1 block truncate text-[11px] text-faint">{localizedPlace.also}</span>
+                      <span className="mt-1 block truncate text-xs text-faint">{localizedPlace.also}</span>
                     </span>
                   </Link>
                 </li>
@@ -1091,7 +1091,7 @@ export function GothamPlacesMap() {
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
         <div className="grid gap-6 sm:grid-cols-2 sm:gap-10">
           <div>
-            <p className="font-display text-xs font-semibold tracking-[0.22em] text-blood uppercase">
+            <p className="font-display text-xs font-semibold tracking-[0.22em] text-blood-text uppercase">
               Cartography Note
             </p>
             <h2 className="mt-2 font-sans text-2xl font-black tracking-tight">
@@ -1111,7 +1111,7 @@ export function GothamPlacesMap() {
           <summary className="cursor-pointer font-sans text-sm font-semibold focus-visible:outline-2 focus-visible:outline-fg">
             {isZh ? GCT_REFERENCE.titleZh : GCT_REFERENCE.titleEn}
           </summary>
-          <p className="my-4 max-w-3xl text-sm leading-relaxed text-muted">
+          <p className="my-4 max-w-[42em] text-sm leading-relaxed text-muted">
             {isZh ? GCT_REFERENCE.noteZh : GCT_REFERENCE.noteEn}
           </p>
           <a
@@ -1136,7 +1136,7 @@ export function GothamPlacesMap() {
           <summary className="cursor-pointer font-sans text-sm font-semibold focus-visible:outline-2 focus-visible:outline-fg">
             {isZh ? "电影 Downtown 设定图" : "Downtown Production Setting Map"}
           </summary>
-          <p className="my-4 max-w-3xl text-sm leading-relaxed text-muted">
+          <p className="my-4 max-w-[42em] text-sm leading-relaxed text-muted">
             {isZh ? "下城岸线、河道与港区结合这张设定图绘制，交通线色与站点再对照 GCT CityPass。皇冠角与下城核心同属这一张区域地图。" : "Downtown shorelines, river and harbor follow this setting sheet, with transit colors and stations cross-referenced to GCT CityPass. Crown Point is included in this Downtown map."}
           </p>
           <a href={DOWNTOWN_SETTING_REFERENCE.image} target="_blank" rel="noreferrer" className="block max-w-3xl focus-visible:outline-2 focus-visible:outline-fg">
@@ -1147,13 +1147,13 @@ export function GothamPlacesMap() {
 
       <section className="border-t border-fg/10">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
-          <p className="font-display text-xs font-semibold tracking-[0.22em] text-blood uppercase">
+          <p className="font-display text-xs font-semibold tracking-[0.22em] text-blood-text uppercase">
             City File · {GOTHAM_CITY.motto} {isZh ? `(${GOTHAM_CITY.mottoZh})` : `(${GOTHAM_CITY_EN.mottoZh})`}
           </p>
           <h2 className="mt-2 font-sans text-2xl font-black tracking-tight">
             {isZh ? "哥谭市档案" : "Gotham City Dossier"}
           </h2>
-          <p className="mt-3 max-w-3xl text-pretty text-sm leading-relaxed text-muted">
+          <p className="mt-3 max-w-[42em] text-pretty text-sm leading-relaxed text-muted">
             {isZh ? GOTHAM_CITY.lede : GOTHAM_CITY_EN.lede}
           </p>
           <div className="mt-8 grid gap-px bg-border sm:grid-cols-3">
@@ -1194,7 +1194,7 @@ export function GothamPlacesMap() {
           </dl>
           <div className="mt-10 grid gap-10 lg:grid-cols-2">
             <div>
-              <h3 className="font-display text-xs font-semibold tracking-[0.22em] text-blood uppercase">
+              <h3 className="font-display text-xs font-semibold tracking-[0.22em] text-blood-text uppercase">
                 {isZh ? "成片点名的区划" : "Districts Named in Film & Series"}
               </h3>
               <ul className="mt-4 space-y-3">
@@ -1219,7 +1219,7 @@ export function GothamPlacesMap() {
               </ul>
             </div>
             <div>
-              <h3 className="font-display text-xs font-semibold tracking-[0.22em] text-blood uppercase">
+              <h3 className="font-display text-xs font-semibold tracking-[0.22em] text-blood-text uppercase">
                 {isZh ? "旧豪门与地下秩序" : "Dynasties & Underworld Order"}
               </h3>
               <ul className="mt-4 space-y-3">

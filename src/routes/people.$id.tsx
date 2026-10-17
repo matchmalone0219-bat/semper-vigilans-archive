@@ -1,3 +1,4 @@
+import { ArchiveExplorer } from "@/components/archive-explorer";
 import { createFileRoute, Link, useNavigate, redirect } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Shuffle } from "lucide-react";
 import { getPerson, PEOPLE, relatedPeople } from "@/lib/people";
@@ -119,7 +120,7 @@ function PersonPage() {
   const hero = person.stills[0] ?? person.portrait?.src;
 
   return (
-    <main>
+    <main className="archive-refined archive-detail-page">
       <header className="relative isolate overflow-hidden border-b border-fg/10">
         {hero ? (
           <>
@@ -142,7 +143,7 @@ function PersonPage() {
             <p className="font-display text-sm font-semibold tracking-[0.28em] text-blood uppercase">
               {factionLabel} · {statusLabel}
             </p>
-            <h1 className="mt-3 font-sans text-5xl font-black tracking-tight sm:text-6xl">
+            <h1 className="mt-3 font-sans text-4xl font-black tracking-tight [overflow-wrap:anywhere] sm:text-6xl">
               {person.name}
             </h1>
             <p className="mt-2 text-lg text-muted">
@@ -167,26 +168,26 @@ function PersonPage() {
 
       <nav
         aria-label={locale === "zh" ? "人物档案浏览" : "Character dossier navigation"}
-        className="border-b border-fg/10 bg-surface/50"
+        className="archive-dossier-nav border-b border-fg/10 bg-surface/50"
       >
         <div className="mx-auto grid max-w-6xl grid-cols-2 px-4 sm:grid-cols-[1fr_auto_1fr] sm:px-6">
           <Link
             to="/people/$id"
             params={{ id: previous.id }}
-            className="flex items-center gap-3 border-r border-fg/10 py-4 pr-4 hover:text-blood"
+            className="archive-row-link flex min-w-0 items-center gap-3 py-4 pr-4"
           >
             <ArrowLeft className="size-4 shrink-0" />
             <span className="min-w-0">
-              <span className="block text-[10px] tracking-[0.18em] text-faint uppercase">
+              <span className="block text-xs tracking-[0.12em] text-faint uppercase">
                 {locale === "zh" ? "上一人物" : "Previous"}
               </span>
-              <span className="block truncate font-sans text-sm font-black">{prevName}</span>
+              <span className="block font-sans text-sm font-black">{prevName}</span>
             </span>
           </Link>
           <button
             type="button"
             onClick={openRandomPerson}
-            className="order-3 col-span-2 flex items-center justify-center gap-2 border-t border-fg/10 px-6 py-3 text-xs tracking-[0.16em] text-muted uppercase hover:text-fg sm:order-none sm:col-span-1 sm:border-x sm:border-t-0"
+            className="archive-row-link order-3 col-span-2 flex min-h-11 items-center justify-center gap-2 border-t border-fg/10 px-6 py-3 text-xs tracking-[0.16em] text-muted uppercase sm:order-none sm:col-span-1 sm:border-t-0"
           >
             <Shuffle className="size-4" />
             {locale === "zh" ? "随机档案" : "Random File"}
@@ -194,13 +195,13 @@ function PersonPage() {
           <Link
             to="/people/$id"
             params={{ id: next.id }}
-            className="flex items-center justify-end gap-3 py-4 pl-4 text-right hover:text-blood"
+            className="archive-row-link flex min-w-0 items-center justify-end gap-3 py-4 pl-4 text-right"
           >
             <span className="min-w-0">
-              <span className="block text-[10px] tracking-[0.18em] text-faint uppercase">
+              <span className="block text-xs tracking-[0.12em] text-faint uppercase">
                 {locale === "zh" ? "下一人物" : "Next"}
               </span>
-              <span className="block truncate font-sans text-sm font-black">{nextName}</span>
+              <span className="block font-sans text-sm font-black">{nextName}</span>
             </span>
             <ArrowRight className="size-4 shrink-0" />
           </Link>
@@ -212,6 +213,7 @@ function PersonPage() {
       />
 
       <div className="mx-auto max-w-6xl space-y-16 px-4 py-12 sm:px-6 sm:py-16 [&>section]:scroll-mt-36">
+        <ArchiveExplorer key={rawPerson.id} origin={`person:${rawPerson.id}`} />
         <section id="biography" className="max-w-3xl space-y-8">
           {person.sections.map((s) => (
             <div key={s.heading}>
@@ -228,18 +230,15 @@ function PersonPage() {
             </h2>
             <ul className="mt-6 divide-y divide-fg/10 border-y border-fg/10">
               {person.appearances.map((a) => (
-                <li
-                  key={a.work}
-                  className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-8"
-                >
+                <li key={a.work}>
                   <Link
                     to={a.href as any}
                     hash={a.hash}
-                    className="shrink-0 font-sans font-black tracking-tight hover:text-blood sm:w-36"
+                    className="archive-row-link flex min-h-11 flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-8"
                   >
-                    {a.work}
+                    <span className="shrink-0 font-sans font-black tracking-tight sm:w-36">{a.work}</span>
+                    <p className="min-w-0 text-sm text-muted">{a.note}</p>
                   </Link>
-                  <p className="text-sm text-muted">{a.note}</p>
                 </li>
               ))}
             </ul>
@@ -260,6 +259,7 @@ function PersonPage() {
                   key={person.id}
                   title={locale === "zh" ? "更多访谈摘录" : "More Interview Excerpts"}
                   count={quotes.length - 3}
+                  locale={locale}
                 >
                   <ul className="divide-y divide-fg/10">{quotes.slice(3).map(renderQuote)}</ul>
                 </ArchiveDisclosure>
@@ -290,27 +290,27 @@ function PersonPage() {
                     <Link
                       to="/people/$id"
                       params={{ id: other.id }}
-                      className="flex items-center justify-between gap-4 py-3 hover:bg-surface/40"
+                      className="archive-row-link grid min-w-0 gap-2 py-4 sm:grid-cols-2 sm:items-center sm:gap-6"
                     >
-                      <span className="flex items-center gap-3">
+                      <span className="flex min-w-0 items-center gap-3">
                         {other.portrait ? (
                           <img
                             src={other.portrait.src}
                             alt=""
                             className={cn(
-                              "size-12 object-cover",
+                              "size-12 shrink-0 object-cover",
                               (other.status === "dead" || other.status === "rumor") && "grayscale",
                             )}
                           />
                         ) : null}
-                        <span>
-                          <span className="font-sans font-black tracking-tight">{otherName}</span>
-                          <span className="ml-2 text-sm text-faint">{otherStatus}</span>
+                        <span className="min-w-0 [overflow-wrap:anywhere]">
+                          <span className="block font-sans font-black tracking-tight">{otherName}</span>
+                          <span className="mt-1 block text-xs text-faint">{otherStatus}</span>
                         </span>
                       </span>
                       <span
                         className={cn(
-                          "shrink-0 text-sm",
+                          "min-w-0 pl-15 text-sm [overflow-wrap:anywhere] sm:pl-0 sm:text-right",
                           e.kind === "kill" || e.kind === "foe" ? "text-blood" : "text-muted",
                         )}
                       >
@@ -330,15 +330,15 @@ function PersonPage() {
             <h2 className="font-display text-sm font-semibold tracking-[0.28em] text-blood uppercase">
               {locale === "zh" ? "地点" : "Connected Locations"}
             </h2>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+            <ul className="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-3">
               {places.map((place) => {
                 const enPlace = PLACES_EN[place.id];
                 const placeName = locale === "zh" ? place.name : (enPlace?.name ?? place.name);
                 const placeAlso = locale === "zh" ? place.also : (enPlace?.also ?? place.also);
 
                 return (
-                  <li key={place.id}>
-                    <Link to="/places/$id" params={{ id: place.id }} className="group block">
+                  <li key={place.id} className="min-w-0">
+                    <Link to="/places/$id" params={{ id: place.id }} className="archive-image-entry group block">
                       <div className="aspect-[3/2] overflow-hidden bg-elevated">
                         <img
                           src={place.image}
@@ -362,7 +362,7 @@ function PersonPage() {
               {locale === "zh" ? "剧照" : "Archival Stills"}
             </h2>
             <div className="mt-6">
-              <StillGrid stills={stills} />
+              <StillGrid stills={stills} locale={locale} />
             </div>
           </section>
         ) : null}

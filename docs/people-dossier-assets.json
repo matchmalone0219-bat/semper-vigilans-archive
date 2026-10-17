@@ -1,0 +1,399 @@
+[
+ {
+  "asset": "/media/people-dossier/riddler-mask.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/09-theriddler/004-BM_93.webp",
+  "sourceSha256": "745b943f686316b7017fb12cdaed17bdedb6a4e6e49367aa536029368acf9fb9",
+  "crop": null,
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/riddler-mask-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/riddler-persona.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/09-theriddler/005-BM_94.webp",
+  "sourceSha256": "09b55ef5678f1952771293447ce521c44102a96277185130b0daf4d18609ee4d",
+  "crop": [
+   0,
+   0,
+   1,
+   0.42
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/riddler-persona-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/riddler-cipher.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/09-theriddler/006-BM_95.webp",
+  "sourceSha256": "749608ef1758b0ba11db2ff34a877371c282ad5f8fc59edc5d47595a8a137c1c",
+  "crop": null,
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/riddler-cipher-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/riddler-ledger.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/09-theriddler/012-BM_101.webp",
+  "sourceSha256": "2420292d61a0ce51ec49fb075bb30ac14cb59cb6b2becd3b330372f322727f47",
+  "crop": [
+   0,
+   0,
+   1,
+   0.55
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/riddler-ledger-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/riddler-journal.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/09-theriddler/011-BM_100.webp",
+  "sourceSha256": "f7ea1a06580e67b5da41cd9517e7676ea9d974452fae643353d468aed660f898",
+  "crop": [
+   0,
+   0,
+   1,
+   0.8
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/riddler-journal-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/riddler-wall.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/09-theriddler/013-BM_102.webp",
+  "sourceSha256": "52b458c686bf6536c477ea63cdb634cca4465503a935afb7d64113c8cbd87b77",
+  "crop": null,
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/riddler-wall-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/riddler-knife.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/09-theriddler/010-BM_99.webp",
+  "sourceSha256": "f9ec105af9f6c5308a5d458fc15859962d2386c4cc9d6fdfa617a46e6a343901",
+  "crop": [
+   0.05,
+   0.615,
+   0.95,
+   0.98
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/riddler-knife-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/riddler-card-mad.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/09-theriddler/016-BM_105.webp",
+  "sourceSha256": "7bcc352beac482618053380575aad3acf94d12f5ee8316854148cf0390ec062c",
+  "crop": null,
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/riddler-card-mad-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/riddler-card-phone.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/09-theriddler/017-BM_106.webp",
+  "sourceSha256": "93873454e93882dcb393709eeb54e05060787dc2b93dc53f258e3f481742bc1c",
+  "crop": null,
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/riddler-card-phone-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/riddler-card-hell.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/09-theriddler/018-BM_107.webp",
+  "sourceSha256": "8cea401652ae1d9afd384987972f199e282085378ece9ba3bec044f599022099",
+  "crop": null,
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/riddler-card-hell-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/riddler-card-confession.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/09-theriddler/019-BM_108.webp",
+  "sourceSha256": "69fbaf948508f2a09f869b07012437ffc09e8f26051b4a521f3db23622bed725",
+  "crop": null,
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/riddler-card-confession-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/oz-umbrella.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/12-carmine-falcone-and-the-penguin/011-BM_167.webp",
+  "sourceSha256": "c3026094acb722fb8485e0c529cdf3d117faa73f5adae78f9fa92166d879eb67",
+  "crop": [
+   0.03,
+   0.02,
+   0.97,
+   0.4
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/oz-umbrella-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/oz-office.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/12-carmine-falcone-and-the-penguin/012-BM_168.webp",
+  "sourceSha256": "2dc2834a826edbfcf79ef401f385dbb28a59eebb4bf6a42f1b0f5a0c0e239b79",
+  "crop": [
+   0.03,
+   0.03,
+   0.97,
+   0.48
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/oz-office-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/oz-full.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/12-carmine-falcone-and-the-penguin/013-BM_169.webp",
+  "sourceSha256": "b96fd401262478cbc96c6e42478484e07dd58beb8df3d0a8ffcc19557340f9b1",
+  "crop": [
+   0.02,
+   0.02,
+   0.66,
+   0.98
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/oz-full-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/oz-suits.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/12-carmine-falcone-and-the-penguin/013-BM_169.webp",
+  "sourceSha256": "b96fd401262478cbc96c6e42478484e07dd58beb8df3d0a8ffcc19557340f9b1",
+  "crop": [
+   0.68,
+   0.02,
+   0.98,
+   0.62
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/oz-suits-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/falcone-still.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/12-carmine-falcone-and-the-penguin/004-BM_160.webp",
+  "sourceSha256": "947164f00781da2d77d08af2bc3b4b6c7ee185466ef9690cfc7bec6446207658",
+  "crop": [
+   0.03,
+   0.03,
+   0.97,
+   0.53
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/falcone-still-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/falcone-pool.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/12-carmine-falcone-and-the-penguin/003-BM_159.webp",
+  "sourceSha256": "d13e98fe1e4a3855789b0eb6bf2b42224514b4ff234d5102fafe70993c263f24",
+  "crop": [
+   0.03,
+   0.02,
+   0.97,
+   0.53
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/falcone-pool-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/falcone-cues.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/12-carmine-falcone-and-the-penguin/003-BM_159.webp",
+  "sourceSha256": "d13e98fe1e4a3855789b0eb6bf2b42224514b4ff234d5102fafe70993c263f24",
+  "crop": [
+   0.04,
+   0.56,
+   0.53,
+   0.8
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/falcone-cues-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/falcone-comic.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/12-carmine-falcone-and-the-penguin/003-BM_159.webp",
+  "sourceSha256": "d13e98fe1e4a3855789b0eb6bf2b42224514b4ff234d5102fafe70993c263f24",
+  "crop": [
+   0.55,
+   0.56,
+   0.95,
+   0.97
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/falcone-comic-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/falcone-loft.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/12-carmine-falcone-and-the-penguin/005-BM_161.webp",
+  "sourceSha256": "f9bb09a6343caedc3da628b345f28646b7172b7c5f198273d4e47d8a67f33e6f",
+  "crop": [
+   0.02,
+   0.02,
+   0.86,
+   0.82
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/falcone-loft-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/selina-portrait.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/11-catwomen-selina-kyle-pt1/001-BM_136.webp",
+  "sourceSha256": "84953878189020fd3542c70e27d3dfb5b522aa7cdf4578333942d5edf3e72844",
+  "crop": null,
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/selina-portrait-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/selina-comic.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/11-catwomen-selina-kyle-pt1/004-BM_139.webp",
+  "sourceSha256": "ceb818e520cc306048647b9073acb5f8b94f07fd30cba9945c494d589b64f10d",
+  "crop": [
+   0.03,
+   0.02,
+   0.49,
+   0.5
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/selina-comic-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/selina-costume.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/11-catwomen-selina-kyle-pt1/004-BM_139.webp",
+  "sourceSha256": "ceb818e520cc306048647b9073acb5f8b94f07fd30cba9945c494d589b64f10d",
+  "crop": [
+   0.51,
+   0.02,
+   0.98,
+   0.6
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/selina-costume-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/selina-bike.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/11-catwomen-selina-kyle-pt1/005-BM_140.webp",
+  "sourceSha256": "6de54ca1d7c0e65dbd93b78be92dc7c89fb1c193f1d96b03220ed7c7c67c82f7",
+  "crop": [
+   0,
+   0,
+   0.76,
+   1
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/selina-bike-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/selina-apartment.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/11-catwomen-selina-kyle-pt1/009-BM_144.webp",
+  "sourceSha256": "4770c248ad1d830c3799d8bbddd2ca1df564f2f41d8baef3272e57bc638a70fe",
+  "crop": [
+   0,
+   0.07,
+   1,
+   0.66
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/selina-apartment-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/selina-section.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/11-catwomen-selina-kyle-pt1/012-BM_147.webp",
+  "sourceSha256": "32a7cd153941c3c1e6619553c196313c707d49beae21939bf296a73a9ce4ced9",
+  "crop": [
+   0,
+   0,
+   1,
+   0.68
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/selina-section-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/gordon-still.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/10-anatomyofascenethebatman/008-BM_117.webp",
+  "sourceSha256": "14fea93df021a093d9d17063c5a7b29ba6df6283970d97ffdb109ebc77b3f677",
+  "crop": [
+   0.03,
+   0.02,
+   0.97,
+   0.41
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/gordon-still-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/gordon-costume.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/10-anatomyofascenethebatman/009-BM_118.webp",
+  "sourceSha256": "a27be0afc4d5e231a8a71fbecc6f9b53ee24ef21808ad5005cb16b70dd8141e1",
+  "crop": [
+   0.03,
+   0.02,
+   0.97,
+   0.46
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/gordon-costume-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/bruce-still.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/08-brucewaynethebatman/003-bruce_wayne.webp",
+  "sourceSha256": "6c8deb3c96983ca3ba4b42f01d17b8b5973ed17d67ef00a7be8adf9d8fec087d",
+  "crop": [
+   0,
+   0,
+   1,
+   0.6
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/bruce-still-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/bruce-coat.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/08-brucewaynethebatman/003-bruce_wayne.webp",
+  "sourceSha256": "6c8deb3c96983ca3ba4b42f01d17b8b5973ed17d67ef00a7be8adf9d8fec087d",
+  "crop": [
+   0.04,
+   0.62,
+   0.32,
+   0.99
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/bruce-coat-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/bruce-journal.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/08-brucewaynethebatman/003-bruce_wayne.webp",
+  "sourceSha256": "6c8deb3c96983ca3ba4b42f01d17b8b5973ed17d67ef00a7be8adf9d8fec087d",
+  "crop": [
+   0.34,
+   0.62,
+   0.98,
+   0.99
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/bruce-journal-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/bruce-funeral.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/08-brucewaynethebatman/001-bruce_wayne.webp",
+  "sourceSha256": "a172116e9ac58c9539217cf06f10f5b2b9814276d47bfa7635f32999069203f9",
+  "crop": null,
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/bruce-funeral-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/alfred-desk.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/08-brucewaynethebatman/009-alfred_pennyworth.webp",
+  "sourceSha256": "9bdaaf42e0a02b6fbfd810a7bd521d60954b2890891be08ef6c98fb731fe52b0",
+  "crop": [
+   0,
+   0,
+   1,
+   0.5
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/alfred-desk-preview.jpg"
+ },
+ {
+  "asset": "/media/people-dossier/alfred-card.jpg",
+  "sourceFile": "reference-materials/the-art-of-the-batman-alextoons/images/08-brucewaynethebatman/009-alfred_pennyworth.webp",
+  "sourceSha256": "9bdaaf42e0a02b6fbfd810a7bd521d60954b2890891be08ef6c98fb731fe52b0",
+  "crop": [
+   0,
+   0.5,
+   1,
+   1
+  ],
+  "delivery": "JPEG quality 84; longest edge ≤1800",
+  "preview": "/media/people-dossier/alfred-card-preview.jpg"
+ }
+]

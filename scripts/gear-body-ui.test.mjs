@@ -541,6 +541,24 @@ test(
         await drifter.getByRole("button", { name: "查看档案", exact: true }).click();
         assert.equal(await dialog.locator("h2").textContent(), "流浪者侦查装束");
         await dialog.getByRole("button", { name: "返回人物", exact: true }).click();
+        // Evidence spread (10-18): ten pieces off the figure; four-view pieces open their views, the rest their file.
+        await drifter.getByRole("button", { name: "摊开证物", exact: true }).click();
+        await page.waitForFunction(() => document.querySelector(".gear-evidence")?.dataset.spread === "true");
+        assert.equal(await drifter.locator(".gear-evidence-piece").count(), 10);
+        assert.match(await drifter.locator('[data-evidence="shirt"]').getAttribute("aria-label"), /单件渲染待补/);
+        assert.match(await drifter.locator('[data-evidence="eyes"]').getAttribute("aria-label"), /照片证物/);
+        await drifter.locator('[data-evidence="cap"]').focus();
+        await page.keyboard.press("Enter");
+        const viewer = page.locator(".gear-evidence-viewer");
+        await viewer.waitFor();
+        await page.waitForFunction(() => document.querySelector(".gear-evidence-viewer footer p")?.textContent.includes("左右拖动"));
+        await page.keyboard.press("ArrowRight");
+        assert.equal(await viewer.locator(".gear-evidence-viewer-stage").getAttribute("data-view"), "1");
+        await page.keyboard.press("Escape");
+        await viewer.waitFor({ state: "detached" });
+        await page.waitForFunction(() => document.activeElement?.getAttribute("data-evidence") === "cap");
+        await drifter.getByRole("button", { name: "复原穿着", exact: true }).click();
+        await page.waitForFunction(() => document.querySelector('[data-form-view="drifter-kit"]')?.dataset.mode === "figure", null, { timeout: 5000 });
         await drifter.getByRole("button", { name: "更换造型", exact: true }).click();
         await picker.locator('[data-form-choice="suit"]').click();
         await page.locator(".gear-person-mode").waitFor();

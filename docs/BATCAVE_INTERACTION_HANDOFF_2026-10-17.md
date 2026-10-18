@@ -50,7 +50,7 @@
 
 | 展台 | 原型 | 卡在哪里 |
 | --- | --- | --- |
-| 流浪者·证物平铺 | 10 件证物：先读单件渲染，没有的退回剪影并标“单件渲染待补”；妆容用照片证物，背包用背面视角，头盔是第 10 件 | **等用户补** `public/media/gear-archive/drifter-evidence/{cap,hood,face-cover,jacket,shirt,trousers,boots,backpack,helmet}.webp`：俯拍摊平、透明背景、统一顶光、所有图同一比例。 |
+| 流浪者·证物平铺 | 已落进正式页，见第 20 节 | 遮脸围巾和格纹衬衫的单件四视角图还没补 |
 | 机车·两车对照 | 已落进正式页，见第 15 节 | — |
 
 三个展台的统一外框已做完，见第 12 节。
@@ -401,3 +401,25 @@
 - **退出**：蝙蝠车顶栏的“返回蝙蝠洞”改为 `enterCaveArea("overview")`，和其他展台一致。
 - **白点标记**：用户提醒不要把车上方的白点弄丢。这个白点是全景里“该区域还有未看完档案”的标记（`gear-cave-ping`）。原来车辆区只统计蝙蝠车 1 条，而一进入展台就会记为已看，所以白点立刻消失。现在车辆区把 6 个部位档案也算进去（`CAVE_AREA_RECORD_IDS.vehicle`），共 7 条，白点会保留到部位档案读完为止，和人物区要读完 16 条的规则一样。全景总计数从 25 变成 31。
 - **测试**：`gear-body-ui` 两处进出改为直接进出，并检查旧链接 `#vehicles` 打开蝙蝠车。`gear-body-ui`、`gear-feedback-ui`、`archive-exploration-ui` 共 27 项通过；`site-drive-check` 两个宽度通过；类型检查和 i18n 检查通过。
+
+## 20. 流浪者证物平铺落进正式页（方案 A，10-18，未提交）
+
+用户选方案 A：10 件证物全放，遮脸围巾和衬衫暂用切图并标“待补”。
+
+- **入口**：流浪者展台顶栏新增“摊开证物 / 复原穿着”，放在“更换造型”旁边。摊开后，人形转台、兜帽/头盔切换和装备目录都隐藏，换成证物板；按“复原穿着”或 Esc，衣物飞回人形，然后切回转台。底栏提示改为“证物 10 件 · 点选证物查看四视角与档案”，“图片对照”和整套“查看档案”保留。
+- **组件**：`src/components/gear-drifter-evidence.tsx` 和同名 `.css`，由原型 `stages.tsx` 的 `DrifterEvidence` 和 `helmet-fourview.tsx` 移植过来。
+  - 切图用正式站的精确轮廓 `DRIFTER_PRECISE_PATHS`。
+  - 文案中英双语，标签过长会自动折成两行：宽屏向上让位，手机向下让位，不会压住证物。
+  - 去掉了原型里没有实际依据的“比例尺 · 示意”。
+- **每件证物的内容**：
+  - 有四视角图的 7 件：鸭舌帽、连帽内搭（v02）、夹克、工作裤、背包、系带靴、头盔（v04）。证物板上显示缩略图，点开是模态窗口，可以拖动、按方向键、点视角按钮切换，并能“查看档案”。副标题写明“单件复原图（生成图像）”。
+  - 遮脸围巾、格纹衬衫：仍用人形图上的切图，帐篷牌上标“单件渲染待补 / Item render pending”，点击直接打开档案。
+  - 眼部烟熏妆：照片证物，点击打开档案。
+- **素材**：28 张四视角图原样复制，再加 7 张 360 px 缩略图，放在 `public/media/gear-archive/drifter-evidence/{id}-{0..3,thumb}.webp`，共 35 个文件、约 9.0 MB。缩略图只在证物板上加载，四视角大图在打开该件时才加载。
+  - 安装脚本是 `/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/web-evidence-20261018/install-web.py`，按 asset 键合并进 `docs/gear-assets.json`（143 条变成 178 条）。来源标注为 `extended: AI-generated Archive reconstruction`，写明生成工具、源图和提示词文件；没有写“用户已认可”。
+  - 组件里列出了全部文件名（`DRIFTER_EVIDENCE_FILES`），所以 `media:check` 不会再把它们报成未引用。剩下的 7 条 small 是缩略图本来就小，属于正常。
+- **补图时**：遮脸围巾和衬衫的四视角做好后，按同样的命名放进 `drifter-evidence/`，把文件名加进 `DRIFTER_EVIDENCE_FILES`，它们就会自动从切图换成单件图，可以四视角查看，“待补”标注也会消失。
+- **测试**：`gear-body-ui` 的流浪者流程新增证物检查：10 件、待补和照片标注、键盘打开、转视角、Esc 后焦点回到证物、复原穿着。`gear-body-ui`、`gear-feedback-ui`、`archive-exploration-ui`、`gear-archive` 共 36 项通过；类型检查和 i18n 检查通过。
+- **截图**：都在 `output/batcave-ux-20261016/` 下。
+  - `{1440,390}-evidence-{1-spread,2-viewer}.png`，由 `site-drifter-evidence-check.mjs` 生成。
+  - `{1440,390}-evidence-board-{zh,en}.png`：证物板中英文。

@@ -676,7 +676,7 @@ function Gear() {
           onBack={() => enterCaveArea("overview")}
           initialVariant={drifterInitialVariant}
           onDossier={openCaveRecord}
-          onCompare={() => setComparison(PERSON_FORMS)} />
+          onCompare={() => setComparison(PERSON_FORMS)} recordNumber={recordNumber} />
           : (displayedForm?.id === "batcycle" || displayedForm?.id === "drifter") ? <GearBatcycleTurntable
             key={displayedForm.id}
             motorcycle={displayedForm.id}

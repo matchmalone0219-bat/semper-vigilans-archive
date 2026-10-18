@@ -6,14 +6,16 @@ import { DRIFTER_REGIONS, DRIFTER_TURNTABLE, DRIFTER_VIEWS } from "@/lib/gear-dr
 
 import { DRIFTER_HELMET_REGIONS, DRIFTER_HELMET_TURNTABLE, DRIFTER_HELMET_VIEWS } from "@/lib/gear-drifter-helmet";
 import { DRIFTER_PRECISE_PATHS } from "@/lib/gear-drifter-masks";
+import { DRIFTER_EVIDENCE_COPY, DRIFTER_EVIDENCE_GATHER_MS, GearDrifterEvidence } from "./gear-drifter-evidence";
 
 // Small head pieces appear only after the head is selected; the camera stays on the parent.
 const HEAD_PARENT = { hood: "hood", helmet: "helmet" } as const;
 const HEAD_DETAILS: Record<"hood" | "helmet", readonly string[]> = { hood: ["cap", "eyes", "face-cover"], helmet: ["visor"] };
 
-export function GearDrifterTurntable({ onChange, onBack, onDossier, onCompare, initialVariant = "hood" }: {
+export function GearDrifterTurntable({ onChange, onBack, onDossier, onCompare, recordNumber, initialVariant = "hood" }: {
   initialVariant?: "hood" | "helmet";
   onChange: () => void; onBack: () => void; onDossier: (id: string) => void; onCompare: () => void;
+  recordNumber: (id: string) => string | undefined;
 }) {
   const { locale } = useI18n();
   const prefix = useId().replace(/:/g, "");
@@ -26,6 +28,23 @@ export function GearDrifterTurntable({ onChange, onBack, onDossier, onCompare, i
   const [hovered, setHovered] = useState<string | null>(null);
   const [indexOpen, setIndexOpen] = useState(false);
   const [variant, setVariant] = useState<"hood" | "helmet">(initialVariant);
+  // Evidence spread (10-18): the figure's outfit laid out piece by piece. "evidence" mounts the board; spread moves
+  // the pieces off the figure (and back before the board gives way to the turntable again).
+  const [mode, setMode] = useState<"figure" | "evidence">("figure");
+  const [spread, setSpread] = useState(false);
+  const modeTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(modeTimer.current), []);
+  function toggleEvidence() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.clearTimeout(modeTimer.current);
+    if (mode === "figure") {
+      setMode("evidence"); setFocused(null); setHovered(null); setIndexOpen(false);
+      modeTimer.current = window.setTimeout(() => setSpread(true), reduce ? 0 : 120);
+    } else {
+      setSpread(false);
+      modeTimer.current = window.setTimeout(() => setMode("figure"), reduce ? 0 : DRIFTER_EVIDENCE_GATHER_MS);
+    }
+  }
   const turntable = variant === "helmet" ? DRIFTER_HELMET_TURNTABLE : DRIFTER_TURNTABLE;
   const regions = variant === "helmet" ? DRIFTER_HELMET_REGIONS : DRIFTER_REGIONS;
   const views = variant === "helmet" ? DRIFTER_HELMET_VIEWS : DRIFTER_VIEWS;
@@ -69,10 +88,14 @@ export function GearDrifterTurntable({ onChange, onBack, onDossier, onCompare, i
   return (
     <section ref={root} className="gear-drifter-turntable" data-form-view="drifter-kit" data-variant={variant} data-focused={Boolean(focusPoint)} tabIndex={-1}
       aria-label={locale === "zh" ? "流浪者形态" : "The Drifter"}
+      data-mode={mode}
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
+        // The item viewer is a modal dialog of its own; it closes itself.
+        if ((event.target as Element).closest("dialog")) return;
         event.preventDefault(); event.stopPropagation();
-        if (indexOpen) setIndexOpen(false);
+        if (mode === "evidence") { if (spread) toggleEvidence(); else onBack(); }
+        else if (indexOpen) setIndexOpen(false);
         else if (focused && headDetails.includes(focused)) {
           selectRegion(headParent);
           requestAnimationFrame(() => stage.current?.querySelector<SVGElement>(`[data-equipment="drifter-${headParent}"]`)?.focus({ preventScroll: true }));
@@ -80,8 +103,14 @@ export function GearDrifterTurntable({ onChange, onBack, onDossier, onCompare, i
         else onBack();
       }}>
       <GearStageBar onBack={onBack} title={locale === "zh" ? "流浪者形态" : "The Drifter"} subtitle={turntable.provenance[locale]}
-        action={<button type="button" className="gear-person-form-switch" onClick={onChange}>{locale === "zh" ? "更换造型" : "Change form"}</button>} />
-      <div className="gear-drifter-variants" role="group" aria-label={locale === "zh" ? "流浪者造型切换" : "Drifter outfit variants"}>
+        action={<>
+          <button type="button" className="gear-evidence-toggle" aria-pressed={mode === "evidence"} onClick={toggleEvidence}>
+            {(mode === "evidence" ? DRIFTER_EVIDENCE_COPY.gather : DRIFTER_EVIDENCE_COPY.spread)[locale]}
+          </button>
+          <button type="button" className="gear-person-form-switch" onClick={onChange}>{locale === "zh" ? "更换造型" : "Change form"}</button>
+        </>} />
+      {mode === "evidence" ? <GearDrifterEvidence spread={spread} recordNumber={recordNumber} onDossier={onDossier} /> : null}
+      <div className="gear-drifter-variants" role="group" hidden={mode === "evidence"} aria-label={locale === "zh" ? "流浪者造型切换" : "Drifter outfit variants"}>
         {(["hood", "helmet"] as const).map((id) => <button key={id} type="button" aria-pressed={variant === id}
           onClick={() => {
             setVariant(id); setFocused(null); setHovered(null); setIndexOpen(false);
@@ -89,7 +118,7 @@ export function GearDrifterTurntable({ onChange, onBack, onDossier, onCompare, i
           }}>{id === "hood" ? (locale === "zh" ? "兜帽" : "Hood") : (locale === "zh" ? "摩托头盔" : "Motorcycle helmet")}</button>)}
       </div>
       <GearStageBackdrop />
-      <figure className="gear-body">
+      <figure className="gear-body" hidden={mode === "evidence"}>
         <div ref={stage} className="gear-body-stage gear-drifter-stage" role="group" tabIndex={0}
           aria-label={locale === "zh" ? "流浪者视角，使用左右方向键切换" : "Drifter views, use left and right arrow keys to change angle"}
           data-view={view.id} data-focused={Boolean(focusPoint)} data-focus-region={focused ?? undefined}
@@ -194,8 +223,10 @@ export function GearDrifterTurntable({ onChange, onBack, onDossier, onCompare, i
         </figcaption>
       </figure>
       <GearStageFooter hint={<><Crosshair size={13} aria-hidden="true" />
-        {locale === "zh" ? "左右拖动切换视角 · 点击轮廓探索装备" : "Drag to rotate · Select an outline to explore"}</>}>
-        <nav className="gear-index gear-drifter-index" aria-label={locale === "zh" ? "流浪者部件" : "Drifter regions"} data-open={indexOpen}>
+        {mode === "evidence"
+          ? (locale === "zh" ? "证物 10 件 · 点选证物查看四视角与档案" : "10 pieces of evidence · Select one for its four views and dossier")
+          : (locale === "zh" ? "左右拖动切换视角 · 点击轮廓探索装备" : "Drag to rotate · Select an outline to explore")}</>}>
+        <nav className="gear-index gear-drifter-index" hidden={mode === "evidence"} aria-label={locale === "zh" ? "流浪者部件" : "Drifter regions"} data-open={indexOpen}>
           <button type="button" className="gear-index-toggle" aria-expanded={indexOpen}
             aria-controls={`${prefix}-index`} onClick={() => setIndexOpen(!indexOpen)}>
             {locale === "zh" ? "装备目录" : "Equipment index"}

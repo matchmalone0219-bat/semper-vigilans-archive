@@ -415,20 +415,17 @@
   },
   {
     "asset": "/media/gear-archive/turntable-drifter-reconstruction.webp",
-    "sourceFile": "output/drifter-turntable-20261011/drifter-four-views-generated.png",
-    "sourceSha256": "fc2edbec5d31b2ee1188a59578943e82d5c11f4ad55747d9b30203a6e7537130",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/figure-color-20261018/figure-color-v03.png",
+    "sourceSha256": "a29d54454a2c60cacf194846bd6be7b1db7fad5731f4e775be4d42ff94e6b011",
     "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
     "generatedWith": "built-in image_gen",
-    "promptFile": "output/drifter-turntable-20261011/prompt.txt",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/figure-color-20261018/prompt-color-v02-gray-only.txt",
     "references": [
-      "public/media/gear-archive/drifter-outfit.jpg",
-      "user-supplied: bb7d69004a432d1c4fec0fc8ba58f031.jpg",
-      "user-supplied: 701fdbbf7c2e0da60296fc912b89107a.jpg",
-      "user-supplied: 23d8cba28716940b29ee0344c88d374c.jpg",
-      "https://www.flickr.com/photos/macspud/53981746422/"
+      "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/figure-color-20261018/figure-grey-approved.png"
     ],
-    "approvedByUser": "2026-10-11: v2 four-view sheet",
-    "delivery": "1536 x 1024 lossless WebP; original alpha retained byte for byte"
+    "delivery": "1536 x 1024 lossless WebP; exact RGBA pixels and generated alpha retained; original incorrect color sheet replaced",
+    "refinementPromptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/figure-color-20261018/prompt-color-v03-rear.txt",
+    "derivedFromUserApprovedGrey": "2026-10-18: corrected hood and full-length inner zipper; color generated from approved gray only"
   },
   {
     "asset": "/media/gear-archive/turntable-drifter-helmet-reconstruction.webp",
@@ -8166,6 +8163,706 @@
       },
       "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
       "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/front-right-color.webp"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/cap-0.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/cap/cap-four-view-v01.png",
+    "sourceSha256": "63e7569288fb5feec427fe8eddf41ec3f6038820e843b55944a96b149c6508cb",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "00-front",
+      "bytes": 371948,
+      "sha256": "2c1b0c02263d7a80e43e0ae3519344016961dcd656f085143f438088491967b1",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/cap-1.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/cap/cap-four-view-v01.png",
+    "sourceSha256": "63e7569288fb5feec427fe8eddf41ec3f6038820e843b55944a96b149c6508cb",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "01-three-quarter",
+      "bytes": 355550,
+      "sha256": "a00a6edf994dfd276b15298fb2f5ec5a6b9d2d0f39e3db76d60289870dc9157f",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/cap-2.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/cap/cap-four-view-v01.png",
+    "sourceSha256": "63e7569288fb5feec427fe8eddf41ec3f6038820e843b55944a96b149c6508cb",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "02-side",
+      "bytes": 285086,
+      "sha256": "a996ae5b6a7ceff41e72f7a5a55d028653f9cf391125d9c18ed66712ee5329a7",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/cap-3.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/cap/cap-four-view-v01.png",
+    "sourceSha256": "63e7569288fb5feec427fe8eddf41ec3f6038820e843b55944a96b149c6508cb",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "03-rear",
+      "bytes": 290802,
+      "sha256": "3c53e78bb2b732478060d2bdf382a5edc84beeebae6d1f404c4f37546c87c288",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/cap-thumb.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/cap/cap-four-view-v01.png",
+    "sourceSha256": "63e7569288fb5feec427fe8eddf41ec3f6038820e843b55944a96b149c6508cb",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 360,
+      "height": 360,
+      "view": "00-front",
+      "bytes": 13756,
+      "sha256": "0cc6c95ec6accabc3a8e082924e37a5a301dc7ae686883637b35f60a84d94041",
+      "modifications": "Front view resized to 360 px for the evidence spread"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/hood-0.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/hood/hood-four-view-v02.png",
+    "sourceSha256": "63cd7e5b1f50c49371aa691b9ec608f703a891bc7ffb22a5ea46dc8f30245f0a",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/hood/prompt-v02.txt",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "00-front",
+      "bytes": 288722,
+      "sha256": "6e6634d379e86f0c544e59f1e6f96beb4f96ee5fd0ab7e13613b7acc69c4b058",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/hood-1.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/hood/hood-four-view-v02.png",
+    "sourceSha256": "63cd7e5b1f50c49371aa691b9ec608f703a891bc7ffb22a5ea46dc8f30245f0a",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/hood/prompt-v02.txt",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "01-three-quarter",
+      "bytes": 260848,
+      "sha256": "4b82140668efd72a7815663b65fa1df2dede0e54be0f9777ed633832aa76e1e3",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/hood-2.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/hood/hood-four-view-v02.png",
+    "sourceSha256": "63cd7e5b1f50c49371aa691b9ec608f703a891bc7ffb22a5ea46dc8f30245f0a",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/hood/prompt-v02.txt",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "02-side",
+      "bytes": 167192,
+      "sha256": "26dd316fb8de3bdf8a91d8ba6c405c41fb55496f138172917bd7d747866834f8",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/hood-3.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/hood/hood-four-view-v02.png",
+    "sourceSha256": "63cd7e5b1f50c49371aa691b9ec608f703a891bc7ffb22a5ea46dc8f30245f0a",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/hood/prompt-v02.txt",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "03-rear",
+      "bytes": 258358,
+      "sha256": "1787701c9abdeea00cd8aeb505aa852e214c23f888b6dbaeab54cc4f30c3e0eb",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/hood-thumb.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/hood/hood-four-view-v02.png",
+    "sourceSha256": "63cd7e5b1f50c49371aa691b9ec608f703a891bc7ffb22a5ea46dc8f30245f0a",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/hood/prompt-v02.txt",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 360,
+      "height": 360,
+      "view": "00-front",
+      "bytes": 11534,
+      "sha256": "5c478abaa71c4add42858fbc6f57a6c3108c2596df8556ce5e706558f1ff99c1",
+      "modifications": "Front view resized to 360 px for the evidence spread"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/jacket-0.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/jacket/jacket-four-view-v01.png",
+    "sourceSha256": "dc2ecf783ac511e689cceb9d59b8facc30ddce759c999e97e13b0fb482dd5e37",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "00-front",
+      "bytes": 403218,
+      "sha256": "74e90d5c3cd71143618ae3ee5567c6dbbab06503db9d9c0c7c272f25ac3833da",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/jacket-1.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/jacket/jacket-four-view-v01.png",
+    "sourceSha256": "dc2ecf783ac511e689cceb9d59b8facc30ddce759c999e97e13b0fb482dd5e37",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "01-three-quarter",
+      "bytes": 369860,
+      "sha256": "57edca21f2d5e488e5f27907f74a1682b82124349db304fbacb22435fea2ce5a",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/jacket-2.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/jacket/jacket-four-view-v01.png",
+    "sourceSha256": "dc2ecf783ac511e689cceb9d59b8facc30ddce759c999e97e13b0fb482dd5e37",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "02-side",
+      "bytes": 214768,
+      "sha256": "3a6dcfc04f5504920240208f9197fd13883f164c86b25dfb876860e9f5f923ca",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/jacket-3.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/jacket/jacket-four-view-v01.png",
+    "sourceSha256": "dc2ecf783ac511e689cceb9d59b8facc30ddce759c999e97e13b0fb482dd5e37",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "03-rear",
+      "bytes": 357312,
+      "sha256": "f414da10ff85a5859e746fd4fa5e7f93c54791ab3f0b389a4d12e0e325502d21",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/jacket-thumb.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/jacket/jacket-four-view-v01.png",
+    "sourceSha256": "dc2ecf783ac511e689cceb9d59b8facc30ddce759c999e97e13b0fb482dd5e37",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 360,
+      "height": 360,
+      "view": "00-front",
+      "bytes": 15706,
+      "sha256": "5072499e4403821c4d8760f5f245cb4ee5773e54a466ef3e8b847cd6c916b8f9",
+      "modifications": "Front view resized to 360 px for the evidence spread"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/trousers-0.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/trousers/trousers-four-view-v01.png",
+    "sourceSha256": "28808d6ef4036664dbeb6513c21c53ea80dcf43833b6baf3c6249a5d80a10e3c",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "00-front",
+      "bytes": 238052,
+      "sha256": "0b986a8d5cc4b9d627e0331ae3e4a4847f482e80721b90962919faddd4e72f1a",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/trousers-1.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/trousers/trousers-four-view-v01.png",
+    "sourceSha256": "28808d6ef4036664dbeb6513c21c53ea80dcf43833b6baf3c6249a5d80a10e3c",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "01-three-quarter",
+      "bytes": 228642,
+      "sha256": "da930d8e84075864a8a7b4dc4c5f2557edb456dd2c30ceafbea075a3d2151158",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/trousers-2.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/trousers/trousers-four-view-v01.png",
+    "sourceSha256": "28808d6ef4036664dbeb6513c21c53ea80dcf43833b6baf3c6249a5d80a10e3c",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "02-side",
+      "bytes": 162660,
+      "sha256": "e9f4e1d239f4f4ecf9d14d37114448537d780d0a9193a737a4b560286fccd836",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/trousers-3.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/trousers/trousers-four-view-v01.png",
+    "sourceSha256": "28808d6ef4036664dbeb6513c21c53ea80dcf43833b6baf3c6249a5d80a10e3c",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "03-rear",
+      "bytes": 245922,
+      "sha256": "7da947ecb6f4236eb152e76a2d6da1577d258e5096cd0ce1278a0419e306ae4a",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/trousers-thumb.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/trousers/trousers-four-view-v01.png",
+    "sourceSha256": "28808d6ef4036664dbeb6513c21c53ea80dcf43833b6baf3c6249a5d80a10e3c",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 360,
+      "height": 360,
+      "view": "00-front",
+      "bytes": 13856,
+      "sha256": "03df2b5592315741dcbd748327f78799c91e6ca52893c6914792cf626bf72077",
+      "modifications": "Front view resized to 360 px for the evidence spread"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/backpack-0.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/backpack/backpack-four-view-v01.png",
+    "sourceSha256": "b7fb81d755a2d1f54c8ef0e47490656b747042be9a1c433612a7b5bdde1c3582",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "00-front",
+      "bytes": 434728,
+      "sha256": "e7c7cc5370d019a09fe950b25c865f2e62b35d357fe07a6e0b79b7fd0a7aad0d",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/backpack-1.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/backpack/backpack-four-view-v01.png",
+    "sourceSha256": "b7fb81d755a2d1f54c8ef0e47490656b747042be9a1c433612a7b5bdde1c3582",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "01-three-quarter",
+      "bytes": 446460,
+      "sha256": "1a414f9e485a2649337bd7d2a9a085820ad5c0074f08bfd099be9e88206a13e4",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/backpack-2.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/backpack/backpack-four-view-v01.png",
+    "sourceSha256": "b7fb81d755a2d1f54c8ef0e47490656b747042be9a1c433612a7b5bdde1c3582",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "02-side",
+      "bytes": 391182,
+      "sha256": "94ee77907ff5ab267c000c6e1943bcd07f0cff35e93e769de9516eb77d39d4a6",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/backpack-3.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/backpack/backpack-four-view-v01.png",
+    "sourceSha256": "b7fb81d755a2d1f54c8ef0e47490656b747042be9a1c433612a7b5bdde1c3582",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "03-rear",
+      "bytes": 418840,
+      "sha256": "c0f5a031b3f270c3b15db2eaf120750ad4c5ab2dca811eca3bac6b53318b83a2",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/backpack-thumb.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/backpack/backpack-four-view-v01.png",
+    "sourceSha256": "b7fb81d755a2d1f54c8ef0e47490656b747042be9a1c433612a7b5bdde1c3582",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 360,
+      "height": 360,
+      "view": "00-front",
+      "bytes": 20890,
+      "sha256": "553e6dee9090b9755b2f86ddb16478d8e3f9f0518900487258623a0f6e1dcee1",
+      "modifications": "Front view resized to 360 px for the evidence spread"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/boots-0.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/boots/boots-four-view-v01.png",
+    "sourceSha256": "b7d10a5545f91ae6e758297c46bbe89aabfe24d1babdcc9587774fd1cc53e4d1",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "00-front",
+      "bytes": 410458,
+      "sha256": "2ec7f77953da0f33139c1e4d7e4c6917593afae4b19e97151ba29af9575fcc24",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/boots-1.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/boots/boots-four-view-v01.png",
+    "sourceSha256": "b7d10a5545f91ae6e758297c46bbe89aabfe24d1babdcc9587774fd1cc53e4d1",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "01-three-quarter",
+      "bytes": 436204,
+      "sha256": "95c33f74bacc6830f41fc77b496910a12b8e8c46c03bbbdf0aa44ee9997e5202",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/boots-2.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/boots/boots-four-view-v01.png",
+    "sourceSha256": "b7d10a5545f91ae6e758297c46bbe89aabfe24d1babdcc9587774fd1cc53e4d1",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "02-side",
+      "bytes": 360478,
+      "sha256": "5416d3b425555133a56f2f0ace970496360feb44b4297444cdacb616a8206c12",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/boots-3.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/boots/boots-four-view-v01.png",
+    "sourceSha256": "b7d10a5545f91ae6e758297c46bbe89aabfe24d1babdcc9587774fd1cc53e4d1",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "03-rear",
+      "bytes": 386546,
+      "sha256": "73ecbd3cf0147aa1c66700894659ff77978c1a2013eb94b5280b86c5f484ffb9",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/boots-thumb.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/boots/boots-four-view-v01.png",
+    "sourceSha256": "b7d10a5545f91ae6e758297c46bbe89aabfe24d1babdcc9587774fd1cc53e4d1",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/remaining-generation.json",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 360,
+      "height": 360,
+      "view": "00-front",
+      "bytes": 20220,
+      "sha256": "a86c6cd1e1789a35a932451b45f46791ca423b7b1ac820c8dcd1b0649320221d",
+      "modifications": "Front view resized to 360 px for the evidence spread"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/helmet-0.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/helmet/helmet-four-view-v04.png",
+    "sourceSha256": "b64b8a8d54c88bdce9da556d470ac3e4ba98ad954f7b5af8d198bc8f12fc1c9e",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/helmet/prompt-v04.txt",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "00-front",
+      "bytes": 251160,
+      "sha256": "b3a12f0f36930307d78262edbb396291a32c1fd25dcd1e12f49fe270117fda1e",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/helmet-1.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/helmet/helmet-four-view-v04.png",
+    "sourceSha256": "b64b8a8d54c88bdce9da556d470ac3e4ba98ad954f7b5af8d198bc8f12fc1c9e",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/helmet/prompt-v04.txt",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "01-three-quarter",
+      "bytes": 274164,
+      "sha256": "d651524226692771edb078caa21ab371f81786fe0eff06bcd7e2153d1e7fd993",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/helmet-2.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/helmet/helmet-four-view-v04.png",
+    "sourceSha256": "b64b8a8d54c88bdce9da556d470ac3e4ba98ad954f7b5af8d198bc8f12fc1c9e",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/helmet/prompt-v04.txt",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "02-side",
+      "bytes": 304048,
+      "sha256": "59def450e7a9a5a7cef1081dac096bd46a1b3ed4d6e28c40b10475aada8d559a",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/helmet-3.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/helmet/helmet-four-view-v04.png",
+    "sourceSha256": "b64b8a8d54c88bdce9da556d470ac3e4ba98ad954f7b5af8d198bc8f12fc1c9e",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/helmet/prompt-v04.txt",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "03-rear",
+      "bytes": 258916,
+      "sha256": "963712b9d12e8e50d6660983c21da5c6e22c65416b46a2f34dd4cbe1b859d545",
+      "modifications": "Crop, common scale and transparent padding from the four-view sheet; delivered file copied unchanged"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/helmet-thumb.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/helmet/helmet-four-view-v04.png",
+    "sourceSha256": "b64b8a8d54c88bdce9da556d470ac3e4ba98ad954f7b5af8d198bc8f12fc1c9e",
+    "provenance": "extended: AI-generated Archive reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/image-turntables-20261017/helmet/prompt-v04.txt",
+    "references": [
+      "public/media/gear-archive/turntable-drifter-reconstruction.webp"
+    ],
+    "delivery": {
+      "format": "WebP",
+      "width": 360,
+      "height": 360,
+      "view": "00-front",
+      "bytes": 11058,
+      "sha256": "bae78cf22d3207efa56bebf1435e6a348b88b6884fa0645f17de89f866809967",
+      "modifications": "Front view resized to 360 px for the evidence spread"
     }
   }
 ]

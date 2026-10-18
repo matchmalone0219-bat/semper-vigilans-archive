@@ -545,7 +545,7 @@ function Merch() {
             <>
               The BatcaveCN The Batman Part II special archive is a non-commercial fan database and does not offer items for sale. Product imagery and specifications are curated from public materials published by Medicom Toy, BANDAI SPIRITS, Mezco, Beast Kingdom, INART, Hot Toys, McFarlane, Iron Studios, Infinity Studio, Prime 1 Studio, Factory Entertainment, Jazzinc, Spin Master, LEGO, DC Comics, LANVIN, Carhartt, PUMA, Fossil, Police, Kross Studio, House of Sillage, Dr. Squatch, Rubies, Mondo, Abrams, and Warner Bros. Home Entertainment. For film gear specifications, see{" "}
               <Link to="/gear" className="text-fg underline-offset-4 hover:underline">
-                Tactical Gear
+                Explore the Batcave
               </Link>
               ; to understand prequel novel and comic canon placements, see{" "}
               <Link to="/recap" className="text-fg underline-offset-4 hover:underline">
@@ -561,7 +561,7 @@ function Merch() {
               DC Comics、LANVIN、Carhartt、PUMA、Fossil、Police、Kross Studio、House of Sillage、Dr. Squatch、Rubies、Mondo、Abrams
               及华纳家庭娱乐等授权厂牌公开物料。查阅电影装备设定请前往{" "}
               <Link to="/gear" className="text-fg underline-offset-4 hover:underline">
-                装备
+                探索蝙蝠洞
               </Link>
               ，了解衍生小说与漫画在故事线中的承接关系请查阅{" "}
               <Link to="/recap" className="text-fg underline-offset-4 hover:underline">

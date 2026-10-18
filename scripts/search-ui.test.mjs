@@ -344,10 +344,13 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
       await result.waitFor({ state: "visible" });
       await result.click();
       await page.waitForURL((url) => url.pathname + url.hash === entry.href);
-      await page.waitForFunction((anchor) => {
+      // The journal now lives on the workbench (/gear), which scrolls its own records and opens the entry in its
+      // reading dialog instead of the shared hash highlight.
+      await page.waitForFunction(([anchor, inDialog]) => {
         const el = document.getElementById(anchor);
-        return el?.classList.contains("ring-blood") && el.getBoundingClientRect().height > 0;
-      }, entry.href.split("#")[1]);
+        if (!el || el.getBoundingClientRect().height <= 0) return false;
+        return inDialog ? Boolean(el.closest(".gear-dossier")) : el.classList.contains("ring-blood");
+      }, [entry.href.split("#")[1], entry.href.startsWith("/gear")]);
     }
     await page.close();
   });

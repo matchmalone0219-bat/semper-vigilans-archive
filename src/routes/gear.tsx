@@ -44,7 +44,7 @@ import { BATMOBILE_PART_RECORDS, BATMOBILE_RECORD_ALIASES } from "@/lib/gear-bat
 import "@/components/gear-archive.css";
 
 export const Route = createFileRoute("/gear")({
-  head: () => ({ meta: [{ title: pageTitle("蝙蝠侠装备库") }] }),
+  head: () => ({ meta: [{ title: pageTitle("探索蝙蝠洞") }] }),
   component: Gear,
 });
 const BODY_TOOLS = ["light-flare", "magnetic-charge", "adrenaline-injector", "throwing-spikes", "surveillance-earpiece", "finger-taser"].map(
@@ -586,7 +586,7 @@ function Gear() {
     <main className="gear-page" data-manual-hash-scroll>
       <header className="gear-heading">
         <div>
-          <p className="gear-eyebrow">{text(GEAR_COPY.eyebrow)} / EQUIPMENT</p>
+          <p className="gear-eyebrow">{text(GEAR_COPY.eyebrow)} / BATCAVE</p>
           <h1>{text(GEAR_COPY.title)}</h1>
           <p className="gear-intro">{text(GEAR_COPY.intro)}</p>
         </div>
@@ -594,7 +594,7 @@ function Gear() {
           className="gear-section-links"
           aria-label={locale === "zh" ? "装备栏目" : "Equipment sections"}
         >
-          <a href="#batcave">{locale === "zh" ? "蝙蝠洞探索" : "Explore the Batcave"}</a>
+          <a href="#batcave">{locale === "zh" ? "进入蝙蝠洞" : "Enter the Batcave"}</a>
           <a href="#related">{text(GEAR_COPY.related)}</a>
         </nav>
       </header>

@@ -63,7 +63,7 @@ test("searching for 缄默, 静默, or Hush matches the debunked clue", () => {
 
 
 test("exact titles outrank keyword-only matches", () => {
-  for (const title of ["蝙蝠侠装备库", "马特·里夫斯接任导演与编剧"]) {
+  for (const title of ["探索蝙蝠洞", "马特·里夫斯接任导演与编剧"]) {
     assert.equal(search.searchSite(title, 1000)[0].title, title);
   }
 });

@@ -1016,10 +1016,11 @@ for (const item of [SUIT_OVERVIEW, ...LOADOUT, ...VEHICLES]) {
 
 export const GEAR_COPY = {
   eyebrow: bilingual("THE BATMAN · 2022", "THE BATMAN · 2022"),
-  title: bilingual("战备档案", "Tactical archive"),
+  // The page is the Batcave exploration the homepage leads into; one name for it everywhere (10-18).
+  title: bilingual("探索蝙蝠洞", "Explore the Batcave"),
   intro: bilingual(
-    "以战备工程、材料机理与实战闭环重构的战术档案，收录战衣、随身工具、载具及地下车间试验设备。",
-    "Tactical dossier grounded in engineering, materials, and field combat, cataloging the Batsuit, portable tools, vehicles, and subterranean workshop testing rigs.",
+    "韦恩塔地下的蝙蝠洞：逐区查看战衣、蝙蝠车、机车与工作台，每件装备都附设计与影片档案。",
+    "The Batcave beneath Wayne Tower: explore the suit, the Batmobile, the motorcycles and the workbench area by area, each piece with its design and film record.",
   ),
   tools: bilingual("随身工具与侦查装具", "Portable tools & surveillance kit"),
   toolIntro: bilingual(

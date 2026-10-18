@@ -48,7 +48,7 @@ function getNav(t: TranslationDictionary): NavItem[] {
     {
       to: "/recap",
       label: t.nav.universe,
-      paths: ["/recap", "/gear"],
+      paths: ["/recap"],
       children: [
         { to: "/recap", hash: "gotham-timeline", label: t.nav.timeline },
         { to: "/recap", hash: "the-batman", label: t.nav.theBatman },
@@ -56,7 +56,6 @@ function getNav(t: TranslationDictionary): NavItem[] {
         { to: "/roots", hash: "comics", label: t.nav.dcComics },
         { to: "/roots", hash: "riddles", label: t.nav.riddleStudies },
         { to: "/roots", hash: "lore", label: t.nav.cityLore },
-        { to: "/gear", label: t.nav.gear, dividerBefore: true },
       ],
     },
     {

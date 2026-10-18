@@ -28,7 +28,7 @@ const PAGES: Record<string, [string, string]> = {
   "/recap": ["前作回顾与时间线", "Recaps & Timeline"],
   "/roots": ["艺术溯源", "Roots & Lineage"],
   "/craft": ["幕后与视听", "Craft & Sound"],
-  "/gear": ["蝙蝠侠装备库", "Batman Equipment"],
+  "/gear": ["探索蝙蝠洞", "Explore the Batcave"],
   "/interviews": ["人物访谈", "Interviews"],
   "/merch": ["官方周边与收藏品", "Collectibles"],
   "/gallery": ["剧照与片场画廊", "Stills & Set Gallery"],

@@ -21,7 +21,7 @@ export const zh: TranslationDictionary = {
     riddleStudies: "谜语人双关考据",
     cityLore: "城市暗线与彩蛋",
     timeline: "世界观时间线",
-    gear: "蝙蝠侠装备库",
+    gear: "探索蝙蝠洞",
     production: "幕后",
     noirCinema: "影史黑色拉片",
     score: "电影配乐",

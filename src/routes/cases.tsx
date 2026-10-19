@@ -178,7 +178,7 @@ function Cases() {
                           const evType = isEn && enEv ? enEv.type : ev.type;
                           const evDesc = isEn && enEv ? enEv.desc : ev.desc;
                           return (
-                            <li key={ev.id} className="cf-exhibit" style={{ "--cf-tilt": `${index % 2 ? 0.9 : -0.8}deg` } as CSSProperties}>
+                            <li key={ev.id} id={ev.id} className="cf-exhibit scroll-mt-28" style={{ "--cf-tilt": `${index % 2 ? 0.9 : -0.8}deg` } as CSSProperties}>
                               {ev.image ? (
                                 <div className="cf-exhibit-print">
                                   <img src={ev.image} alt={ev.imageAlt ?? ev.name} loading="lazy" decoding="async" />

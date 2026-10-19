@@ -10,7 +10,7 @@ import {
   type WheelEvent as ReactWheelEvent,
 } from "react";
 import { Link } from "@tanstack/react-router";
-import { Bomb, LocateFixed, Minus, Plus, RotateCcw, X } from "lucide-react";
+import { Bomb, LocateFixed, Minus, Plus, RotateCcw, ScanSearch, X } from "lucide-react";
 import { PLACE_MAP, PLACES, GOTHAM_CITY } from "@/lib/places";
 import { PlaceMark } from "@/components/place-marks";
 import { useI18n } from "@/lib/i18n";
@@ -30,6 +30,11 @@ import {
   TRANSIT_REGIONS,
   getTransitStationDisplayName,
 } from "@/components/gotham-transit-map";
+
+import { TrailCard, TrailMapLayer, TrailStrip } from "@/components/gotham-riddler-trail";
+import { trailPoint } from "@/lib/riddler-trail-point";
+import { RIDDLER_TRAIL } from "@/lib/riddler-trail";
+import { markPlaceFound, reachTrailStep, resetTrail, usePlaceProgress } from "@/lib/place-discovery";
 
 const GothamCityModel = lazy(() => import("@/components/gotham-city-model"));
 
@@ -141,6 +146,8 @@ const MAPPED_PLACE_IDS = new Set(
 for (const plans of Object.values(GCT_LANDMARKS)) {
   for (const id of Object.keys(plans)) MAPPED_PLACE_IDS.add(id as MapPlaceId);
 }
+// Every place with a landmark on one of the three maps counts towards "found" in the patrol HUD.
+const FOUNDABLE_IDS = [...MAPPED_PLACE_IDS].filter((id) => PLACE_MAP[id]);
 const UNLOCATED_PLACES = PLACES.filter((place) => !place.beneath && !place.above && !MAPPED_PLACE_IDS.has(place.id as MapPlaceId));
 
 const UNLOCATED_CATEGORIES: Record<string, { zh: string; en: string }> = {
@@ -211,6 +218,14 @@ export function GothamPlacesMap() {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [selectedId, setSelectedId] = useState<MapPlaceId | null>(null);
   const [selectedTransitId, setSelectedTransitId] = useState<string | null>(null);
+  // "Track the Riddler" (10-19): the clue in view, and the next clue waiting to be found on the map.
+  const [trailOn, setTrailOn] = useState(false);
+  const [trailView, setTrailView] = useState(0);
+  const [trailPending, setTrailPending] = useState<number | null>(null);
+  const progress = usePlaceProgress();
+  const trailCloseRef = useRef<HTMLButtonElement>(null);
+  const trailButtonRef = useRef<HTMLButtonElement>(null);
+  const mapFrameRef = useRef<HTMLDivElement>(null);
   const panelCloseRef = useRef<HTMLButtonElement>(null);
   const panelTriggerRef = useRef<HTMLElement | SVGElement | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -282,6 +297,91 @@ export function GothamPlacesMap() {
     };
   }, [closePanel, floodPlan, selectedId, selectedTransitId]);
 
+  useEffect(() => {
+    const id = selectedId ?? selectedTransitId;
+    if (id && FOUNDABLE_IDS.includes(id as MapPlaceId)) markPlaceFound(id);
+    if (selectedStation?.archive && PLACE_MAP[selectedStation.archive]) markPlaceFound(selectedStation.archive);
+  }, [selectedId, selectedTransitId, selectedStation?.archive]);
+
+  useEffect(() => {
+    if (!trailOn || selectedId || selectedTransitId || floodPlan) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      closeTrail();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  });
+
+  function showTrailRegion(index: number) {
+    const region = RIDDLER_TRAIL[index].region;
+    if (region && region !== regionId) selectRegion(region);
+    // Downtown's flat map reads cleaner without the transit lines; Uptown's map is the transit plan itself.
+    if (region === "downtown") { setViewMode("flat"); setTransitLayer(false); } else if (region) setTransitViewMode("flat");
+  }
+
+  function startTrail() {
+    const view = Math.min(progress.trail, RIDDLER_TRAIL.length - 1);
+    setSelectedId(null);
+    setSelectedTransitId(null);
+    setFloodPlan(false);
+    setTrailOn(true);
+    setTrailPending(null);
+    setTrailView(view);
+    showTrailRegion(view);
+    if (!RIDDLER_TRAIL[view].region && regionId === "downtown") setTransitLayer(false);
+    setViewMode("flat");
+    setTransitViewMode("flat");
+    setModelUnavailable(false);
+    resetView();
+    window.requestAnimationFrame(() => trailCloseRef.current?.focus());
+  }
+
+  function closeTrail() {
+    setTrailOn(false);
+    setTrailPending(null);
+    window.requestAnimationFrame(() => trailButtonRef.current?.focus());
+  }
+
+  function viewTrail(index: number) {
+    setTrailPending(null);
+    setTrailView(index);
+    showTrailRegion(index);
+  }
+
+  function revealTrail(index: number) {
+    reachTrailStep(index);
+    setTrailPending(null);
+    setTrailView(index);
+    window.requestAnimationFrame(() => trailCloseRef.current?.focus());
+  }
+
+  // The next clue: a scene with no building on the map opens straight away; a map site waits to be found.
+  function followTrail() {
+    const next = trailView + 1;
+    if (next >= RIDDLER_TRAIL.length) return;
+    if (!RIDDLER_TRAIL[next].placeId) {
+      revealTrail(next);
+      return;
+    }
+    showTrailRegion(next);
+    resetView();
+    setTrailPending(next);
+    // Pan so the site to find sits in the middle of the stage, clear of the card (once the region has drawn).
+    const point = trailPoint(RIDDLER_TRAIL[next]);
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      const frame = mapFrameRef.current;
+      if (!frame || !point) return;
+      setOffset({ x: -(point.x / 100 - 0.5) * frame.offsetWidth, y: -(point.y / 100 - 0.5) * frame.offsetHeight });
+    }));
+  }
+
+  function restartTrail() {
+    resetTrail();
+    viewTrail(0);
+  }
+
   function resetView() {
     setModelReset((current) => current + 1);
     setScale(1);
@@ -311,6 +411,12 @@ export function GothamPlacesMap() {
   }
 
   function openPlace(placeId: MapPlaceId, trigger: HTMLButtonElement) {
+    // On the trail, opening the site of the clue being looked for counts as finding it.
+    if (trailOn && trailPending !== null && RIDDLER_TRAIL[trailPending].placeId === placeId) {
+      markPlaceFound(placeId);
+      revealTrail(trailPending);
+      return;
+    }
     setSelectedTransitId(null);
     panelTriggerRef.current = trigger;
     setFloodPlan(false);
@@ -550,6 +656,17 @@ export function GothamPlacesMap() {
                 </details>
               </div>
               <div className="flex flex-wrap items-center justify-end gap-2">
+                <button
+                  ref={trailButtonRef}
+                  type="button"
+                  aria-pressed={trailOn}
+                  onClick={() => (trailOn ? closeTrail() : startTrail())}
+                  className={`flex h-11 items-center gap-2 border px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/70 ${trailOn ? "border-blood bg-blood text-fg" : "border-blood/60 text-blood-text hover:bg-blood hover:text-fg"}`}
+                >
+                  <ScanSearch className="size-4" />
+                  {isZh ? "追查谜语人" : "Track the Riddler"}
+                  {progress.trail > 0 ? <span className="font-mono text-2xs opacity-80">{progress.trail + 1}/{RIDDLER_TRAIL.length}</span> : null}
+                </button>
                 {(
                   <div
                     className="flex border border-fg/15 bg-bg"
@@ -629,6 +746,8 @@ export function GothamPlacesMap() {
               </div>
             </div>
 
+            {/* The stage and the trail card: the card sits on the map's top right on wide screens, below it on phones. */}
+            <div className="relative">
             <div
               className="relative flex h-[52svh] min-h-80 max-h-[760px] touch-none select-none items-center justify-center overflow-hidden border border-fg/15 bg-[#08090b] sm:h-[68svh] sm:min-h-96"
               style={{ background: "#11191e" }}
@@ -672,6 +791,7 @@ export function GothamPlacesMap() {
                 </Suspense>
               ) : (
                 <div
+                ref={mapFrameRef}
                 className={`relative shrink-0 cursor-grab active:cursor-grabbing ${regionId === "downtown" ? "w-[min(100%,692px)]" : "w-[min(100%,calc(min(52svh,760px)*var(--map-aspect)))] sm:w-[min(100%,calc(min(68svh,760px)*var(--map-aspect)))]"}`}
                 style={{
                   ...{ "--map-aspect": transitRegion.frame[2] / transitRegion.frame[3] },
@@ -714,6 +834,9 @@ export function GothamPlacesMap() {
                           <span
                             className={`absolute -bottom-0.5 -right-0.5 size-2 border border-bg ${evidence.className}`}
                           />
+                          {!progress.found.has(marker.placeId) ? (
+                            <span className="absolute -left-1 -top-1 size-2 rounded-full bg-fg shadow-[0_0_6px_rgba(255,255,255,0.9)]" data-unfound="" />
+                          ) : null}
                         </span>
                         <span
                           className={`absolute left-1/2 top-10 hidden -translate-x-1/2 whitespace-nowrap border border-fg/15 bg-bg/95 px-2 py-1 font-sans text-2xs font-bold text-fg shadow-xl group-hover:block ${
@@ -743,8 +866,23 @@ export function GothamPlacesMap() {
                       </span>
                     ))
                   : null}
+                {trailOn && !floodPlan ? (
+                  <TrailMapLayer regionId={regionId} reached={progress.trail} view={trailView} pending={trailPending} isZh={isZh}
+                    onInvestigate={(index) => { const placeId = RIDDLER_TRAIL[index].placeId; if (placeId) markPlaceFound(placeId); revealTrail(index); }} />
+                ) : null}
               </div>
               )}
+              {/* Night-patrol HUD (10-19): lens frame and how much of the city has been found. */}
+              <div className="pointer-events-none absolute inset-2 sm:inset-3" aria-hidden="true">
+                <span className="absolute left-0 top-0 size-5 border-l border-t border-fg/35" />
+                <span className="absolute right-0 top-0 size-5 border-r border-t border-fg/35" />
+                <span className="absolute bottom-0 left-0 size-5 border-b border-l border-fg/35" />
+                <span className="absolute bottom-0 right-0 size-5 border-b border-r border-fg/35" />
+              </div>
+              <p className="pointer-events-none absolute left-3 top-3 z-10 border border-fg/10 bg-bg/80 px-2 py-1 font-mono text-2xs tracking-[0.16em] text-muted uppercase sm:left-5 sm:top-5">
+                {trailOn ? (isZh ? "追案" : "Case board") : "Lens"} · <span className="text-blood-text">{region.name}</span> · {isZh ? "已发现" : "Found"}{" "}
+                <span className="text-fg">{FOUNDABLE_IDS.filter((id) => progress.found.has(id)).length}/{FOUNDABLE_IDS.length}</span>
+              </p>
               <div className="pointer-events-none absolute bottom-3 left-3 border border-fg/10 bg-bg/90 px-2.5 py-1.5 backdrop-blur-xs">
                 <p className="text-xs text-muted">
                   {modelView
@@ -1018,6 +1156,21 @@ export function GothamPlacesMap() {
                 </aside>
               ) : null}
             </div>
+              {trailOn && !selectedMarker && !selectedStation && !floodPlan ? (
+                <TrailCard view={trailView} reached={progress.trail} pending={trailPending} isZh={isZh} closeRef={trailCloseRef}
+                  onNext={followTrail} onView={viewTrail} onReveal={() => trailPending !== null && revealTrail(trailPending)}
+                  onRestart={restartTrail} onClose={closeTrail} />
+              ) : null}
+            </div>
+            {trailOn ? (
+              <div className="overflow-x-auto" ref={(node) => {
+                // Keep the clue in view on narrow screens, where the strip scrolls sideways.
+                const current = node?.querySelector<HTMLElement>('[aria-current="step"]');
+                if (node && current && node.scrollWidth > node.clientWidth) node.scrollLeft = current.offsetLeft - node.clientWidth / 2;
+              }}>
+                <TrailStrip reached={progress.trail} view={trailView} pending={trailPending} isZh={isZh} onView={viewTrail} />
+              </div>
+            ) : null}
             <GothamTransitIndex regionId={regionId} isZh={isZh} selectedId={selectedTransitId} onSelect={openTransit} />
           </div>
         </div>

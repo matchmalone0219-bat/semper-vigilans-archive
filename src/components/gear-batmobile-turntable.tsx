@@ -72,11 +72,12 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
     const previous = selected; setSelected(null);
     requestAnimationFrame(() => (stage.current?.querySelector<SVGElement>(`[data-batmobile-part="${previous}"]`) ?? stage.current)?.focus({ preventScroll: true }));
   }
+  // Boarding starts from the cockpit part's card (10-18): the cockpit stays outlined while the camera pushes in,
+  // and focus lands on Step out in the stage bar, the one way back.
   function enterCockpit() {
     if (boarding) return;
-    setSelected(null);
     const enter = () => {
-      setBoarding(false); setInside(true);
+      setSelected(null); setBoarding(false); setInside(true); focusStepOut.current = true;
       if (engineOn) { voice.start(muted); voice.setRpm(IDLE_RPM); }
     };
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { enter(); return; }
@@ -189,6 +190,13 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
     return () => { video?.pause(); video?.removeAttribute('src'); video?.load(); };
   }, []);
   useEffect(() => { root.current?.focus({ preventScroll: true }); }, []);
+  // Once the cabin has rendered, Step out takes focus (the board button on the card is gone by then).
+  const focusStepOut = useRef(false);
+  useEffect(() => {
+    if (!inside || !focusStepOut.current) return;
+    focusStepOut.current = false;
+    root.current?.querySelector<HTMLElement>('.gear-batmobile-step-out')?.focus({ preventScroll: true });
+  }, [inside]);
   useEffect(() => { voice.setMuted(muted); }, [muted, voice]);
   useEffect(() => {
     if (inside || dialogOpen) { setHoldingX(false); return; }
@@ -259,7 +267,7 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
     </dialog>
     <GearStageBackdrop />
     <GearStageBar onBack={onBack} title={COPY.title[locale]} subtitle={(imageFailed ? COPY.reference : COPY.provenance)[locale]}
-      action={<button type="button" className="gear-batmobile-board" disabled={boarding} onClick={() => { if (inside) stepOut(); else enterCockpit(); }}>{(inside ? COPY.exterior : COPY.enter)[locale]}</button>} />
+      action={inside ? <button type="button" className="gear-batmobile-step-out" onClick={stepOut}>{COPY.exterior[locale]}</button> : null} />
     <div hidden={inside}>
       <div ref={stage} key={`jolt-${jolt}`} className="gear-batmobile-stage" tabIndex={0} role="group" aria-label={`${view.name[locale]} · ${COPY.rotate[locale]}`}
         data-focused={Boolean(focus)} data-running={engineOn && !inside} data-boarding={boarding} data-xray={lensOn}
@@ -373,7 +381,9 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
         <div><h3>{part.name[locale]}</h3><p>{part.summary[locale]}</p></div>
         <button type="button" aria-label={locale === 'zh' ? '取消部位选择' : 'Clear part selection'} onClick={cancelSelection}><X size={16} aria-hidden="true" /></button>
         <div className="gear-batmobile-selection-actions">
-          <button type="button" aria-haspopup="dialog" onClick={() => onDossier(part.id)}>{locale === 'zh' ? '查看档案' : 'View dossier'}<Expand size={13} aria-hidden="true" /></button>
+          {part.id === 'cockpit'
+            ? <button type="button" className="gear-batmobile-board" disabled={boarding} onClick={enterCockpit}>{COPY.enter[locale]}</button>
+            : <button type="button" aria-haspopup="dialog" onClick={() => onDossier(part.id)}>{locale === 'zh' ? '查看档案' : 'View dossier'}<Expand size={13} aria-hidden="true" /></button>}
         </div>
       </div> : null}
     </div>
@@ -395,7 +405,7 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
       </div> : null}
     </div>
     <GearStageFooter hint={(inside ? COPY.head : COPY.rotate)[locale]}>
-      {/* While a part is selected its own card carries the dossier button. */}
+      {/* While a part is selected its own card carries its action: the dossier, or boarding for the cockpit. */}
       <button type="button" className="gear-form-dossier" aria-haspopup="dialog" hidden={Boolean(part) && !inside} onClick={() => onDossier()}>{COPY.archive[locale]}</button>
     </GearStageFooter>
   </section>;

@@ -1,0 +1,328 @@
+/* Related records below the Batcave: the Corvette under the press flashes and the Bat-Signal. */
+.gear-related-grid {
+  align-items: start;
+}
+.gear-related-panel {
+  min-width: 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--color-border);
+}
+.gear-related-head h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.gear-related-stage {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  margin-top: 16px;
+  overflow: hidden;
+  background: #07090b;
+  border: 1px solid var(--color-border);
+  user-select: none;
+}
+.gear-related-stage > img,
+.gear-related-stage > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gear-related-credit {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #d8d4cc;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+}
+.gear-related-overlay-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  z-index: 3;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  color: #ece8df;
+  background: #050607cc;
+  border: 1px solid #ffffff1f;
+  border-radius: 3px;
+}
+.gear-related-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 12px;
+}
+.gear-related-action,
+.gear-related-record {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  color: #e1ddd5;
+  font-size: 12px;
+  white-space: nowrap;
+  background: #0d1013;
+  border: 1px solid #ffffff29;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.gear-related-action:hover:not(:disabled),
+.gear-related-record:hover {
+  background: #1a1f24;
+  border-color: #ffffff4d;
+  color: #fff;
+}
+.gear-related-action[aria-pressed="true"] {
+  background: #ffffff14;
+  border-color: #ffffff59;
+  color: #fff;
+}
+.gear-related-action:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.gear-related-action:focus-visible,
+.gear-related-record:focus-visible,
+.gear-related-strip button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.gear-related-caption {
+  min-height: 1.8em;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--color-fg);
+}
+.gear-related-caption-hint {
+  display: block;
+  font-size: 11px;
+  color: var(--color-faint);
+}
+.gear-related-summary {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--color-muted);
+  margin-top: 8px;
+}
+.gear-related-panel .gear-related-record {
+  width: auto;
+  margin-top: 14px;
+  padding: 8px 14px;
+  border-top: 1px solid #ffffff29;
+}
+.gear-related-panel .gear-related-record:hover {
+  border-color: #ffffff4d;
+}
+
+/* Corvette: dim street until the first shutter, then a white flash and the frame held with its call-outs. */
+.gear-corvette-stage > img {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.gear-corvette-stage > img[data-active="true"] {
+  opacity: 1;
+}
+.gear-corvette-stage[data-shot="false"] > img {
+  filter: brightness(0.42) saturate(0.6);
+}
+.gear-corvette-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  animation: gear-corvette-flash 0.62s ease-out;
+}
+@keyframes gear-corvette-flash {
+  0% { opacity: 0; }
+  6% { opacity: 0.92; }
+  22% { opacity: 0.08; }
+  30% { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+.gear-corvette-spots {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.gear-corvette-spots li {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #00000080;
+  animation: gear-corvette-spot 0.4s 0.5s both;
+}
+.gear-corvette-spots li span {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: 180px;
+  padding: 4px 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #f2eee6;
+  background: #050607d9;
+  border: 1px solid #ffffff26;
+  border-radius: 2px;
+}
+.gear-corvette-spots li[data-side="left"] span {
+  left: auto;
+  right: 18px;
+}
+@keyframes gear-corvette-spot {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+.gear-related-strip {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.gear-related-strip button {
+  position: relative;
+  width: 66px;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  overflow: hidden;
+  background: #0d1013;
+  border: 1px solid #ffffff29;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.gear-related-strip button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.4);
+}
+.gear-related-strip button:disabled {
+  cursor: default;
+}
+.gear-related-strip button:disabled img {
+  opacity: 0;
+}
+.gear-related-strip button[aria-pressed="true"] {
+  border-color: #ffffffb3;
+}
+.gear-related-strip button span {
+  position: absolute;
+  left: 4px;
+  bottom: 2px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* Bat-Signal: frame 0 is the 3D lamp over its poster; the film frames sit letterboxed on black. "To the sky" pulls
+   back from the lamp to the beam on the clouds. */
+.gear-signal-stage {
+  background: #0b0d10;
+}
+.gear-signal-model,
+.gear-signal-stage > img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.gear-signal-model[data-active="true"],
+.gear-signal-stage > img[data-active="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.gear-signal-stage > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+.gear-signal-poster,
+.gear-signal-lamp,
+.gear-signal-lamp canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gear-signal-poster {
+  object-fit: cover;
+  transition: opacity 0.4s;
+}
+.gear-signal-stage[data-model="ready"] .gear-signal-poster {
+  opacity: 0;
+}
+.gear-signal-lamp canvas {
+  display: block;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.gear-signal-lamp canvas:active {
+  cursor: grabbing;
+}
+.gear-signal-stage[data-pulling="true"] > img[data-frame="2"] {
+  transform-origin: 40% 26%;
+  animation: gear-signal-pull 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes gear-signal-pull {
+  from { opacity: 0; transform: scale(2.4); }
+  25% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 700px) {
+  .gear-related-grid {
+    gap: 36px;
+  }
+  .gear-related-head h3 {
+    font-size: 16px;
+  }
+  .gear-corvette-spots li span {
+    max-width: 128px;
+    font-size: 10px;
+  }
+  .gear-related-strip button {
+    width: 54px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gear-corvette-flash {
+    display: none;
+  }
+  .gear-corvette-spots li,
+  .gear-signal-stage > img {
+    animation: none !important;
+  }
+  .gear-related-stage > img,
+  .gear-signal-model,
+  .gear-signal-poster {
+    transition: none;
+  }
+}

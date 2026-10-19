@@ -2,6 +2,7 @@ import { GothamJournal } from "@/components/gotham-journal";
 import { BRUCE_JOURNALS } from "@/lib/cases";
 import { WORKBENCH_JOURNAL } from "@/lib/gear-workbench-data";
 import { GearWorkbench } from "@/components/gear-workbench";
+import { GearRelatedCorvette, GearRelatedSignal } from "@/components/gear-related";
 import { GearBatcycleTurntable } from '@/components/gear-batcycle-turntable';
 import { GearMotorcycleCompare } from '@/components/gear-motorcycle-compare';
 import { MOTORCYCLE_COMPARE_COPY } from '@/lib/gear-batcycle-data';
@@ -1257,24 +1258,11 @@ function Gear() {
           <h2>{text(GEAR_COPY.related)}</h2>
           <p>{text(GEAR_COPY.relatedIntro)}</p>
         </div>
-        <nav className="gear-related-grid" aria-label={text(GEAR_COPY.related)}>
-          {RELATED_RECORDS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className="gear-related-record"
-              aria-haspopup="dialog"
-              onClick={() => openCaveRecord(item.id)}
-            >
-              <img src={item.plates[0]!.src} alt="" loading="lazy" width="900" height="600" />
-              <span className="gear-related-copy">
-                <span className="gear-eyebrow">{text(item.category)}</span>
-                <strong>{text(item.name)}</strong>
-                <span className="gear-related-summary">{text(item.summary)}</span>
-              </span>
-            </button>
-          ))}
-        </nav>
+        <div className="gear-related-grid">
+          {RELATED_RECORDS.map((item) => item.id === "corvette"
+            ? <GearRelatedCorvette key={item.id} item={item} onRecord={openCaveRecord} />
+            : <GearRelatedSignal key={item.id} item={item} onRecord={openCaveRecord} />)}
+        </div>
         <div className="gear-footer-links">
           <Link to="/gallery">{locale === "zh" ? "电影剧照" : "Film gallery"}</Link>
           <Link to="/recap">{locale === "zh" ? "回顾第一部" : "Revisit The Batman"}</Link>

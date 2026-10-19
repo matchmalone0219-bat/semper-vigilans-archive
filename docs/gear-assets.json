@@ -8864,5 +8864,45 @@
       "sha256": "bae78cf22d3207efa56bebf1435e6a348b88b6884fa0645f17de89f866809967",
       "modifications": "Front view resized to 360 px for the evidence spread"
     }
+  },
+  {
+    "asset": "/media/gear-archive/signal-sky-night.jpg",
+    "sourceFile": "User-supplied three-panel collage of The Batman (2022) film stills, chat 2026-10-18",
+    "sourceSha256": "8782858ddf023ab1a589dfa884511c5582adbd253e4c54e0a015c246f2fc4ae7",
+    "provenance": "Film still (night beam and bat on the cloud base); no retouching",
+    "delivery": "JPEG quality 90; rows 1-303 of the 735 x 920 collage, 735 x 303",
+    "sha256": "396c701f191d70d1def4bb57b4e0335185c78ff445e7d0e65f96d3be081c6582",
+    "todo": "Replace with the full-resolution frame under the same file name when supplied"
+  },
+  {
+    "asset": "/media/gear-archive/signal-sky-dusk.jpg",
+    "sourceFile": "User-supplied three-panel collage of The Batman (2022) film stills, chat 2026-10-18",
+    "sourceSha256": "8782858ddf023ab1a589dfa884511c5582adbd253e4c54e0a015c246f2fc4ae7",
+    "provenance": "Film still (bat on the clouds beside a Gothic spire); no retouching",
+    "delivery": "JPEG quality 90; rows 615-918 of the 735 x 920 collage, 735 x 304",
+    "sha256": "aabc96fdb005ffc52d14bc513b7c249fc1737e68af44625c6441085882162677",
+    "todo": "Replace with the full-resolution frame under the same file name when supplied"
+  },
+  {
+    "asset": "/media/gear-archive/signal/bat-signal.glb",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/蝙蝠侠灯2022 (29 STL parts of a 3D-print Bat-Signal replica, files dated 2023-10-12)",
+    "sourceTier": "pending: author, download page and licence not yet recorded; confirm before publishing",
+    "provenance": "3D-print replica model of the film prop, not production data",
+    "delivery": "Parts merged into four nodes (iron, lever, bat, lens) by src/local-tools/batcave-proto/signal-build.ts; Y-up, 2 units tall; full STL detail kept (no simplification), normals split at 30° creases; gltf-transform meshopt high; ~646k triangles, 6.05 MB",
+    "sha256": "bb4675ad7e97d33831bcca52c9e07771a80d543ead2d01020d17711313a4e5df"
+  },
+  {
+    "asset": "/media/gear-archive/signal/bat-signal-poster.jpg",
+    "sourceFile": "Render of /media/gear-archive/signal/bat-signal.glb (switched off), signal-lamp-check.mjs --poster",
+    "provenance": "Render of the 3D-print replica model",
+    "delivery": "JPEG quality 82; 1352 x 902",
+    "sha256": "ad33800bde24ba307b0621870ee7ad12ccfe523bf91e3aa8c19cc8bbc6bb14fe"
+  },
+  {
+    "asset": "/media/gear-archive/signal/bat-signal-thumb.jpg",
+    "sourceFile": "Render of /media/gear-archive/signal/bat-signal.glb (switched on), signal-lamp-check.mjs --thumb",
+    "provenance": "Render of the 3D-print replica model",
+    "delivery": "JPEG quality 78; 676 x 451; contact-strip thumbnail",
+    "sha256": "d2f597551c23747190c862b05efd5fa0143f8ad5ad82e381d3acf3ba9f92a1df"
   }
 ]

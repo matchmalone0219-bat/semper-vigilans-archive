@@ -8,7 +8,7 @@ import { Check } from "lucide-react";
 import type { ArchiveGear } from "@/lib/gear-archive";
 import { useGearViewed } from "@/lib/gear-discovery";
 import { useI18n } from "@/lib/i18n";
-import { WORKBENCH_COPY as COPY, WORKBENCH_MEDIA, WORKBENCH_REGIONS, WORKBENCH_TAGS } from "@/lib/gear-workbench-data";
+import { WORKBENCH_COPY as COPY, WORKBENCH_MAIN, WORKBENCH_REGIONS, WORKBENCH_TAGS } from "@/lib/gear-workbench-data";
 import { GearStageBackdrop, GearStageBar, GearStageFooter } from "./gear-stage-frame";
 import "./gear-workbench.css";
 
@@ -133,7 +133,7 @@ export function GearWorkbench({ records, onBack, onRecord, dialogOpen, focusId, 
           <div className="gear-workbench-scene" style={item ? leanIn(region?.box) : undefined}
             onClick={(event) => { if (item && !(event.target as Element).closest("[data-workbench-pick]")) putBack(); }}>
             {mainFailed ? <p className="gear-workbench-error" role="status">{COPY.loadingError[locale]}</p> : <>
-              <img src={`${WORKBENCH_MEDIA}/main.webp`} width={1600} height={1000} draggable={false}
+              <img src={WORKBENCH_MAIN} width={1600} height={1000} draggable={false}
                 alt={locale === "zh" ? `固定视角工作台与${records.length}项工具、试验设备` : `Fixed view of the workbench and ${records.length} tools and test fixtures`}
                 onError={() => setMainFailed(true)} />
               <svg viewBox="0 0 1600 1000" aria-hidden="true">

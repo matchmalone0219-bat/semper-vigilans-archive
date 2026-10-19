@@ -1,7 +1,7 @@
 import type { ArchiveGear } from "./gear-archive";
 import regions from "./gear-workbench-regions.json";
 
-export const WORKBENCH_MEDIA = "/media/gear-archive/workbench-model";
+export const WORKBENCH_MAIN = "/media/gear-archive/workbench-model/main.webp";
 export const WORKBENCH_REGIONS = regions as Record<string, { path: string; box: number[] }>;
 export const WORKBENCH_COPY = {
   title: { zh: "工作台", en: "Workbench" },

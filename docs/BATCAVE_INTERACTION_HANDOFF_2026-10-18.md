@@ -45,6 +45,19 @@
 - `f790ec7`：流浪者证物平铺，新增 35 张图
 - `6318ff7`：统一叫“探索蝙蝠洞”，网址仍是 `/gear`
 
+10-19 又按功能分批提交了 8 个，都没有推送；本地 `main` 现在比远端多 24 个提交（`git rev-list --count origin/main..HEAD`）。有几个文件里混着不同章节的改动，是按段分开暂存的：
+
+- `0c9102c`：关联档案，闪光灯下和 3D 信号灯（第 6–6.2 节）
+- `5b230f3`：蝙蝠车从驾驶位卡片上车（第 7 节）
+- `72bd109`：七处展台改用环形箭头（第 8–8.1 节）
+- `fbdb498`：工作台原位亮起，主图换成 v09 方案 B（第 9–9.2 节）
+- `b0db50f`：流浪者衬衫和遮脸围巾的单件图。只提交了这 10 张图、`gear-assets.json` 里对应的 10 条，以及 `DRIFTER_EVIDENCE_FILES`
+- `18b3160`：拆分 `gear-body-ui`（第 6.3–6.4 节）
+- `e3133eb`：本交接文档
+- `a8a2e64`：流浪者人物模型去掉重复的兜帽和拉链，是流浪者会话的改动，经用户同意一起提交：灰模、着色版、`gear-drifter-masks.ts`、clay-hood 那一条登记，以及两份文档
+
+在 HEAD 的干净导出上跑过 `tsc --noEmit` 和 `vite build`，都通过了。工作区已经清空，第 4 节第一条已解决。
+
 ## 4. 遗留与待办
 
 - **其他会话没提交的改动**：`docs/DRIFTER_FOUR_VIEW_HANDOFF_2026-10-17.md`、`docs/GEAR_ARCHIVE.md`、`docs/gear-assets.json` 里 `turntable-drifter-clay-hood.png` 那一条、`public/media/gear-archive/turntable-drifter-clay-hood.png`、`turntable-drifter-reconstruction.webp`、`src/lib/gear-drifter-masks.ts`。这些属于流浪者人形修正的会话，不要提交或回滚。
@@ -57,6 +70,11 @@
 - **测试**：
   - `gear-suit-ui`（原 `gear-body-ui` 的战衣部分）的 mobile 用例里，说明纸条覆盖英文注释的那一项偶尔失败，原因是手写字体加载时机，重跑能过。
   - 软件渲染下 1440 宽度一帧约 400 ms，`site-drive-check` 已改成等到红线为止。
+- **整站检查（10-19 跑过一次）**：
+  - typecheck、content:check、i18n:check、build:github-pages 都通过。
+  - `npm test` 串行跑：329 个用例过了 326 个，失败的 3 个归成两处。日志在 `output/workbench-20261019/tests-full.log`。
+  - `media-check.test` 失败。工作台部分已在同一天修好，见下面第 9 节的说明；剩下的是案件档案的图：`case-01-poultry-shears.png` 和 `case-01-tire-spike.png` 内容完全相同，`case-01-riddle-card.jpg` 和 `case-02-purple-envelope.jpg` 也一样，另外 `case-riddler-tape.jpg` 是孤立文件。这几张不属于蝙蝠洞，来自 `c85d50e` 那一组提交，另开了一个会话处理。
+  - `gear-material-ui` 在 1280 下失败：战衣四分之三视角的点 750,306 命中的是 chest-armor，测试期望的是 chest-blade。在提交前的 `6318ff7` 干净导出上也同样失败，所以不是这 8 个提交引起的，问题出在更早的本地提交里。320 下也失败过一次，是负载高时超时，重跑通过了。
 - **上线前**：
   - 整站检查（构建、全部单元测试和 UI 测试、内容/i18n/媒体检查）还没完整跑过一遍。
   - 推送需要用户确认。
@@ -290,7 +308,7 @@
   - **工单卡**：在旁边，手机上在下方；内容是类别、概要、设计，下面新增一个**来源图**缩略图按钮，显示 `plates[0]` 的预览图和图版类型（如“设定集图版”），点开就是档案弹窗。卡片底部保留“放回工作台 / 下一件 / 查看档案”。
   - **切换和放回**：直接点另一件装备的轮廓就切过去；点全景空处或按 Esc 放回，焦点回到原来的工签。亮起时焦点交给工单卡（`#workbench-card`）。
   - **删掉的东西**：检视台 `.gear-workbench-inspection`、环、四个小圆点、缩放和复位按钮、拖动切换角度，以及 `WORKBENCH_COPY` 里的 previous、next、zoomIn、zoomOut、reset、reference、angle 这几条文案。新增文案 `source`（来源图）；提示文字改成“点工签或装备，查看工单”和“点其他装备切换，点空处或 Esc 放回”。
-  - `public/media/gear-archive/workbench-model/{id}-{0..3}.webp` 这 20 张近景图页面上已经不用了，文件还留着，没有删。
+  - `public/media/gear-archive/workbench-model/{id}-{0..3}.webp` 这 20 张近景图页面上已经不用了。10-19 整站检查时，媒体检查把它们报成孤立文件，所以已经删掉，`gear-assets.json` 里对应的 20 条也一并删了；要找回可以去 git 历史里取。同时把 `WORKBENCH_MEDIA` 改成了写全路径的 `WORKBENCH_MAIN`，媒体检查不再误报 main.webp。
 - **检查**：
   - 截图工具是 `site-workbench-lit.mjs <tag>`。改前是 `output/workbench-20261019/before-*-mat.png`（10-16 检视台的截图），改后是 `after-*`。
   - 覆盖的流程：全景、镜片读取器亮起、下一件（弹道试验台）、点来源图开档案、关档案后焦点回到来源图、Esc 放回、蝙蝠镖亮起、点空处放回。1440 和 390、中英文下都没有横向溢出，控制台没有报错。

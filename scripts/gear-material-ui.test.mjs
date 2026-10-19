@@ -149,8 +149,9 @@ test("PhotoCraft material regions preserve boundaries, selection and view scope"
       assert.deepEqual(exactArmorCowl.slice(3),[255,0,255,0,255,0],"uncovered cowl keeps precise face and collar opening boundaries");
       await page.locator(".gear-body-stage").getByRole("button", { name: /^(下一视角|Next angle)$/ }).click();
       await page.waitForFunction(() => document.querySelector(".gear-body-stage").dataset.view === "three-quarter" && document.querySelector(".gear-body-stage").dataset.dimmed === "false");
+      // Points sit well inside thin parts: at 1280×720 the stage is ~411px tall, so one source pixel is ~0.33px and an edge point can round onto the neighbour.
       for (const [angle, offset, points, shoulder] of [
-        ["three-quarter",-46.6,[[746,150,"cowl"],[757,265,"cowl"],[817,226,"cowl"],[830,252,"chest-armor"],[816,276,"chest-armor"],[786,345,"chest-armor"],[750,306,"chest-blade"],[882,295,"shoulder-armor"],[737,552,"belt"],[866,1050,"boots"],[822,765,"undersuit"],[620,520,"forearm-armor"],[923,510,"forearm-armor"],[900,380,"undersuit"]],[858,247]],
+        ["three-quarter",-46.6,[[746,150,"cowl"],[757,265,"cowl"],[817,226,"cowl"],[830,252,"chest-armor"],[816,276,"chest-armor"],[786,345,"chest-armor"],[788,302,"chest-blade"],[882,295,"shoulder-armor"],[737,552,"belt"],[866,1050,"boots"],[822,765,"undersuit"],[620,520,"forearm-armor"],[923,510,"forearm-armor"],[900,380,"undersuit"]],[858,247]],
         ["side",-96.6,[[1120,120,"cowl"],[1188,206,"cowl"],[1141,262,"chest-armor"],[1116,327,"chest-armor"],[1104,316,"chest-blade"],[1190,287,"shoulder-armor"],[1164,525,"belt"],[1180,1080,"boots"],[1185,730,"undersuit"],[1205,354,"undersuit"],[1189,546,"forearm-armor"]],[1218,249]],
       ]) {
         await page.waitForFunction((value)=>document.querySelector(".gear-body-stage").dataset.view===value && document.querySelector(".gear-body-stage").dataset.dimmed==="false",angle);

@@ -233,7 +233,7 @@ export const GOTHAM: GothamEra[] = [
       {
         when: "第 5 期 (Issue 5)",
         title: "手写加密日志与绘制炸坝水患蓝图",
-        line: "爱德华撰写加密复仇日志，详细制定了在万圣节大选之夜引爆炸药货车、炸毁哥谭防洪大堤（Seawall）淹没全城的灾难行动方案。",
+        line: "爱德华撰写加密复仇日志，详细制定了在大选之夜引爆炸药货车、炸毁哥谭防洪大堤（Seawall）淹没全城的灾难行动方案。",
         source: "《谜语人元年》",
         recapId: "year-one",
       },

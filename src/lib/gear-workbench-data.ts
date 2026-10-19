@@ -10,16 +10,10 @@ export const WORKBENCH_COPY = {
   hint: { zh: "选择装备，查看结构与档案", en: "Select equipment to inspect its form and archive" },
   returnItem: { zh: "放回工作台", en: "Return to workbench" },
   archive: { zh: "查看档案", en: "Open archive" },
-  inspectHint: { zh: "左右拖动查看装备，Home 复位", en: "Drag to inspect equipment; Home resets" },
-  previous: { zh: "上一角度", en: "Previous angle" },
-  next: { zh: "下一角度", en: "Next angle" },
-  zoomIn: { zh: "放大装备", en: "Zoom in on equipment" },
-  zoomOut: { zh: "缩小装备", en: "Zoom out of equipment" },
-  reset: { zh: "复位装备", en: "Reset equipment" },
+  inspectHint: { zh: "点其他装备切换，点空处或 Esc 放回", en: "Pick another piece to switch; tap empty space or Esc to put it back" },
   loadingError: { zh: "工作台图像暂时无法显示，请从目录选择装备。", en: "The workbench image is unavailable. Select equipment from the catalogue." },
-  reference: { zh: "设定参考", en: "Design reference" },
   // Work tags and the inspection mat (10-17).
-  benchHint: { zh: "点工签或装备，取到检视台", en: "Pick a tag or a piece to take it to the inspection mat" },
+  benchHint: { zh: "点工签或装备，查看工单", en: "Pick a tag or a piece to read its work order" },
   inspected: { zh: "已检视", en: "Inspected" },
   nextPiece: { zh: "下一件", en: "Next piece" },
   card: { zh: "工单", en: "Work order" },
@@ -27,7 +21,7 @@ export const WORKBENCH_COPY = {
   summary: { zh: "概要", en: "Summary" },
   design: { zh: "设计", en: "Design" },
   read: { zh: "阅读", en: "Read" },
-  angle: { zh: "视角", en: "View" },
+  source: { zh: "来源图", en: "Source plate" },
 } as const;
 
 // Where each paper tag hangs (x, y of its top centre) and the point its string ties to, in the 1600 x 1000 main render.

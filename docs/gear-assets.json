@@ -6529,7 +6529,7 @@
   },
   {
     "asset": "/media/gear-archive/workbench-model/main.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/workbench/analysis/v08/workbench-grey-v08.blend",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/workbench/analysis/v09/workbench-grey-v08-source.blend",
     "sourceSha256": "092db0ed92a35345d521773693caea4b2565b9ebf10220b25d08a435017f808e",
     "sourceType": "derived-model-render",
     "provenance": "extended",
@@ -6741,13 +6741,15 @@
     ],
     "delivery": {
       "format": "WebP",
-      "width": 1600,
-      "height": 1000,
-      "bytes": 88572,
+      "width": 3200,
+      "height": 2000,
+      "bytes": 257570,
       "view": "main",
-      "sha256": "cb64bdea9716a98d20fc53c25e6439163dfb647ece6afac6768185fba793d568",
-      "modifications": "Cowl rebuilt as a welded hollow leather shell with integral tapered ears, real almond eye apertures, short nose, modeled shallow impact dimples, rolled eye edges and stitched panel seams. Torso armor is remodeled from the existing site front white-model layout: broad symmetric pectorals, central chest seam, empty emblem mounting recess, three upward abdominal chevrons, side rib plates and a continuous textile carrier; separate shoulder loops and restraints. The shallow forming preserves the flattened layout. Reference photographs guide proportions and contours only; none is used as color, normal, height, displacement or projected material. Refined inert external gun props and clamps; plugged cables, power strip, coiled lead, paper and maintenance dressing added, with packed grayscale wear PBR maps. Human-scale test-fixture revision: full length 2.44m ballistics bench, 0.25m wide cowl on vise, torso armor on a separate floor target, inert exterior pistol/carbine silhouettes, 2.38m static display track with longer support table. Four confirmed wearable tool groups and their trays removed: flare, injector, charges and forearm spikes. Five workshop groups plus the journal remain, with one fixed main camera; ballistics views include full bench, cowl, armor and static gun close-ups. Compact nunchucks and zip-tie cuffs remain concept specimens with no assigned film mounting slot. Dimensions are reconstruction choices from supplied photographs and concept art, not measured production specifications. No working weapon mechanisms."
-    }
+      "sha256": "d356630a2aac846ff1326b022522dde5810ade55b7d7954fe7ec6c4e6d3c45b1",
+      "modifications": "v09 plan B (2026-10-19): v09 render pass (same v08 geometry and camera; 3200 x 2000, 160 Cycles samples, OIDN; dimmer world, smaller key, cool rims, lit desk-lamp faces with warm spots, monitor emission x2.6; shading-only Bevel on every material) plus materials-v09b.py (powder-coated steel with edge wear, machined steel, archive boards, paper, light/dark plastics, instrument housing, wood and fibreboard, AO corner dirt) and the three monitor screens redrawn after the user's film still at 2x (textures-v09/, workbench-screens.mjs; only the pink lens footage is cropped from the still). Object masks re-rendered from the same camera; identical to plan A masks (IoU 1.0), IoU with v08 masks >= 0.993."
+    },
+    "renderScript": "/Users/dinghaowei/Downloads/batcavecn/workbench/analysis/v09/render-v09.py",
+    "materialScript": "/Users/dinghaowei/Downloads/batcavecn/workbench/analysis/v09/materials-v09b.py"
   },
   {
     "asset": "/media/gear-archive/workbench-model/zip-tie-cuffs-0.webp",

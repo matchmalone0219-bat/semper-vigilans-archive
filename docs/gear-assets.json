@@ -746,16 +746,16 @@
   },
   {
     "asset": "/media/gear-archive/turntable-drifter-clay-hood.png",
-    "sourceFile": "/Users/dinghaowei/.codex/generated_images/01a12826-cdce-7530-befd-e6210e6d3e07/exec-5328ceab-e756-4a08-8d7a-7bdc3e049625.png",
-    "sourceSha256": "7d2f7938c108c0907200d06c3a1af5c5c3ffd6efe7d84c35b4f91b2901099a24",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/figure-corrections-20261017/figure-hood-zip-v05-denoised.png",
+    "sourceSha256": "dadf0a5d2ea737ce2bf4f4342587df2fe702e38627342f7bcd289b080739d31f",
     "provenance": "extended: AI-generated monochrome 3D clay model, not historical costume art",
     "generatedWith": "built-in image_gen",
-    "promptFile": "output/drifter-clay-models-20261012/PROMPTS.md",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/figure-corrections-20261017/PROMPTS.md",
     "references": [
-      "output/drifter-turntable-20261011/drifter-four-views-generated.png",
-      "public/media/gear-archive/turntable-armor.webp"
+      "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/figure-corrections-20261017/figure-hood-zip-v04-approved.png"
     ],
-    "delivery": "1536 x 1024 original PNG; generated alpha preserved without conversion"
+    "delivery": "1536 x 1024 original PNG; generated alpha preserved; v04 garment structure accepted by user, v05 denoising via built-in image_gen. One full-length inner zipper; outer bomber open; single raised hood.",
+    "approvedByUser": "2026-10-18: denoised v05 hood and zipper structure approved for replacement"
   },
   {
     "asset": "/media/gear-archive/turntable-drifter-clay-helmet.png",

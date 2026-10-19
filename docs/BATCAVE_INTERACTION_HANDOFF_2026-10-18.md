@@ -73,7 +73,11 @@
 - **整站检查（10-19 跑过一次）**：
   - typecheck、content:check、i18n:check、build:github-pages 都通过。
   - `npm test` 串行跑：329 个用例过了 326 个，失败的 3 个归成两处。日志在 `output/workbench-20261019/tests-full.log`。
-  - `media-check.test` 失败。工作台部分已在同一天修好，见下面第 9 节的说明；剩下的是案件档案的图：`case-01-poultry-shears.png` 和 `case-01-tire-spike.png` 内容完全相同，`case-01-riddle-card.jpg` 和 `case-02-purple-envelope.jpg` 也一样，另外 `case-riddler-tape.jpg` 是孤立文件。这几张不属于蝙蝠洞，来自 `c85d50e` 那一组提交，另开了一个会话处理。
+  - `media-check.test` 失败。工作台部分已在同一天修好，见下面第 9 节的说明；剩下的是案件档案的图：`case-01-poultry-shears.png` 和 `case-01-tire-spike.png` 内容完全相同，`case-01-riddle-card.jpg` 和 `case-02-purple-envelope.jpg` 也一样，另外 `case-riddler-tape.jpg` 是孤立文件。这几张不属于蝙蝠洞，来自 `c85d50e` 那一组提交，另开了一个会话处理，10-19 已修好：
+    - 剪钳那张图正是剪钳刺进车胎的画面，和 `ev-01-shears` 的描述对得上；`case-01-tire-spike.png` 是同一张图存的第二份，从来没被引用过，已删掉。
+    - `case-01-riddle-card.jpg` 其实是案件二紫色信封的复制件，复制错了，已删掉；案件一的首张谜语卡改回 origin/main 上的 `case-riddle-card.jpg`，图片说明也跟着改了。
+    - `case-riddler-tape.jpg` 没有引用，按用户选的方案删掉。
+    - 改完后 `media-check.test` 6 项全部通过。
   - `gear-material-ui` 在 1280 下失败（已修，10-19）：战衣四分之三视角的点 750,306 命中的是 chest-armor，测试期望的是 chest-blade。结论是测试坐标取得不好，页面没有回归。
     - 胸前徽记在四分之三视角的路径、材质图和 `centerX` 从 `25f3819` 以来都没改过。在 `25f3819` 的干净导出上，1280×720 下舞台同样是 267×411，点 750,306 同样落到胸甲上，也就是说这个测试点从写进去起在这个视口下就过不了。
     - 原因：徽记在 x=750 这一列只有 300–306 七行像素是实心的，750,306 正好是最后一行。1280×720 下一个源像素约合 0.33 CSS px，`elementFromPoint` 取整后会落到下面一行，也就是胸甲。

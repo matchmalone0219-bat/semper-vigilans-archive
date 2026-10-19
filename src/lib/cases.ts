@@ -48,8 +48,8 @@ export const CASE_FILES: CaseFile[] = [
         nameEn: "First Riddle Card for the Batman",
         type: "加密文书",
         desc: "现场勘验提取的深绿色信封，封面手写「To the Batman」。内附带有猫头鹰图案的折叠贺卡，书写「From your secret friend. Who? Haven't a clue? Let's play a game, just me and you.」及符号密文，经紫外荧光灯照射显影。",
-        image: "/media/case-01-riddle-card.jpg",
-        imageAlt: "案发现场提取的首张致蝙蝠侠谜语贺卡与信封",
+        image: "/media/case-riddle-card.jpg",
+        imageAlt: "戴手套的手翻开深绿色信封里的谜语贺卡：Haven't a Clue? Let's Play a Game",
       },
       {
         id: "ev-01-knife",

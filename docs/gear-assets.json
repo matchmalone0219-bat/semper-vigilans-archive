@@ -8886,6 +8886,276 @@
     "todo": "Replace with the full-resolution frame under the same file name when supplied"
   },
   {
+    "asset": "/media/gear-archive/drifter-evidence/shirt-0.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/shirt/shirt-four-view-v01.png",
+    "sourceSha256": "e0da1e4bd301e59a987d75c4e699b9c773ad8065ad15401404e8eeb95a7f1186",
+    "provenance": "extended: AI-generated costume-item reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/shirt/prompt-v01.txt",
+    "references": [
+      "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/costume-reference.webp"
+    ],
+    "reconstructionNotes": "Complete garment reconstructed from the visible costume material; concealed construction is an illustration choice.",
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "front",
+      "bytes": 420492,
+      "sha256": "2a7aeeccd1a470537ad6d746c28d2528a42cd2ddcd4972180bb3b8780611eb6e",
+      "sourceCrop": [
+        39,
+        26,
+        594,
+        606
+      ],
+      "modifications": "Rectangular crop, common scale and transparent padding; native generated alpha retained."
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/shirt-thumb.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/shirt/shirt-four-view-v01.png",
+    "sourceSha256": "e0da1e4bd301e59a987d75c4e699b9c773ad8065ad15401404e8eeb95a7f1186",
+    "provenance": "extended: AI-generated costume-item reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/shirt/prompt-v01.txt",
+    "references": [
+      "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/costume-reference.webp"
+    ],
+    "reconstructionNotes": "Complete garment reconstructed from the visible costume material; concealed construction is an illustration choice.",
+    "delivery": {
+      "format": "WebP",
+      "width": 360,
+      "height": 360,
+      "view": "front-thumbnail",
+      "bytes": 77348,
+      "sha256": "af37ca2b36709ef0bdc930528aedcc24059f2e8171d58a030a3fb0216ffb64dc",
+      "sourceCrop": [
+        39,
+        26,
+        594,
+        606
+      ],
+      "modifications": "Rectangular crop, common scale and transparent padding; native generated alpha retained."
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/shirt-1.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/shirt/shirt-four-view-v01.png",
+    "sourceSha256": "e0da1e4bd301e59a987d75c4e699b9c773ad8065ad15401404e8eeb95a7f1186",
+    "provenance": "extended: AI-generated costume-item reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/shirt/prompt-v01.txt",
+    "references": [
+      "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/costume-reference.webp"
+    ],
+    "reconstructionNotes": "Complete garment reconstructed from the visible costume material; concealed construction is an illustration choice.",
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "three-quarter",
+      "bytes": 387870,
+      "sha256": "9e0b023bdc853c66478b39ba0a6e915ce019f05acd2e73ee25d3e4356749119f",
+      "sourceCrop": [
+        677,
+        30,
+        1199,
+        607
+      ],
+      "modifications": "Rectangular crop, common scale and transparent padding; native generated alpha retained."
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/shirt-2.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/shirt/shirt-four-view-v01.png",
+    "sourceSha256": "e0da1e4bd301e59a987d75c4e699b9c773ad8065ad15401404e8eeb95a7f1186",
+    "provenance": "extended: AI-generated costume-item reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/shirt/prompt-v01.txt",
+    "references": [
+      "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/costume-reference.webp"
+    ],
+    "reconstructionNotes": "Complete garment reconstructed from the visible costume material; concealed construction is an illustration choice.",
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "side",
+      "bytes": 203486,
+      "sha256": "b1223a55e26668d9751d4d9df9f9daa1e595e40624eb8fefd910503179203ebf",
+      "sourceCrop": [
+        179,
+        630,
+        459,
+        1200
+      ],
+      "modifications": "Rectangular crop, common scale and transparent padding; native generated alpha retained."
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/shirt-3.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/shirt/shirt-four-view-v01.png",
+    "sourceSha256": "e0da1e4bd301e59a987d75c4e699b9c773ad8065ad15401404e8eeb95a7f1186",
+    "provenance": "extended: AI-generated costume-item reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/shirt/prompt-v01.txt",
+    "references": [
+      "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/costume-reference.webp"
+    ],
+    "reconstructionNotes": "Complete garment reconstructed from the visible costume material; concealed construction is an illustration choice.",
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "rear",
+      "bytes": 406162,
+      "sha256": "b853c49bd1c38e8e2208201fe3689e5bc4d0cdda5eb282128b83365a9b6398fb",
+      "sourceCrop": [
+        637,
+        630,
+        1209,
+        1208
+      ],
+      "modifications": "Rectangular crop, common scale and transparent padding; native generated alpha retained."
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/face-cover-0.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/face-cover/face-cover-four-view-v01.png",
+    "sourceSha256": "c8fa602872b19abd00e441d95a1a4d5e171a20180b2f19bdf955cd7121c80807",
+    "provenance": "extended: AI-generated costume-item reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/face-cover/prompt-v01.txt",
+    "references": [
+      "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/costume-reference.webp"
+    ],
+    "reconstructionNotes": "Complete garment reconstructed from the visible costume material; concealed construction is an illustration choice.",
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "front",
+      "bytes": 459078,
+      "sha256": "5790ef2d41a5b1f316ce8d8b2bafdeb0770bf4721dc1c222fd386b6cd378fe1c",
+      "sourceCrop": [
+        64,
+        37,
+        610,
+        597
+      ],
+      "modifications": "Rectangular crop, common scale and transparent padding; native generated alpha retained."
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/face-cover-thumb.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/face-cover/face-cover-four-view-v01.png",
+    "sourceSha256": "c8fa602872b19abd00e441d95a1a4d5e171a20180b2f19bdf955cd7121c80807",
+    "provenance": "extended: AI-generated costume-item reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/face-cover/prompt-v01.txt",
+    "references": [
+      "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/costume-reference.webp"
+    ],
+    "reconstructionNotes": "Complete garment reconstructed from the visible costume material; concealed construction is an illustration choice.",
+    "delivery": {
+      "format": "WebP",
+      "width": 360,
+      "height": 360,
+      "view": "front-thumbnail",
+      "bytes": 71110,
+      "sha256": "21a115add6b42f9b5c3265f91d514f9208a6772aaccae0ceae0fb5a5cb3a355e",
+      "sourceCrop": [
+        64,
+        37,
+        610,
+        597
+      ],
+      "modifications": "Rectangular crop, common scale and transparent padding; native generated alpha retained."
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/face-cover-1.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/face-cover/face-cover-four-view-v01.png",
+    "sourceSha256": "c8fa602872b19abd00e441d95a1a4d5e171a20180b2f19bdf955cd7121c80807",
+    "provenance": "extended: AI-generated costume-item reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/face-cover/prompt-v01.txt",
+    "references": [
+      "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/costume-reference.webp"
+    ],
+    "reconstructionNotes": "Complete garment reconstructed from the visible costume material; concealed construction is an illustration choice.",
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "three-quarter",
+      "bytes": 415166,
+      "sha256": "76357d1a03b8e8154b48507e74ad260cac8e9ff4dfdf5e9b687ea5a4db610fc6",
+      "sourceCrop": [
+        718,
+        36,
+        1212,
+        597
+      ],
+      "modifications": "Rectangular crop, common scale and transparent padding; native generated alpha retained."
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/face-cover-2.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/face-cover/face-cover-four-view-v01.png",
+    "sourceSha256": "c8fa602872b19abd00e441d95a1a4d5e171a20180b2f19bdf955cd7121c80807",
+    "provenance": "extended: AI-generated costume-item reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/face-cover/prompt-v01.txt",
+    "references": [
+      "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/costume-reference.webp"
+    ],
+    "reconstructionNotes": "Complete garment reconstructed from the visible costume material; concealed construction is an illustration choice.",
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "side",
+      "bytes": 358010,
+      "sha256": "ff140373d89c5744279862f8d323180ee6ebe43a0b38194554c944ed5c21cfa7",
+      "sourceCrop": [
+        108,
+        650,
+        584,
+        1198
+      ],
+      "modifications": "Rectangular crop, common scale and transparent padding; native generated alpha retained."
+    }
+  },
+  {
+    "asset": "/media/gear-archive/drifter-evidence/face-cover-3.webp",
+    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/face-cover/face-cover-four-view-v01.png",
+    "sourceSha256": "c8fa602872b19abd00e441d95a1a4d5e171a20180b2f19bdf955cd7121c80807",
+    "provenance": "extended: AI-generated costume-item reconstruction, not historical costume art",
+    "generatedWith": "built-in image_gen",
+    "promptFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/face-cover/prompt-v01.txt",
+    "references": [
+      "/Users/dinghaowei/Downloads/batcavecn/drifter-equipment/missing-items-20261018/costume-reference.webp"
+    ],
+    "reconstructionNotes": "Complete garment reconstructed from the visible costume material; concealed construction is an illustration choice.",
+    "delivery": {
+      "format": "WebP",
+      "width": 896,
+      "height": 896,
+      "view": "rear",
+      "bytes": 464738,
+      "sha256": "962883c16bab6e21b84ebe885974697d4c66f988a56464f31afabaf08b548fc3",
+      "sourceCrop": [
+        652,
+        657,
+        1223,
+        1207
+      ],
+      "modifications": "Rectangular crop, common scale and transparent padding; native generated alpha retained."
+    }
+  },
+  {
     "asset": "/media/gear-archive/signal/bat-signal.glb",
     "sourceFile": "/Users/dinghaowei/Downloads/Gemini/蝙蝠侠灯2022 (29 STL parts of a 3D-print Bat-Signal replica, files dated 2023-10-12)",
     "sourceTier": "pending: author, download page and licence not yet recorded; confirm before publishing",

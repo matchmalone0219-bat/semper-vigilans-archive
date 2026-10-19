@@ -1,6 +1,6 @@
 // The Drifter's evidence spread: the outfit comes off the figure piece by piece and is laid out on the floor under
-// numbered evidence tents. Pieces with a single-item reconstruction show it and open its four views; the face
-// covering and shirt still show their cutout from the figure (marked as pending), and the eye makeup is a photograph.
+// numbered evidence tents. All nine wearable items show their single-item reconstruction and open its four views;
+// the eye makeup remains a photograph.
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
@@ -49,6 +49,16 @@ export const DRIFTER_EVIDENCE_FILES = [
   "/media/gear-archive/drifter-evidence/helmet-2.webp",
   "/media/gear-archive/drifter-evidence/helmet-3.webp",
   "/media/gear-archive/drifter-evidence/helmet-thumb.webp",
+  "/media/gear-archive/drifter-evidence/shirt-0.webp",
+  "/media/gear-archive/drifter-evidence/shirt-1.webp",
+  "/media/gear-archive/drifter-evidence/shirt-2.webp",
+  "/media/gear-archive/drifter-evidence/shirt-3.webp",
+  "/media/gear-archive/drifter-evidence/shirt-thumb.webp",
+  "/media/gear-archive/drifter-evidence/face-cover-0.webp",
+  "/media/gear-archive/drifter-evidence/face-cover-1.webp",
+  "/media/gear-archive/drifter-evidence/face-cover-2.webp",
+  "/media/gear-archive/drifter-evidence/face-cover-3.webp",
+  "/media/gear-archive/drifter-evidence/face-cover-thumb.webp",
 ] as const;
 // Items with a four-view reconstruction.
 const FOUR_VIEW = new Set(DRIFTER_EVIDENCE_FILES.map((file) => file.slice(MEDIA.length + 1).replace(/-(\d|thumb)\.webp$/, "")));

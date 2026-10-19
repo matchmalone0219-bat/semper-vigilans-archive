@@ -1,16 +1,19 @@
 // Motorcycle bay: the Batcycle and the Drifter motorcycle side by side (or overlaid), turning together through the
 // same eight views. Each bike opens its own turntable for a closer look; the inspection sheet lines up their records.
 import { useEffect, useId, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronRight, X } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import type { ArchiveGear } from "@/lib/gear-archive";
 import { GearStageBackdrop, GearStageBar, GearStageFooter } from "./gear-stage-frame";
+import { GearOrbitRing } from "./gear-orbit-ring";
 import {
   BATCYCLE_MEDIA,
   BATCYCLE_VIEWS as VIEWS,
   DRIFTER_BIKE_MEDIA,
   DRIFTER_OVERLAY_ALIGN,
   MOTORCYCLE_COMPARE_COPY as COPY,
+  MOTORCYCLE_HEADINGS,
+  MOTORCYCLE_ORBITS,
 } from "@/lib/gear-batcycle-data";
 import "./gear-batmobile.css";
 
@@ -58,6 +61,11 @@ export function GearMotorcycleCompare({
   const name = (bike: Bike) => record(bike)?.name[locale] ?? bike;
   const src = (bike: Bike, id: string = view.id) => `${MEDIA[bike]}/${id}-color.webp`;
   const move = (next: number) => setIndex(((next % VIEWS.length) + VIEWS.length) % VIEWS.length);
+  // Both rings share the view: turning either one turns both bikes.
+  const orbit = (bike: Bike) => ({
+    ...MOTORCYCLE_ORBITS[bike], headings: MOTORCYCLE_HEADINGS, index, onTurn: move, names: VIEWS.map((item) => item.name[locale]),
+    labels: { group: `${name(bike)} · ${COPY.views[locale]}`, previous: COPY.previous[locale], next: COPY.next[locale] },
+  });
 
   useEffect(() => {
     root.current?.focus({ preventScroll: true });
@@ -91,7 +99,8 @@ export function GearMotorcycleCompare({
         start.horizontal = true;
         event.currentTarget.setPointerCapture(event.pointerId);
       }
-      move(start.view - Math.trunc(dx / Math.max(44, event.currentTarget.clientWidth * 0.08)));
+      // The fronts follow the finger along the near side of their rings, as on the single-bike stage.
+      move(start.view + Math.trunc(dx / Math.max(44, event.currentTarget.clientWidth * 0.08)));
     },
     onPointerUp: () => { drag.current = null; },
     onPointerCancel: () => { drag.current = null; },
@@ -155,7 +164,9 @@ export function GearMotorcycleCompare({
           <div className="gear-moto-pair">
             {BIKES.map((bike) => (
               <figure key={bike} data-bike={bike}>
+                <GearOrbitRing layer="back" {...orbit(bike)} />
                 <img src={src(bike)} width={1600} height={1000} draggable={false} alt={`${name(bike)} · ${view.name[locale]}`} />
+                <GearOrbitRing layer="front" {...orbit(bike)} />
                 <figcaption>
                   <span className="gear-moto-code">{recordNumber(bike)}</span>
                   <span>{name(bike)}</span>
@@ -169,10 +180,13 @@ export function GearMotorcycleCompare({
           </div>
         ) : (
           <div ref={overlay} className="gear-moto-overlay">
+            {/* One ring for both: the Drifter's bike is aligned onto the Batcycle's tyre contacts. */}
+            <GearOrbitRing layer="back" {...orbit("batcycle")} labels={{ ...orbit("batcycle").labels, group: COPY.views[locale] }} />
             <img src={src("drifter")} width={1600} height={1000} draggable={false} alt={`${name("drifter")} · ${view.name[locale]}`}
               style={alignDrifter(view.id)} />
             <img src={src("batcycle")} width={1600} height={1000} draggable={false} alt={`${name("batcycle")} · ${view.name[locale]}`}
               style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }} />
+            <GearOrbitRing layer="front" {...orbit("batcycle")} labels={{ ...orbit("batcycle").labels, group: COPY.views[locale] }} />
             <div
               className="gear-moto-split"
               role="slider"
@@ -205,15 +219,8 @@ export function GearMotorcycleCompare({
           </div>
         )}
       </div>
-      <div className="gear-batmobile-views gear-moto-views" role="group" aria-label={locale === "zh" ? "机车视角" : "Motorcycle views"}>
-        <button type="button" aria-label={COPY.previous[locale]} onClick={() => move(index - 1)}>
-          <ChevronLeft size={18} aria-hidden="true" />
-        </button>
-        <span aria-live="polite">{view.name[locale]}</span>
-        <button type="button" aria-label={COPY.next[locale]} onClick={() => move(index + 1)}>
-          <ChevronRight size={18} aria-hidden="true" />
-        </button>
-      </div>
+      {/* The rings on the stage turn both bikes; the view name stays for screen readers only. */}
+      <span className="sr-only" aria-live="polite">{view.name[locale]}</span>
       {sheetOpen ? (
         <div id={sheetId} className="gear-moto-sheet" role="region" aria-label={COPY.sheet[locale]}>
           <button type="button" className="gear-moto-sheet-close" aria-label={COPY.closeSheet[locale]} onClick={closeSheet}>

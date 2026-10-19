@@ -2,6 +2,7 @@ import { GothamJournal } from "@/components/gotham-journal";
 import { BRUCE_JOURNALS } from "@/lib/cases";
 import { WORKBENCH_JOURNAL } from "@/lib/gear-workbench-data";
 import { GearWorkbench } from "@/components/gear-workbench";
+import { GearOrbitRing } from "@/components/gear-orbit-ring";
 import { GearRelatedCorvette, GearRelatedSignal } from "@/components/gear-related";
 import { GearBatcycleTurntable } from '@/components/gear-batcycle-turntable';
 import { GearMotorcycleCompare } from '@/components/gear-motorcycle-compare';
@@ -11,7 +12,7 @@ import { GearComparison } from "@/components/gear-comparison";
 import { GearStageBackdrop, GearStageBar, GearStageFooter } from "@/components/gear-stage-frame";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Expand, Crosshair, Minimize2, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Expand, Crosshair, Minimize2, X } from "lucide-react";
 import { Lightbox } from "@/components/lightbox";
 import { GearCaveScene, type CaveArea, CAVE_AREAS, DEFAULT_CAVE_OUTLINES } from "@/components/gear-cave-scene";
 import { GearFormPicker, GearFormView, type FormGroup } from "@/components/gear-form-selection";
@@ -285,7 +286,6 @@ function Gear() {
   const viewIndex = useRef(0);
   const viewTarget = useRef(0);
   const viewMoving = useRef(false);
-  const [rotationIntro, setRotationIntro] = useState(false);
   const archiveButton = useRef<HTMLButtonElement>(null);
   const bodyStage = useRef<HTMLDivElement>(null);
   const turntableTimers = useRef<number[]>([]);
@@ -381,6 +381,19 @@ function Gear() {
     return clearViewTimers;
   }, [clearViewTimers]);
 
+  // Orbit ring at the suit's feet, in the stage's 500 × 771 canvas. The four angles are not evenly spaced and do
+  // not wrap: front, three-quarter (turned 45° to screen left), side (90°), back.
+  const suitOrbit = {
+    cx: 250, cy: 738, rx: 150, ry: 22, width: 500, height: 771, loop: false,
+    headings: [0, 45, 90, 180], index: bodyView, onTurn: (next: number) => transitionBodyView(next),
+    names: BODY_TURNTABLE_VIEWS.map((view) => (locale === "zh" ? view.zh : view.en)),
+    labels: {
+      group: locale === "zh" ? "战衣视角" : "Batsuit views",
+      previous: locale === "zh" ? "上一视角" : "Previous angle",
+      next: locale === "zh" ? "下一视角" : "Next angle",
+    },
+    hidden: Boolean(focusPoint) || editorOpen,
+  };
   function transitionBodyView(next: number) {
     viewTarget.current = Math.max(0, Math.min(BODY_TURNTABLE_VIEWS.length - 1, next));
     if (viewMoving.current || viewTarget.current === viewIndex.current) return;
@@ -412,21 +425,6 @@ function Gear() {
     step();
   }
 
-  useEffect(() => {
-    const stage = bodyStage.current;
-    if (!stage || !window.matchMedia("(max-width: 700px)").matches) return;
-    try {
-      if (localStorage.getItem("gear_rotation_hint_seen")) return;
-    } catch { /* storage is optional */ }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting) return;
-      observer.disconnect();
-      try { localStorage.setItem("gear_rotation_hint_seen", "1"); } catch { /* storage is optional */ }
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setRotationIntro(true);
-    }, { threshold: 0.45 });
-    observer.observe(stage);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     function readHash() {
@@ -800,6 +798,7 @@ function Gear() {
               if (event.target === event.currentTarget) dragStart.current = null;
             }}
           >
+            <GearOrbitRing layer="back" {...suitOrbit} />
             <div
               className="gear-body-pan"
               style={{
@@ -1049,15 +1048,8 @@ function Gear() {
               </div>
             </div>
 
-            <svg
-              className="gear-rotation-hint"
-              viewBox="0 0 128 28"
-              aria-hidden="true"
-              data-intro={rotationIntro}
-              onAnimationEnd={() => setRotationIntro(false)}
-            >
-              <path d="M17 13 C30 27 98 27 111 13 M17 13 L18 21 M17 13 L25 14 M111 13 L110 21 M111 13 L103 14" />
-            </svg>
+            {/* The orbit ring at the figure's feet replaces the angle buttons and the former rotation hint (10-18). */}
+            <GearOrbitRing layer="front" {...suitOrbit} />
 
             {canCalibrate && !editorOpen && !focusPoint ? (
               <button
@@ -1119,35 +1111,9 @@ function Gear() {
                 </button>
               ))}
             </div>
-            <div
-              className="gear-view-controls"
-              inert={Boolean(focusPoint)}
-              aria-hidden={Boolean(focusPoint)}
-            >
-              <button
-                type="button"
-                onPointerDown={(event) => event.stopPropagation()}
-                onClick={() => transitionBodyView(viewTarget.current - 1)}
-                disabled={bodyView === 0 || viewDimmed}
-                aria-label={locale === "zh" ? "上一视角" : "Previous angle"}
-              >
-                <ChevronLeft size={14} aria-hidden="true" />
-              </button>
-              <span>
-                {locale === "zh"
-                  ? BODY_TURNTABLE_VIEWS[bodyView].zh
-                  : BODY_TURNTABLE_VIEWS[bodyView].en}
-              </span>
-              <button
-                type="button"
-                onPointerDown={(event) => event.stopPropagation()}
-                onClick={() => transitionBodyView(viewTarget.current + 1)}
-                disabled={bodyView === BODY_TURNTABLE_VIEWS.length - 1 || viewDimmed}
-                aria-label={locale === "zh" ? "下一视角" : "Next angle"}
-              >
-                <ChevronRight size={14} aria-hidden="true" />
-              </button>
-            </div>
+            <span className="sr-only" aria-live="polite">
+              {locale === "zh" ? BODY_TURNTABLE_VIEWS[bodyView].zh : BODY_TURNTABLE_VIEWS[bodyView].en}
+            </span>
           </figcaption>
         </figure>
         <GearStageFooter hint={<><Crosshair size={13} aria-hidden="true" />

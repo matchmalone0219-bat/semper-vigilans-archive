@@ -156,6 +156,8 @@
 .gear-moto-compare[data-mode="pair"] .gear-moto-stage { aspect-ratio: 16 / 5; width: min(100%, 211.2dvh); }
 .gear-moto-pair { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .gear-moto-pair figure { position: relative; margin: 0; }
+/* The bike and its ring sit above the caption row, so the name and Inspect never cover the ring (10-18). */
+.gear-moto-pair figure > img, .gear-moto-pair figure > .gear-orbit-ring { height: calc(100% - 48px); }
 .gear-moto-pair figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; color: #d4d9dd; pointer-events: none; }
 .gear-moto-pair figcaption button { pointer-events: auto; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 10px 0 12px; color: #e1ddd5; font-size: 12px; background: #0d1013cc; border: 1px solid #ffffff29; border-radius: 3px; cursor: pointer; }
 .gear-moto-pair figcaption button:hover { background: #1a1f24; border-color: #ffffff4d; color: #fff; }

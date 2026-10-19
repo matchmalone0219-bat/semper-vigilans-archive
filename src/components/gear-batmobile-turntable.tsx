@@ -1,10 +1,11 @@
 import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Crosshair, Expand, X } from 'lucide-react';
+import { Check, ChevronDown, Crosshair, Expand, X } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { BATMOBILE_COPY as COPY, BATMOBILE_PARTS, BATMOBILE_MEDIA, BATMOBILE_REGIONS, BATMOBILE_VIEWS, type BatmobilePartId } from '@/lib/gear-batmobile-data';
 import { CRANK_MS, GearBatmobileTachometer, IDLE_RPM, REV_SECONDS, useCrankSound, useEngineVoice } from './gear-batmobile-engine';
 import { GearStageBackdrop, GearStageBar, GearStageFooter } from './gear-stage-frame';
+import { GearOrbitRing } from './gear-orbit-ring';
 import './gear-batmobile.css';
 
 const Cockpit = lazy(() => import('./gear-batmobile-cockpit'));
@@ -18,6 +19,10 @@ const HEADLIGHTS: Partial<Record<string, [number, number][]>> = {
 };
 // X-ray shows what the bodywork hides; the bodywork itself is selected outside it.
 const INSIDE_PARTS: BatmobilePartId[] = ['frame', 'cage', 'engine', 'cockpit', 'wheels'];
+// The floor under the car in render pixels (side views span x 145–1455, wheels touch near y 716–807); views are
+// 45° apart, front first, turning so the nose swings to screen left.
+const ORBIT = { cx: 800, cy: 748, rx: 660, ry: 74 };
+const ORBIT_HEADINGS = BATMOBILE_VIEWS.map((_, index) => index * 45);
 const LENS_RADIUS = 190;
 
 export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPart, recordNumber }: {
@@ -221,6 +226,11 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
     }
   }, [viewIndex]);
   const lensOn = !imageFailed && !inside && (xray || (holdingX && Boolean(lens)));
+  const orbit = {
+    ...ORBIT, headings: ORBIT_HEADINGS, index: viewIndex, onTurn: changeView, names: BATMOBILE_VIEWS.map(item => item.name[locale]),
+    labels: { group: locale === 'zh' ? '车辆视角' : 'Vehicle views', previous: locale === 'zh' ? '上一视角' : 'Previous view', next: locale === 'zh' ? '下一视角' : 'Next view' },
+    hidden: Boolean(focus) || lensOn || boarding,
+  };
   function toImage(clientX: number, clientY: number) {
     const box = xraySvg.current?.getBoundingClientRect();
     return box ? { x: (clientX - box.left) / box.width * 1600, y: (clientY - box.top) / box.height * 1000 } : null;
@@ -296,6 +306,7 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
         onClick={event => { if (selected && !(event.target as Element).closest('[data-batmobile-part]')) cancelSelection(); }}>
         <div className="gear-batmobile-pan" style={{ transform: focus ? `translate(${50-focus[0]}%, ${50-focus[1]}%)` : undefined }}>
           <div className="gear-batmobile-zoom" style={{ transformOrigin: focus ? `${focus[0]}% ${focus[1]}%` : undefined }}>
+            {!imageFailed ? <GearOrbitRing layer="back" {...orbit} /> : null}
             <img src={imageFailed ? '/media/gear-archive/batmobile-a.jpg' : view.color} width={1600} height={1000} draggable={false}
               alt={`${COPY.title[locale]} · ${view.name[locale]} · ${(imageFailed ? COPY.reference : COPY.provenance)[locale]}`} onError={() => { setImageFailed(true); setSelected(null); }} />
             {engineOn && !inside && !imageFailed ? <div className="gear-batmobile-running" aria-hidden="true">
@@ -344,14 +355,14 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
               </g>
               {!xray && holdingX && lens ? <circle cx={lens.x} cy={lens.y} r={LENS_RADIUS} className="gear-batmobile-xray-ring" /> : null}
             </svg> : null}
+            {!imageFailed ? <GearOrbitRing layer="front" {...orbit} /> : null}
           </div>
         </div>
       </div>
       <div className="gear-batmobile-controls">
-        <div className="gear-batmobile-views" role="group" aria-label={locale === 'zh' ? '车辆视角' : 'Vehicle views'}>
-          <button type="button" aria-label={locale === 'zh' ? '上一视角' : 'Previous view'} onClick={() => changeView(viewIndex-1)}><ChevronLeft size={17} aria-hidden="true" /></button>
-          <span aria-live="polite">{view.name[locale]}</span>
-          <button type="button" aria-label={locale === 'zh' ? '下一视角' : 'Next view'} onClick={() => changeView(viewIndex+1)}><ChevronRight size={17} aria-hidden="true" /></button>
+        {/* The orbit ring on the stage turns the car; the view name stays for screen readers only. */}
+        <div className="gear-batmobile-views">
+          <span className="sr-only" aria-live="polite">{view.name[locale]}</span>
           <button type="button" aria-label={locale === 'zh' ? '复位车辆' : 'Reset vehicle'} onClick={() => { setSelected(null); changeView(1); }}><Crosshair size={16} aria-hidden="true" /></button>
         </div>
         {!imageFailed ? <button type="button" className="gear-batmobile-xray-toggle" aria-pressed={xray} onClick={() => { setXray(v => !v); setSelected(null); }}>

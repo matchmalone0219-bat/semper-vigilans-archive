@@ -1,19 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Crosshair,
-  Minus,
-  Plus,
-} from "lucide-react";
+import { Crosshair, Minus, Plus } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { GearStageBackdrop, GearStageBar, GearStageFooter } from "./gear-stage-frame";
+import { GearOrbitRing } from "./gear-orbit-ring";
 import {
   BATCYCLE_COPY,
   DRIFTER_BIKE_COPY,
   DRIFTER_BIKE_MEDIA,
   BATCYCLE_MEDIA,
   BATCYCLE_VIEWS as VIEWS,
+  MOTORCYCLE_HEADINGS,
+  MOTORCYCLE_ORBITS,
 } from "@/lib/gear-batcycle-data";
 import "./gear-batmobile.css";
 
@@ -51,6 +48,11 @@ export function GearBatcycleTurntable({
   const view = VIEWS[index];
   const file = (id: string) =>
     `${media}/${id}-${mode}.webp`;
+  const orbit = {
+    ...MOTORCYCLE_ORBITS[motorcycle], headings: MOTORCYCLE_HEADINGS, index, onTurn: move, names: VIEWS.map((item) => item.name[locale]),
+    labels: { group: locale === "zh" ? "机车视角" : "Motorcycle views", previous: COPY.previous[locale], next: COPY.next[locale] },
+    hidden: zoom > 1,
+  };
   function move(next: number) {
     setIndex(((next % VIEWS.length) + VIEWS.length) % VIEWS.length);
     setFailed(false);
@@ -134,8 +136,9 @@ export function GearBatcycleTurntable({
             start.horizontal = true;
             event.currentTarget.setPointerCapture(event.pointerId);
           }
+          // The front follows the finger along the near side of the ring, as on the Batmobile.
           move(
-            start.view -
+            start.view +
               Math.trunc(
                 dx / Math.max(44, event.currentTarget.clientWidth * 0.12),
               ),
@@ -155,6 +158,7 @@ export function GearBatcycleTurntable({
           className="gear-batmobile-zoom"
           style={{ transform: `scale(${zoom})`, transformOrigin: "50% 55%" }}
         >
+          {!failed ? <GearOrbitRing layer="back" {...orbit} /> : null}
           <img
             src={failed ? (isDrifter ? "/media/gear-archive/drifter-a.jpg" : "/media/gear-archive/batcycle-a.jpg") : file(view.id)}
             width={1600}
@@ -163,29 +167,17 @@ export function GearBatcycleTurntable({
             alt={`${COPY.title[locale]} · ${view.name[locale]} · ${(failed ? COPY.reference : COPY.provenance)[locale]}`}
             onError={() => setFailed(true)}
           />
+          {!failed ? <GearOrbitRing layer="front" {...orbit} /> : null}
         </div>
       </div>
       <div
         className="gear-batmobile-views"
         style={{ flexWrap: "wrap" }}
         role="group"
-        aria-label={locale === "zh" ? "机车视角" : "Motorcycle views"}
+        aria-label={locale === "zh" ? "视图工具" : "View tools"}
       >
-        <button
-          type="button"
-          aria-label={COPY.previous[locale]}
-          onClick={() => move(index - 1)}
-        >
-          <ChevronLeft size={18} aria-hidden="true" />
-        </button>
-        <span aria-live="polite">{view.name[locale]}</span>
-        <button
-          type="button"
-          aria-label={COPY.next[locale]}
-          onClick={() => move(index + 1)}
-        >
-          <ChevronRight size={18} aria-hidden="true" />
-        </button>
+        {/* The orbit ring on the stage turns the bike; the view name stays for screen readers only. */}
+        <span className="sr-only" aria-live="polite">{view.name[locale]}</span>
         <button type="button" aria-label={COPY.reset[locale]} onClick={reset}>
           <Crosshair size={17} aria-hidden="true" />
         </button>

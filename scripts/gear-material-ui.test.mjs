@@ -147,7 +147,7 @@ test("PhotoCraft material regions preserve boundaries, selection and view scope"
       assert.deepEqual(exactArmorCowl.slice(0,2),[255,255],"uncovered cowl covers its own true ear and temple edges");
       assert.ok(exactArmorCowl[2]<=2,"uncovered cowl uses its own silhouette instead of the wider cape-mode head");
       assert.deepEqual(exactArmorCowl.slice(3),[255,0,255,0,255,0],"uncovered cowl keeps precise face and collar opening boundaries");
-      await page.locator(".gear-view-controls button").last().click();
+      await page.locator(".gear-body-stage").getByRole("button", { name: /^(下一视角|Next angle)$/ }).click();
       await page.waitForFunction(() => document.querySelector(".gear-body-stage").dataset.view === "three-quarter" && document.querySelector(".gear-body-stage").dataset.dimmed === "false");
       for (const [angle, offset, points, shoulder] of [
         ["three-quarter",-46.6,[[746,150,"cowl"],[757,265,"cowl"],[817,226,"cowl"],[830,252,"chest-armor"],[816,276,"chest-armor"],[786,345,"chest-armor"],[750,306,"chest-blade"],[882,295,"shoulder-armor"],[737,552,"belt"],[866,1050,"boots"],[822,765,"undersuit"],[620,520,"forearm-armor"],[923,510,"forearm-armor"],[900,380,"undersuit"]],[858,247]],
@@ -200,7 +200,7 @@ test("PhotoCraft material regions preserve boundaries, selection and view scope"
         }
 
         await layer("armor");
-        await page.locator(".gear-view-controls button").last().click();
+        await page.locator(".gear-body-stage").getByRole("button", { name: /^(下一视角|Next angle)$/ }).click();
       }
       await page.waitForFunction(()=>document.querySelector(".gear-body-stage").dataset.view==="back"&&document.querySelector(".gear-body-stage").dataset.dimmed==="false");
       assert.equal(await stage.locator('[data-equipment="cape"][data-material-hit="true"]').count(),0,"hidden cape has no material hit region");

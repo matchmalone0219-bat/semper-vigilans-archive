@@ -2,12 +2,13 @@
 // numbered evidence tents. Pieces with a single-item reconstruction show it and open its four views; the face
 // covering and shirt still show their cutout from the figure (marked as pending), and the eye makeup is a photograph.
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { DRIFTER_TURNTABLE, DRIFTER_VIEWS } from "@/lib/gear-drifter-turntable";
 import { DRIFTER_HELMET_TURNTABLE, DRIFTER_HELMET_VIEWS } from "@/lib/gear-drifter-helmet";
 import { DRIFTER_PRECISE_PATHS } from "@/lib/gear-drifter-masks";
 import { DRIFTER_PART_RECORDS } from "@/lib/gear-drifter-records";
+import { GearOrbitRing } from "./gear-orbit-ring";
 import "./gear-drifter-evidence.css";
 
 const MEDIA = "/media/gear-archive/drifter-evidence";
@@ -243,7 +244,7 @@ export function GearDrifterEvidence({ spread, recordNumber, onDossier }: {
   </div>;
 }
 
-/** One piece's four views in a modal dialog; drag, arrow keys or the view buttons turn it. */
+/** One piece's four views in a modal dialog; drag, arrow keys or the orbit ring under it turn it. */
 function EvidenceViewer({ id, name, onClose, onDossier }: { id: string; name: string; onClose: () => void; onDossier: () => void }) {
   const { locale } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -268,6 +269,13 @@ function EvidenceViewer({ id, name, onClose, onDossier }: { id: string; name: st
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attempt, id]);
   const viewName = VIEW_NAMES[view][locale];
+  // A display turntable under the piece: renders are 896 px square, pieces span about x 125–770 and end by y 766.
+  const orbit = {
+    cx: 448, cy: 770, rx: 340, ry: 44, width: 896, height: 896,
+    headings: [0, 45, 90, 180], index: view, onTurn: turn, names: VIEW_NAMES.map((item) => item[locale]),
+    labels: { group: `${name} · ${locale === "zh" ? "视角" : "views"}`, previous: COPY.previous[locale], next: COPY.next[locale] },
+    hidden: status !== "ready",
+  };
   return <dialog ref={dialog} className="gear-evidence-viewer" aria-labelledby="gear-evidence-viewer-title"
     onCancel={(event) => { event.preventDefault(); onClose(); }}
     onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
@@ -296,15 +304,13 @@ function EvidenceViewer({ id, name, onClose, onDossier }: { id: string; name: st
         turn(start.view - Math.trunc(dx / Math.max(40, event.currentTarget.clientWidth * .15)));
       }}
       onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} onLostPointerCapture={() => { drag.current = null; }}>
+      <GearOrbitRing layer="back" {...orbit} />
       <img src={views[view]} width={896} height={896} alt={`${name} · ${viewName}`} draggable={false} />
+      <GearOrbitRing layer="front" {...orbit} />
     </div>
-    <nav className="gear-evidence-viewer-views" aria-label={`${name} · ${locale === "zh" ? "视角" : "views"}`}>
-      <button type="button" className="gear-evidence-icon" aria-label={COPY.previous[locale]} disabled={status !== "ready"} onClick={() => turn(view - 1)}><ChevronLeft size={20} aria-hidden="true" /></button>
-      <div>{VIEW_NAMES.map((item, n) => <button type="button" key={item.en} aria-pressed={n === view} disabled={status !== "ready"} onClick={() => turn(n)}>{item[locale]}</button>)}</div>
-      <button type="button" className="gear-evidence-icon" aria-label={COPY.next[locale]} disabled={status !== "ready"} onClick={() => turn(view + 1)}><ChevronRight size={20} aria-hidden="true" /></button>
-    </nav>
+    <span className="sr-only" aria-live="polite">{status === "ready" ? viewName : ""}</span>
     <footer>
-      <p role="status">{status === "loading" ? COPY.loading[locale] : status === "error" ? COPY.failed[locale] : `${COPY.drag[locale]} · ${viewName}`}</p>
+      <p role="status">{status === "loading" ? COPY.loading[locale] : status === "error" ? COPY.failed[locale] : COPY.drag[locale]}</p>
       {status === "error" ? <button type="button" onClick={() => setAttempt((n) => n + 1)}>{COPY.retry[locale]}</button> : null}
       <button type="button" aria-haspopup="dialog" onClick={onDossier}>{COPY.dossier[locale]}</button>
     </footer>

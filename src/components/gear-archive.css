@@ -582,36 +582,6 @@
 .gear-body-stage[data-dimmed="true"] .gear-turntable-image {
   opacity: 0.82;
 }
-.gear-view-controls {
-  display: grid;
-  width: max-content;
-  margin: auto;
-  grid-template-columns: 44px minmax(76px, auto) 44px;
-  align-items: center;
-  background: #090909d9;
-  transition: opacity 120ms ease;
-}
-.gear-view-controls button {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  color: #ddd;
-}
-.gear-view-controls button:disabled {
-  opacity: 0.28;
-  cursor: default;
-}
-.gear-view-controls span {
-  min-width: 76px;
-  padding: 0 8px;
-  text-align: center;
-  font: 9px var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #ddd;
-}
-.gear-loadout[data-focused="true"] .gear-view-controls,
 .gear-loadout[data-focused="true"] .gear-suit-layers,
 .gear-loadout[data-focused="true"] .gear-body-note {
   display: none;
@@ -1081,8 +1051,7 @@
   .gear-body-zoom,
   .gear-hotspot,
   .gear-body-note,
-  .gear-turntable-image,
-  .gear-view-controls {
+  .gear-turntable-image {
     transition: none;
   }
 }
@@ -1236,19 +1205,6 @@
   border: 1px solid #ffffff30;
   font-size: 12px;
 }
-.gear-rotation-hint {
-  display: none;
-  position: absolute;
-  width: 128px;
-  height: 28px;
-  left: calc(50% - 64px);
-  bottom: 0;
-  z-index: 2;
-  fill: none;
-  stroke: #e1ddd580;
-  stroke-width: 1;
-  pointer-events: none;
-}
 @media (max-width: 1000px) {
   .gear-focus-card {
     position: static;
@@ -1261,22 +1217,13 @@
   .gear-focus-card p { grid-column: 1 / -1; grid-row: 2; }
   .gear-focus-card button { grid-column: 2; grid-row: 1; }
 }
-@media (max-width: 700px) {
-  .gear-rotation-hint { display: block; }
-  .gear-loadout[data-focused="true"] .gear-rotation-hint { display: none; }
-  .gear-rotation-hint[data-intro="true"] {
-    animation: gearRotationIntro 1200ms ease-in-out;
-  }
-}
-@keyframes gearRotationIntro {
-  0%, 100% { transform: translateX(0); opacity: 0.5; }
-  30% { transform: translateX(-9px); opacity: 1; }
-  65% { transform: translateX(9px); opacity: 1; }
-}
+/* Orbit ring at the suit's feet (10-18): the far half under the figure, the near half and controls over it. */
+.gear-body-stage > .gear-orbit-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gear-body-stage > .gear-orbit-back { z-index: 0; }
+.gear-body-stage > .gear-orbit-front { z-index: 2; }
 @media (prefers-reduced-motion: reduce) {
   .gear-outline-trace { transition: none; }
-  .gear-outline-scan,
-  .gear-rotation-hint[data-intro="true"] { animation: none; }
+  .gear-outline-scan { animation: none; }
 }
 .gear-dossier-overlay {
   position: fixed;
@@ -1670,12 +1617,8 @@
 .gear-drifter-color-layer[data-selected="true"] { opacity: 1; filter: none; }
 .gear-drifter-stage .gear-outline-hit { stroke-width: 0; pointer-events: fill; }
 .gear-drifter-stage .gear-outline-visible { display: none; }
-.gear-drifter-actions { position: relative; z-index: 2; gap: 16px; margin-top: 0; }
-.gear-drifter-actions .gear-view-controls { margin: 0; }
-.gear-drifter-actions[hidden], .gear-drifter-turntable [hidden] { display: none; }
+.gear-drifter-turntable [hidden] { display: none; }
 @media (max-width: 700px) {
-  .gear-drifter-actions { gap: 4px 8px; flex-wrap: wrap; }
-  .gear-drifter-actions button { font-size: 11px; }
   .gear-loadout .gear-drifter-stage { width: min(100%, calc((100svh - 344px) * 0.6485)); }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -27,6 +27,15 @@ export const BATCYCLE_VIEWS = [
   { id: "right", name: { zh: "右侧", en: "Right" } },
   { id: "front-right", name: { zh: "右前方", en: "Front right" } },
 ] as const;
+// Floor rings in render pixels, measured from the opaque bounds of the eight colour views (side views span about
+// x 105–1490; wheels touch near y 787–825 for the Batcycle, 814–874 for the Drifter's bike). These renders number
+// their views the other way from the Batmobile: the next view swings the front to screen right.
+export const MOTORCYCLE_ORBITS = {
+  batcycle: { cx: 800, cy: 796, rx: 690, ry: 62 },
+  drifter: { cx: 800, cy: 840, rx: 690, ry: 62 },
+} as const;
+export const MOTORCYCLE_HEADINGS = BATCYCLE_VIEWS.map((_, index) => -index * 45);
+
 export const BATCYCLE_COPY = {
   title: { zh: "蝙蝠机车", en: "Batcycle" },
   provenance: {
@@ -135,6 +144,7 @@ export const MOTORCYCLE_COMPARE_COPY = {
   back: { zh: "返回机车对照", en: "Back to comparison" },
   // The stage already compares the two models; this opens their design art side by side.
   compare: { zh: "设定图对照", en: "Compare design art" },
+  views: { zh: "机车视角", en: "Motorcycle views" },
   previous: { zh: "上一视角", en: "Previous view" },
   next: { zh: "下一视角", en: "Next view" },
 } as const;

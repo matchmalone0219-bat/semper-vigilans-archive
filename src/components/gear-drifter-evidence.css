@@ -38,12 +38,11 @@
 .gear-evidence-viewer button:focus-visible, .gear-evidence-viewer-stage:focus-visible { outline: 2px solid #edc14d; outline-offset: -2px; }
 .gear-evidence-viewer button:disabled { opacity: .35; cursor: default; }
 .gear-evidence-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; background: transparent; border: 1px solid #343a3c; }
-.gear-evidence-viewer-stage { width: 100%; height: min(58dvh, 560px); min-height: 220px; cursor: grab; touch-action: pan-y; user-select: none; outline: none; background: radial-gradient(ellipse at 50% 47%, #1c2324 0, #0d1011 70%); }
+.gear-evidence-viewer-stage { position: relative; width: 100%; height: min(58dvh, 560px); min-height: 220px; cursor: grab; touch-action: pan-y; user-select: none; outline: none; background: radial-gradient(ellipse at 50% 47%, #1c2324 0, #0d1011 70%); }
 .gear-evidence-viewer-stage img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; outline: none; }
-.gear-evidence-viewer-views { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 16px; }
-.gear-evidence-viewer-views > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-.gear-evidence-viewer-views > div button { min-height: 44px; padding: 0 12px; color: #a0a6a2; font-size: 13px; background: transparent; border: 1px solid transparent; }
-.gear-evidence-viewer-views > div button[aria-pressed="true"] { color: #edc14d; border-color: #edc14d88; }
+.gear-evidence-viewer-stage > img { position: relative; z-index: 1; }
+.gear-evidence-viewer-stage > .gear-orbit-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gear-evidence-viewer-stage > .gear-orbit-front { z-index: 2; }
 .gear-evidence-viewer footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 24px 20px; }
 .gear-evidence-viewer footer p { flex: 1 1 200px; margin: 0; color: #969b98; font-size: 12px; line-height: 1.7; }
 .gear-evidence-viewer footer button { min-height: 44px; padding: 0 14px; background: transparent; border: 1px solid #62645a; }
@@ -54,9 +53,6 @@
 @media (max-width: 480px) {
   .gear-evidence-viewer header { padding: 16px 16px 8px; }
   .gear-evidence-viewer-stage { height: 43dvh; }
-  .gear-evidence-viewer-views { gap: 3px; padding: 8px; }
-  .gear-evidence-viewer-views > div { gap: 0; }
-  .gear-evidence-viewer-views > div button { padding: 0 8px; font-size: 12px; }
   .gear-evidence-viewer footer { padding: 8px 16px 16px; }
 }
 @media (prefers-reduced-motion: reduce) {

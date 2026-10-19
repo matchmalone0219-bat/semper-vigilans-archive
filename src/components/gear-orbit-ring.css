@@ -1,0 +1,30 @@
+/* Orbit ring under a turning exhibit. Thin lines, no fill; the near half and its arrowheads are the readable part,
+   the far half only hints at the full circle. Specificity is raised so the stages' own "svg path" rules (part
+   outlines with hover fills) never reach the ring. */
+.gear-orbit-ring.gear-orbit-ring { pointer-events: none; overflow: visible; transition: opacity 180ms ease; }
+.gear-orbit-ring.gear-orbit-ring[data-hidden="true"] { opacity: 0; }
+.gear-orbit-ring.gear-orbit-ring[data-hidden="true"] * { pointer-events: none !important; }
+.gear-orbit-ring.gear-orbit-ring path { fill: none; cursor: default; filter: none; }
+.gear-orbit-ring.gear-orbit-ring path:hover { fill: none; stroke: inherit; }
+.gear-orbit-ring.gear-orbit-ring .gear-orbit-far { stroke: #ffffff; stroke-opacity: .38; stroke-width: 1.1; }
+.gear-orbit-ring.gear-orbit-ring .gear-orbit-near { stroke: #e8e4dc; stroke-opacity: .62; stroke-width: 1.5; }
+.gear-orbit-ring.gear-orbit-ring .gear-orbit-head { stroke: #e8e4dc; stroke-opacity: .8; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.gear-orbit-hit { fill: transparent; }
+.gear-orbit-control, .gear-orbit-tick { pointer-events: auto; cursor: pointer; outline: none; }
+.gear-orbit-control:hover .gear-orbit-head, .gear-orbit-control:focus-visible .gear-orbit-head { stroke-opacity: 1; stroke: #fff; }
+.gear-orbit-control:focus-visible .gear-orbit-hit, .gear-orbit-tick:focus-visible .gear-orbit-hit { fill: #ffffff14; stroke: #bec9d1; stroke-width: 1.5; }
+.gear-orbit-tick-mark { fill: #fff; fill-opacity: .45; }
+.gear-orbit-tick-far { fill-opacity: .3; }
+.gear-orbit-tick:hover .gear-orbit-tick-mark { fill-opacity: .9; }
+.gear-orbit-tick[data-current="true"] { cursor: default; }
+.gear-orbit-control[aria-disabled="true"] { cursor: default; }
+.gear-orbit-ring.gear-orbit-ring .gear-orbit-control[aria-disabled="true"] .gear-orbit-head { stroke-opacity: .2; }
+.gear-orbit-dot { fill: #fff; pointer-events: none; }
+.gear-orbit-halo { fill: none; stroke: #fff; stroke-opacity: .35; stroke-width: 1.2; pointer-events: none; }
+/* First sight (once per browser): the near half draws itself, so the ring reads as "this turns". */
+.gear-orbit-front[data-intro="true"] .gear-orbit-near { animation: gear-orbit-draw 900ms 300ms ease-out both; }
+@keyframes gear-orbit-draw { from { stroke-dasharray: 0 2000; } to { stroke-dasharray: 2000 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .gear-orbit-front .gear-orbit-near { animation: none !important; }
+  .gear-orbit-ring.gear-orbit-ring { transition: none; }
+}

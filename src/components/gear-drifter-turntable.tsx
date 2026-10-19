@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Crosshair, Expand, Minimize2 } from "lucide-react";
+import { Crosshair, Expand, Minimize2 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { GearStageBackdrop, GearStageBar, GearStageFooter } from "./gear-stage-frame";
+import { GearOrbitRing } from "./gear-orbit-ring";
 import { DRIFTER_REGIONS, DRIFTER_TURNTABLE, DRIFTER_VIEWS } from "@/lib/gear-drifter-turntable";
 
 import { DRIFTER_HELMET_REGIONS, DRIFTER_HELMET_TURNTABLE, DRIFTER_HELMET_VIEWS } from "@/lib/gear-drifter-helmet";
@@ -75,6 +76,17 @@ export function GearDrifterTurntable({ onChange, onBack, onDossier, onCompare, r
       (stage.current?.querySelector<SVGElement>(`[data-equipment="drifter-${previous}"]`) ?? stage.current)?.focus({ preventScroll: true });
     });
   }
+  // Orbit ring at the feet, in the stage's 500 × 771 canvas: four angles that stop at front and back.
+  const orbit = {
+    cx: 250, cy: 738, rx: 150, ry: 22, width: 500, height: 771, loop: false,
+    headings: [0, 45, 90, 180], index: viewIndex, onTurn: changeView, names: views.map((item) => item.name[locale]),
+    labels: {
+      group: locale === "zh" ? "造型视角" : "Form views",
+      previous: locale === "zh" ? "上一视角" : "Previous angle",
+      next: locale === "zh" ? "下一视角" : "Next angle",
+    },
+    hidden: Boolean(focusPoint) || mode === "evidence",
+  };
   function changeView(next: number) {
     setViewIndex(Math.max(0, Math.min(views.length - 1, next)));
     setFocused(null);
@@ -155,6 +167,7 @@ export function GearDrifterTurntable({ onChange, onBack, onDossier, onCompare, r
           onClick={(event) => {
             if (focused && !(event.target as Element).closest("[data-equipment], button")) resetFocus();
           }}>
+          <GearOrbitRing layer="back" {...orbit} />
           <div className="gear-body-pan" style={{ transform: focusPoint ? `translate(${50 - focusPoint.x}%, ${50 - focusPoint.y}%)` : "translate(0, 0)" }}>
             <div className="gear-body-zoom" style={{ transformOrigin: focusPoint ? `${focusPoint.x}% ${focusPoint.y}%` : "50% 50%" }}>
               <svg className="gear-drifter-sheet" viewBox={`${view.centerX - turntable.canvasWidth / 2} 0 ${turntable.canvasWidth} ${turntable.height}`}
@@ -202,6 +215,7 @@ export function GearDrifterTurntable({ onChange, onBack, onDossier, onCompare, r
               </svg>
             </div>
           </div>
+          <GearOrbitRing layer="front" {...orbit} />
           {focused ? <button type="button" className="gear-focus-reset" onClick={resetFocus}>
             <Minimize2 size={14} aria-hidden="true" />{locale === "zh" ? "返回全景" : "Full view"}
           </button> : null}
@@ -211,15 +225,8 @@ export function GearDrifterTurntable({ onChange, onBack, onDossier, onCompare, r
             <strong aria-live="polite">{region.name[locale]}</strong>
             <button type="button" aria-haspopup="dialog" onClick={() => onDossier(`drifter-${region.id === "visor" ? "helmet" : region.id}`)}>{locale === "zh" ? "查看档案" : "View dossier"}<Expand size={13} aria-hidden="true" /></button>
           </div> : null}
-          <div className="gear-form-view-actions gear-drifter-actions" hidden={Boolean(focused)}>
-            <div className="gear-view-controls" aria-label={locale === "zh" ? "造型视角" : "Form views"}>
-              <button type="button" onClick={() => changeView(viewIndex - 1)} disabled={viewIndex === 0}
-                aria-label={locale === "zh" ? "上一视角" : "Previous angle"}><ChevronLeft size={14} aria-hidden="true" /></button>
-              <span aria-live="polite">{view.name[locale]}</span>
-              <button type="button" onClick={() => changeView(viewIndex + 1)} disabled={viewIndex === views.length - 1}
-                aria-label={locale === "zh" ? "下一视角" : "Next angle"}><ChevronRight size={14} aria-hidden="true" /></button>
-            </div>
-          </div>
+          {/* The orbit ring at the feet turns the figure; the view name stays for screen readers only. */}
+          <span className="sr-only" aria-live="polite">{view.name[locale]}</span>
         </figcaption>
       </figure>
       <GearStageFooter hint={<><Crosshair size={13} aria-hidden="true" />

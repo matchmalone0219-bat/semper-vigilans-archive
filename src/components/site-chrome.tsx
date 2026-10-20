@@ -42,7 +42,6 @@ function getNav(t: TranslationDictionary): NavItem[] {
         { to: "/dossier", hash: "log", label: t.nav.log },
         { to: "/people", label: t.nav.people, dividerBefore: true },
         { to: "/places", label: t.nav.places },
-        { to: "/cases", label: t.nav.cases },
       ],
     },
     {
@@ -401,11 +400,6 @@ export function SiteChrome({ children }: { children: ReactNode }) {
                 <li>
                   <Link to="/dossier" className="hover:text-fg">
                     {t.nav.dossier}
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/cases" className="hover:text-fg">
-                    {t.nav.cases}
                   </Link>
                 </li>
                 <li>

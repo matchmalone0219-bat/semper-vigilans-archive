@@ -32,6 +32,8 @@ import {
 } from "@/components/gotham-transit-map";
 
 import { TrailCard, TrailMapLayer, TrailStrip } from "@/components/gotham-riddler-trail";
+import { CaseFolderDrawer } from "@/components/case-folder-drawer";
+import { CASE_FILES } from "@/lib/cases";
 import { trailPoint } from "@/lib/riddler-trail-point";
 import { RIDDLER_TRAIL } from "@/lib/riddler-trail";
 import { markPlaceFound, reachTrailStep, resetTrail, usePlaceProgress } from "@/lib/place-discovery";
@@ -222,6 +224,10 @@ export function GothamPlacesMap() {
   const [trailOn, setTrailOn] = useState(false);
   const [trailView, setTrailView] = useState(0);
   const [trailPending, setTrailPending] = useState<number | null>(null);
+  // GCPD Case Folder Drawer (10-19): inspect heavy cases & forensic exhibits in place
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerCaseId, setDrawerCaseId] = useState<string | null>(null);
+  const [drawerEvidenceId, setDrawerEvidenceId] = useState<string | null>(null);
   const progress = usePlaceProgress();
   const trailCloseRef = useRef<HTMLButtonElement>(null);
   const trailButtonRef = useRef<HTMLButtonElement>(null);
@@ -236,6 +242,21 @@ export function GothamPlacesMap() {
     offset: { x: number; y: number };
   } | null>(null);
   const drag = useRef<{ x: number; y: number; offset: { x: number; y: number } } | null>(null);
+
+  const openCaseFolder = useCallback((caseId: string, evidenceId?: string) => {
+    setDrawerCaseId(caseId);
+    setDrawerEvidenceId(evidenceId ?? null);
+    setDrawerOpen(true);
+  }, []);
+
+  const closeCaseFolder = useCallback(() => {
+    setDrawerOpen(false);
+    setDrawerEvidenceId(null);
+    // A drawer opened from a link (/places#ev-…) should not open again on reload once it has been closed.
+    if (/^#(case-|ev-|arkham$)/.test(window.location.hash)) {
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    }
+  }, []);
 
   const region = REGIONS.find((item) => item.id === regionId) ?? REGIONS[2];
   const activeRegionEn = REGIONS_EN[regionId] ?? REGIONS_EN.downtown;
@@ -253,7 +274,7 @@ export function GothamPlacesMap() {
         y: marker.y,
         name: getLocalizedPlace(PLACE_MAP[marker.placeId], locale).name,
       })),
-    [markers, locale, regionId, isZh],
+    [markers, locale, regionId],
   );
   const fallBackToMap = useCallback(() => {
     setViewMode("flat");
@@ -304,7 +325,30 @@ export function GothamPlacesMap() {
   }, [selectedId, selectedTransitId, selectedStation?.archive]);
 
   useEffect(() => {
-    if (!trailOn || selectedId || selectedTransitId || floodPlan) return;
+    // /places#case-…, #ev-… or #arkham opens the case folder over the map. It leaves the trail as it was:
+    // starting the trail from here would skip its setup (flat map, region, the visitor's saved clue).
+    const handleHash = () => {
+      const hash = window.location.hash.slice(1);
+      if (hash === "arkham" || CASE_FILES.some((c) => c.id === hash)) {
+        setDrawerCaseId(hash);
+        setDrawerEvidenceId(null);
+        setDrawerOpen(true);
+      } else if (hash.startsWith("ev-")) {
+        const file = CASE_FILES.find((c) => c.evidences.some((ev) => ev.id === hash));
+        if (file) {
+          setDrawerCaseId(file.id);
+          setDrawerEvidenceId(hash);
+          setDrawerOpen(true);
+        }
+      }
+    };
+    handleHash();
+    window.addEventListener("hashchange", handleHash);
+    return () => window.removeEventListener("hashchange", handleHash);
+  }, []);
+
+  useEffect(() => {
+    if (!trailOn || selectedId || selectedTransitId || floodPlan || drawerOpen) return;
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
       event.preventDefault();
@@ -312,7 +356,7 @@ export function GothamPlacesMap() {
     }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  });
+  }, [trailOn, selectedId, selectedTransitId, floodPlan, drawerOpen]);
 
   function showTrailRegion(index: number) {
     const region = RIDDLER_TRAIL[index].region;
@@ -1159,9 +1203,16 @@ export function GothamPlacesMap() {
               {trailOn && !selectedMarker && !selectedStation && !floodPlan ? (
                 <TrailCard view={trailView} reached={progress.trail} pending={trailPending} isZh={isZh} closeRef={trailCloseRef}
                   onNext={followTrail} onView={viewTrail} onReveal={() => trailPending !== null && revealTrail(trailPending)}
-                  onRestart={restartTrail} onClose={closeTrail} />
+                  onRestart={restartTrail} onClose={closeTrail} onOpenCase={openCaseFolder} />
               ) : null}
             </div>
+            <CaseFolderDrawer
+              isOpen={drawerOpen}
+              caseId={drawerCaseId}
+              evidenceId={drawerEvidenceId}
+              isZh={isZh}
+              onClose={closeCaseFolder}
+            />
             {trailOn ? (
               <div className="overflow-x-auto" ref={(node) => {
                 // Keep the clue in view on narrow screens, where the strip scrolls sideways.

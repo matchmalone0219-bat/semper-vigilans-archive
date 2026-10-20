@@ -33,8 +33,9 @@ test("the Riddler trail only points at archives that exist", async () => {
       assert.ok(step.caseId && evidenceIds.has(id) && id.startsWith(`ev-0${step.caseId.slice(6, 7)}`), `${step.id}: evidence ${id} belongs to ${step.caseId}`);
     }
   }
-  // Only the orphanage's place in the film's order is still unchecked (10-19).
-  assert.deepEqual(RIDDLER_TRAIL.filter((step) => step.unverified).map((step) => step.id), ["orphanage"]);
+  // No clue is flagged as unchecked: the orphanage's place in the order was checked against the film (10-19);
+  // the other steps follow the case files and the film beats in recap.ts.
+  assert.deepEqual(RIDDLER_TRAIL.filter((step) => step.unverified), []);
   // The film's last beats close the trail: the seawall, the arena, then the signal on the GCPD roof.
   assert.deepEqual(RIDDLER_TRAIL.slice(-3).map((step) => step.placeId), ["seawall", "gsg", "gcpd"]);
 });

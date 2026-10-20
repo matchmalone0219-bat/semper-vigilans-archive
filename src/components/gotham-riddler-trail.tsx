@@ -2,7 +2,7 @@
 // the red string between clue sites already reached, a reticle on the clue in view and a white ping on the next
 // site to find; the strip lists every clue in film order; the card tells each clue from the archives.
 import { Link } from "@tanstack/react-router";
-import { LocateFixed, RotateCcw, X } from "lucide-react";
+import { FolderOpen, LocateFixed, RotateCcw, X } from "lucide-react";
 import type { RefObject } from "react";
 import { CASE_FILES } from "@/lib/cases";
 import { CASE_FILES_EN } from "@/lib/i18n/cases-en";
@@ -139,7 +139,7 @@ export function TrailStrip({ reached, view, pending, isZh, onView }: {
 }
 
 /** The clue card, in the map's detail-card slot. */
-export function TrailCard({ view, reached, pending, isZh, closeRef, onNext, onView, onReveal, onRestart, onClose }: {
+export function TrailCard({ view, reached, pending, isZh, closeRef, onNext, onView, onReveal, onRestart, onClose, onOpenCase }: {
   view: number;
   reached: number;
   pending: number | null;
@@ -150,6 +150,7 @@ export function TrailCard({ view, reached, pending, isZh, closeRef, onNext, onVi
   onReveal: () => void;
   onRestart: () => void;
   onClose: () => void;
+  onOpenCase?: (caseId: string, evidenceId?: string) => void;
 }) {
   const total = RIDDLER_TRAIL.length;
   const t = (text: { zh: string; en: string }) => (isZh ? text.zh : text.en);
@@ -212,9 +213,20 @@ export function TrailCard({ view, reached, pending, isZh, closeRef, onNext, onVi
           <ul className="mt-4 grid gap-1.5 border-t border-fg/10 pt-3">
             {evidence.map((item) => (
               <li key={item.id}>
-                <Link to="/cases" hash={item.id} className="flex items-center justify-between gap-3 border border-fg/12 bg-surface px-3 py-2 text-xs text-muted hover:border-blood hover:text-fg">
-                  <span>{item.name}</span><span className="font-mono text-2xs text-faint">{isZh ? "证物" : "Evidence"}</span>
-                </Link>
+                {onOpenCase ? (
+                  <button
+                    type="button"
+                    onClick={() => onOpenCase(step.caseId!, item.id)}
+                    className="flex w-full items-center justify-between gap-3 border border-fg/12 bg-surface px-3 py-2 text-left text-xs text-muted hover:border-blood hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/70"
+                  >
+                    <span>{item.name}</span>
+                    <span className="font-mono text-2xs font-semibold text-blood-text">{isZh ? "查看物证 →" : "View Exhibit →"}</span>
+                  </button>
+                ) : (
+                  <Link to="/cases" hash={item.id} className="flex items-center justify-between gap-3 border border-fg/12 bg-surface px-3 py-2 text-xs text-muted hover:border-blood hover:text-fg">
+                    <span>{item.name}</span><span className="font-mono text-2xs text-faint">{isZh ? "证物" : "Evidence"}</span>
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -235,9 +247,20 @@ export function TrailCard({ view, reached, pending, isZh, closeRef, onNext, onVi
             </Link>
           ) : null}
           {step.caseId ? (
-            <Link to="/cases" hash={step.caseId} className={`flex h-11 items-center justify-center border border-fg/20 text-xs text-muted hover:border-fg/40 hover:text-fg ${step.placeId ? "" : "col-span-2"}`}>
-              {isZh ? "案件档案" : "Case file"}
-            </Link>
+            onOpenCase ? (
+              <button
+                type="button"
+                onClick={() => onOpenCase(step.caseId!)}
+                className={`flex h-11 items-center justify-center gap-1.5 border border-fg/20 text-xs text-muted hover:border-fg/40 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/70 ${step.placeId ? "" : "col-span-2"}`}
+              >
+                <FolderOpen className="size-3.5" />
+                {isZh ? "重案卷宗" : "Case file"}
+              </button>
+            ) : (
+              <Link to="/cases" hash={step.caseId} className={`flex h-11 items-center justify-center border border-fg/20 text-xs text-muted hover:border-fg/40 hover:text-fg ${step.placeId ? "" : "col-span-2"}`}>
+                {isZh ? "案件档案" : "Case file"}
+              </Link>
+            )
           ) : null}
         </div>
       </div>

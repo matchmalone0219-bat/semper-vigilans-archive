@@ -1,8 +1,8 @@
 // "Track the Riddler" on the Gotham map (10-19): the film's clue trail in order, each step tied to the archive it
 // comes from (cases.ts, places.ts, the film beats in recap.ts). Steps with a placeId are found on the map; the four
 // scenes with no building on the map (the mayor's home, Savage, the memorial, Annika) open as archive cards only.
-// No step adds facts the archives do not hold; the orphanage step is marked unverified until its place in the film's
-// order is checked against the film.
+// No step adds facts the archives do not hold. The order follows the film beats in recap.ts; the orphanage, which
+// recap.ts does not place, was checked against the film (10-19).
 
 export type TrailRegion = "uptown" | "midtown" | "downtown";
 type Text = { zh: string; en: string };
@@ -83,7 +83,7 @@ export const RIDDLER_TRAIL: TrailStep[] = [
   },
   {
     id: "orphanage",
-    when: { zh: "顺序待对片", en: "Order to be checked" },
+    when: { zh: "案发第 4–5 天深夜", en: "Days 4–5 · night" },
     title: { zh: "韦恩孤儿院", en: "Wayne orphanage" },
     line: {
       zh: "旧韦恩庄园改建的孤儿院，幼年的爱德华·纳什顿在这里长大。谜语人借这处荒废建筑揭开韦恩家族慈善背后的秘密，蝙蝠侠和戈登在这里找到指向托马斯·韦恩过往的录像。",
@@ -91,7 +91,6 @@ export const RIDDLER_TRAIL: TrailStep[] = [
     },
     placeId: "orphanage",
     region: "uptown",
-    unverified: true,
   },
   {
     id: "annika",

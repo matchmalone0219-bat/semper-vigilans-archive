@@ -7,7 +7,9 @@ import { STATUS_LABEL } from "@/lib/relations";
 import { cn } from "@/lib/cn";
 import { pageTitle } from "@/lib/film";
 import { CITIES } from "@/lib/craft";
-import { useI18n } from "@/lib/i18n";
+import { ARKHAM_SCENE } from "@/lib/cases";
+import { ArkhamSceneBody } from "@/components/case-file-article";
+import { useI18n, ARKHAM_SCENE_EN } from "@/lib/i18n";
 import { getLocalizedPlace, PLACES_EN } from "@/lib/i18n/places-en";
 import { PEOPLE_EN } from "@/lib/i18n/people-en";
 
@@ -281,6 +283,28 @@ function PlacePage() {
                 </li>
               ))}
             </ul>
+          </section>
+        ) : null}
+
+        {rawPlace.id === "arkham" ? (
+          <section id="arkham-interrogation" className="scroll-mt-24 border-t border-fg/10 pt-12 sm:pt-16">
+            <div className="border-b border-blood/40 pb-4">
+              <p className="font-display text-sm font-semibold tracking-[0.28em] text-blood-text uppercase">
+                Deleted Scene · Arkham Dossier
+              </p>
+              <h2 className="mt-2 font-sans text-2xl font-black tracking-tight sm:text-3xl">
+                {locale === "zh" ? ARKHAM_SCENE.title : ARKHAM_SCENE_EN.title}
+              </h2>
+              <p className="mt-2 text-sm text-muted">
+                {locale === "zh"
+                  ? `${ARKHAM_SCENE.titleEn} · ${ARKHAM_SCENE.actors}`
+                  : ARKHAM_SCENE_EN.actors}
+              </p>
+            </div>
+            {/* The dossier image above already shows Arkham, so the scene is told without its still. */}
+            <div className="mt-6">
+              <ArkhamSceneBody isEn={locale !== "zh"} layout="stacked" image={false} />
+            </div>
           </section>
         ) : null}
 

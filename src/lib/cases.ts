@@ -268,6 +268,13 @@ export const CASE_FILES: CaseFile[] = [
         imageAlt: "公寓地板下发现的防洪大堤结构定向爆破蓝图",
       },
       {
+        id: "ev-05-journal",
+        name: "谜语人手写日记 · 7 月 16 日",
+        nameEn: "The Riddler's Handwritten Journal · July 16th",
+        type: "手写日记",
+        desc: "在谜语人公寓起获的手写日记，7 月 16 日这一页。中译：“7 月 16 日，星期五。我的人生一直是一个我解不开的残忍谜题，窒息着我的心智，无处可逃。但就在今天，我看到了它。放在我桌旁账本上的一个词：‘焕新’。那是他们在我还是孤儿院长大的孩子时卖给我的空洞诺言。只需往里看上一眼，我终于明白了。我的一生都在为这一刻做准备。为获知真相的时刻。为了我终于能够反击、揭穿他们谎言的时刻。……如果你想让人们明白，真正地明白，你不能直接给他们答案。你必须当面逼问他们，用那些可怕的问题折磨他们，就像他们曾经折磨我一样。现在我知道我必须成为什么了。” 原文：“Friday, July 16th -- My life has been a cruel riddle I could not solve, suffocating my mind, no escape. But then today, I saw it, a single word sitting on this ledger sitting on the desk beside me -- 'Renewal.' The empty promise they sold to me as a child in that orphanage. One look inside, and finally I understood. My whole life has been preparing me for this. The moment when I would learn the truth. When I could finally strike back and expose their lies... If you want people to understand, really understand, you can't just give them the answers. You have to confront them. Torture them with the horrifying questions, just like they tortured me. I know now what I must become.”",
+      },
+      {
         id: "ev-05-confession",
         name: "暗网终极告白折叠贺卡",
         nameEn: "Final Confession Folded Riddle Card",

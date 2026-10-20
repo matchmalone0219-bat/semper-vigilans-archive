@@ -6,7 +6,15 @@ import { ARKHAM_SCENE_EN, CASE_FILES_EN } from "@/lib/i18n";
 import "@/components/case-file.css";
 
 /** The redweld folder: tab row, typed case sheet with the scene photo, and the evidence prints. */
-export function CaseFileBody({ file, isEn, tab, idPrefix = "", highlightId }: {
+const clue = (index: number) => String(index + 1).padStart(2, "0");
+
+/** A placeholder for what the Riddler trail has not reached yet (the map's case folder unlocks it step by step). */
+function Sealed({ at, isEn, short = false }: { at: number; isEn: boolean; short?: boolean }) {
+  const when = isEn ? `unlocks at clue ${clue(at)}` : `追查到线索 ${clue(at)} 后解锁`;
+  return <span className="cf-sealed">{short ? when : isEn ? `Sealed · ${when}` : `未解密 · ${when}`}</span>;
+}
+
+export function CaseFileBody({ file, isEn, tab, idPrefix = "", highlightId, evidenceLockedUntil, revelationLockedUntil = null }: {
   file: CaseFile;
   isEn: boolean;
   /** The numbered folder tab (a copy-link button on /cases, a plain label elsewhere). */
@@ -14,6 +22,10 @@ export function CaseFileBody({ file, isEn, tab, idPrefix = "", highlightId }: {
   /** Prefix for element ids, so the drawer's copy never clashes with the page's anchors. */
   idPrefix?: string;
   highlightId?: string | null;
+  /** On the trail: the step an exhibit unlocks at, or null once it is open. Absent: everything is open (/cases). */
+  evidenceLockedUntil?: (evidenceId: string) => number | null;
+  /** On the trail: the step the "revelations" section opens at, or null. */
+  revelationLockedUntil?: number | null;
 }) {
   const en = CASE_FILES_EN[file.id];
   const pick = (zh: string, value?: string) => (isEn && value ? value : zh);
@@ -43,7 +55,7 @@ export function CaseFileBody({ file, isEn, tab, idPrefix = "", highlightId }: {
           </section>
           <section className="cf-section">
             <h4><span>03</span>{isEn ? "Forensic & historical revelations" : "司法与历史揭秘"}</h4>
-            <p>{pick(file.revelation, en?.revelation)}</p>
+            {revelationLockedUntil !== null ? <p><Sealed at={revelationLockedUntil} isEn={isEn} /></p> : <p>{pick(file.revelation, en?.revelation)}</p>}
           </section>
         </div>
         <figure className="archive-image cf-photo" style={{ "--cf-tilt": `${file.caseNo.charCodeAt(file.caseNo.length - 1) % 2 ? 1.2 : -1.4}deg` } as CSSProperties}>
@@ -57,6 +69,20 @@ export function CaseFileBody({ file, isEn, tab, idPrefix = "", highlightId }: {
           <ul>
             {file.evidences.map((ev, index) => {
               const enEv = en?.evidences[ev.id];
+              const lockedUntil = evidenceLockedUntil?.(ev.id) ?? null;
+              if (lockedUntil !== null) {
+                // Sealed: the exhibit's letter is shown, nothing of what it is.
+                return (
+                  <li key={ev.id} id={`${idPrefix}${ev.id}`} className="cf-exhibit cf-exhibit-sealed" data-sealed=""
+                    style={{ "--cf-tilt": `${index % 2 ? 0.9 : -0.8}deg` } as CSSProperties}>
+                    <div className="cf-exhibit-tag">
+                      <span className="cf-exhibit-no">{isEn ? "Exhibit" : "证物"} {String.fromCharCode(65 + index)}</span>
+                      <h5>{isEn ? "Sealed" : "未解密"}</h5>
+                      <p><Sealed at={lockedUntil} isEn={isEn} short /></p>
+                    </div>
+                  </li>
+                );
+              }
               return (
                 <li key={ev.id} id={`${idPrefix}${ev.id}`}
                   className={`cf-exhibit scroll-mt-28 ${highlightId === ev.id ? "ring-2 ring-blood ring-offset-2 ring-offset-bg shadow-[0_0_24px_rgba(196,22,28,0.6)]" : ""}`}

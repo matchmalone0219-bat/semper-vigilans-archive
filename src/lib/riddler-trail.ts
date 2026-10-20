@@ -16,7 +16,13 @@ export type TrailStep = {
   placeId?: string;
   region?: TrailRegion;
   caseId?: string;
+  /**
+   * Case-folder exhibits unlocked on reaching this step; each of the 21 exhibits belongs to exactly one step, and
+   * one may come from another case than caseId (the rataalada letter, found at the Iceberg Lounge step).
+   */
   evidenceIds?: string[];
+  /** Cases whose "revelations" section opens on reaching this step: the truth the case points to. */
+  reveals?: string[];
   /** Order in the film not yet checked. */
   unverified?: boolean;
 };
@@ -31,7 +37,7 @@ export const RIDDLER_TRAIL: TrailStep[] = [
       en: "Mayor Don Mitchell is murdered in his study, his face bound in tape reading NO MORE LIES. The Riddler leaves his first coded card for the Batman, and Gordon brings the Batman onto the scene.",
     },
     caseId: "case-01-mitchell",
-    evidenceIds: ["ev-01-card", "ev-01-knife"],
+    evidenceIds: ["ev-01-card", "ev-01-knife", "ev-01-shears"],
   },
   {
     id: "gcpd-evidence",
@@ -45,6 +51,7 @@ export const RIDDLER_TRAIL: TrailStep[] = [
     region: "downtown",
     caseId: "case-01-mitchell",
     evidenceIds: ["ev-01-thumb"],
+    reveals: ["case-01-mitchell"],
   },
   {
     id: "savage",
@@ -55,7 +62,7 @@ export const RIDDLER_TRAIL: TrailStep[] = [
       en: "Police Commissioner Savage is hunted down and killed, and another card addressed to the Batman is left behind.",
     },
     caseId: "case-02-savage",
-    evidenceIds: ["ev-02-cage", "ev-02-card"],
+    evidenceIds: ["ev-02-cage", "ev-02-card", "ev-02-envelope"],
   },
   {
     id: "memorial",
@@ -66,7 +73,8 @@ export const RIDDLER_TRAIL: TrailStep[] = [
       en: "District Attorney Colson is driven into the mayor's memorial wearing a timed collar bomb. Fearing Falcone's revenge on his family, he will not name the informant and is killed in front of everyone.",
     },
     caseId: "case-03-colson",
-    evidenceIds: ["ev-03-collar", "ev-03-matrix"],
+    evidenceIds: ["ev-03-collar", "ev-03-envelope", "ev-03-phone", "ev-03-matrix"],
+    reveals: ["case-03-colson"],
   },
   {
     id: "iceberg",
@@ -79,7 +87,9 @@ export const RIDDLER_TRAIL: TrailStep[] = [
     placeId: "iceberg",
     region: "downtown",
     caseId: "case-04-annika",
-    evidenceIds: ["ev-04-lounge"],
+    // The rataalada letter: the Spanish wordplay is worked out after the raid (case two's revelation opens here).
+    evidenceIds: ["ev-04-lounge", "ev-02-rataalada"],
+    reveals: ["case-02-savage"],
   },
   {
     id: "orphanage",
@@ -101,7 +111,8 @@ export const RIDDLER_TRAIL: TrailStep[] = [
       en: "Selina's friend Annika is killed. Through her death Selina learns that Falcone is both her father and the “rat” who sold out Maroni.",
     },
     caseId: "case-04-annika",
-    evidenceIds: ["ev-04-portrait", "ev-04-trunk"],
+    // The mayor's safe and Annika's passport: what they mean only becomes clear with her death.
+    evidenceIds: ["ev-04-portrait", "ev-04-trunk", "ev-04-safe"],
   },
   {
     id: "falcone",
@@ -113,19 +124,20 @@ export const RIDDLER_TRAIL: TrailStep[] = [
     },
     placeId: "iceberg",
     region: "downtown",
+    reveals: ["case-04-annika"],
   },
   {
     id: "riddler-room",
     when: { zh: "案发第 6 天", en: "Day 6" },
     title: { zh: "谜语人出租公寓", en: "The Riddler's apartment" },
     line: {
-      zh: "冰山俱乐部正对面的狭窄公寓。谜语人在这里盯着法尔科内，贴满剪报线索图，向追随者发布暗杀指令和炸坝蓝图。警方随后查封了这里。",
-      en: "A cramped flat facing the Iceberg Lounge. From here the Riddler watched Falcone, papered the walls with clippings and sent his followers kill orders and the plan to blow the seawall. The police seal it afterwards.",
+      zh: "冰山俱乐部正对面的狭窄公寓。谜语人在这里盯着法尔科内，贴满剪报线索图，向追随者发布暗杀指令和炸坝蓝图。第一处现场留下的地毯压边器在这里有了答案：蝙蝠侠掀开地毯，下面就是炸坝的地图；屋里还找到了他的手写日记。警方随后查封了这里。",
+      en: "A cramped flat facing the Iceberg Lounge. From here the Riddler watched Falcone, papered the walls with clippings and sent his followers kill orders and the plan to blow the seawall. The carpet tucker from the first crime scene pays off here: the Batman pulls up the carpet and finds the seawall map beneath it, and the Riddler's handwritten journal turns up in the room. The police seal it afterwards.",
     },
     placeId: "riddler-room",
     region: "downtown",
     caseId: "case-05-flood",
-    evidenceIds: ["ev-05-blueprint", "ev-05-confession"],
+    evidenceIds: ["ev-05-blueprint", "ev-05-journal", "ev-05-confession"],
   },
   {
     id: "arkham",
@@ -162,6 +174,7 @@ export const RIDDLER_TRAIL: TrailStep[] = [
     region: "downtown",
     caseId: "case-05-flood",
     evidenceIds: ["ev-05-mask", "ev-05-flare"],
+    reveals: ["case-05-flood"],
   },
   {
     id: "signal",
@@ -175,3 +188,31 @@ export const RIDDLER_TRAIL: TrailStep[] = [
     region: "downtown",
   },
 ];
+
+/** Opens the Arkham interrogation notes in the case folder. */
+export const ARKHAM_STEP_ID = "arkham";
+
+/**
+ * What the case folder shows after reaching trail step `reached` (0-based): exhibits unlocked so far, the step each
+ * still-sealed exhibit unlocks at, cases opened (a step names the case or unlocks one of its exhibits, given by
+ * `caseOfEvidence`), cases whose revelations are open, and whether the Arkham notes are.
+ */
+export function caseFolderAccess(reached: number, caseOfEvidence: (evidenceId: string) => string | undefined) {
+  const unlockAt = new Map<string, number>();
+  const caseAt = new Map<string, number>();
+  const revealAt = new Map<string, number>();
+  RIDDLER_TRAIL.forEach((step, index) => {
+    const cases = [step.caseId, ...(step.evidenceIds ?? []).map(caseOfEvidence)].filter((id): id is string => !!id);
+    for (const id of step.evidenceIds ?? []) if (!unlockAt.has(id)) unlockAt.set(id, index);
+    for (const id of cases) if (!caseAt.has(id)) caseAt.set(id, index);
+    for (const id of step.reveals ?? []) if (!revealAt.has(id)) revealAt.set(id, index);
+  });
+  const arkhamAt = RIDDLER_TRAIL.findIndex((step) => step.id === ARKHAM_STEP_ID);
+  return {
+    /** Step index an exhibit unlocks at; null once it is unlocked (or if no step lists it). */
+    evidenceLockedUntil: (id: string) => { const at = unlockAt.get(id); return at !== undefined && at > reached ? at : null; },
+    caseLockedUntil: (id: string) => { const at = caseAt.get(id); return at !== undefined && at > reached ? at : null; },
+    revelationLockedUntil: (id: string) => { const at = revealAt.get(id); return at !== undefined && at > reached ? at : null; },
+    arkhamLockedUntil: arkhamAt > reached ? arkhamAt : null,
+  };
+}

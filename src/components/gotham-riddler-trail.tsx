@@ -17,11 +17,12 @@ const REGION_NAMES: Record<TrailRegion, { zh: string; en: string }> = {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-function evidenceName(caseId: string, id: string, isZh: boolean) {
-  const file = CASE_FILES.find((item) => item.id === caseId);
+// An exhibit may belong to another case than the step's own (the rataalada letter, opened at the Iceberg Lounge).
+function findEvidence(id: string, isZh: boolean) {
+  const file = CASE_FILES.find((item) => item.evidences.some((ev) => ev.id === id));
   const evidence = file?.evidences.find((item) => item.id === id);
-  if (!evidence) return null;
-  return isZh ? evidence.name : (CASE_FILES_EN[caseId]?.evidences[id]?.name ?? evidence.nameEn);
+  if (!file || !evidence) return null;
+  return { caseId: file.id, name: isZh ? evidence.name : (CASE_FILES_EN[file.id]?.evidences[id]?.name ?? evidence.nameEn) };
 }
 
 /** Drawn inside the pan-and-zoom map frame, so it moves with the map. */
@@ -189,7 +190,7 @@ export function TrailCard({ view, reached, pending, isZh, closeRef, onNext, onVi
   }
 
   const step = RIDDLER_TRAIL[view];
-  const evidence = step.caseId ? (step.evidenceIds ?? []).map((id) => ({ id, name: evidenceName(step.caseId!, id, isZh) })).filter((item) => item.name) : [];
+  const evidence = (step.evidenceIds ?? []).flatMap((id) => { const found = findEvidence(id, isZh); return found ? [{ id, ...found }] : []; });
   const last = view === total - 1;
   return (
     <aside id="map-detail-card" role="dialog" aria-modal="false" aria-labelledby="trail-card-title" className={panel}
@@ -216,7 +217,7 @@ export function TrailCard({ view, reached, pending, isZh, closeRef, onNext, onVi
                 {onOpenCase ? (
                   <button
                     type="button"
-                    onClick={() => onOpenCase(step.caseId!, item.id)}
+                    onClick={() => onOpenCase(item.caseId, item.id)}
                     className="flex w-full items-center justify-between gap-3 border border-fg/12 bg-surface px-3 py-2 text-left text-xs text-muted hover:border-blood hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/70"
                   >
                     <span>{item.name}</span>

@@ -184,6 +184,15 @@
   box-shadow: 0 4px 10px #1a0e0859;
 }
 .cf-exhibit-print + .cf-exhibit-tag { margin: -6px 10px 0; }
+/* Not yet reached on the map's Riddler trail: a sealed evidence bag, letter only (10-20). */
+.cf-exhibit-sealed .cf-exhibit-tag {
+  display: grid; align-content: center; min-height: 168px;
+  background-color: #d9cfb6;
+  background-image: repeating-linear-gradient(135deg, #0000 0 14px, #6b5b401a 14px 16px), var(--cf-grain);
+  outline: 1px dashed #6b5b4080; outline-offset: -8px;
+}
+.cf-exhibit-sealed .cf-exhibit-tag h5 { color: var(--cf-label); }
+.cf-sealed { color: var(--cf-red); font: 500 12px var(--font-mono); letter-spacing: 0.04em; }
 .cf-exhibit-no { color: var(--cf-red); font: 500 12px var(--font-mono); letter-spacing: 0.04em; }
 .cf-exhibit-tag h5 { margin: 6px 0 0; font-size: 16px; font-weight: 900; line-height: 1.4; }
 .cf-exhibit-en { margin: 2px 0 0; color: var(--cf-label); font: 12px var(--font-mono); }

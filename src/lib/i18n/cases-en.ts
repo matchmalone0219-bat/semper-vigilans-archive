@@ -167,6 +167,11 @@ export const CASE_FILES_EN: Record<string, CaseFileEn> = {
         type: "Engineering Document",
         desc: "Structural municipal seawall plan discovered beneath the floorboards in the Riddler's apartment, marking seven stress nodes and timed detonation coordinates.",
       },
+      "ev-05-journal": {
+        name: "The Riddler's Handwritten Journal · July 16th",
+        type: "Handwritten Journal",
+        desc: "The page for July 16th in the handwritten journal recovered from the Riddler's apartment: “Friday, July 16th -- My life has been a cruel riddle I could not solve, suffocating my mind, no escape. But then today, I saw it, a single word sitting on this ledger sitting on the desk beside me -- 'Renewal.' The empty promise they sold to me as a child in that orphanage. One look inside, and finally I understood. My whole life has been preparing me for this. The moment when I would learn the truth. When I could finally strike back and expose their lies... If you want people to understand, really understand, you can't just give them the answers. You have to confront them. Torture them with the horrifying questions, just like they tortured me. I know now what I must become.”",
+      },
       "ev-05-confession": {
         name: "Final Confession Folded Riddle Card",
         type: "Encrypted Document",

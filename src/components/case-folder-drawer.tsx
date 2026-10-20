@@ -1,14 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import { X, ExternalLink, ShieldAlert } from "lucide-react";
+import { X, ExternalLink, Lock, ShieldAlert } from "lucide-react";
 import { ARKHAM_SCENE, CASE_FILES } from "@/lib/cases";
 import { ARKHAM_SCENE_EN } from "@/lib/i18n";
 import { ArkhamSceneBody, CaseFileBody } from "@/components/case-file-article";
+import { caseFolderAccess } from "@/lib/riddler-trail";
+
+const clue = (index: number) => String(index + 1).padStart(2, "0");
+const caseOfEvidence = (id: string) => CASE_FILES.find((c) => c.evidences.some((ev) => ev.id === id))?.id;
 
 interface CaseFolderDrawerProps {
   isOpen: boolean;
   caseId: string | null;
   evidenceId?: string | null;
   isZh: boolean;
+  /** Furthest Riddler-trail step reached: cases, exhibits and revelations open as the trail gets to them. */
+  reached: number;
   onClose: () => void;
 }
 
@@ -17,8 +23,10 @@ export function CaseFolderDrawer({
   caseId,
   evidenceId,
   isZh,
+  reached,
   onClose,
 }: CaseFolderDrawerProps) {
+  const access = caseFolderAccess(reached, caseOfEvidence);
   // The drawer is mounted for each request, so the case (or the Arkham notes) asked for is the starting state.
   const [activeCaseId, setActiveCaseId] = useState<string>(
     caseId && caseId !== "arkham" ? caseId : CASE_FILES[0].id,
@@ -80,6 +88,7 @@ export function CaseFolderDrawer({
   if (!isOpen) return null;
 
   const currentCase = CASE_FILES.find((c) => c.id === activeCaseId) || CASE_FILES[0];
+  const sealedAt = viewArkham ? access.arkhamLockedUntil : access.caseLockedUntil(currentCase.id);
 
   return (
     <div
@@ -139,6 +148,19 @@ export function CaseFolderDrawer({
           <div className="flex gap-2">
             {CASE_FILES.map((c, idx) => {
               const active = !viewArkham && c.id === currentCase.id;
+              // A case the trail has not reached keeps its name sealed too (the victim's name is itself a clue).
+              const lockedAt = access.caseLockedUntil(c.id);
+              if (lockedAt !== null) {
+                return (
+                  <button key={c.id} type="button" disabled data-sealed=""
+                    title={isZh ? `追查到线索 ${clue(lockedAt)} 后解密` : `Unlocks at clue ${clue(lockedAt)}`}
+                    className="flex items-center gap-1.5 whitespace-nowrap border border-dashed border-fg/20 px-3 py-1.5 font-mono text-xs text-faint">
+                    <Lock className="size-3" aria-hidden="true" />
+                    {isZh ? `${String(idx + 1).padStart(2, "0")} 未解密` : `${c.caseNo.slice(-1)} · sealed`}
+                    <span className="sr-only">{isZh ? `，追查到线索 ${clue(lockedAt)} 后解密` : `, unlocks at clue ${clue(lockedAt)}`}</span>
+                  </button>
+                );
+              }
               const shortName = isZh
                 ? [
                     "01 米切尔案",
@@ -166,23 +188,42 @@ export function CaseFolderDrawer({
                 </button>
               );
             })}
-            <button
-              type="button"
-              onClick={() => setViewArkham(true)}
-              className={`whitespace-nowrap px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
-                viewArkham
-                  ? "border border-blood bg-blood text-fg shadow-xs"
-                  : "border border-fg/15 text-muted hover:border-fg/40 hover:text-fg"
-              }`}
-            >
-              {isZh ? "06 阿卡姆纪要" : "Arkham Dossier"}
-            </button>
+            {access.arkhamLockedUntil !== null ? (
+              <button type="button" disabled data-sealed=""
+                title={isZh ? `追查到线索 ${clue(access.arkhamLockedUntil)} 后解密` : `Unlocks at clue ${clue(access.arkhamLockedUntil)}`}
+                className="flex items-center gap-1.5 whitespace-nowrap border border-dashed border-fg/20 px-3 py-1.5 font-mono text-xs text-faint">
+                <Lock className="size-3" aria-hidden="true" />
+                {isZh ? "06 未解密" : "Arkham · sealed"}
+                <span className="sr-only">{isZh ? `，追查到线索 ${clue(access.arkhamLockedUntil)} 后解密` : `, unlocks at clue ${clue(access.arkhamLockedUntil)}`}</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setViewArkham(true)}
+                className={`whitespace-nowrap px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
+                  viewArkham
+                    ? "border border-blood bg-blood text-fg shadow-xs"
+                    : "border border-fg/15 text-muted hover:border-fg/40 hover:text-fg"
+                }`}
+              >
+                {isZh ? "06 阿卡姆纪要" : "Arkham Dossier"}
+              </button>
+            )}
           </div>
         </nav>
 
         {/* Scrollable Dossier Content */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-          {viewArkham ? (
+          {sealedAt !== null ? (
+            // Opened by link on a case the trail has not reached yet.
+            <div className="grid max-w-3xl place-items-center border border-dashed border-fg/20 px-6 py-16 text-center" data-sealed="">
+              <Lock className="size-6 text-faint" aria-hidden="true" />
+              <p className="mt-4 font-sans text-lg font-black">{isZh ? "这份卷宗尚未解密" : "This file is still sealed"}</p>
+              <p className="mt-2 text-sm text-muted">
+                {isZh ? `在地图上追查谜语人，到线索 ${clue(sealedAt)} 时开启。` : `Track the Riddler on the map; it opens at clue ${clue(sealedAt)}.`}
+              </p>
+            </div>
+          ) : viewArkham ? (
             <div className="archive-record max-w-3xl space-y-6">
               <div className="border-b border-blood/40 pb-4">
                 <p className="font-mono text-xs font-semibold tracking-[0.25em] text-blood-text uppercase">
@@ -203,6 +244,7 @@ export function CaseFolderDrawer({
           ) : (
             <article id={`drawer-${currentCase.id}`} className="cf-case max-w-3xl">
               <CaseFileBody file={currentCase} isEn={!isZh} idPrefix="drawer-" highlightId={evidenceId}
+                evidenceLockedUntil={access.evidenceLockedUntil} revelationLockedUntil={access.revelationLockedUntil(currentCase.id)}
                 tab={<div className="cf-tab"><span>{currentCase.caseNo}</span></div>} />
             </article>
           )}

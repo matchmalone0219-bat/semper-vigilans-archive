@@ -1215,6 +1215,7 @@ export function GothamPlacesMap() {
                 caseId={drawerCaseId}
                 evidenceId={drawerEvidenceId}
                 isZh={isZh}
+                reached={progress.trail}
                 onClose={closeCaseFolder}
               />
             ) : null}

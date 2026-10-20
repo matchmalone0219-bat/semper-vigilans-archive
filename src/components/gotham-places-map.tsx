@@ -1206,13 +1206,18 @@ export function GothamPlacesMap() {
                   onRestart={restartTrail} onClose={closeTrail} onOpenCase={openCaseFolder} />
               ) : null}
             </div>
-            <CaseFolderDrawer
-              isOpen={drawerOpen}
-              caseId={drawerCaseId}
-              evidenceId={drawerEvidenceId}
-              isZh={isZh}
-              onClose={closeCaseFolder}
-            />
+            {/* Mounted fresh for every request, so it always opens on the case and exhibit asked for, whatever
+                tab was last viewed inside it. */}
+            {drawerOpen ? (
+              <CaseFolderDrawer
+                key={`${drawerCaseId}:${drawerEvidenceId ?? ""}`}
+                isOpen
+                caseId={drawerCaseId}
+                evidenceId={drawerEvidenceId}
+                isZh={isZh}
+                onClose={closeCaseFolder}
+              />
+            ) : null}
             {trailOn ? (
               <div className="overflow-x-auto" ref={(node) => {
                 // Keep the clue in view on narrow screens, where the strip scrolls sideways.

@@ -19,24 +19,13 @@ export function CaseFolderDrawer({
   isZh,
   onClose,
 }: CaseFolderDrawerProps) {
+  // The drawer is mounted for each request, so the case (or the Arkham notes) asked for is the starting state.
   const [activeCaseId, setActiveCaseId] = useState<string>(
-    caseId || CASE_FILES[0].id,
+    caseId && caseId !== "arkham" ? caseId : CASE_FILES[0].id,
   );
-  const [viewArkham, setViewArkham] = useState(false);
+  const [viewArkham, setViewArkham] = useState(caseId === "arkham");
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
-
-  // Sync active case when opened with a specific caseId
-  useEffect(() => {
-    if (caseId) {
-      if (caseId === "arkham") {
-        setViewArkham(true);
-      } else {
-        setViewArkham(false);
-        setActiveCaseId(caseId);
-      }
-    }
-  }, [caseId]);
 
   // Modal behaviour: Esc closes, Tab stays inside the drawer, the page behind does not scroll,
   // and focus goes back to whatever opened the drawer (an evidence button on the trail card, say).

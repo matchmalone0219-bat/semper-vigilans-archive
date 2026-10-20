@@ -39,7 +39,7 @@ export const SOCIAL_DROPS: SocialDrop[] = [
     platformLabel: "X (Twitter)",
     date: "2026.10.16",
     iso: "2026-10-16",
-    url: "https://x.com/mattreevesLA",
+    url: "https://x.com/mattreevesLA/status/2110875641495400870",
     textZh: "在此澄清，我并没有离开《新蝙蝠侠2》。在这段艰难时期，史蒂文能赶来伸出援手协助我完成主体拍摄，我对此深怀感激。感谢所有人的关心与祝福。",
     textEn: "Just to be clear, I am not leaving The Batman Part II. I am profoundly grateful to Steven for coming to my aid during this challenging time to help me finish principal photography. Thank you to all for your concern and well wishes.",
     sourceKind: "creator",

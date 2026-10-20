@@ -490,11 +490,26 @@ export const LOG_EN: Record<
     source: "Deadline · Warner Bros. / DC Studios statement",
     locationLabel: "Production status · Temporarily paused",
   },
+  "log-2026-10-11-pattinson-pause": {
+    title: "Robert Pattinson on the Pause: Stop for a Bit, Then Figure It Out",
+    body: "At the BFI London Film Festival UK premiere of Primetime, Robert Pattinson told Official Pop Drop that the production is pausing for a little bit and will then figure it all out. He did not discuss why Matt Reeves stepped away, and he gave no restart date.",
+    source: "Times Now · Official Pop Drop",
+  },
+  "log-2026-10-12-stan-winter": {
+    title: "Sebastian Stan on the Sequel: A Very Deep Winter",
+    body: "In an IndieWire interview, Sebastian Stan said they are in a very deep, deep winter on the Batman movie. Asked if that means 2028, he said yes. The same piece calls Harvey Dent / Two-Face a widely reported but unconfirmed role. He did not confirm it.",
+    source: "IndieWire · Anne Thompson",
+  },
   "log-2026-10-16-soderbergh-assist": {
     title: "Steven Soderbergh Steps In to Help Finish The Batman Part II Shoot; Matt Reeves & DC Studios Clarify He Remains Director",
     body: `Warner Bros. and DC Studios confirmed that Oscar-winning director Steven Soderbergh has stepped in with DC Studios' full support to assist writer-director Matt Reeves in completing the final weeks of principal photography on The Batman: Part II. Reeves temporarily stepped away from physical sets to attend to an ongoing family matter, while remaining actively engaged remotely to guide cast and crew according to his established vision. Once filming wraps, Reeves will resume full control over post-production. Soderbergh praised Reeves' first film as stunning and rigorously coherent, emphasizing that his goal is to seamlessly capture the remaining footage so Reeves can properly finish his own film. Reeves also clarified on social media that he is not departing the project. The ${FILM.releaseLabelEn} theatrical release date remains unchanged.`,
     source: "Deadline · Warner Bros. / DC Studios statement",
     locationLabel: "Production status · Principal photography wrap assist",
+  },
+  "log-2026-10-16-henry-jhud": {
+    title: "Brian Tyree Henry on Set: Seeing Pattinson in the Batsuit",
+    body: "On The Jennifer Hudson Show, Brian Tyree Henry said the cast is wonderful and the shoot has been thrilling, but the film is too secret for him to say anything about it. He confirmed he has seen Robert Pattinson in the batsuit on set. He did not name his role.",
+    source: "The Jennifer Hudson Show",
   },
   "log-2028-02-18": {
     title: "Theatrical Release Across North America",

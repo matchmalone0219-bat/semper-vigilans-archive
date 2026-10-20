@@ -121,6 +121,14 @@ export const SPEAKERS: InterviewSpeaker[] = [
     roleEn: "Lead Cast, The Batman: Part II (Undisclosed Role)",
     portrait: "/media/cast/johansson.jpg",
   },
+  {
+    id: "henry",
+    name: "布莱恩·泰瑞·亨利",
+    nameEn: "Brian Tyree Henry",
+    role: "《新蝙蝠侠2》主演（角色未公布）",
+    roleEn: "Lead Cast, The Batman: Part II (Undisclosed Role)",
+    portrait: "/media/cast/henry.jpg",
+  },
 ];
 
 export type InterviewQuote = {
@@ -137,6 +145,51 @@ export type InterviewQuote = {
 };
 
 export const INTERVIEWS: InterviewQuote[] = [
+  {
+    id: "henry-jhud-2026-batsuit",
+    speakerId: "henry",
+    work: "part2",
+    date: "2026.10.16",
+    iso: "2026-10-16",
+    outlet: "The Jennifer Hudson Show",
+    sourceUrl:
+      "https://jenniferhudsonshow.com/videos/brian-tyree-henry-teases-top-secret-the-batman-film-and-reveals-his-friendship-with-julia-roberts/",
+    quoteZh:
+      "很棒。这是最出色的演员阵容之一。拍的过程非常刺激，但保密级别太高了，所以我什么都不能说。不过我现在可以告诉你，它会非常了不起。没有什么比在片场看着罗伯特·帕丁森穿着战衣更离谱的了。你就只能说：『嘿，怎么样，罗布？今天一切还好吗？』不过真的很好。这段经历非常美妙。",
+    quoteEn:
+      "It's wonderful. It is one of the most amazing casts. It's been really thrilling, but it's so top secret, so I can't say anything about it. But it's going to be amazing like I can tell you that right now. There is nothing crazier than being on set and just looking at Robert Pattinson in a Bat Suit. You are just like 'Hey what's up, Rob? How is everything going today?' But it's great. It's been really wonderful.",
+    note:
+      "2026 年 10 月 16 日《The Jennifer Hudson Show》。节目官网标题写的是 The Batman。他确认自己在片场见过帕丁森的战衣，没有公布角色。",
+  },
+  {
+    id: "stan-indiewire-2026-winter",
+    speakerId: "stan",
+    work: "part2",
+    date: "2026.10.12",
+    iso: "2026-10-12",
+    outlet: "IndieWire · Anne Thompson",
+    sourceUrl:
+      "https://www.indiewire.com/features/interviews/sebastian-stan-fjord-politics-batman-part-ii-bald-1235221322/",
+    quoteZh: "这部蝙蝠侠电影，我们正处在一个很深、很深的寒冬里。",
+    quoteEn: "We're in a very deep, deep winter on the Batman movie.",
+    note:
+      "2026 年 10 月 12 日 IndieWire 专访。记者问延期之后的近况，下一句问「所以是 2028 年，对吗」，他答 Right。文中把哈维·邓特 / 双面人写成 widely reported but unconfirmed，不是他承认的角色。",
+  },
+  {
+    id: "pattinson-popdrop-2026-pause",
+    speakerId: "pattinson",
+    work: "part2",
+    date: "2026.10.11",
+    iso: "2026-10-11",
+    outlet: "Times Now · Official Pop Drop",
+    sourceUrl:
+      "https://www.timesnownews.com/entertainment-news/the-batman-part-ii-star-robert-pattinson-breaks-silence-on-pause-in-production-future-of-sequel-article-156323315",
+    quoteZh: "我想，对，我们会先停一阵，然后再把整件事理清楚。",
+    quoteEn:
+      "I think, yeah, we’re pausing for a little bit, and then we’re going to figure it all out.",
+    note:
+      "2026 年 10 月 11 日，BFI 伦敦电影节《Primetime》英国首映，Official Pop Drop 红毯采访。他说的是停一阵再作安排，没有谈里夫斯离开的原因，也没有给出复工日期。",
+  },
   {
     id: "stan-hsc-2026-challenging",
     speakerId: "stan",

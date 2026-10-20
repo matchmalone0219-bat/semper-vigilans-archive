@@ -157,43 +157,274 @@
   30% { opacity: 0.7; }
   100% { opacity: 0; }
 }
+/* Corvette Viewfinder Overlay */
+.gear-corvette-viewfinder {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  font-family: var(--font-mono, monospace);
+  color: rgba(255, 255, 255, 0.7);
+  transition: opacity 0.4s ease;
+}
+.gear-corvette-stage[data-shot="false"] .gear-corvette-viewfinder {
+  opacity: 0.95;
+}
+.gear-corvette-stage[data-shot="true"] .gear-corvette-viewfinder {
+  opacity: 0.65;
+}
+.gear-vf-bracket {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+}
+.gear-vf-tl {
+  top: 14px;
+  left: 14px;
+  border-right: none;
+  border-bottom: none;
+}
+.gear-vf-tr {
+  top: 14px;
+  right: 14px;
+  border-left: none;
+  border-bottom: none;
+}
+.gear-vf-bl {
+  bottom: 14px;
+  left: 14px;
+  border-right: none;
+  border-top: none;
+}
+.gear-vf-br {
+  bottom: 14px;
+  right: 14px;
+  border-left: none;
+  border-top: none;
+}
+
+.gear-vf-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gear-vf-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+}
+.gear-corvette-viewfinder[data-mode="aiming"] .gear-vf-ring {
+  animation: gear-vf-pulse 2.5s ease-in-out infinite;
+}
+.gear-vf-cross-h {
+  position: absolute;
+  width: 14px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.gear-vf-cross-v {
+  position: absolute;
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+@keyframes gear-vf-pulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.3; }
+  50% { transform: scale(1.08); opacity: 0.7; }
+}
+
+.gear-vf-bar {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+.gear-vf-top {
+  top: 18px;
+}
+.gear-vf-bottom {
+  bottom: 18px;
+}
+.gear-vf-tag {
+  color: #f2eee6;
+  font-weight: 600;
+}
+.gear-vf-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #ff5555;
+}
+.gear-vf-rec-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff3b30;
+  box-shadow: 0 0 6px #ff3b30;
+  animation: gear-rec-blink 1.2s ease-in-out infinite alternate;
+}
+@keyframes gear-rec-blink {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+.gear-vf-telemetry {
+  color: #bfb7a7;
+}
+.gear-vf-exp {
+  color: #e2dbce;
+  font-weight: 600;
+}
+
+/* Hotspots */
 .gear-corvette-spots {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 4;
   margin: 0;
   padding: 0;
   list-style: none;
   pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.gear-corvette-spots[data-visible="false"] {
+  opacity: 0;
+  visibility: hidden;
 }
 .gear-corvette-spots li {
   position: absolute;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px #00000080;
-  animation: gear-corvette-spot 0.4s 0.5s both;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  pointer-events: auto;
+  animation: gear-corvette-spot 0.4s 0.3s both;
 }
-.gear-corvette-spots li span {
+.gear-corvette-pin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.gear-corvette-pin-core {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.gear-corvette-pin-ring {
+  position: absolute;
+  inset: 2px;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  animation: gear-corvette-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.gear-corvette-pin:hover .gear-corvette-pin-core,
+.gear-corvette-pin:focus-visible .gear-corvette-pin-core,
+.gear-corvette-spots li[data-active="true"] .gear-corvette-pin-core {
+  transform: scale(1.3);
+  background: #ffcc00;
+  box-shadow: 0 0 10px #ffcc00;
+}
+@keyframes gear-corvette-ping {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  75%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+.gear-corvette-spot-card {
   position: absolute;
   top: 50%;
-  left: 18px;
+  left: 28px;
   transform: translateY(-50%);
   width: max-content;
-  max-width: 180px;
-  padding: 4px 8px;
+  max-width: 210px;
+  padding: 6px 10px;
   font-size: 11px;
-  line-height: 1.5;
+  line-height: 1.45;
   color: #f2eee6;
-  background: #050607d9;
-  border: 1px solid #ffffff26;
-  border-radius: 2px;
+  background: rgba(7, 9, 12, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 3px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  pointer-events: none;
 }
-.gear-corvette-spots li[data-side="left"] span {
+.gear-corvette-spot-card span {
+  display: block;
+  font-weight: 600;
+  color: #f7f3ec;
+}
+.gear-corvette-spot-card p {
+  margin: 4px 0 0;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #bfb7a7;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.25s ease;
+}
+.gear-corvette-spots li[data-side="left"] .gear-corvette-spot-card {
   left: auto;
-  right: 18px;
+  right: 28px;
+}
+.gear-corvette-spots li:hover .gear-corvette-spot-card,
+.gear-corvette-spots li:focus-within .gear-corvette-spot-card,
+.gear-corvette-spots li[data-active="true"] .gear-corvette-spot-card {
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.9), 0 0 10px rgba(255, 255, 255, 0.15);
+}
+.gear-corvette-spots li:hover .gear-corvette-spot-card p,
+.gear-corvette-spots li:focus-within .gear-corvette-spot-card p,
+.gear-corvette-spots li[data-active="true"] .gear-corvette-spot-card p {
+  max-height: 120px;
+  opacity: 1;
+}
+
+/* Controls - Clean View Toggle Button */
+.gear-corvette-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+  color: #d1c8b8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.gear-corvette-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.gear-corvette-toggle-btn[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffcc00;
+  border-color: rgba(255, 204, 0, 0.4);
 }
 @keyframes gear-corvette-spot {
   from { opacity: 0; transform: scale(0.6); }
@@ -251,7 +482,7 @@
   inset: 0;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s;
+  transition: opacity 0.8s ease-in-out;
 }
 .gear-signal-model[data-active="true"],
 .gear-signal-stage > img[data-active="true"] {
@@ -289,11 +520,11 @@
 }
 .gear-signal-stage[data-pulling="true"] > img[data-frame="2"] {
   transform-origin: 40% 26%;
-  animation: gear-signal-pull 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: gear-signal-pull 2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes gear-signal-pull {
-  from { opacity: 0; transform: scale(2.4); }
-  25% { opacity: 1; }
+  from { opacity: 0; transform: scale(2.1); }
+  35% { opacity: 1; }
   to { opacity: 1; transform: none; }
 }
 
@@ -317,6 +548,9 @@
     display: none;
   }
   .gear-corvette-spots li,
+  .gear-corvette-pin-ring,
+  .gear-vf-ring,
+  .gear-vf-rec-dot,
   .gear-signal-stage > img {
     animation: none !important;
   }

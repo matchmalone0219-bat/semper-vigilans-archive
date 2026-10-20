@@ -79,10 +79,10 @@ export const WORKSHOP: ArchiveGear[] = [
     plates: [
       plate(
         "/media/corvette.jpg",
-        bilingual("黑色 1963 Corvette Sting Ray 跑车", "Black 1963 Corvette Sting Ray Coupe"),
+        bilingual("黑色 1963 Corvette Sting Ray 跑车（哥谭市政厅现场）", "Black 1963 Corvette Sting Ray Coupe (Gotham City Hall)"),
         bilingual(
-          "阴雨外景展现低矮流线车身、修长前舱盖与隆起肌肉轮拱。",
-          "Location photography highlighting the low-slung body, elongated hood, and flared fenders.",
+          "市政厅追悼会外景展现低矮流线车身、哥谭车牌 Y29 1XL 与隆起机盖。",
+          "Location photography outside the City Hall memorial highlighting the low-slung body, Gotham plate Y29 1XL, and sculpted cowl.",
         ),
       ),
       plate(

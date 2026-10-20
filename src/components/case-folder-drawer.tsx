@@ -44,8 +44,11 @@ export function CaseFolderDrawer({
     const overflow = root.style.overflow;
     root.style.overflow = "hidden";
 
+    // Listened for on window in the capture phase, ahead of the map's own Esc handlers on document, so one Esc
+    // closes only the drawer even when a place card is open underneath it.
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        event.preventDefault();
         event.stopPropagation();
         onClose();
         return;
@@ -62,11 +65,11 @@ export function CaseFolderDrawer({
       }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown, true);
     const timer = setTimeout(() => closeButtonRef.current?.focus(), 50);
 
     return () => {
-      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keydown", handleKeyDown, true);
       clearTimeout(timer);
       root.style.overflow = overflow;
       if (opener?.isConnected) opener.focus({ preventScroll: true });
@@ -84,6 +87,13 @@ export function CaseFolderDrawer({
     }, 200);
     return () => clearTimeout(timer);
   }, [isOpen, evidenceId, activeCaseId, viewArkham]);
+
+  // The tab row scrolls sideways on phones: bring the case on show into view.
+  useEffect(() => {
+    if (!isOpen) return;
+    const tab = drawerRef.current?.querySelector<HTMLElement>("nav [aria-pressed='true']");
+    tab?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [isOpen, activeCaseId, viewArkham]);
 
   if (!isOpen) return null;
 
@@ -106,16 +116,6 @@ export function CaseFolderDrawer({
       >
         {/* Sticky Drawer Header */}
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-fg/15 bg-bg/95 px-4 py-3 sm:px-6 backdrop-blur-md">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="flex items-center gap-1.5 font-mono text-2xs font-semibold tracking-[0.2em] text-blood-text uppercase">
-              <ShieldAlert className="size-3.5" />
-              GCPD FORENSIC ARCHIVE
-            </span>
-            <span className="border border-blood/50 bg-blood/10 px-1.5 py-0.5 font-mono text-2xs font-bold text-blood-text uppercase">
-              {isZh ? "机密 · 仅限案侦权限" : "CONFIDENTIAL"}
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
             <a
               href={`/cases#${viewArkham ? "arkham" : currentCase.id}`}
               target="_blank"
@@ -126,11 +126,21 @@ export function CaseFolderDrawer({
               <span>{isZh ? "独立全页" : "Full page"}</span>
               <ExternalLink className="size-3" />
             </a>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="flex items-center gap-1.5 font-mono text-2xs font-semibold tracking-[0.2em] text-blood-text uppercase">
+              <ShieldAlert className="size-3.5" />
+              GCPD FORENSIC ARCHIVE
+            </span>
+            <span className="border border-blood/50 bg-blood/10 px-1.5 py-0.5 font-mono text-2xs font-bold text-blood-text uppercase">
+              {isZh ? "机密 · 仅限案侦权限" : "CONFIDENTIAL"}
+            </span>
+          </div>
+          <div className="flex items-center gap-3">
             <button
               ref={closeButtonRef}
               type="button"
               onClick={onClose}
-              className="flex h-9 items-center gap-1.5 border border-fg/20 px-2.5 text-xs font-semibold text-muted hover:border-fg/50 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood"
+              className="flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap border border-fg/20 px-2.5 text-xs font-semibold text-muted hover:border-fg/50 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood"
               aria-label={isZh ? "收起案卷 (Esc)" : "Close case folder (Esc)"}
             >
               <X className="size-4" />
@@ -156,12 +166,16 @@ export function CaseFolderDrawer({
                     title={isZh ? `追查到线索 ${clue(lockedAt)} 后解密` : `Unlocks at clue ${clue(lockedAt)}`}
                     className="flex items-center gap-1.5 whitespace-nowrap border border-dashed border-fg/20 px-3 py-1.5 font-mono text-xs text-faint">
                     <Lock className="size-3" aria-hidden="true" />
-                    {isZh ? `${String(idx + 1).padStart(2, "0")} 未解密` : `${c.caseNo.slice(-1)} · sealed`}
+                    {isZh ? `${String(idx + 1).padStart(2, "0")} 未解密` : `${String(idx + 1).padStart(2, "0")} · sealed`}
                     <span className="sr-only">{isZh ? `，追查到线索 ${clue(lockedAt)} 后解密` : `, unlocks at clue ${clue(lockedAt)}`}</span>
                   </button>
                 );
               }
-              const shortName = isZh
+              // An exhibit can open a case before the trail names it: its tab opens, but the case's name stays sealed.
+              const sheetSealed = access.sheetLockedUntil(c.id) !== null;
+              const shortName = isZh && sheetSealed
+                ? `${String(idx + 1).padStart(2, "0")} 案情未解密`
+                : isZh
                 ? [
                     "01 米切尔案",
                     "02 萨维奇案",
@@ -174,6 +188,7 @@ export function CaseFolderDrawer({
                 <button
                   key={c.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => {
                     setViewArkham(false);
                     setActiveCaseId(c.id);
@@ -199,6 +214,7 @@ export function CaseFolderDrawer({
             ) : (
               <button
                 type="button"
+                aria-pressed={viewArkham}
                 onClick={() => setViewArkham(true)}
                 className={`whitespace-nowrap px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
                   viewArkham
@@ -244,7 +260,8 @@ export function CaseFolderDrawer({
           ) : (
             <article id={`drawer-${currentCase.id}`} className="cf-case max-w-3xl">
               <CaseFileBody file={currentCase} isEn={!isZh} idPrefix="drawer-" highlightId={evidenceId}
-                evidenceLockedUntil={access.evidenceLockedUntil} revelationLockedUntil={access.revelationLockedUntil(currentCase.id)}
+                evidenceLockedUntil={access.evidenceLockedUntil} sheetLockedUntil={access.sheetLockedUntil(currentCase.id)}
+                revelationLockedUntil={access.revelationLockedUntil(currentCase.id)}
                 tab={<div className="cf-tab"><span>{currentCase.caseNo}</span></div>} />
             </article>
           )}

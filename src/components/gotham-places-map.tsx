@@ -231,6 +231,7 @@ export function GothamPlacesMap() {
   const progress = usePlaceProgress();
   const trailCloseRef = useRef<HTMLButtonElement>(null);
   const trailButtonRef = useRef<HTMLButtonElement>(null);
+  const trailStripRef = useRef<HTMLDivElement>(null);
   const mapFrameRef = useRef<HTMLDivElement>(null);
   const panelCloseRef = useRef<HTMLButtonElement>(null);
   const panelTriggerRef = useRef<HTMLElement | SVGElement | null>(null);
@@ -358,6 +359,16 @@ export function GothamPlacesMap() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [trailOn, selectedId, selectedTransitId, floodPlan, drawerOpen]);
 
+  // Keep the clue in view (or the one being looked for) where the strip scrolls sideways, as it does on phones.
+  // Measured against the scroller itself: each clue button sits in its own positioned list item.
+  useEffect(() => {
+    const node = trailStripRef.current;
+    const item = node?.querySelector<HTMLElement>('[aria-current="step"], [data-trail-pending]')?.closest("li");
+    if (!node || !item || node.scrollWidth <= node.clientWidth) return;
+    const box = node.getBoundingClientRect(), at = item.getBoundingClientRect();
+    node.scrollLeft += at.left - box.left - (box.width - at.width) / 2;
+  }, [trailOn, trailView, trailPending]);
+
   function showTrailRegion(index: number) {
     const region = RIDDLER_TRAIL[index].region;
     if (region && region !== regionId) selectRegion(region);
@@ -432,6 +443,13 @@ export function GothamPlacesMap() {
     setOffset({ x: 0, y: 0 });
   }
 
+  // The trail's white point and red string are drawn on the flat map only.
+  function showFlatMap() {
+    if (regionId === "downtown") setViewMode("flat");
+    else setTransitViewMode("flat");
+    resetView();
+  }
+
   function selectRegion(nextRegion: RegionId) {
     setRegionId(nextRegion);
     setTransitViewMode("flat");
@@ -446,7 +464,17 @@ export function GothamPlacesMap() {
     resetView();
   }
 
+  // On the trail, opening the site of the clue being looked for counts as finding it, whichever way it is opened:
+  // its marker or white point on the flat map, its building in the 3D model, or a station that leads to it.
+  function claimTrailSite(placeId: string | undefined) {
+    if (!placeId || !trailOn || trailPending === null || RIDDLER_TRAIL[trailPending].placeId !== placeId) return false;
+    markPlaceFound(placeId);
+    revealTrail(trailPending);
+    return true;
+  }
+
   function openTransit(id: string, trigger: HTMLElement | SVGElement, revealLayer = true) {
+    if (claimTrailSite(transitRegion?.stations.find((station) => station.id === id)?.archive ?? id)) return;
     if (revealLayer) setTransitLayer(true);
     panelTriggerRef.current = trigger;
     setSelectedId(null);
@@ -455,12 +483,7 @@ export function GothamPlacesMap() {
   }
 
   function openPlace(placeId: MapPlaceId, trigger: HTMLButtonElement) {
-    // On the trail, opening the site of the clue being looked for counts as finding it.
-    if (trailOn && trailPending !== null && RIDDLER_TRAIL[trailPending].placeId === placeId) {
-      markPlaceFound(placeId);
-      revealTrail(trailPending);
-      return;
-    }
+    if (claimTrailSite(placeId)) return;
     setSelectedTransitId(null);
     panelTriggerRef.current = trigger;
     setFloodPlan(false);
@@ -924,7 +947,7 @@ export function GothamPlacesMap() {
                 <span className="absolute bottom-0 right-0 size-5 border-b border-r border-fg/35" />
               </div>
               <p className="pointer-events-none absolute left-3 top-3 z-10 border border-fg/10 bg-bg/80 px-2 py-1 font-mono text-2xs tracking-[0.16em] text-muted uppercase sm:left-5 sm:top-5">
-                {trailOn ? (isZh ? "追案" : "Case board") : "Lens"} · <span className="text-blood-text">{region.name}</span> · {isZh ? "已发现" : "Found"}{" "}
+                {trailOn ? (isZh ? "追案" : "Case board") : isZh ? "夜巡" : "Lens"} · <span className="text-blood-text">{region.name}</span> · {isZh ? "已发现" : "Found"}{" "}
                 <span className="text-fg">{FOUNDABLE_IDS.filter((id) => progress.found.has(id)).length}/{FOUNDABLE_IDS.length}</span>
               </p>
               <div className="pointer-events-none absolute bottom-3 left-3 border border-fg/10 bg-bg/90 px-2.5 py-1.5 backdrop-blur-xs">
@@ -1202,6 +1225,7 @@ export function GothamPlacesMap() {
             </div>
               {trailOn && !selectedMarker && !selectedStation && !floodPlan ? (
                 <TrailCard view={trailView} reached={progress.trail} pending={trailPending} isZh={isZh} closeRef={trailCloseRef}
+                  onFlatMap={modelView ? showFlatMap : undefined}
                   onNext={followTrail} onView={viewTrail} onReveal={() => trailPending !== null && revealTrail(trailPending)}
                   onRestart={restartTrail} onClose={closeTrail} onOpenCase={openCaseFolder} />
               ) : null}
@@ -1220,11 +1244,7 @@ export function GothamPlacesMap() {
               />
             ) : null}
             {trailOn ? (
-              <div className="overflow-x-auto" ref={(node) => {
-                // Keep the clue in view on narrow screens, where the strip scrolls sideways.
-                const current = node?.querySelector<HTMLElement>('[aria-current="step"]');
-                if (node && current && node.scrollWidth > node.clientWidth) node.scrollLeft = current.offsetLeft - node.clientWidth / 2;
-              }}>
+              <div className="overflow-x-auto" ref={trailStripRef}>
                 <TrailStrip reached={progress.trail} view={trailView} pending={trailPending} isZh={isZh} onView={viewTrail} />
               </div>
             ) : null}

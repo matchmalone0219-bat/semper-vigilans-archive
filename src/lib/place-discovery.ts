@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { clampTrailStep } from "@/lib/riddler-trail";
 
 // Progress on the Gotham map, kept in this browser only (no account), as the Batcave keeps gear-discovery:
 // which map places have been opened, and how far along the Riddler trail the visitor has got.
@@ -14,7 +15,8 @@ function read(): Progress {
     const trail = Number(localStorage.getItem(TRAIL_KEY) ?? "0");
     return {
       found: new Set(Array.isArray(found) ? found.filter((id): id is string => typeof id === "string") : []),
-      trail: Number.isInteger(trail) && trail >= 0 ? trail : 0,
+      // Progress saved under an older, longer trail (or edited by hand) is kept inside the current one.
+      trail: Number.isInteger(trail) ? clampTrailStep(trail) : 0,
     };
   } catch {
     return { found: new Set(), trail: 0 };
@@ -44,8 +46,9 @@ export function markPlaceFound(id: string) {
 /** Records the furthest trail step reached (0-based); never moves backwards. */
 export function reachTrailStep(index: number) {
   const current = memory ?? read();
-  if (index <= current.trail) return;
-  save({ ...current, trail: index });
+  const next = clampTrailStep(index);
+  if (next <= current.trail) return;
+  save({ ...current, trail: next });
 }
 
 export function resetTrail() {

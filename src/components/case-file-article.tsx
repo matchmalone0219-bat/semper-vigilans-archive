@@ -14,7 +14,7 @@ function Sealed({ at, isEn, short = false }: { at: number; isEn: boolean; short?
   return <span className="cf-sealed">{short ? when : isEn ? `Sealed · ${when}` : `未解密 · ${when}`}</span>;
 }
 
-export function CaseFileBody({ file, isEn, tab, idPrefix = "", highlightId, evidenceLockedUntil, revelationLockedUntil = null }: {
+export function CaseFileBody({ file, isEn, tab, idPrefix = "", highlightId, evidenceLockedUntil, sheetLockedUntil = null, revelationLockedUntil = null }: {
   file: CaseFile;
   isEn: boolean;
   /** The numbered folder tab (a copy-link button on /cases, a plain label elsewhere). */
@@ -24,6 +24,11 @@ export function CaseFileBody({ file, isEn, tab, idPrefix = "", highlightId, evid
   highlightId?: string | null;
   /** On the trail: the step an exhibit unlocks at, or null once it is open. Absent: everything is open (/cases). */
   evidenceLockedUntil?: (evidenceId: string) => number | null;
+  /**
+   * On the trail: the step the case sheet (title, victim, briefing, still) opens at, or null. An exhibit found
+   * before the trail reaches its case shows in the inventory while the sheet stays sealed.
+   */
+  sheetLockedUntil?: number | null;
   /** On the trail: the step the "revelations" section opens at, or null. */
   revelationLockedUntil?: number | null;
 }) {
@@ -36,6 +41,14 @@ export function CaseFileBody({ file, isEn, tab, idPrefix = "", highlightId, evid
         <span className="cf-tab-kind" aria-hidden="true">{isEn ? "Case file" : "重案卷宗"}</span>
       </div>
       <div className="cf-folder">
+        {sheetLockedUntil !== null ? (
+          <div className="cf-sheet" data-sealed="">
+            <span className="cf-stamp" aria-hidden="true">{isEn ? "Sealed" : "封存"}</span>
+            <h3>{isEn ? "Case file sealed" : "案情未解密"}</h3>
+            <p className="cf-title-en">{file.caseNo}</p>
+            <p className="mt-4"><Sealed at={sheetLockedUntil} isEn={isEn} /></p>
+          </div>
+        ) : (<>
         <div className="cf-sheet">
           <span className="cf-stamp" aria-hidden="true">{isEn ? "Confidential" : "机密"}</span>
           <h3>{isEn ? file.titleEn : file.title}</h3>
@@ -62,6 +75,7 @@ export function CaseFileBody({ file, isEn, tab, idPrefix = "", highlightId, evid
           <img src={file.image} alt={file.imageAlt} />
           <figcaption>{isEn ? "Attached still" : `附图 · ${file.imageAlt.replace(/^剧照：/, "")}`}</figcaption>
         </figure>
+        </>)}
         <section className="cf-evidence" aria-labelledby={`${idPrefix}${file.id}-evidence`}>
           <h4 id={`${idPrefix}${file.id}-evidence`}>
             {isEn ? `Key evidence inventory · ${file.evidences.length}` : `现场提取关键物证 · ${file.evidences.length} 件`}
@@ -73,7 +87,8 @@ export function CaseFileBody({ file, isEn, tab, idPrefix = "", highlightId, evid
               if (lockedUntil !== null) {
                 // Sealed: the exhibit's letter is shown, nothing of what it is.
                 return (
-                  <li key={ev.id} id={`${idPrefix}${ev.id}`} className="cf-exhibit cf-exhibit-sealed" data-sealed=""
+                  <li key={ev.id} id={`${idPrefix}${ev.id}`} data-sealed=""
+                    className={`cf-exhibit cf-exhibit-sealed scroll-mt-28 ${highlightId === ev.id ? "ring-2 ring-blood ring-offset-2 ring-offset-bg" : ""}`}
                     style={{ "--cf-tilt": `${index % 2 ? 0.9 : -0.8}deg` } as CSSProperties}>
                     <div className="cf-exhibit-tag">
                       <span className="cf-exhibit-no">{isEn ? "Exhibit" : "证物"} {String.fromCharCode(65 + index)}</span>

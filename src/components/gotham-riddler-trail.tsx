@@ -112,7 +112,7 @@ export function TrailStrip({ reached, view, pending, isZh, onView }: {
         <span>{isZh ? "线索链 · 按影片顺序" : "Clue trail · in film order"}</span>
         <span className="hidden sm:inline">{isZh ? "◆ 地图上没有的现场　■ 地图现场" : "◆ not on the map　■ on the map"}</span>
       </div>
-      <ol className="relative grid min-w-[820px]" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
+      <ol className="relative grid" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))`, minWidth: `${total * 64}px` }}>
         <span className="pointer-events-none absolute left-1.5 right-1.5 top-[7px] h-px bg-fg/20" aria-hidden="true" />
         <span className="pointer-events-none absolute left-1.5 top-[7px] h-px bg-blood" style={{ width: `calc((100% - 0.75rem) * ${reached / (total - 1)})` }} aria-hidden="true" />
         {RIDDLER_TRAIL.map((step, index) => {
@@ -126,10 +126,11 @@ export function TrailStrip({ reached, view, pending, isZh, onView }: {
                 disabled={!open}
                 onClick={() => onView(index)}
                 aria-current={current ? "step" : undefined}
+                data-trail-pending={index === pending ? "" : undefined}
                 className={`flex min-h-11 w-full flex-col items-start gap-1.5 text-left text-xs leading-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/70 ${current ? "text-fg" : open ? "text-muted hover:text-fg" : "text-faint"}`}
               >
                 <span className={`block size-3.5 border ${offMap ? "rotate-45 scale-[0.8]" : ""} ${current ? "border-fg bg-fg shadow-[0_0_0_4px_rgba(196,22,28,0.35)]" : open ? "border-blood bg-blood" : index === pending ? "border-fg bg-bg" : "border-dashed border-fg/40 bg-bg"}`} />
-                <span>{pad(index + 1)} {open ? (isZh ? step.title.zh : step.title.en) : "？"}</span>
+                <span>{pad(index + 1)} {open ? (isZh ? step.title.zh : step.title.en) : isZh ? "？" : "?"}</span>
               </button>
             </li>
           );
@@ -140,12 +141,14 @@ export function TrailStrip({ reached, view, pending, isZh, onView }: {
 }
 
 /** The clue card, in the map's detail-card slot. */
-export function TrailCard({ view, reached, pending, isZh, closeRef, onNext, onView, onReveal, onRestart, onClose, onOpenCase }: {
+export function TrailCard({ view, reached, pending, isZh, closeRef, onFlatMap, onNext, onView, onReveal, onRestart, onClose, onOpenCase }: {
   view: number;
   reached: number;
   pending: number | null;
   isZh: boolean;
   closeRef: RefObject<HTMLButtonElement | null>;
+  /** Given while the 3D model is showing: the white point to find is drawn on the flat map. */
+  onFlatMap?: () => void;
   onNext: () => void;
   onView: (index: number) => void;
   onReveal: () => void;
@@ -179,8 +182,15 @@ export function TrailCard({ view, reached, pending, isZh, closeRef, onNext, onVi
             {isZh ? `下一处现场在${REGION_NAMES[next.region!].zh}` : `The next scene is in ${REGION_NAMES[next.region!].en}`}
           </h3>
           <p className="mt-1.5 text-xs leading-relaxed text-muted sm:mt-3 sm:text-sm">
-            {isZh ? "在地图上找到闪烁的白点，点开它查看这条线索。" : "Find the flashing white point on the map and open it to see this clue."}
+            {onFlatMap
+              ? isZh ? "白点只画在平面图上；在 3D 沙盘里，也可以直接点开这处地标。" : "The white point is drawn on the flat map; in the 3D model you can also open the landmark itself."
+              : isZh ? "在地图上找到闪烁的白点，点开它查看这条线索。" : "Find the flashing white point on the map and open it to see this clue."}
           </p>
+          {onFlatMap ? (
+            <button type="button" onClick={onFlatMap} className="mt-2 h-11 w-full border border-fg bg-fg text-sm font-semibold text-bg hover:bg-fg/85 sm:mt-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/70">
+              {isZh ? "切回平面图" : "Back to the flat map"}
+            </button>
+          ) : null}
           <button type="button" onClick={onReveal} className="mt-2 h-11 w-full border sm:mt-4 border-fg/20 text-sm text-muted hover:border-fg/40 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood/70">
             {isZh ? "直接揭晓" : "Reveal it"}
           </button>

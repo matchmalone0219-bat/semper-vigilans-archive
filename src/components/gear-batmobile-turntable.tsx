@@ -3,7 +3,9 @@ import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, PointerEvent a
 import { Check, ChevronDown, Crosshair, Expand, X } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { BATMOBILE_COPY as COPY, BATMOBILE_PARTS, BATMOBILE_MEDIA, BATMOBILE_REGIONS, BATMOBILE_VIEWS, type BatmobilePartId } from '@/lib/gear-batmobile-data';
-import { CRANK_MS, GearBatmobileTachometer, IDLE_RPM, REV_SECONDS, useCrankSound, useEngineVoice } from './gear-batmobile-engine';
+import { GearBatmobileTachometer } from './gear-batmobile-engine';
+import type { CockpitMotion } from '@/lib/gear-batmobile-motion';
+import { CRANK_MS, IDLE_RPM, REV_SECONDS, useBatmobileAudio } from '@/lib/gear-batmobile-audio';
 import { GearStageBackdrop, GearStageBar, GearStageFooter } from './gear-stage-frame';
 import { GearOrbitRing } from './gear-orbit-ring';
 import './gear-batmobile.css';
@@ -56,10 +58,11 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
   const [charge, setCharge] = useState(0);
   const [muted, setMuted] = useState(false);
   const [jolt, setJolt] = useState(0);
+  const [motion, setMotion] = useState<CockpitMotion>({ phase: 'off', since: 0 });
+  const bootFrame = useRef(0);
   const chargeFrame = useRef(0), throttleFrame = useRef(0), throttleHeld = useRef(false), rpmRef = useRef(0);
   const driveClip = useRef(false);
-  const crank = useCrankSound();
-  const voice = useEngineVoice();
+  const voice = useBatmobileAudio();
   const [imageFailed, setImageFailed] = useState(false);
   const [engineVideoError, setEngineVideoError] = useState(false);
   const view = BATMOBILE_VIEWS[viewIndex];
@@ -81,29 +84,39 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
   // and focus lands on Step out in the stage bar, the one way back.
   function enterCockpit() {
     if (boarding) return;
+    voice.prepare();
     const enter = () => {
       setSelected(null); setBoarding(false); setInside(true); focusStepOut.current = true;
-      if (engineOn) { voice.start(muted); voice.setRpm(IDLE_RPM); }
+      if (engineOn) {
+        setMotion({ phase: 'idle', since: performance.now() });
+        voice.start(muted); voice.setRpm(IDLE_RPM);
+      }
     };
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { enter(); return; }
     setBoarding(true); window.setTimeout(enter, 480);
   }
   function stepOut() {
     releaseThrottle(false); cancelCrank(); voice.stop();
+    cancelAnimationFrame(bootFrame.current); cancelAnimationFrame(throttleFrame.current);
+    setMotion({ phase: engineOn ? 'idle' : 'off', since: performance.now() });
+    if (engineOn) setLit(1);
     setInside(false); setRedline(false);
     if (engineOn) { rpmRef.current = IDLE_RPM; setRpm(IDLE_RPM); setJolt(j => j + 1); }
     requestAnimationFrame(() => stage.current?.focus({ preventScroll: true }));
   }
   function stopEngine() {
+    cancelAnimationFrame(bootFrame.current); cancelAnimationFrame(throttleFrame.current);
     voice.stop(); setEngineOn(false); setLit(0); setRpm(0); rpmRef.current = 0; setRedline(false);
+    setMotion({ phase: 'off', since: performance.now() });
   }
   function startCrank() {
     if (chargeFrame.current || engineOn) return;
     const begun = performance.now();
-    if (!muted) crank.start();
+    setMotion({ phase: 'cranking', since: begun }); setLit(.15);
+    voice.startCrank(muted);
     const tick = () => {
       const p = Math.min(1, (performance.now() - begun) / CRANK_MS);
-      setCharge(p);
+      setCharge(p); setLit(.15 + .33 * Math.min(1, p * 5));
       if (p >= 1) { chargeFrame.current = 0; engineCaught(); return; }
       chargeFrame.current = requestAnimationFrame(tick);
     };
@@ -112,24 +125,32 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
   function cancelCrank() {
     if (!chargeFrame.current) return;
     cancelAnimationFrame(chargeFrame.current); chargeFrame.current = 0;
-    crank.end(false); setCharge(0);
+    voice.endCrank(false); setCharge(0); setLit(0);
+    setMotion({ phase: 'off', since: performance.now() });
   }
   function engineCaught() {
-    crank.end(true); setCharge(0);
+    voice.endCrank(true); setCharge(0);
     setEngineOn(true); rpmRef.current = IDLE_RPM; setRpm(IDLE_RPM);
-    window.setTimeout(() => { voice.start(muted); voice.setRpm(IDLE_RPM); }, 250);
-    // The readouts flicker on over about a second; the needles do their own self-test sweep.
+    voice.start(muted, .25);
     const begun = performance.now();
+    setMotion({ phase: 'catching', since: begun });
+    // Power rises once; the catch and its rebounds are carried by the camera and needles.
     const boot = () => {
-      const t = (performance.now() - begun) / 1100;
-      setLit(t >= 1 ? 1 : t < .15 ? .6 : t < .25 ? .1 : t < .4 ? .8 : t < .5 ? .3 : t);
-      if (t < 1) requestAnimationFrame(boot);
+      const age = performance.now() - begun, p = Math.min(1, age / 800);
+      setLit(.48 + .52 * p * p * (3 - 2 * p));
+      if (age < 1200) bootFrame.current = requestAnimationFrame(boot);
+      else {
+        bootFrame.current = 0;
+        setMotion(previous => previous.phase === 'catching' ? { phase: 'idle', since: performance.now() } : previous);
+      }
     };
-    requestAnimationFrame(boot);
+    bootFrame.current = requestAnimationFrame(boot);
   }
   function pressThrottle() {
     if (throttleHeld.current || !engineOn) return;
-    throttleHeld.current = true; runThrottle();
+    throttleHeld.current = true;
+    setMotion({ phase: 'throttle', since: performance.now() });
+    voice.setThrottle(true); runThrottle();
   }
   function runThrottle() {
     cancelAnimationFrame(throttleFrame.current);
@@ -139,14 +160,19 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
       const now = performance.now(), dt = Math.min(.25, (now - last) / 1000); last = now;
       const next = throttleHeld.current ? Math.min(1, rpmRef.current + dt / REV_SECONDS) : Math.max(IDLE_RPM, rpmRef.current - dt * .9);
       rpmRef.current = next; setRpm(next); voice.setRpm(next);
-      if (next >= .98) setRedline(true);
+      setRedline(next >= .98);
       if (throttleHeld.current || next > IDLE_RPM) throttleFrame.current = requestAnimationFrame(tick);
+      else {
+        throttleFrame.current = 0;
+        setMotion(previous => previous.phase === 'coasting' ? { phase: 'idle', since: performance.now() } : previous);
+      }
     };
     throttleFrame.current = requestAnimationFrame(tick);
   }
   function releaseThrottle(allowClip = true) {
     if (!throttleHeld.current) return;
-    throttleHeld.current = false;
+    throttleHeld.current = false; voice.setThrottle(false);
+    setMotion({ phase: 'coasting', since: performance.now() });
     // Released at the red line, still inside the press's user activation, so the clip may play with sound.
     if (allowClip && rpmRef.current >= .98) {
       cancelAnimationFrame(throttleFrame.current); voice.stop();
@@ -166,6 +192,7 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
     setEngineVideoError(false);
     const clip = `${BATMOBILE_MEDIA}/engine-ignition-fade.mp4`;
     if (video.getAttribute('src') !== clip || video.error) video.src = clip;
+    video.muted = muted;
     if (!dialog.open) dialog.showModal();
     void video.play().catch(error => {
       if (error.name === 'NotAllowedError' && driveClip.current) { video.muted = true; void video.play().catch(() => {}); return; }
@@ -202,7 +229,8 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
     focusStepOut.current = false;
     root.current?.querySelector<HTMLElement>('.gear-batmobile-step-out')?.focus({ preventScroll: true });
   }, [inside]);
-  useEffect(() => { voice.setMuted(muted); }, [muted, voice]);
+  const { setMuted: setAudioMuted } = voice;
+  useEffect(() => { setAudioMuted(muted); }, [muted, setAudioMuted]);
   useEffect(() => {
     if (inside || dialogOpen) { setHoldingX(false); return; }
     const typing = (target: EventTarget | null) => target instanceof HTMLElement && target.closest('input, textarea, [contenteditable]');
@@ -211,7 +239,7 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
     window.addEventListener('keydown', down); window.addEventListener('keyup', up); window.addEventListener('blur', () => setHoldingX(false));
     return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); };
   }, [inside, dialogOpen]);
-  useEffect(() => () => { cancelAnimationFrame(chargeFrame.current); cancelAnimationFrame(throttleFrame.current); }, []);
+  useEffect(() => () => { cancelAnimationFrame(chargeFrame.current); cancelAnimationFrame(throttleFrame.current); cancelAnimationFrame(bootFrame.current); }, []);
   // A part dossier opened from a link also selects that part, turning to a view where it shows.
   useEffect(() => {
     const id = BATMOBILE_PARTS.find(item => item.id === focusPart)?.id;
@@ -399,15 +427,15 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
       </div> : null}
     </div>
     {/* Mounted from the start, hidden, so the cabin model is loaded before anyone boards. */}
-    <div hidden={!inside} className="gear-batmobile-interior">
-      <Suspense fallback={<p role="status">{COPY.loading[locale]}</p>}><Cockpit active={inside && !dialogOpen} engine={{ lit, rpm }} /></Suspense>
+    <div hidden={!inside} className="gear-batmobile-interior" data-engine-phase={motion.phase}>
+      <Suspense fallback={<p role="status">{COPY.loading[locale]}</p>}><Cockpit active={inside && !dialogOpen} engine={{ lit, rpm, motion }} /></Suspense>
       {inside ? <div className="gear-batmobile-cabin-hud">
         <button type="button" className="gear-batmobile-mute" aria-pressed={!muted} onClick={() => setMuted(m => !m)}>{(muted ? COPY.soundOff : COPY.soundOn)[locale]}</button>
         <GearBatmobileTachometer rpm={rpm} lit={lit} redline={redline} label={COPY.revs[locale]} />
         <div className="gear-batmobile-pedal">
-          {!engineOn ? <button type="button" className="gear-batmobile-ignite" style={{ '--charge': charge } as CSSProperties} {...hold(startCrank, cancelCrank)}>
+          {!engineOn ? <button type="button" className="gear-batmobile-ignite" data-held={motion.phase === 'cranking'} style={{ '--charge': charge } as CSSProperties} {...hold(startCrank, cancelCrank)}>
             <span aria-hidden="true" />{COPY.ignite[locale]}
-          </button> : <button type="button" className="gear-batmobile-throttle" data-redline={redline} style={{ '--rpm': rpm } as CSSProperties} {...hold(pressThrottle, () => releaseThrottle())}
+          </button> : <button type="button" className="gear-batmobile-throttle" data-held={motion.phase === 'throttle'} data-redline={redline} style={{ '--rpm': rpm } as CSSProperties} {...hold(pressThrottle, () => releaseThrottle())}
             aria-label={`${COPY.throttle[locale]} · ${COPY.throttleHint[locale]}`}>
             <span aria-hidden="true"><i /></span>{(redline ? COPY.release : COPY.throttle)[locale]}
           </button>}

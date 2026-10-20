@@ -100,14 +100,17 @@
 .gear-batmobile-pedal p { margin: 0; font-size: 11px; color: #a1acb5; text-shadow: 0 1px 4px #000; pointer-events: none; }
 .gear-batmobile .gear-batmobile-ignite, .gear-batmobile .gear-batmobile-throttle {
   display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: 200px; min-height: 60px; padding: 0 22px;
+  transition: transform 90ms ease-out, box-shadow 120ms ease-out;
   background: #0d1117ee; border-color: #ff8a3d88; font-size: 15px; font-weight: 600; touch-action: none; user-select: none; -webkit-user-select: none;
 }
+.gear-batmobile .gear-batmobile-ignite[data-held="true"], .gear-batmobile .gear-batmobile-throttle[data-held="true"] { transform: translateY(2px) scale(.985); box-shadow: inset 0 3px 9px #0009, 0 0 12px #ff8a3d18; }
 .gear-batmobile-ignite span { width: 26px; height: 26px; border-radius: 50%; background: conic-gradient(#ff8a3d calc(var(--charge) * 360deg), #ffffff1a 0);
   -webkit-mask: radial-gradient(circle, transparent 7px, #000 8px); mask: radial-gradient(circle, transparent 7px, #000 8px); }
 .gear-batmobile-throttle span { position: relative; width: 70px; height: 8px; overflow: hidden; background: #ffffff1a; }
 .gear-batmobile-throttle span i { position: absolute; inset: 0 auto 0 0; width: calc(var(--rpm) * 100%); background: linear-gradient(90deg, #ff8a3d, #ffb36b 70%, #ed555b); }
 .gear-batmobile .gear-batmobile-throttle[data-redline="true"] { border-color: #ed555b; box-shadow: 0 0 0 3px #ed555b44; color: #ffd0c2; }
 .gear-batmobile-tacho { position: absolute; left: 14px; bottom: 12px; width: 130px; pointer-events: none; transition: opacity 300ms; }
+.gear-batmobile-tacho-hand { transform-origin: 50px 55px; transition: transform 180ms cubic-bezier(.2, .7, .25, 1); }
 .gear-batmobile-tacho-track { fill: none; stroke: #e9e4d655; stroke-width: 3; }
 .gear-batmobile-tacho-red { fill: none; stroke: #ed555b; stroke-width: 3; }
 .gear-batmobile-tacho line { stroke: #e9e4d6aa; stroke-width: 1.2; }
@@ -194,4 +197,9 @@
   .gear-moto-sheet { left: 8px; right: 8px; bottom: 112px; max-height: 62svh; padding: 12px; }
   .gear-moto-sheet table { font-size: 12px; }
   .gear-moto-sheet tbody th { width: 44px; padding-inline: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gear-batmobile .gear-batmobile-ignite, .gear-batmobile .gear-batmobile-throttle, .gear-batmobile-tacho-hand, .gear-batmobile-tacho { transition: none; }
+  .gear-batmobile .gear-batmobile-ignite[data-held="true"], .gear-batmobile .gear-batmobile-throttle[data-held="true"] { transform: none; }
 }

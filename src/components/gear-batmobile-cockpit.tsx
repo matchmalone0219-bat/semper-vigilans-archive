@@ -5,6 +5,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { useI18n } from '@/lib/i18n';
 import { BATMOBILE_COPY as COPY, BATMOBILE_MEDIA } from '@/lib/gear-batmobile-data';
+import { advanceNeedle, sampleCockpitMotion, type CockpitMotion } from '@/lib/gear-batmobile-motion';
 
 // Driver eye in assembled source coordinates (STL units, Z up): seated behind the wheel, clear of the roof lining.
 const SOURCE_EYE = new THREE.Vector3(172, 282, 117);
@@ -14,7 +15,7 @@ const PITCH_MIN = THREE.MathUtils.degToRad(-55), PITCH_MAX = THREE.MathUtils.deg
 const HFOV = THREE.MathUtils.degToRad(78), VFOV_MIN = 44, VFOV_MAX = 72;
 const ZOOM_MIN = .8, ZOOM_MAX = 1.8;
 
-export type CockpitEngine = { lit: number; rpm: number };
+export type CockpitEngine = { lit: number; rpm: number; motion: CockpitMotion };
 
 // Dials of the cockpit asset (glTF axes): centre, face normal (towards the driver) and radius, from the
 // 'Gauge face' clusters (batmobile/cockpit-hd-20261016/gauges.py). The model has no needles, so they are added here.
@@ -28,7 +29,6 @@ const DIALS: { centre: [number, number, number]; normal: [number, number, number
 ];
 // Needle travel, clockwise from twelve o'clock as the driver sees it.
 const NEEDLE_REST = THREE.MathUtils.degToRad(-130), NEEDLE_MAX = THREE.MathUtils.degToRad(130);
-const SWEEP_SECONDS = 1.3;
 
 // Printed scales, as on the car: white ticks and numerals over the needle's travel, the rev counter red from 7.
 const SCALES: Record<DialRole, { labels: string[]; minors: number; redFrom?: number }> = {
@@ -73,7 +73,7 @@ function dialFace(role: DialRole) {
   });
 }
 
-/** Needles on every dial: a self-test sweep when the engine catches, then the rev counter follows the revs. */
+/** Powered needles twitch during cranking, then settle with weight as the revs change. */
 function createNeedles(reduceMotion: boolean) {
   const group = new THREE.Group();
   const needles = DIALS.map((dial) => {
@@ -98,35 +98,39 @@ function createNeedles(reduceMotion: boolean) {
     const cap = new THREE.Mesh(new THREE.CircleGeometry(dial.radius * 0.12, 20), new THREE.MeshBasicMaterial({ color: 0x1c1f22, side: THREE.DoubleSide }));
     cap.position.z = 0.0005;
     pivot.add(face, needle, cap); group.add(pivot);
-    return { dial, needle, material, faceMaterial, angle: NEEDLE_REST, settleProgress: 0 };
+    return { dial, needle, material, faceMaterial, angle: NEEDLE_REST, velocity: 0, settleProgress: 0 };
   });
-  let sweepStart = -1, wasLit = false, clock = 0;
+  let clock = 0;
   // Needles are painted red like the car's; powered ones glow (MeshBasicMaterial ignores lighting).
   const dim = new THREE.Color(0xa3141a), bright = new THREE.Color(0xff4a32);
   /** Advances the needles; returns whether any is still moving. */
-  function update(dt: number, lit: number, rpm: number) {
+  function update(dt: number, { lit, rpm, motion }: CockpitEngine, now: number) {
     clock += dt;
-    if (lit > 0 && !wasLit) sweepStart = reduceMotion ? -1 : clock;
-    wasLit = lit > 0;
-    const sweeping = sweepStart >= 0 && clock - sweepStart < SWEEP_SECONDS;
-    const sweep = sweeping ? Math.sin(Math.PI * (clock - sweepStart) / SWEEP_SECONDS) : 0;
-    let moving = sweeping;
+    const age = Math.max(0, (now - motion.since) / 1000), running = lit > 0 && motion.phase !== 'cranking';
+    let moving = false;
     for (const item of needles) {
       const span = NEEDLE_MAX - NEEDLE_REST;
       let goal = NEEDLE_REST;
-      if (lit > 0) {
-        if (!sweeping) item.settleProgress = Math.min(1, item.settleProgress + dt / 2.2);
-        if (item.dial.role === 'tach') goal = NEEDLE_REST + span * (0.06 + rpm * 0.9) + (rpm < 0.2 ? Math.sin(clock * 23) * 0.012 : 0);
-        else if (item.dial.role === 'aux') goal = NEEDLE_REST + span * item.dial.settle * item.settleProgress;
-        if (sweeping) goal = NEEDLE_REST + span * sweep;
-      } else item.settleProgress = 0;
-      // A stiff needle follows quickly; reduced motion snaps.
-      const next = reduceMotion ? goal : item.angle + (goal - item.angle) * (1 - Math.exp(-dt * (sweeping ? 30 : 9)));
-      if (Math.abs(next - item.angle) > 1e-4) moving = true;
-      item.angle = next;
+      if (running) {
+        item.settleProgress = Math.min(1, item.settleProgress + dt / 2.2);
+        if (item.dial.role === 'tach') {
+          const catchLift = !reduceMotion && motion.phase === 'catching' ? .12 * Math.sin(age * 15) * Math.exp(-age * 5) : 0;
+          const tremble = !reduceMotion && rpm < .2 ? Math.sin(clock * 23) * .012 : 0;
+          goal += span * (.06 + rpm * .9 + catchLift) + tremble;
+        } else if (item.dial.role === 'aux') goal += span * item.dial.settle * (reduceMotion ? 1 : item.settleProgress);
+      } else {
+        item.settleProgress = 0;
+        if (lit > 0 && item.dial.role !== 'speed') goal += span * (reduceMotion ? .02 : .018 + Math.sin(age * 28) * .009);
+      }
+      goal = THREE.MathUtils.clamp(goal, NEEDLE_REST, NEEDLE_MAX);
+      const next = reduceMotion ? { position: goal, velocity: 0 }
+        : advanceNeedle(item.angle, item.velocity, goal, dt, goal < item.angle);
+      item.angle = THREE.MathUtils.clamp(next.position, NEEDLE_REST, NEEDLE_MAX);
+      item.velocity = item.angle === next.position ? next.velocity : 0;
+      if (Math.abs(goal - item.angle) > 1e-4 || Math.abs(item.velocity) > 1e-3) moving = true;
       item.needle.rotation.z = -item.angle;
       item.material.color.copy(dim).lerp(bright, lit);
-      item.faceMaterial.emissiveIntensity = lit * 0.55;
+      item.faceMaterial.emissiveIntensity = lit * .55;
     }
     return moving || (lit > 0 && !reduceMotion);
   }
@@ -210,13 +214,13 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
         : degrees < 0 ? (zh ? '左侧' : 'Left') : (zh ? '右侧' : 'Right');
       if (next !== sector) { sector = next; status.current.textContent = next; }
     }
-    function draw() {
+    function draw(now = performance.now()) {
       // The car faces +Z while a three.js camera looks down -Z, so yaw 0 is offset by half a turn.
-      const { lit, rpm } = current.current.engine;
-      // Idle shakes the cabin a little; revving shakes it harder.
-      const shake = reduceMotion || !lit ? 0 : (.0012 + rpm * .006) * lit;
-      camera.position.copy(eye).add(new THREE.Vector3((Math.random() - .5) * shake, (Math.random() - .5) * shake * 1.4, (Math.random() - .5) * shake * .6));
-      camera.rotation.set(view.pitch + (Math.random() - .5) * shake * .8, view.yaw + Math.PI, 0);
+      const { lit, rpm, motion } = current.current.engine;
+      const movement = sampleCockpitMotion(motion, rpm, now, reduceMotion);
+      camera.position.copy(eye);
+      camera.position.x += movement.x; camera.position.y += movement.y; camera.position.z += movement.z;
+      camera.rotation.set(view.pitch + movement.pitch, view.yaw + Math.PI, movement.roll);
       for (const material of readouts) material.emissiveIntensity = lit * (1.2 + rpm * 1.6);
       // Gauge faces only warm up faintly; the readouts carry the light.
       for (const material of gauges) material.emissiveIntensity = lit * (.04 + rpm * .12);
@@ -248,10 +252,10 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
       view.zoom += (target.zoom - view.zoom) * ease;
       const settled = Math.abs(target.yaw - view.yaw) < 1e-4 && Math.abs(target.pitch - view.pitch) < 1e-4 && Math.abs(target.zoom - view.zoom) < 1e-4;
       if (settled) { view.yaw = target.yaw; view.pitch = target.pitch; view.zoom = target.zoom; }
-      needlesMoving = needles.update(dt, current.current.engine.lit, current.current.engine.rpm);
-      draw();
+      needlesMoving = needles.update(dt, current.current.engine, time);
+      draw(time);
       const engineOn = current.current.engine.lit > 0;
-      if (!settled || held.size || velocity.yaw || velocity.pitch || needlesMoving || (engineOn && !reduceMotion)) frame = requestAnimationFrame(tick);
+      if (current.current.active && (!settled || held.size || velocity.yaw || velocity.pitch || needlesMoving || (engineOn && !reduceMotion))) frame = requestAnimationFrame(tick);
       else lastTime = 0;
     }
     function wake() { if (!frame && !disposed) frame = requestAnimationFrame(tick); }
@@ -363,6 +367,7 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
       const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
       if (upgrading || saveData || !ready || disposed) return;
       upgrading = true; setDetail('loading');
+      // eslint-disable-next-line react-hooks/rules-of-hooks -- Meshopt worker setup is not a React Hook.
       MeshoptDecoder.useWorkers?.(2);
       new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${BATMOBILE_MEDIA}/cockpit-ultra.glb`).then(async gltf => {
         if (disposed) { release(gltf.scene); return; }
@@ -392,7 +397,7 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
     };
   }, []);
   useEffect(() => { if (active && !loading && !failed) { actions.current?.resize(); actions.current?.reset(); } }, [active, loading, failed]);
-  useEffect(() => { wakeRef.current(); }, [engine.lit, engine.rpm, active]);
+  useEffect(() => { wakeRef.current(); }, [engine.lit, engine.rpm, engine.motion, active]);
   useEffect(() => { if (active && !loading && !failed) upgradeRef.current(); }, [active, loading, failed]);
   return <div data-detail={detail}>
     {detail === 'loading' ? <p className="gear-batmobile-cockpit-detail" aria-hidden="true">{COPY.detail[locale]}</p> : null}

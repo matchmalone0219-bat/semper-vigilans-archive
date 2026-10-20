@@ -2463,26 +2463,73 @@
     }
   },
   {
+    "asset": "/media/gear-archive/batmobile/engine-recording.m4a",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/【新蝙蝠侠】感受一下新蝙蝠车的压迫感。.mp4",
+    "sourceSha256": "62fbe6d4d4fa4b970622bdfbe24321246a729fcc36b513873e711373cd0196e5",
+    "sourceType": "user-provided-film-excerpt",
+    "sourceTitle": "【新蝙蝠侠】感受一下新蝙蝠车的压迫感。",
+    "delivery": {
+      "format": "M4A/AAC",
+      "bytes": 326355,
+      "startSeconds": 16.4,
+      "endSeconds": 36.5,
+      "durationSeconds": 20.1,
+      "sampleRate": 44100,
+      "channels": 2,
+      "editing": "Audio-only passthrough; all 867 AAC packets byte-identical to the original (a contiguous run from source packet 705). The user identifies the sharp sound near source 17 s as the engine/rev attack; ignition and every throttle press start on it at 17.35 s, and the roar that follows runs to 19.6 s. No denoising, filtering, pitch shift, resampling or re-encoding. Ignition fade-in 0.04 s; throttle attack fade-in 0.025 s; on the catch the ignition roar fades over 0.8 s while the loops rise (0.25 s time constant); running-loop overlap 0.12 s.",
+      "segments": {
+        "crank": {
+          "sourceStartSeconds": 17.35,
+          "durationSeconds": 2.25
+        },
+        "throttleAttack": {
+          "sourceStartSeconds": 17.35,
+          "durationSeconds": 2.25
+        },
+        "idle": {
+          "sourceStartSeconds": 33.0,
+          "durationSeconds": 3.5
+        },
+        "rev": {
+          "sourceStartSeconds": 27.2,
+          "durationSeconds": 3
+        }
+      },
+      "loading": "Fetched only after boarding; one decoded stereo recording reused for ignition and both running-engine loops; stopped on exit or film playback.",
+      "sha256": "cad95233de6e7421e4e2272ce8c7a2610dcc9aee15de8b741348d754f36a382c"
+    }
+  },
+  {
     "asset": "/media/gear-archive/batmobile/engine-ignition-fade.mp4",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/【新蝙蝠侠】感受一下新蝙蝠车的压迫感。.mp4",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/【新蝙蝠侠】感受一下新蝙蝠车的压迫感。.mp4",
     "sourceSha256": "62fbe6d4d4fa4b970622bdfbe24321246a729fcc36b513873e711373cd0196e5",
     "sourceType": "user-provided-film-excerpt",
     "sourceTitle": "【新蝙蝠侠】感受一下新蝙蝠车的压迫感。",
     "delivery": {
       "format": "MP4/H.264/AAC",
-      "bytes": 6920073,
-      "startSeconds": 17.1,
-      "endSeconds": 37.8,
-      "durationSeconds": 20.7,
+      "bytes": 9367117,
+      "startSeconds": 16.4,
+      "endSeconds": 42.5,
+      "durationSeconds": 26.1,
       "sampleRate": 44100,
       "channels": 2,
       "editing": {
-        "fadeOutSeconds": 0.8,
-        "picture": "to black",
-        "originalAudio": "to silence",
-        "gainBeforeFadeDb": 0
+        "fadeInSeconds": 0.4,
+        "fadeOutSeconds": 1.25,
+        "finalBlackAndSilenceSeconds": 0.15,
+        "picture": "fade from black and back to black",
+        "originalAudio": "fade from silence and back to silence",
+        "videoEncoding": "H.264 High profile; original dimensions, 30 fps; high bitrate quality export for baked fades",
+        "audioEncoding": "AAC 256 kbps, 44.1 kHz stereo; fades applied",
+        "gainBeforeFadeDb": 0,
+        "engineAttack": "Original 17 s engine sound retained; fade-in is complete at source 16.8 s, before the attack."
       },
-      "loading": "Video and audio fetched only on explicit play button activation; native playback controls"
+      "loading": "Video fetched only after release at the red line; native playback controls; inherits sound toggle.",
+      "width": 1920,
+      "height": 804,
+      "fps": 30,
+      "videoFrames": 783,
+      "sha256": "cadd90c2bd744b8252912bceaccd593ab419bd98b61476a451a04e1274273e7b"
     }
   },
   {

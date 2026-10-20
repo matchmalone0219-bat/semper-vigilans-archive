@@ -59,8 +59,11 @@ test("the case folder opens exhibit by exhibit as the trail goes on", async () =
   assert.deepEqual([...new Set(RIDDLER_TRAIL.map((step) => step.caseId).filter(Boolean))].sort(), [...caseIds].sort());
 
   const at = (reached) => caseFolderAccess(reached, caseOf);
-  // Clue 01: case one and its first two exhibits; the thumb drive, its revelations and later cases stay sealed.
+  // Clue 01: case one and the first riddle card; the thumb drive, its revelations and later cases stay sealed.
   assert.equal(at(0).evidenceLockedUntil("ev-01-card"), null);
+  // The carpet tucker is known for the murder weapon only when the flat is searched again, clue 16.
+  assert.equal(at(14).evidenceLockedUntil("ev-01-knife"), 15);
+  assert.equal(at(15).evidenceLockedUntil("ev-01-knife"), null);
   assert.equal(at(0).evidenceLockedUntil("ev-01-thumb"), 1);
   assert.equal(at(0).revelationLockedUntil("case-01-mitchell"), 1);
   assert.equal(at(0).caseLockedUntil("case-01-mitchell"), null);

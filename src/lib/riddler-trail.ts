@@ -38,7 +38,8 @@ export const RIDDLER_TRAIL: TrailStep[] = [
       en: "On Halloween night Mayor Don Mitchell is murdered alone in his study, his face bound in tape reading NO MORE LIES and his right thumb cut off. Gordon brings the Batman onto the scene over Commissioner Savage's objections. The Riddler's first card for the Batman asks a riddle: what does a liar do when he's dead?",
     },
     caseId: "case-01-mitchell",
-    evidenceIds: ["ev-01-card", "ev-01-knife"],
+    // The carpet tucker is only known for the murder weapon after the Riddler is caught (clue 16).
+    evidenceIds: ["ev-01-card"],
   },
   {
     id: "mayor-car",
@@ -209,7 +210,7 @@ export const RIDDLER_TRAIL: TrailStep[] = [
     },
     placeId: "riddler-room",
     region: "downtown",
-    evidenceIds: ["ev-05-blueprint"],
+    evidenceIds: ["ev-01-knife", "ev-05-blueprint"],
   },
   {
     id: "seawall",

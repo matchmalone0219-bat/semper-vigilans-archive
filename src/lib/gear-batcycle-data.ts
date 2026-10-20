@@ -38,10 +38,6 @@ export const MOTORCYCLE_HEADINGS = BATCYCLE_VIEWS.map((_, index) => -index * 45)
 
 export const BATCYCLE_COPY = {
   title: { zh: "蝙蝠机车", en: "Batcycle" },
-  provenance: {
-    zh: "模型复原 · Ash Thorp 设计参考",
-    en: "Model reconstruction · Ash Thorp design reference",
-  },
   reference: {
     zh: "Ash Thorp / ALT Creative · 设计图",
     en: "Ash Thorp / ALT Creative · Design illustration",
@@ -84,10 +80,6 @@ export const DRIFTER_BIKE_MEDIA_FILES = [
 export const DRIFTER_BIKE_COPY = {
   ...BATCYCLE_COPY,
   title: { zh: "流浪者摩托", en: "Drifter motorcycle" },
-  provenance: {
-    zh: "模型复原 · Honda CB750 Café Racer",
-    en: "Model reconstruction · Honda CB750 Café Racer",
-  },
   reference: {
     zh: "流浪者摩托 · 设定参考",
     en: "Drifter motorcycle · Design reference",
@@ -113,8 +105,8 @@ export const DRIFTER_OVERLAY_ALIGN: Record<string, { scale: number; x: number; y
 export const MOTORCYCLE_COMPARE_COPY = {
   title: { zh: "机车对照", en: "Motorcycle comparison" },
   subtitle: {
-    zh: "两台模型复原 · 同一视角对照",
-    en: "Two model reconstructions · seen from the same angle",
+    zh: "两台机车 · 同一视角对照",
+    en: "Two motorcycles · seen from the same angle",
   },
   modes: { zh: "对照方式", en: "Comparison mode" },
   pair: { zh: "并排", en: "Side by side" },

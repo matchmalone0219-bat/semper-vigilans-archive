@@ -94,7 +94,7 @@ export function GearRelatedCorvette({ item, onRecord }: PanelProps) {
           <p className="gear-related-overlay-hint">{text(COPY.corvette.hint)}</p>
         )}
         {flash ? <span className="gear-corvette-flash" key={flash} aria-hidden="true" /> : null}
-        <span className="gear-related-credit">{text(shown.credit)}</span>
+        {shown.credit ? <span className="gear-related-credit">{text(shown.credit)}</span> : null}
       </div>
       <div className="gear-related-controls">
         <button type="button" className="gear-related-action" onClick={shoot}>
@@ -179,7 +179,7 @@ export function GearRelatedSignal({ item, onRecord }: PanelProps) {
             aria-hidden={index === frame ? undefined : true} data-frame={index}
             data-active={index === frame ? "true" : "false"} loading="lazy" draggable={false} />
         ))}
-        <span className="gear-related-credit">{text(shown.credit)}</span>
+        {shown.credit ? <span className="gear-related-credit">{text(shown.credit)}</span> : null}
       </div>
       <div className="gear-related-controls">
         <button type="button" className="gear-related-action" aria-pressed={lit} onClick={toggle}>

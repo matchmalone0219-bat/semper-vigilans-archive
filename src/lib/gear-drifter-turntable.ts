@@ -4,7 +4,7 @@ export const DRIFTER_TURNTABLE = {
   src: "/media/gear-archive/turntable-drifter-reconstruction.webp",
   modelSrc: "/media/gear-archive/turntable-drifter-clay-hood.png",
   width: 1536, height: 1024, canvasWidth: 664,
-  provenance: { zh: "专题复原图", en: "Archive reconstruction" },
+  provenance: { zh: "生成图像", en: "Generated image" },
 };
 export const DRIFTER_REGIONS: Array<{ id: string; name: Bilingual }> = [
   { id: "cap", name: { zh: "鸭舌帽", en: "Baseball cap" } },

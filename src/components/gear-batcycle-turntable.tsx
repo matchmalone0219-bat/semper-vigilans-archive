@@ -91,7 +91,7 @@ export function GearBatcycleTurntable({
         onBack={onBack}
         backLabel={backLabel}
         title={COPY.title[locale]}
-        subtitle={(failed ? COPY.reference : COPY.provenance)[locale]}
+        subtitle={failed ? COPY.reference[locale] : undefined}
         action={<button type="button" className="gear-person-form-switch" onClick={onChange}>{COPY.change[locale]}</button>}
       />
       <div
@@ -164,7 +164,7 @@ export function GearBatcycleTurntable({
             width={1600}
             height={1000}
             draggable={false}
-            alt={`${COPY.title[locale]} · ${view.name[locale]} · ${(failed ? COPY.reference : COPY.provenance)[locale]}`}
+            alt={`${COPY.title[locale]} · ${view.name[locale]}`}
             onError={() => setFailed(true)}
           />
           {!failed ? <GearOrbitRing layer="front" {...orbit} /> : null}

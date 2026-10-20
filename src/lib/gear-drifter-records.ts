@@ -11,7 +11,7 @@ const SPECIMEN_ARCHIVE: GearSource = {
   sourceTier: "archive",
 };
 const RECONSTRUCTION_SOURCE: GearSource = {
-  source: "Semper Vigilans 专题概念复原 / Archive Visual Reconstruction",
+  source: "生成图像 / Generated image",
   sourceUrl: "https://alextoons.com/blog/brucewaynethebatman",
   sourceTier: "archive",
 };
@@ -72,9 +72,9 @@ const WORKWEAR_PHOTO: GearPlate = {
 const RECONSTRUCTION: GearPlate = {
   src: "/media/gear-archive/turntable-drifter-reconstruction.webp",
   title: b("流浪者四视图", "Drifter four-view sheet"),
-  caption: b("Semper Vigilans 专题复原图：正面、四分之三、侧面与背面形态。", "Archive reconstruction: front, three-quarter, side, and back elevations."),
-  stage: b("专题概念复原", "Archive visual reconstruction"),
-  credit: "Semper Vigilans 专题概念复原",
+  caption: b("正面、四分之三、侧面与背面形态。", "Front, three-quarter, side and back elevations."),
+  stage: b("生成图像", "Generated image"),
+  credit: "生成图像 / Generated image",
   provenance: RECONSTRUCTION_SOURCE,
 };
 const HELMET_FRAME: GearPlate = {

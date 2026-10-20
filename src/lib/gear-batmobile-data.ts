@@ -28,7 +28,6 @@ export const BATMOBILE_MEDIA = '/media/gear-archive/batmobile';
 
 export const BATMOBILE_COPY = {
   title: { zh: '蝙蝠车', en: 'Batmobile' },
-  provenance: { zh: 'B3DSERK 模型 · 专题材质复原', en: 'B3DSERK model · Archive material reconstruction' },
   reference: { zh: 'Ash Thorp / ALT Creative · 设计图', en: 'Ash Thorp / ALT Creative · Design illustration' },
   enter: { zh: '上车', en: 'Board' },
   exterior: { zh: '下车', en: 'Step out' },

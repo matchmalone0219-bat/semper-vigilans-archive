@@ -122,7 +122,6 @@ export function GearWorkbench({ records, onBack, onRecord, dialogOpen, focusId, 
     <GearStageBar
       onBack={onBack}
       title={COPY.title[locale]}
-      subtitle={COPY.provenance[locale]}
       action={<span className="gear-workbench-count" aria-label={`${COPY.inspected[locale]} ${doneCount} / ${records.length}`}>
         {COPY.inspected[locale]} {doneCount} / {records.length}
       </span>}

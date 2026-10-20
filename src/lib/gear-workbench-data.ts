@@ -5,7 +5,6 @@ export const WORKBENCH_MAIN = "/media/gear-archive/workbench-model/main.webp";
 export const WORKBENCH_REGIONS = regions as Record<string, { path: string; box: number[] }>;
 export const WORKBENCH_COPY = {
   title: { zh: "工作台", en: "Workbench" },
-  provenance: { zh: "模型陈列", en: "Model display" },
   back: { zh: "返回蝙蝠洞", en: "Return to Batcave" },
   hint: { zh: "选择装备，查看结构与档案", en: "Select equipment to inspect its form and archive" },
   returnItem: { zh: "放回工作台", en: "Return to workbench" },

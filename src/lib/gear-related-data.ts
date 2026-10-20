@@ -49,12 +49,12 @@ export const CORVETTE_FRAMES: CorvetteFrame[] = [
 // the model loads. The lamp face is the dossier plate; the two sky frames are cut from a collage of film stills the
 // user supplied (735 px wide, to be swapped for full-resolution frames under the same names).
 export const SIGNAL_POSTER = "/media/gear-archive/signal/bat-signal-poster.jpg";
-export const SIGNAL_FRAMES: { src: string; thumb?: string; caption: Bilingual; credit: Bilingual }[] = [
+// The first frame (the 3D lamp) carries no credit line; the film stills keep theirs.
+export const SIGNAL_FRAMES: { src: string; thumb?: string; caption: Bilingual; credit?: Bilingual }[] = [
   {
     src: SIGNAL_POSTER,
     thumb: "/media/gear-archive/signal/bat-signal-thumb.jpg",
     caption: bilingual("信号灯三维模型", "The Bat-Signal in 3D"),
-    credit: bilingual("三维模型 · 依影片道具制作的打印件", "3D model · print replica of the film prop"),
   },
   {
     src: "/media/gear-signal.jpg",

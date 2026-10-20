@@ -276,7 +276,7 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
       {engineVideoError ? <p role="status">{locale === 'zh' ? '视频暂时无法播放，请关闭后重试。' : 'Video could not play. Close and try again.'}</p> : null}
     </dialog>
     <GearStageBackdrop />
-    <GearStageBar onBack={onBack} title={COPY.title[locale]} subtitle={(imageFailed ? COPY.reference : COPY.provenance)[locale]}
+    <GearStageBar onBack={onBack} title={COPY.title[locale]} subtitle={imageFailed ? COPY.reference[locale] : undefined}
       action={inside ? <button type="button" className="gear-batmobile-step-out" onClick={stepOut}>{COPY.exterior[locale]}</button> : null} />
     <div hidden={inside}>
       <div ref={stage} key={`jolt-${jolt}`} className="gear-batmobile-stage" tabIndex={0} role="group" aria-label={`${view.name[locale]} · ${COPY.rotate[locale]}`}
@@ -308,7 +308,7 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
           <div className="gear-batmobile-zoom" style={{ transformOrigin: focus ? `${focus[0]}% ${focus[1]}%` : undefined }}>
             {!imageFailed ? <GearOrbitRing layer="back" {...orbit} /> : null}
             <img src={imageFailed ? '/media/gear-archive/batmobile-a.jpg' : view.color} width={1600} height={1000} draggable={false}
-              alt={`${COPY.title[locale]} · ${view.name[locale]} · ${(imageFailed ? COPY.reference : COPY.provenance)[locale]}`} onError={() => { setImageFailed(true); setSelected(null); }} />
+              alt={`${COPY.title[locale]} · ${view.name[locale]}`} onError={() => { setImageFailed(true); setSelected(null); }} />
             {engineOn && !inside && !imageFailed ? <div className="gear-batmobile-running" aria-hidden="true">
               {(HEADLIGHTS[view.id] ?? []).map(([x, y], i) => <span key={i} className="gear-batmobile-headlight" style={{ left: `${x}%`, top: `${y}%` }} />)}
               {shapes.engine ? <svg viewBox="0 0 1600 1000" preserveAspectRatio="none"><defs><filter id={`${clipId}-heat`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14" /></filter></defs>

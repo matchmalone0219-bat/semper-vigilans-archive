@@ -4759,5 +4759,23 @@
     "sourceFile": "Render of /media/gear-archive/signal/bat-signal.glb (switched on), signal-lamp-check.mjs --thumb",
     "delivery": "JPEG quality 78; 676 x 451; contact-strip thumbnail",
     "sha256": "d2f597551c23747190c862b05efd5fa0143f8ad5ad82e381d3acf3ba9f92a1df"
+  },
+  {
+    "asset": "/media/gear-archive/workbench-ballistics-cowl.jpg",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/the batman/187419fe05b26648a28cd1a9b68f4346.jpg",
+    "sourceSha256": "b4bb7906f84cdf95bd85f85e697fc8a640ee170033c8cb7b39638f509b641d4b",
+    "source": "The Art of The Batman · Warner Bros. / DC",
+    "label": "Test cowl on the ballistics bench vise",
+    "delivery": "Copied unchanged (byte-identical JPEG)",
+    "usage": "Source plate for the ballistics-bench part in the workbench work order (10-20)"
+  },
+  {
+    "asset": "/media/gear-archive/workbench-ballistics-armor.jpg",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/the batman/995b505a1eb37b505139097f2362ef85.jpg",
+    "sourceSha256": "1b5bca59f3f3b79f5c14b52a9ac4d16b4bb211c11568d6e2ea9ad2f091b01075",
+    "source": "The Art of The Batman · Warner Bros. / DC",
+    "label": "Torso armour on the ballistics target",
+    "delivery": "Copied unchanged (byte-identical JPEG)",
+    "usage": "Source plate for the ballistics-bench part in the workbench work order (10-20)"
   }
 ]

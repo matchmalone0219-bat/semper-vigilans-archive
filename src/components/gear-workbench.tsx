@@ -8,7 +8,7 @@ import { Check } from "lucide-react";
 import type { ArchiveGear } from "@/lib/gear-archive";
 import { useGearViewed } from "@/lib/gear-discovery";
 import { useI18n } from "@/lib/i18n";
-import { WORKBENCH_COPY as COPY, WORKBENCH_MAIN, WORKBENCH_REGIONS, WORKBENCH_TAGS } from "@/lib/gear-workbench-data";
+import { WORKBENCH_COPY as COPY, WORKBENCH_MAIN, WORKBENCH_PARTS, WORKBENCH_REGIONS, WORKBENCH_TAGS } from "@/lib/gear-workbench-data";
 import { GearStageBackdrop, GearStageBar, GearStageFooter } from "./gear-stage-frame";
 import "./gear-workbench.css";
 
@@ -40,19 +40,24 @@ export function GearWorkbench({ records, onBack, onRecord, dialogOpen, focusId, 
   const card = useRef<HTMLElement>(null);
   const opener = useRef<Element | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  // A part of the lit piece picked on its own (the cowl or armour on the ballistics bench).
+  const [partId, setPartId] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [mainFailed, setMainFailed] = useState(false);
   const [plateFailed, setPlateFailed] = useState(false);
   // Pieces lit this visit; a piece whose dossier was opened before counts as inspected too.
   const [inspected, setInspected] = useState<Set<string>>(() => new Set());
   const item = records.find((record) => record.id === selected);
-  const region = item ? WORKBENCH_REGIONS[item.id] : undefined;
+  const parts = WORKBENCH_PARTS.filter((p) => p.parent === selected);
+  const part = parts.find((p) => p.id === partId);
+  const region = part ? part.region : item ? WORKBENCH_REGIONS[item.id] : undefined;
   const plate = item?.plates[0];
   const lit = records.find((record) => record.id === hovered);
   const pieces = records.filter((record) => record.id !== JOURNAL);
   const done = (id: string) => inspected.has(id) || viewed.has(id);
   const doneCount = records.filter((record) => done(record.id)).length;
-  function reset() { setPlateFailed(false); }
+  function reset() { setPlateFailed(false); setPartId(null); }
+  function pickPart(id: string) { setPartId(id); setPlateFailed(false); }
   function pick(id: string) {
     opener.current = document.activeElement;
     if (pan.current) panAt.current = pan.current.scrollLeft;
@@ -88,7 +93,6 @@ export function GearWorkbench({ records, onBack, onRecord, dialogOpen, focusId, 
     if (image.complete) { const frame = requestAnimationFrame(centrePan); return () => cancelAnimationFrame(frame); }
     image.addEventListener("load", centrePan, { once: true });
     return () => image.removeEventListener("load", centrePan);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     if (selected || !pan.current || panAt.current === null) return;
@@ -98,6 +102,12 @@ export function GearWorkbench({ records, onBack, onRecord, dialogOpen, focusId, 
     if (focusId && WORKBENCH_REGIONS[focusId] && focusId !== selected && focusId !== JOURNAL) { setSelected(focusId); reset(); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusId]);
+  // A part picked or put back: its work order (or the piece's again) takes focus.
+  useEffect(() => {
+    if (!selected || dialogOpen) return;
+    card.current?.focus({ preventScroll: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [partId]);
   // A lit piece: the work order takes focus, and phones pan the bench so the piece sits in the middle.
   useEffect(() => {
     if (!selected) return;
@@ -116,7 +126,7 @@ export function GearWorkbench({ records, onBack, onRecord, dialogOpen, focusId, 
     aria-label={COPY.title[locale]} onKeyDown={(event) => {
       if (event.key !== "Escape" || dialogOpen) return;
       event.preventDefault(); event.stopPropagation();
-      if (selected) putBack(); else onBack();
+      if (part) setPartId(null); else if (selected) putBack(); else onBack();
     }}>
     <GearStageBackdrop />
     <GearStageBar
@@ -130,7 +140,10 @@ export function GearWorkbench({ records, onBack, onRecord, dialogOpen, focusId, 
       <div className="gear-workbench-stage" data-inspecting={Boolean(item)}>
         <div ref={pan} className="gear-workbench-pan">
           <div className="gear-workbench-scene" style={item ? leanIn(region?.box) : undefined}
-            onClick={(event) => { if (item && !(event.target as Element).closest("[data-workbench-pick]")) putBack(); }}>
+            onClick={(event) => {
+              if (!item || (event.target as Element).closest("[data-workbench-pick], [data-workbench-part], [data-workbench-part-tag]")) return;
+              if (part) setPartId(null); else putBack();
+            }}>
             {mainFailed ? <p className="gear-workbench-error" role="status">{COPY.loadingError[locale]}</p> : <>
               <img src={WORKBENCH_MAIN} width={1600} height={1000} draggable={false}
                 alt={locale === "zh" ? `固定视角工作台与${records.length}项工具、试验设备` : `Fixed view of the workbench and ${records.length} tools and test fixtures`}
@@ -144,6 +157,8 @@ export function GearWorkbench({ records, onBack, onRecord, dialogOpen, focusId, 
                     data-lit={hovered === record.id} data-selected={selected === record.id} onPointerEnter={() => setHovered(record.id)} onPointerLeave={() => setHovered(null)}
                     onClick={() => pick(record.id)} />;
                 })}
+                {parts.map((p) => <path key={p.id} className="gear-workbench-part" d={p.region.path} fillRule="evenodd" data-workbench-part={p.id}
+                  data-selected={partId === p.id} onClick={() => pickPart(p.id)} />)}
                 {records.map((record) => {
                   const spot = WORKBENCH_TAGS[record.id]; if (!spot) return null;
                   return <g key={record.id} className="gear-workbench-string" data-lit={hovered === record.id}>
@@ -169,11 +184,35 @@ export function GearWorkbench({ records, onBack, onRecord, dialogOpen, focusId, 
                   </button>;
                 })}
               </div>
+              {parts.length ? <div className="gear-workbench-part-tags" role="group" aria-label={COPY.partsHint[locale]}>
+                {parts.map((p) => <button key={p.id} type="button" className="gear-workbench-part-tag" data-workbench-part-tag={p.id}
+                  aria-pressed={partId === p.id} aria-controls="workbench-card" style={pct(p.tag)} onClick={() => pickPart(p.id)}>
+                  {p.name[locale]}
+                </button>)}
+              </div> : null}
             </>}
           </div>
         </div>
       </div>
-      {item ? <aside ref={card} id="workbench-card" key={item.id} className="gear-workbench-card" tabIndex={-1} aria-label={`${COPY.card[locale]} · ${item.name[locale]}`}>
+      {item && part ? <aside ref={card} id="workbench-card" key={part.id} className="gear-workbench-card" data-part={part.id} tabIndex={-1}
+        aria-label={`${COPY.card[locale]} · ${part.name[locale]}`}>
+        <p className="gear-workbench-card-no">{COPY.card[locale]} · {recordNumber(item.id)} · {String(parts.indexOf(part) + 1).padStart(2, "0")}</p>
+        <h3>{part.name[locale]}</h3>
+        <dl>
+          <dt>{COPY.partOf[locale]}</dt><dd>{item.name[locale]}</dd>
+          <dt>{COPY.summary[locale]}</dt><dd>{part.summary[locale]}</dd>
+        </dl>
+        <button type="button" className="gear-workbench-plate" aria-haspopup="dialog"
+          aria-label={`${COPY.source[locale]} · ${part.plate.title[locale]} · ${COPY.archive[locale]}`} onClick={() => onRecord(part.record)}>
+          {!plateFailed ? <img src={part.plate.src} alt="" loading="lazy" onError={() => setPlateFailed(true)} /> : null}
+          <span><b>{COPY.source[locale]}</b>{part.plate.stage[locale]} · {part.plate.credit}</span>
+        </button>
+        <div className="gear-workbench-card-actions">
+          <button type="button" onClick={() => setPartId(null)}>{COPY.backToPiece[locale]}</button>
+          <button type="button" onClick={putBack}>{COPY.returnItem[locale]}</button>
+          <button type="button" aria-haspopup="dialog" onClick={() => onRecord(part.record)}>{COPY.archive[locale]}</button>
+        </div>
+      </aside> : item ? <aside ref={card} id="workbench-card" key={item.id} className="gear-workbench-card" tabIndex={-1} aria-label={`${COPY.card[locale]} · ${item.name[locale]}`}>
         <p className="gear-workbench-card-no">{COPY.card[locale]} · {recordNumber(item.id)}</p>
         <h3>{item.name[locale]}</h3>
         <dl>
@@ -193,7 +232,7 @@ export function GearWorkbench({ records, onBack, onRecord, dialogOpen, focusId, 
         </div>
       </aside> : null}
     </div>
-    <GearStageFooter hint={<span aria-live="polite">{item ? COPY.inspectHint[locale] : lit ? lit.name[locale] : COPY.benchHint[locale]}</span>}>
+    <GearStageFooter hint={<span aria-live="polite">{item ? (parts.length && !part ? `${COPY.partsHint[locale]} · ${COPY.inspectHint[locale]}` : COPY.inspectHint[locale]) : lit ? lit.name[locale] : COPY.benchHint[locale]}</span>}>
       <details className="gear-workbench-catalogue"><summary>{locale === "zh" ? "装备目录" : "Equipment catalogue"} ({records.length})</summary>
         <nav aria-label={locale === "zh" ? "工作台装备" : "Workbench equipment"}>{records.map(record => <button type="button" key={record.id}
           data-cave-record={record.id} aria-pressed={selected === record.id} onClick={(event) => { event.currentTarget.closest("details")?.removeAttribute("open"); pick(record.id); }}>

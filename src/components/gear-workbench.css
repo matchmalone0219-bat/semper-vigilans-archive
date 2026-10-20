@@ -115,3 +115,20 @@
   .gear-workbench-scene, .gear-workbench-scene svg path, .gear-workbench-tag, .gear-workbench-tags, .gear-workbench-string { transition: none; }
   .gear-workbench-card { animation: none; }
 }
+
+/* Parts of the lit ballistics bench, picked on their own (10-20): a dashed outline and a small paper label above. */
+.gear-workbench-scene svg .gear-workbench-part { fill: transparent; stroke: #f2ead6b3; stroke-width: 1.6; stroke-dasharray: 4 3; cursor: pointer; pointer-events: all; }
+.gear-workbench-scene svg .gear-workbench-part:hover, .gear-workbench-scene svg .gear-workbench-part[data-selected="true"] { stroke: #fff; stroke-dasharray: none; stroke-width: 2.2; }
+.gear-workbench-part-tags { position: absolute; inset: 0; pointer-events: none; }
+.gear-workbench-part-tag {
+  position: absolute; translate: -50% -100%; pointer-events: auto; min-height: 30px; padding: 4px 10px;
+  font: 600 13px/1.2 "SV Note", "Noto Sans SC", cursive; color: #2f2a22; white-space: nowrap;
+  background: #e8dfc9; border: 0; box-shadow: 0 2px 6px #0009; cursor: pointer;
+}
+.gear-workbench-part-tag:hover, .gear-workbench-part-tag[aria-pressed="true"] { background: #f2ead6; color: #000; }
+.gear-workbench-part-tag:focus-visible { outline: 2px solid #f2ead6; outline-offset: 2px; }
+@media (max-width: 700px) {
+  .gear-workbench-part-tag { min-height: 44px; min-width: 44px; padding: 6px 10px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .gear-workbench-part-tag { transition: none; } }
+

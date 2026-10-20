@@ -1,5 +1,6 @@
 import type { ArchiveGear } from "./gear-archive";
 import regions from "./gear-workbench-regions.json";
+import partRegions from "./gear-workbench-parts.json";
 
 export const WORKBENCH_MAIN = "/media/gear-archive/workbench-model/main.webp";
 export const WORKBENCH_REGIONS = regions as Record<string, { path: string; box: number[] }>;
@@ -21,7 +22,59 @@ export const WORKBENCH_COPY = {
   design: { zh: "设计", en: "Design" },
   read: { zh: "阅读", en: "Read" },
   source: { zh: "来源图", en: "Source plate" },
+  // Parts of a lit piece that can be picked on their own (10-20).
+  partOf: { zh: "所在设备", en: "Part of" },
+  backToPiece: { zh: "返回试验台", en: "Back to the bench" },
+  partsHint: { zh: "点头罩或胸甲，单独查看", en: "Pick the cowl or the armour to look at it on its own" },
 } as const;
+
+export type WorkbenchPart = {
+  id: string;
+  /** The lit piece the part sits on. */
+  parent: string;
+  name: { zh: string; en: string };
+  summary: { zh: string; en: string };
+  /** The suit dossier the part opens. */
+  record: string;
+  plate: { src: string; title: { zh: string; en: string }; stage: { zh: string; en: string }; credit: string };
+  /** The bottom centre of its small tag, just above the part, in the 1600 x 1000 render. */
+  tag: [number, number];
+  region: { path: string; box: number[] };
+};
+
+const PART_REGIONS = partRegions as Record<string, { path: string; box: number[] }>;
+const ART_BOOK = { stage: { zh: "设定集图版", en: "Art-book plate" }, credit: "The Art of The Batman · Warner Bros. / DC" };
+
+// The ballistics bench carries the test cowl on its vise and the torso armour on its target frame. Outlines come from
+// object masks of the same v09 camera (analysis/v09/render-parts-mask.py, package-parts.py).
+export const WORKBENCH_PARTS: WorkbenchPart[] = [
+  {
+    id: "ballistics-cowl",
+    parent: "ballistics-bench",
+    name: { zh: "测试头罩", en: "Test cowl" },
+    summary: {
+      zh: "夹在弹道试验台台钳上的皮质头罩，表面留着浅浅的冲击凹痕。",
+      en: "The leather cowl clamped in the ballistics bench vise, its surface marked with shallow impact dents.",
+    },
+    record: "cowl",
+    plate: { src: "/media/gear-archive/workbench-ballistics-cowl.jpg", title: { zh: "台钳上的测试头罩", en: "Test cowl on the vise" }, ...ART_BOOK },
+    tag: [187, 356],
+    region: PART_REGIONS["ballistics-cowl"],
+  },
+  {
+    id: "ballistics-armor",
+    parent: "ballistics-bench",
+    name: { zh: "测试胸甲", en: "Test torso armour" },
+    summary: {
+      zh: "绑在立式靶架上的胸甲：胸前留着徽记安装位，下方三道向上的腹部人字形甲片，用来在出勤前测试胸甲的防弹极限。",
+      en: "The torso armour strapped to the upright target: an empty emblem mount on the chest and three upward abdominal chevrons, used to test the armour's ballistic limits before a patrol.",
+    },
+    record: "chest-armor",
+    plate: { src: "/media/gear-archive/workbench-ballistics-armor.jpg", title: { zh: "靶架上的测试胸甲", en: "Torso armour on the target" }, ...ART_BOOK },
+    tag: [461, 124],
+    region: PART_REGIONS["ballistics-armor"],
+  },
+];
 
 // Where each paper tag hangs (x, y of its top centre) and the point its string ties to, in the 1600 x 1000 main render.
 // Tags sit in empty parts of the scene: the corners above the tables and the band below the main desk.

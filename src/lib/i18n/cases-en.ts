@@ -102,7 +102,7 @@ export const CASE_FILES_EN: Record<string, CaseFileEn> = {
       "ev-03-envelope": {
         name: "Chest-Taped 'To the Batman' Envelope",
         type: "Evidence Packaging",
-        desc: "Green envelope taped horizontally across the victim's suit jacket with yellow packing tape, handwritten 'TO THE BATMAN', enclosing interrogation instructions.",
+        desc: "Yellow envelope taped horizontally across the victim's chest with industrial duct tape, handwritten 'TO THE BATMAN', enclosing interrogation instructions.",
       },
       "ev-03-phone": {
         name: "Livestream iPhone & Two-Way Audio Feed",
@@ -110,9 +110,9 @@ export const CASE_FILES_EN: Record<string, CaseFileEn> = {
         desc: "Smartphone taped to the victim's chest with an active encrypted FaceTime feed broadcasting modulated audio of the Riddler demanding answers over speakerphone.",
       },
       "ev-03-matrix": {
-        name: "Three-Riddle Question Cards Matrix",
+        name: "To the Batman Encrypted Greeting Card (Phone Clue)",
         type: "Encrypted Document",
-        desc: "Physical triad of handwritten riddle cards targeting: 1) the legal definition of bribery; 2) the Drops narcotic distribution network; 3) the true identity of the informant who turned state's evidence on Salvatore Maroni.",
+        desc: "Handwritten folding greeting card recovered from the yellow envelope taped to Colson's chest. Cover features vintage illustration reading 'IN THESE TRYING TIMES... NEVER FORGET...', inside features substitution cipher grid and underlined scrawl '...I'm just a Phone Call Away / ANSWER.' directing Batman to answer the taped smartphone for the live FaceTime interrogation (all three riddles were delivered verbally during the call, not written across three cards).",
       },
     },
   },

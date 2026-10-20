@@ -1,20 +1,20 @@
-import { GothamJournal } from "@/components/gotham-journal";
 import { BRUCE_JOURNALS } from "@/lib/cases";
 import { WORKBENCH_JOURNAL } from "@/lib/gear-workbench-data";
-import { GearWorkbench } from "@/components/gear-workbench";
+
 import { GearOrbitRing } from "@/components/gear-orbit-ring";
 import { GearRelatedCorvette, GearRelatedSignal } from "@/components/gear-related";
-import { GearBatcycleTurntable } from '@/components/gear-batcycle-turntable';
-import { GearMotorcycleCompare } from '@/components/gear-motorcycle-compare';
+
+
 import { MOTORCYCLE_COMPARE_COPY } from '@/lib/gear-batcycle-data';
-import { GearBatmobileTurntable } from '@/components/gear-batmobile-turntable';
-import { GearComparison } from "@/components/gear-comparison";
+
+
 import { GearStageBackdrop, GearStageBar, GearStageFooter } from "@/components/gear-stage-frame";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Expand, Crosshair, Minimize2, X } from "lucide-react";
 import { Lightbox } from "@/components/lightbox";
-import { GearCaveScene, type CaveArea, CAVE_AREAS, DEFAULT_CAVE_OUTLINES } from "@/components/gear-cave-scene";
+import { GearCaveScene } from "@/components/gear-cave-scene";
+import { CAVE_AREAS, DEFAULT_CAVE_OUTLINES, type CaveArea } from "@/lib/gear-cave-data";
 import { GearFormPicker, GearFormView, type FormGroup } from "@/components/gear-form-selection";
 import { WORKSHOP } from "@/lib/gear-workshop";
 import { TOOLS } from "@/lib/gear-tools";
@@ -39,11 +39,19 @@ import { BODY_MATERIALS } from "@/lib/gear-front-materials";
 import { BODY_REGION_OUTLINES } from "@/lib/gear-body-regions";
 import { BODY_PART_RECORDS } from "@/lib/gear-body-records";
 import { SUIT_LAYERS, suitLayerOf } from "@/lib/gear-suit-layers";
-import { GearDrifterTurntable } from "@/components/gear-drifter-turntable";
+
 import { DRIFTER_PART_RECORDS } from "@/lib/gear-drifter-records";
 import { seededRandom } from "@/lib/paper-aging";
 import { BATMOBILE_PART_RECORDS, BATMOBILE_RECORD_ALIASES } from "@/lib/gear-batmobile-records";
 import "@/components/gear-archive.css";
+
+const GothamJournal = lazy(() => import("@/components/gotham-journal").then((module) => ({ default: module.GothamJournal })));
+const GearWorkbench = lazy(() => import("@/components/gear-workbench").then((module) => ({ default: module.GearWorkbench })));
+const GearBatcycleTurntable = lazy(() => import("@/components/gear-batcycle-turntable").then((module) => ({ default: module.GearBatcycleTurntable })));
+const GearMotorcycleCompare = lazy(() => import("@/components/gear-motorcycle-compare").then((module) => ({ default: module.GearMotorcycleCompare })));
+const GearBatmobileTurntable = lazy(() => import("@/components/gear-batmobile-turntable").then((module) => ({ default: module.GearBatmobileTurntable })));
+const GearComparison = lazy(() => import("@/components/gear-comparison").then((module) => ({ default: module.GearComparison })));
+const GearDrifterTurntable = lazy(() => import("@/components/gear-drifter-turntable").then((module) => ({ default: module.GearDrifterTurntable })));
 
 export const Route = createFileRoute("/gear")({
   head: () => ({ meta: [{ title: pageTitle("探索蝙蝠洞") }] }),
@@ -226,12 +234,12 @@ function Gear() {
     setEditorOpen((open) => (forcedOpen !== undefined ? forcedOpen : !open));
   }, [canCalibrate, localEditor]);
 
-  const handleStartCalibrate = useCallback(async () => {
+  async function handleStartCalibrate() {
     if (!canCalibrate) return;
     enterCaveArea("body");
     setPersonForm("suit");
     void toggleEditor(true);
-  }, [canCalibrate, toggleEditor]);
+  }
 
   useEffect(() => {
     if (!canCalibrate) return;
@@ -541,7 +549,9 @@ function Gear() {
   }
   function inspectMotorcycle(id: "batcycle" | "drifter", replace = false) {
     setMotorcycleForm(id);
-    window.history[replace ? "replaceState" : "pushState"](null, "", id === "batcycle" ? "#batcycle-look" : "#drifter-bike-look");
+    const hash = id === "batcycle" ? "#batcycle-look" : "#drifter-bike-look";
+    // The opener can receive another confirmation while its lazy stage is loading.
+    if (window.location.hash !== hash) window.history[replace ? "replaceState" : "pushState"](null, "", hash);
   }
   function backToMotorcycleCompare() {
     setMotorcycleForm("compare");
@@ -655,6 +665,7 @@ function Gear() {
           } : undefined}
           onCalibrateSuit={canCalibrate ? handleStartCalibrate : undefined}
         />
+        <Suspense fallback={<p role="status">{locale === "zh" ? "正在加载展台…" : "Loading the stage…"}</p>}>
         {caveArea === "workshop" ? <GearWorkbench records={CAVE_WORKSHOP}
           onBack={() => enterCaveArea("overview")} onRecord={openCaveRecord}
           focusId={selectedId} dialogOpen={dossierOpen || Boolean(journalEntry)} onJournal={openJournal} recordNumber={recordNumber} /> : null}
@@ -690,7 +701,8 @@ function Gear() {
           onDossier={() => openCaveRecord(displayedForm.id)}
           onCompare={() => setComparison(caveArea === "body" ? PERSON_FORMS : CAVE_MOTORCYCLES)}
           onImage={(plates, index) => setViewer({ plates, index })} /> : null}
-        <div className="gear-person-mode" hidden={caveArea !== "body" || personForm !== "suit"} onKeyDown={(event) => {
+        </Suspense>
+        {caveArea === "body" && personForm === "suit" ? <div className="gear-person-mode" onKeyDown={(event) => {
           if (event.key === "Escape" && !focusPoint && !dossierOpen) {
             event.preventDefault();
             enterCaveArea("overview");
@@ -1165,7 +1177,7 @@ function Gear() {
           </button>
         </GearStageFooter>
 
-        </div>
+        </div> : null}
 
         {canCalibrate && editorOpen && localEditor ? (
           <localEditor.GearOutlineEditor
@@ -1237,6 +1249,7 @@ function Gear() {
       {formPicker ? <GearFormPicker group={formPicker}
         options={formPicker === "body" ? PERSON_FORMS : CAVE_MOTORCYCLES}
         onSelect={chooseForm} onClose={closeFormPicker} /> : null}
+      <Suspense fallback={<p role="status">{locale === "zh" ? "正在加载档案…" : "Loading the record…"}</p>}>
       {journalEntry ? <EquipmentDialog title={locale === "zh" ? "布鲁斯·韦恩夜巡日记《哥谭项目》" : "Bruce Wayne's Journal: The Gotham Project"}
         category={locale === "zh" ? "夜巡记录 · 中英对照" : "Patrol journal · Chinese & English"} fileNo="THE GOTHAM PROJECT" paper={paperAging("gotham-journal")} imageOpen={false}
         returnLabel={locale === "zh" ? "返回工作台" : "Return to workbench"}
@@ -1244,6 +1257,7 @@ function Gear() {
         onReturnFocus={() => { document.querySelector<SVGElement>('[data-workbench-pick="gotham-journal"]')?.focus({ preventScroll: true }); }}>
         <GothamJournal entryId={journalEntry} onEntry={(id) => { setJournalEntry(id); window.history.replaceState(null, "", `#${id}`); }} />
       </EquipmentDialog> : null}
+      </Suspense>
       {dossierOpen ? (
         <EquipmentDialog
           key={selected.id}
@@ -1305,7 +1319,9 @@ function Gear() {
           ) : null}
         </EquipmentDialog>
       ) : null}
+      <Suspense fallback={null}>
       {comparison ? <GearComparison records={comparison} onClose={() => setComparison(null)} /> : null}
+      </Suspense>
       {viewer && !dossierOpen ? (
         <GearViewer
           plates={viewer.plates}
@@ -1537,7 +1553,7 @@ function EquipmentRecord({
         ))}
         {item.related?.length ? (
           <ul className="gear-record-related" aria-label={zh ? "交叉引用" : "Cross references"}>
-            {item.related.map((link) => <li key={link.href}><a href={link.href}>→ {text(link.label)}</a></li>)}
+            {item.related.map((link) => <li key={link.href}><a href={`${import.meta.env.BASE_URL}${link.href.slice(1)}`}>→ {text(link.label)}</a></li>)}
           </ul>
         ) : null}
         {item.sources?.length ? (

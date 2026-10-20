@@ -1,9 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
 import type { Still } from "@/lib/gallery";
 import { cn } from "@/lib/cn";
 import { ArchiveModal } from "@/components/archive-modal";
 import "./exploration-feedback.css";
+
+function motionAllowed() { return !window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
 export function Lightbox({
   items,
@@ -45,8 +47,7 @@ export function Lightbox({
     direction.current = index > previousIndex.current ? 1 : -1;
     previousIndex.current = index;
   }
-  function motionAllowed() { return !window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
-  function originTransform() {
+  const originTransform = useCallback(() => {
     const image = imageRef.current;
     const source = origin.current;
     if (!image || !source?.isConnected || !image.naturalWidth) return null;
@@ -56,8 +57,8 @@ export function Lightbox({
     const fit = Math.min(to.width / image.naturalWidth, to.height / image.naturalHeight);
     const scale = Math.min(from.width / (image.naturalWidth * fit), from.height / (image.naturalHeight * fit));
     return `translate(${from.x + from.width / 2 - to.x - to.width / 2}px, ${from.y + from.height / 2 - to.y - to.height / 2}px) scale(${scale})`;
-  }
-  function revealImage() {
+  }, []);
+  const revealImage = useCallback(() => {
     const image = imageRef.current;
     if (!feedback || !image?.naturalWidth || closeRequested.current) return;
     setLoadedSrc(image.getAttribute("src"));
@@ -71,7 +72,7 @@ export function Lightbox({
       { transform: from, opacity: direction.current ? 0 : 0.6 },
       { transform: "none", opacity: 1 },
     ], { duration: direction.current ? 180 : 320, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
-  }
+  }, [feedback, item?.src, originTransform]);
   function finishClose() {
     if (closeFinished.current) return;
     closeFinished.current = true;
@@ -121,7 +122,7 @@ export function Lightbox({
   }
   useEffect(() => {
     if (imageRef.current?.complete) revealImage();
-  }, [index]);
+  }, [index, revealImage]);
   useEffect(() => () => {
     imageMotion.current?.cancel();
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -145,7 +146,7 @@ export function Lightbox({
       stageRef.current.scrollLeft = 0;
       stageRef.current.scrollTop = 0;
     }
-  }, [isZoomed]);
+  }, [feedback, isZoomed]);
 
   if (!item) return null;
 

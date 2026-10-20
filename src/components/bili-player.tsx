@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Play } from "lucide-react";
 import { cn } from "@/lib/cn";
-import type { LogVideo } from "@/data/film";
+import { LOG, type LogVideo } from "@/data/film";
+import { useI18n } from "@/lib/i18n";
+import { getLocalizedLogVideoTitle } from "@/lib/i18n/dossier-en";
 
 export function BiliPlayer({
   video,
@@ -13,6 +15,9 @@ export function BiliPlayer({
   className?: string;
 }) {
   const [playing, setPlaying] = useState(false);
+  const { locale } = useI18n();
+  const entry = LOG.find((entry) => entry.video === video) ?? LOG.find((entry) => entry.video?.bvid === video.bvid);
+  const title = entry ? getLocalizedLogVideoTitle(entry, locale) : video.title;
   const src = `https://player.bilibili.com/player.html?isOutside=true&bvid=${video.bvid}&p=1&autoplay=0&high_quality=1&danmaku=0`;
   const href = `https://www.bilibili.com/video/${video.bvid}`;
   const cover = poster ?? video.poster;
@@ -25,7 +30,7 @@ export function BiliPlayer({
             type="button"
             onClick={() => setPlaying(true)}
             className="group relative size-full cursor-pointer"
-            aria-label={`播放：${video.title}`}
+            aria-label={locale === "zh" ? `播放：${title}` : `Play: ${title}`}
           >
             <img
               src={cover}
@@ -44,7 +49,7 @@ export function BiliPlayer({
         ) : (
           <iframe
             src={src}
-            title={video.title}
+            title={title}
             className="size-full border-0"
             allowFullScreen
             allow="fullscreen; picture-in-picture; autoplay"
@@ -52,14 +57,14 @@ export function BiliPlayer({
         )}
       </div>
       <figcaption className="flex flex-wrap items-baseline justify-between gap-2 px-3 py-2">
-        <p className="text-xs leading-relaxed text-muted">{video.title}</p>
+        <p className="text-xs leading-relaxed text-muted">{title}</p>
         <a
           href={href}
           target="_blank"
           rel="noreferrer"
           className="shrink-0 font-display text-[10px] font-semibold tracking-[0.18em] text-blood uppercase hover:text-fg"
         >
-          在 B 站观看
+          {locale === "zh" ? "在 B 站观看" : "Watch on Bilibili"}
         </a>
       </figcaption>
     </figure>

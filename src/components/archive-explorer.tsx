@@ -9,7 +9,7 @@ export function RecordLink({ record, children }: { record: ArchivePreview; child
   const className = "archive-preview-link";
   if (record.kind === "person") return <Link className={className} to="/people/$id" params={{ id: record.id }}>{children}</Link>;
   if (record.kind === "place") return <Link className={className} to="/places/$id" params={{ id: record.id }}>{children}</Link>;
-  if (record.kind === "case") return <Link className={className} to="/cases" hash={record.id}>{children}</Link>;
+  if (record.kind === "case") return <Link className={className} to="/places" hash={record.id}>{children}</Link>;
   return <Link className={className} to="/gear" hash={record.id}>{children}</Link>;
 }
 

@@ -1,5 +1,5 @@
 import { useI18nStore } from "./store";
-import type { Locale, TranslationDictionary } from "./types";
+import type { Locale } from "./types";
 
 export * from "./types";
 export * from "./store";

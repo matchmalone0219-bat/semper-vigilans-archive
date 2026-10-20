@@ -64,6 +64,8 @@ function calibrationSession(storage) {
   const states = [], refs = [];
   let stateIndex = 0, refIndex = 0;
   const hooks = {
+    lazy: () => function LazyStage() {},
+    Suspense: Symbol.for("react.suspense"),
     useState(initial) {
       const index = stateIndex++;
       if (!(index in states)) states[index] = typeof initial === "function" ? initial() : initial;
@@ -91,6 +93,7 @@ function calibrationSession(storage) {
     __editors: { "/src/local-tools/gear-outline-editor.tsx": async () => editor },
   };
   const code = source.replace(/import\.meta\.env\.DEV/g, "true")
+    .replace(/import\.meta\.env\.BASE_URL/g, JSON.stringify("/"))
     .replace(/import\.meta\.glob<LocalOutlineEditor>\("\/src\/local-tools\/gear-outline-editor.tsx"\)/g, "__editors");
   vm.runInNewContext(ts.transpileModule(code, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 } }).outputText, context);
   function flatten(node) {

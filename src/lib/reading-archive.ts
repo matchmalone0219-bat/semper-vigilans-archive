@@ -24,7 +24,6 @@ const PAGES: Record<string, [string, string]> = {
   "/dossier": ["电影档案", "Film Dossier"],
   "/people": ["人物档案", "Characters"],
   "/places": ["哥谭地点", "Gotham Locations"],
-  "/cases": ["重案卷宗与物证", "Cases & Evidence"],
   "/recap": ["前作回顾与时间线", "Recaps & Timeline"],
   "/roots": ["艺术溯源", "Roots & Lineage"],
   "/craft": ["幕后与视听", "Craft & Sound"],
@@ -57,7 +56,7 @@ export function readingLabel(href: string, locale: "zh" | "en") {
   const person = path.startsWith("/people/") ? getArchivePreview(`person:${path.split("/").pop()}`, locale) : null;
   const place = path.startsWith("/places/") ? getArchivePreview(`place:${path.split("/").pop()}`, locale) : null;
   const page = person?.title ?? place?.title ?? PAGES[path]?.[language] ?? "";
-  const record = path === "/cases" ? getArchivePreview(`case:${id}`, locale) : path === "/gear" ? getArchivePreview(`gear:${id}`, locale) : null;
+  const record = path === "/places" ? getArchivePreview(`case:${id}`, locale) : path === "/gear" ? getArchivePreview(`gear:${id}`, locale) : null;
   const event = path === "/recap" ? timelineEventFromHash(id) : undefined;
   const work = path === "/roots" ? [...ROOTS, ...CINEMA_ROOTS, ...RIDDLE_LORE].find(item => item.id === id) : undefined;
   const recap = path === "/recap" ? RECAPS.find(item => item.id === id) : undefined;
@@ -69,7 +68,7 @@ export function readingLabel(href: string, locale: "zh" | "en") {
   const merch = path === "/merch" ? MERCH.flatMap(group => group.items).find(item => item.id === id) : undefined;
   const cover = path === "/merch" ? MERCH.flatMap(group => group.items.flatMap(item => item.covers ?? [])).find(item => item.id === id) : undefined;
   const merchGroup = path === "/merch" ? MERCH.find(group => group.id === id) : undefined;
-  const journal = (path === "/cases" || path === "/gear") ? BRUCE_JOURNALS.find(item => item.id === id) : undefined;
+  const journal = path === "/gear" ? BRUCE_JOURNALS.find(item => item.id === id) : undefined;
   const theme = path === "/craft" ? THEMES.find(item => item.id === id) : undefined;
   const pin = path === "/craft" ? CITIES.flatMap(city => city.pins).find(item => item.id === id) : undefined;
   const shorten = (text: string) => text.length > 60 ? `${text.slice(0, 60)}…` : text;

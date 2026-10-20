@@ -101,13 +101,13 @@ test("all case files and Bruce journals are searchable by their own stable ancho
   assert.equal(cases.length, CASE_FILES.length);
   assert.equal(journals.length, BRUCE_JOURNALS.length);
   for (const record of CASE_FILES) {
-    assert.equal(cases.filter((entry) => entry.href === `/cases#${record.id}`).length, 1);
+    assert.equal(cases.filter((entry) => entry.href === `/places#${record.id}`).length, 1);
   }
   for (const entry of BRUCE_JOURNALS) {
     assert.equal(journals.filter((result) => result.href === `/gear#${entry.id}`).length, 1);
   }
   assert.ok(search.searchSite("First Riddle Card", 1000).some(
-    (entry) => entry.href === "/cases#case-01-mitchell",
+    (entry) => entry.href === "/places#case-01-mitchell",
   ));
   assert.ok(search.searchSite("Spark of Hope", 1000).some(
     (entry) => entry.href === "/gear#journal-nov-06",

@@ -103,7 +103,7 @@ export const PERSON_DOSSIERS: Record<string, PersonDossier> = {
       },
     ],
     links: [
-      { label: b("见 重案卷宗：五起案件", "See the case files: five crimes"), href: "/cases" },
+      { label: b("见 重案卷宗：五起案件", "See the case files: five crimes"), href: "/places#case-01-mitchell" },
       { label: b("见 地点：谜语人出租公寓", "See the location: The Riddler's apartment"), href: "/places/riddler-room" },
     ],
     evidence: [
@@ -220,7 +220,7 @@ export const PERSON_DOSSIERS: Record<string, PersonDossier> = {
     ],
     links: [
       { label: b("见 地点：法尔科内顶层豪宅", "See the location: Falcone's penthouse"), href: "/places/falcone" },
-      { label: b("见 重案卷宗：安妮卡案", "See the case files: Annika"), href: "/cases" },
+      { label: b("见 重案卷宗：安妮卡案", "See the case files: Annika"), href: "/places#case-04-annika" },
     ],
     evidence: [
       ev("/media/people-dossier/falcone-still.jpg", "/media/people-dossier/falcone-still-preview.jpg", STAGE.unit, b("法尔科内", "Falcone"), b("约翰·特托罗饰演的卡尔迈恩·法尔科内：茶色镜片与深色西装包裹下的黑道教父。", "John Turturro as Carmine Falcone, cloaked in amber eyewear and tailored understated power.")),
@@ -274,7 +274,7 @@ export const PERSON_DOSSIERS: Record<string, PersonDossier> = {
         ],
       },
     ],
-    links: [{ label: b("见 重案卷宗：安妮卡案", "See the case files: Annika"), href: "/cases" }],
+    links: [{ label: b("见 重案卷宗：安妮卡案", "See the case files: Annika"), href: "/places#case-04-annika" }],
     evidence: [
       ev("/media/people-dossier/selina-portrait.jpg", "/media/people-dossier/selina-portrait-preview.jpg", STAGE.unit, b("瑟琳娜", "Selina"), b("佐伊·克拉维茨饰演的瑟琳娜·凯尔：兼具机警戒备与游离气质的街头潜入者状态。", "Zoë Kravitz as Selina Kyle: guarded, feral, and perpetually scanning the room.")),
       ev("/media/people-dossier/selina-costume.jpg", "/media/people-dossier/selina-costume-preview.jpg", STAGE.costume, b("服装", "Costume"), b("可脱卸毛领黑色漆皮大衣与紧身作战服，满足夜总会服务生与潜行窃贼的双重身份转换。", "Removable shearling coat layered over skin-tight tactical wear for seamless undercover transitions.")),
@@ -317,7 +317,7 @@ export const PERSON_DOSSIERS: Record<string, PersonDossier> = {
         ],
       },
     ],
-    links: [{ label: b("见 重案卷宗：市长米切尔遇害案", "See the case files: Mayor Mitchell"), href: "/cases" }],
+    links: [{ label: b("见 重案卷宗：市长米切尔遇害案", "See the case files: Mayor Mitchell"), href: "/places#case-01-mitchell" }],
     evidence: [
       ev("/media/people-dossier/gordon-still.jpg", "/media/people-dossier/gordon-still-preview.jpg", STAGE.unit, b("戈登", "Gordon"), b("杰弗里·赖特饰演的吉姆·戈登警督：佩戴标志性金丝眼镜，神情凝重审视犯罪现场。", "Jeffrey Wright as Lieutenant Jim Gordon: wire-rimmed glasses, trench coat, surveying the crime scene.")),
       ev("/media/people-dossier/gordon-costume.jpg", "/media/people-dossier/gordon-costume-preview.jpg", STAGE.costume, b("服装", "Costume"), b("饱经风霜的厚重防水警用风衣与警官便服实物，展现一线重案刑警的疲惫质感。", "Weathered tactical trench coat and everyday police tailoring, embodying frontline detective wear.")),

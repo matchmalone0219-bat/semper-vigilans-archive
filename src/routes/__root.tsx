@@ -1,15 +1,16 @@
 import { useEffect } from "react";
-import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Outlet, Scripts, useRouter } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { HashTarget } from "@/components/hash-target";
 import { Atmosphere } from "@/components/atmosphere";
 import { SiteChrome } from "@/components/site-chrome";
-import { FILM } from "@/data/film";
+import { pageTitle, siteDescription } from "@/lib/film";
+import { useI18n } from "@/lib/i18n";
+import { canonicalUrl } from "@/lib/page-url";
 import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Batman小站《新蝙蝠侠2》专题档案 · Semper Vigilans";
 const BASE_URL = import.meta.env.BASE_URL;
 const IS_STATIC_BUILD = import.meta.env.MODE === "github-pages" || import.meta.env.MODE === "edgeone";
 const PUBLIC_URL = import.meta.env.MODE === "edgeone"
@@ -17,29 +18,29 @@ const PUBLIC_URL = import.meta.env.MODE === "edgeone"
   : "https://matchmalone0219-bat.github.io/semper-vigilans-archive/";
 
 export const Route = createRootRoute({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: APP_NAME },
+      { title: pageTitle() },
       {
         name: "description",
-        content: `Batman小站旗下《新蝙蝠侠2》专题档案，持续整理制作动态、片场记录、主创访谈、人物关系与系列资料。北美定档 ${FILM.releaseLabel}。`,
+        content: siteDescription(),
       },
       { name: "theme-color", content: "#050505" },
-      { property: "og:title", content: "Batman小站《新蝙蝠侠2》专题档案 · Semper Vigilans" },
+      { property: "og:title", content: pageTitle() },
       {
         property: "og:description",
-        content: "Batman小站旗下《新蝙蝠侠2》专题档案：制作动态、片场记录、主创访谈、人物地点、装备与原著溯源。",
+        content: siteDescription(),
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: PUBLIC_URL },
+      { property: "og:url", content: canonicalUrl(matches.at(-1)?.pathname ?? "/", PUBLIC_URL) },
       { property: "og:image", content: `${PUBLIC_URL}media/hero-winter.jpg` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: `${BASE_URL}favicon.svg` },
-      { rel: "canonical", href: PUBLIC_URL },
+      { rel: "canonical", href: canonicalUrl(matches.at(-1)?.pathname ?? "/", PUBLIC_URL) },
       { rel: "stylesheet", href: appCss },
       ...(!IS_STATIC_BUILD
         ? [
@@ -60,10 +61,20 @@ function HydrationMarker() {
   return null;
 }
 
+function LocaleMetadata() {
+  const { locale } = useI18n();
+  const router = useRouter();
+  useEffect(() => {
+    void router.invalidate();
+  }, [locale, router]);
+  return null;
+}
+
 function AppShell() {
   return (
     <>
         <HydrationMarker />
+        <LocaleMetadata />
         <PreviewHostBridge />
         <AuthProvider>
           <HashTarget />

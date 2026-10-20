@@ -170,8 +170,21 @@ test(
         assert.match(await dossier.locator(".gear-sheet-note").textContent(), /磁吸/);
         assert.match(await dossier.locator(".gear-sheet-note").evaluate((el) => getComputedStyle(el).fontFamily), /SV Note/, "the slip is handwritten");
         const paper = dossier.getByRole("button", { name: "放大说明纸条", exact: true });
-        const note = await paper.boundingBox();
-        const cover = await dossier.locator(".gear-sheet-cover").boundingBox();
+        // Measure the same settled frame after the actual note face and unfolding animation finish.
+        await dossier.evaluate(async (element) => {
+          await document.fonts.load('400 22px "SV Note"', "磁吸");
+          await document.fonts.ready;
+          await Promise.all(element.getAnimations({ subtree: true })
+            .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
+            .map((animation) => animation.finished.catch(() => {})));
+        });
+        const { note, cover } = await dossier.evaluate((element) => {
+          const bounds = (selector) => {
+            const box = element.querySelector(selector).getBoundingClientRect();
+            return { y: box.y, height: box.height };
+          };
+          return { note: bounds(".gear-sheet-note"), cover: bounds(".gear-sheet-cover") };
+        });
         assert.ok(note.y <= cover.y + 1 && note.height >= cover.height - 1, "the slip fully covers the English note");
         assert.equal(await dossier.locator(".gear-sheet-mobile-note").count(), 0);
         await page.waitForFunction(() => getComputedStyle(document.querySelector(".gear-dossier")).transform === "none");

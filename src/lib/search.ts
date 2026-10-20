@@ -38,7 +38,7 @@ function item(
 
 const PAGES = [
   item("电影档案", "信息、线索、演员与拍摄日志", "/dossier", "栏目", "新蝙蝠侠2"),
-  item("重案卷宗与物证", "谜语人案件与关键证物", "/cases", "栏目"),
+  item("重案卷宗与物证", "谜语人案件与关键证物", "/places#case-01-mitchell", "栏目"),
   item("人物访谈", "主创与演员采访原话", "/interviews", "栏目", "访谈 采访 Interviews"),
   item("布鲁斯夜巡日记", "哥谭项目手稿与独白", "/gear#journal", "栏目", "日记 手稿 Gotham Project Bruce Wayne"),
   item("前作与宇宙编年", "电影、剧集、小说与漫画回顾", "/recap", "栏目"),
@@ -114,7 +114,7 @@ export const SEARCH_ITEMS: SearchItem[] = [
     item(
       record.title,
       `${record.caseNo} · ${record.victim}`,
-      `/cases#${record.id}`,
+      `/places#${record.id}`,
       "案件",
       [record.titleEn, record.victimRole, record.location, record.summary,
         record.method, record.revelation,

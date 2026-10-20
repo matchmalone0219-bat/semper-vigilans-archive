@@ -1,7 +1,7 @@
 import { ArchiveExplorer } from "@/components/archive-explorer";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ARKHAM_SCENE, BRUCE_JOURNALS, CASE_FILES } from "@/lib/cases";
+import { ARKHAM_SCENE, CASE_FILES } from "@/lib/cases";
 import { pageTitle } from "@/lib/film";
 import { ChapterNav } from "@/components/chapter-nav";
 import { ArkhamSceneBody, CaseFileBody } from "@/components/case-file-article";
@@ -43,15 +43,6 @@ function CaseNumberButton({ caseNo, id, isEn }: { caseNo: string; id: string; is
 function Cases() {
   const { locale } = useI18n();
   const isEn = locale === "en";
-  useEffect(() => {
-    const forwardJournal = () => {
-      const id = window.location.hash.slice(1);
-      if (id === "journal" || BRUCE_JOURNALS.some((entry) => entry.id === id)) window.location.replace(`/gear#${id}`);
-    };
-    forwardJournal(); window.addEventListener("hashchange", forwardJournal);
-    return () => window.removeEventListener("hashchange", forwardJournal);
-  }, []);
-
 
   return (
     <main className="archive-refined cases-page">

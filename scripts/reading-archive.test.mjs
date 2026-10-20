@@ -7,7 +7,7 @@ const { readingLabel, validReadingHref, parseReadingArchive, emptyReadingArchive
 const position = (href, updated = 1) => ({ href, y: 550, anchor: "biography", offset: 125, updated });
 test("reading archive rejects malformed storage, external links, invalid dossiers and unsafe positions", () => {
   for (const raw of [null, "{", "{}", '{"version":2}']) assert.deepEqual(parseReadingArchive(raw), emptyReadingArchive());
-  for (const href of ["//example.com", "https://example.com", "/search?q=test", "/people/unknown", "/places/missing", "/roots#javascript:alert(1)", "/roots\\example", "/recap\n", "/rataalada"]) assert.equal(validReadingHref(href), false, href);
+  for (const href of ["//example.com", "https://example.com", "/search?q=test", "/cases#case-01-mitchell", "/cases#journal-nov-06", "/people/unknown", "/places/missing", "/roots#javascript:alert(1)", "/roots\\example", "/recap\n", "/rataalada"]) assert.equal(validReadingHref(href), false, href);
   const raw = { version: 1, saved: [position("/people/bruce"), position("/people/bruce"), position("//example.com"), { ...position("/roots"), y: -1 }, { ...position("/recap"), offset: null }], recent: [position("/roots#cinema"), position("/roots#comics")] };
   const parsed = parseReadingArchive(JSON.stringify(raw));
   assert.equal(parsed.saved.length, 1);
@@ -33,7 +33,7 @@ test("saving toggles exact positions and recent reading keeps one latest positio
   assert.equal(archive.recent[0].href, "/people/person-19");
 });
 test("library labels reuse bilingual people, places, case, source work and timeline titles", () => {
-  for (const href of ["/people/bruce#biography", "/places/cave", "/cases#case-01-mitchell", "/gear#chest-blade", "/roots#cinema", "/recap#timeline-seawall-siege"]) {
+  for (const href of ["/people/bruce#biography", "/places/cave", "/places#case-01-mitchell", "/gear#chest-blade", "/roots#cinema", "/recap#timeline-seawall-siege"]) {
     assert.ok(validReadingHref(href));
     const zh = readingLabel(href, "zh"), en = readingLabel(href, "en");
     assert.ok(zh.title && en.title && zh.page && en.page);

@@ -3,16 +3,9 @@ import { Link } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
-export function searchLinkProps(href: string) {
-  const hashIndex = href.indexOf("#");
-  const pathname = (hashIndex === -1 ? href : href.slice(0, hashIndex)) || "/";
-  const hash = hashIndex === -1 ? undefined : href.slice(hashIndex + 1);
-  return { to: pathname as "/", hash };
-}
-
 export function SiteSearchButton({ compact = false }: { compact?: boolean }) {
   const [isMac, setIsMac] = useState(true);
-  const { locale, t } = useI18n();
+  const { locale } = useI18n();
 
   useEffect(() => {
     if (typeof navigator !== "undefined") {

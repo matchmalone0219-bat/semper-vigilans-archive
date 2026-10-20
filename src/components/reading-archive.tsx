@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
 import { Bookmark, BookOpen, ArrowRight, X } from "lucide-react";
 import "./exploration-feedback.css";
 import { ArchiveModal } from "@/components/archive-modal";
-import { searchLinkProps } from "@/components/site-search";
+import { searchLinkProps } from "@/lib/search-state";
 import { useI18n } from "@/lib/i18n";
 import { READING_STORAGE_KEY, emptyReadingArchive, parseReadingArchive, readingLabel, validReadingHref, rememberReading, toggleSavedReading, type ReadingPosition } from "@/lib/reading-archive";
 
@@ -52,13 +52,13 @@ export function ReadingArchiveButton() {
     panelMotion.current?.cancel();
     if (closeTimer.current) clearTimeout(closeTimer.current);
   }, []);
-  function persist() {
+  const persist = useCallback(() => {
     try {
       localStorage.setItem(READING_STORAGE_KEY, JSON.stringify({ version: 1, ...archive.current }));
       return true;
     } catch { return false; }
-  }
-  function capture(): ReadingPosition | null {
+  }, []);
+  const capture = useCallback((): ReadingPosition | null => {
     const route = activeLocation.current;
     const path = route.pathname;
     if (!validReadingHref(path) || pending.current || document.querySelector('[role="dialog"][aria-modal="true"], dialog[open]')) return null;
@@ -71,15 +71,15 @@ export function ReadingArchiveButton() {
     const href = `${path}${route.searchStr}${hash ? `#${hash}` : ""}`;
     if (!validReadingHref(href)) return null;
     return { href, anchor, y: scrollY, offset: target ? 144 - target.getBoundingClientRect().top : 0, updated: Date.now() };
-  }
-  function track() {
+  }, []);
+  const track = useCallback(() => {
     const position = capture();
     if (!position) return;
     const path = new URL(position.href, "https://archive.local").pathname;
     if (!interacted.current && archive.current.recent.some(entry => new URL(entry.href, "https://archive.local").pathname === path)) return;
     archive.current = rememberReading(archive.current, position);
     persist();
-  }
+  }, [capture, persist]);
   useEffect(() => {
     archive.current = parseReadingArchive(localStorageSafeRead());
     const unsubscribe = router.subscribe("onBeforeLoad", event => {
@@ -95,7 +95,7 @@ export function ReadingArchiveButton() {
     window.addEventListener("storage", onStorage);
     window.addEventListener("pagehide", track);
     return () => { unsubscribe(); window.removeEventListener("storage", onStorage); window.removeEventListener("pagehide", track); };
-  }, [router]);
+  }, [router, track]);
   useEffect(() => {
     if (status !== "idle") return;
     if (activeLocation.current.pathname !== location.pathname) interacted.current = false;
@@ -114,7 +114,7 @@ export function ReadingArchiveButton() {
       clearTimeout(timer); window.removeEventListener("scroll", onScroll);
       for (const event of ["pointerdown", "wheel", "touchmove", "keydown"]) window.removeEventListener(event, onRead);
     };
-  }, [location, status]);
+  }, [location, status, track]);
   useEffect(() => {
     const position = pending.current;
     if (!position || status !== "idle" || location.pathname !== new URL(position.href, "https://archive.local").pathname) return;

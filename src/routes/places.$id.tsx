@@ -16,7 +16,7 @@ import { PEOPLE_EN } from "@/lib/i18n/people-en";
 export const Route = createFileRoute("/places/$id")({
   head: ({ params }) => {
     const place = PLACE_MAP[params.id];
-    return { meta: [{ title: pageTitle(place?.name ?? "地点") }] };
+    return { meta: [{ title: pageTitle(place?.name ?? "地点", PLACES_EN[params.id]?.name) }] };
   },
   component: PlacePage,
 });

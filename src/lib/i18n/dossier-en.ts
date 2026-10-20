@@ -1,5 +1,5 @@
 import type { Locale } from "./types";
-import { FILM, type Certainty, type LogEntry, type LogKind, type PlotItem } from "@/data/film";
+import { FILM, type LogEntry, type LogKind, type PlotItem } from "@/data/film";
 
 export const FACTS_EN: Record<
   string,

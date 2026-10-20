@@ -1,5 +1,7 @@
 # Project Agent Notes
 
+当前项目状态统一查看 [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)。本文保存长期执行规则；带日期的交接文档和原 Grok 沙盒模板仅保留为历史记录。
+
 ## 当前开发位置与发布安排（用户要求，2026-10-09）
 
 - 后续本专题的所有修改、素材替换、校准与验证，直接在 `/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive` 进行，以 Gemini 副本作为唯一的本地开发与预览版本。原 `/Users/dinghaowei/Downloads/batcavecn/semper-vigilans-archive` 保留作为此前版本，不继续在那里开发或向 Gemini 覆盖同步；从原目录接续任务时先切换至 Gemini。此安排仅针对本专题，不涉及主站或其他专题。
@@ -7,7 +9,7 @@
 - 蝙蝠洞交互优化作为一次完整的大更新持续在本地完善，涵盖全景探索、人物与摩托双造型、装备轮廓、旋转聚焦及档案弹层。完成局部功能、校准或测试不代表可以上线，不分批发布未完成的更新。
 - 整体完善并通过验证后，待用户明确确认上线再统一发布。当前 `.github/workflows/deploy-pages.yml` 会在推送 `main` 时自动部署，因此完善期间不得自动推送 `main`、合并到发布主分支或手动触发部署；以前的推送授权不延续为本次大更新的发布授权。
 - 校准器继续作为忽略目录 `src/local-tools/` 中的本地工具，不纳入上线内容。流浪者品牌研究按用户 2026-10-12 的新要求，可在流浪者部件档案中对应品牌与款式；外观匹配及候选须保留状态，不将商品规格当作电影道具参数。
-- 本节为当前工作安排；`docs/GEAR_ARCHIVE.md` 中较早的开发目录、预览端口和发布记录仅作历史留存，以本节及该文档顶部的当前状态为准。
+- 本节为当前工作安排；`docs/GEAR_ARCHIVE.md` 中较早的开发目录、预览端口和发布记录仅作历史留存，以本节及 `docs/PROJECT_STATUS.md` 的当前状态为准。
 
 本项目的内容录入、来源等级、媒体路径、日期格式、访谈直译与史料严谨性统一遵循：
 
@@ -40,3 +42,17 @@ npm run i18n:check
 npm run media:check
 npm run build:github-pages
 ```
+
+## 构建与成品预览（2026-10-20）
+
+- 当前支持 GitHub Pages 与 EdgeOne 静态发布；两者共用 `dist/` 输出目录，每次切换目标先重新构建，再使用对应预览命令。
+
+| 目标 | 构建 | 预览 | 默认预览地址 |
+| --- | --- | --- | --- |
+| GitHub Pages（默认） | `npm run build` 或 `npm run build:github-pages` | `npm run preview` | `http://127.0.0.1:8081/semper-vigilans-archive/` |
+| EdgeOne | `npm run build:edgeone` | `npm run preview:edgeone` | `http://127.0.0.1:8081/` |
+
+- 日常源码开发继续使用 `npm run dev` 和 8080。成品预览使用 8081，不替代源码开发服务。
+- 默认构建不运行数据库迁移；服务器部署确需迁移时显式运行 `npm run db:migrate`。
+- `build:sites`、`build:dev` 与直接运行 `vite build` 属于其他构建模式，未纳入当前静态发布验收，不作为上述平台的发布命令。保留相关实现，今后需要服务器部署时另行修复与验收。
+- 构建及预览只生成和读取本地产物；推送与正式发布仍须用户明确授权。

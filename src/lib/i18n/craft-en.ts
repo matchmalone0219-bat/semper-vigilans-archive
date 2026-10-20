@@ -1,5 +1,5 @@
 import type { Locale } from "./types";
-import type { ThemeCue, LocationCity } from "@/lib/craft";
+import type { ThemeCue } from "@/lib/craft";
 
 export const CRAFT_INTRO_EN =
   "The Batman Epic Crime Saga sets a benchmark in modern neo-noir visual and auditory artistry: brooding brass ostinatos, rain-drenched chiaroscuro streetscapes, anamorphic optical aberrations, and textured practical UK architecture. This section provides an in-depth exploration of Michael Giacchino's symphonic score, the cinematography of Greig Fraser and Erik Messerschmidt, and a comprehensive traveler's guide to the film's real-world UK locations.";

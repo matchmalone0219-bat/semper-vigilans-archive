@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { X, ExternalLink, Lock, ShieldAlert } from "lucide-react";
+import { X, Lock, ShieldAlert } from "lucide-react";
 import { ARKHAM_SCENE, CASE_FILES } from "@/lib/cases";
 import { ARKHAM_SCENE_EN } from "@/lib/i18n";
 import { ArkhamSceneBody, CaseFileBody } from "@/components/case-file-article";
@@ -116,16 +116,6 @@ export function CaseFolderDrawer({
       >
         {/* Sticky Drawer Header */}
         <header className="sticky top-0 z-30 flex items-center justify-between border-b border-fg/15 bg-bg/95 px-4 py-3 sm:px-6 backdrop-blur-md">
-            <a
-              href={`/cases#${viewArkham ? "arkham" : currentCase.id}`}
-              target="_blank"
-              rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-1 text-xs text-muted hover:text-fg"
-              title={isZh ? "新窗口打开独立卷宗页" : "Open standalone case page"}
-            >
-              <span>{isZh ? "独立全页" : "Full page"}</span>
-              <ExternalLink className="size-3" />
-            </a>
           <div className="flex flex-wrap items-center gap-2">
             <span className="flex items-center gap-1.5 font-mono text-2xs font-semibold tracking-[0.2em] text-blood-text uppercase">
               <ShieldAlert className="size-3.5" />

@@ -10,7 +10,7 @@ const base = "http://127.0.0.1:4196";
 const jiti = createJiti(import.meta.url, { alias: { "@": resolve(root, "src") } });
 const { TIMELINE_EVENTS, localizeTimelineEvent } = jiti(resolve(root, "src/lib/timeline-connections.ts"));
 const { getArchivePreview } = jiti(resolve(root, "src/lib/archive-connections.ts"));
-const hrefFor = key => { const [kind, id] = key.split(":"); return kind === "person" ? `/people/${id}` : kind === "place" ? `/places/${id}` : kind === "case" ? `/cases#${id}` : `/gear#${id}`; };
+const hrefFor = key => { const [kind, id] = key.split(":"); return kind === "person" ? `/people/${id}` : kind === "place" ? `/places/${id}` : kind === "case" ? `/places#${id}` : `/gear#${id}`; };
 const noOverflow = async page => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "no horizontal overflow");
 
 test("timeline event selection links its original stories to the correct dossiers", { timeout: 120000 }, async t => {

@@ -51,6 +51,8 @@ export default function GearSignalLamp({ lit, onToggle, label, onReady }: Props)
   const host = useRef<HTMLDivElement>(null);
   const litRef = useRef(lit);
   const api = useRef<{ setLit: (on: boolean) => void } | null>(null);
+  const readyCallback = useRef(onReady);
+  readyCallback.current = onReady;
   const toggle = useRef(onToggle);
   toggle.current = onToggle;
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
@@ -190,6 +192,7 @@ export default function GearSignalLamp({ lit, onToggle, label, onReady }: Props)
     renderer.domElement.addEventListener("pointerdown", onDown);
     renderer.domElement.addEventListener("pointerup", onUp);
 
+    // eslint-disable-next-line react-hooks/rules-of-hooks -- Meshopt worker setup is not a React Hook.
     MeshoptDecoder.useWorkers?.(1);
     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(SIGNAL_MODEL).then((gltf) => {
       if (disposed) return;
@@ -216,7 +219,7 @@ export default function GearSignalLamp({ lit, onToggle, label, onReady }: Props)
       if (hinge) hinge.rotation.x = litRef.current ? LEVER_THROW : 0;
       applyLevel();
       setState("ready");
-      onReady?.();
+      readyCallback.current?.();
       size();
     }).catch(() => { if (!disposed) setState("failed"); });
 

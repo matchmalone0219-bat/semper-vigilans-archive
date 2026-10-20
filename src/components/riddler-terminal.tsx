@@ -62,6 +62,8 @@ export function RiddlerTerminal({
   const queue = useRef(Promise.resolve());
   const skipRef = useRef(false);
   const progressRef = useRef<Progress>(EMPTY_PROGRESS);
+  const submitRef = useRef(onSubmit);
+  submitRef.current = onSubmit;
   const onUnlockRef = useRef(onUnlock);
   const onSeizedRef = useRef(onSeized);
   const keyboardPausedRef = useRef(keyboardPaused);
@@ -132,18 +134,18 @@ export function RiddlerTerminal({
         if (selectedOpt) {
           event.preventDefault();
           const label = `[${selectedOpt.key}] ${selectedOpt.labelEn}`;
-          void onSubmit(selectedOpt.value, label);
+          void submitRef.current(selectedOpt.value, label);
           return;
         }
       } else if (currentBeat.kind === "invite" || currentBeat.kind === "lounge") {
         if (key === "Y" || key === "A" || key === "1") {
           event.preventDefault();
-          void onSubmit("Y", "[Y] YES");
+          void submitRef.current("Y", "[Y] YES");
           return;
         }
         if (key === "N" || key === "B" || key === "2") {
           event.preventDefault();
-          void onSubmit("N", "[N] NO");
+          void submitRef.current("N", "[N] NO");
           return;
         }
       }

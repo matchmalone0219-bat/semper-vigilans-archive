@@ -1,5 +1,3 @@
-import type { Locale } from "./types";
-import type { RecapWork, GothamEra } from "@/data/recap";
 import { FILM } from "@/data/film";
 
 export const RECAP_HEADER_EN = {

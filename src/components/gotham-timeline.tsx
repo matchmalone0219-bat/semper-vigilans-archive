@@ -77,6 +77,7 @@ export function GothamTimeline() {
   const buttons = useRef(new Map<string, HTMLButtonElement>());
   const focusId = useRef<string | null>(null);
   useEffect(() => {
+    if (ready) return;
     if (!timelineEventFromHash(hash)) {
       try {
         const saved = sessionStorage.getItem("sv_timeline_event");
@@ -84,7 +85,7 @@ export function GothamTimeline() {
       } catch { /* Selection works without browser storage. */ }
     }
     setReady(true);
-  }, []);
+  }, [hash, ready]);
   useEffect(() => {
     const event = timelineEventFromHash(hash);
     if (event) setSelectedId(event.id);

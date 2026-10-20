@@ -24,7 +24,7 @@ test("person files cover the art book's character chapters and link out instead 
       assert.ok(existsSync(`${root}public${item.src}`) && existsSync(`${root}public${item.preview}`), item.src);
     }
   }
-  assert.ok(PERSON_DOSSIERS.edward.links.some((link) => link.href === "/cases"), "the Riddler file points to the case files");
+  assert.ok(PERSON_DOSSIERS.edward.links.some((link) => link.href === "/places#case-01-mitchell"), "the Riddler file points to the case files");
   assert.ok(PERSON_DOSSIERS.bruce.links.some((link) => link.href === "/gear#drifter-kit"), "Bruce links to the Drifter outfit");
 });
 

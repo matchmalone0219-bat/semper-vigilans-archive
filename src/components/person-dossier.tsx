@@ -121,9 +121,9 @@ export function PersonDossierModal({
 
                 <ul className="pd-links" aria-label={zh ? "交叉引用" : "Cross references"}>
                   {dossier.links.map((link) => (
-                    <li key={link.href + link.label.en}><a href={link.href}>→ {t(link.label)}</a></li>
+                    <li key={link.href + link.label.en}><a href={`${import.meta.env.BASE_URL}${link.href.slice(1)}`}>→ {t(link.label)}</a></li>
                   ))}
-                  <li><a href={`/people/${person.id}`}>→ {zh ? "完整人物页：出场、关系与地点" : "Full person page: appearances, relations, places"}</a></li>
+                  <li><a href={`${import.meta.env.BASE_URL}people/${person.id}`}>→ {zh ? "完整人物页：出场、关系与地点" : "Full person page: appearances, relations, places"}</a></li>
                 </ul>
 
                 <footer className="pd-source">

@@ -27,9 +27,8 @@ import {
   GothamTransitMap,
   GothamTransitIndex,
   TransitLineBadges,
-  TRANSIT_REGIONS,
-  getTransitStationDisplayName,
 } from "@/components/gotham-transit-map";
+import { TRANSIT_REGIONS, getTransitStationDisplayName } from "@/lib/gotham-transit-data";
 
 import { TrailCard, TrailMapLayer, TrailStrip } from "@/components/gotham-riddler-trail";
 import { CaseFolderDrawer } from "@/components/case-folder-drawer";

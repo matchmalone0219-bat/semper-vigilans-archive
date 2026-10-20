@@ -2,10 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Clock, Search, X } from "lucide-react";
 import { SEARCH_ITEMS, searchSite, type SearchItem } from "@/lib/search";
-import { searchLinkProps } from "@/components/site-search";
 import { cn } from "@/lib/cn";
-import { parseSearchState, SEARCH_PAGE_SIZE } from "@/lib/search-state";
+import { parseSearchState, searchLinkProps, SEARCH_PAGE_SIZE } from "@/lib/search-state";
 import { useI18n } from "@/lib/i18n";
+import { pageTitle } from "@/lib/film";
+import { useI18nStore } from "@/lib/i18n/store";
 
 const SUGGESTED_TAGS_ZH = [
   "布鲁斯·韦恩",
@@ -125,10 +126,12 @@ export const Route = createFileRoute("/search")({
   validateSearch: parseSearchState,
   head: () => ({
     meta: [
-      { title: "全站搜索 · Semper Vigilans" },
+      { title: pageTitle("全站搜索") },
       {
         name: "description",
-        content: "检索人物、地点、装备、拍摄日志、剧情线索与收藏档案。",
+        content: useI18nStore.getState().locale === "en"
+          ? "Search characters, locations, equipment, production logs, story clues and collectibles."
+          : "检索人物、地点、装备、拍摄日志、剧情线索与收藏档案。",
       },
     ],
   }),

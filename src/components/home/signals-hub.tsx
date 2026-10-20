@@ -16,7 +16,7 @@ export function SignalsHub({
 }: {
   onSelectVideo: (video: LogVideo) => void;
 }) {
-  const { locale, t } = useI18n();
+  const { locale } = useI18n();
   // 2. 最新制作动态：制作状态优先于片场路透，近期列表仍保留实拍进展。
   const shootLogs = LOG.filter((e) => e.kind === "shoot" && !e.upcoming);
   const productionLogs = LOG.filter(

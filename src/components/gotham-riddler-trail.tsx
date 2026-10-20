@@ -234,7 +234,7 @@ export function TrailCard({ view, reached, pending, isZh, closeRef, onFlatMap, o
                     <span className="font-mono text-2xs font-semibold text-blood-text">{isZh ? "查看物证 →" : "View Exhibit →"}</span>
                   </button>
                 ) : (
-                  <Link to="/cases" hash={item.id} className="flex items-center justify-between gap-3 border border-fg/12 bg-surface px-3 py-2 text-xs text-muted hover:border-blood hover:text-fg">
+                  <Link to="/places" hash={item.id} className="flex items-center justify-between gap-3 border border-fg/12 bg-surface px-3 py-2 text-xs text-muted hover:border-blood hover:text-fg">
                     <span>{item.name}</span><span className="font-mono text-2xs text-faint">{isZh ? "证物" : "Evidence"}</span>
                   </Link>
                 )}
@@ -268,7 +268,7 @@ export function TrailCard({ view, reached, pending, isZh, closeRef, onFlatMap, o
                 {isZh ? "重案卷宗" : "Case file"}
               </button>
             ) : (
-              <Link to="/cases" hash={step.caseId} className={`flex h-11 items-center justify-center border border-fg/20 text-xs text-muted hover:border-fg/40 hover:text-fg ${step.placeId ? "" : "col-span-2"}`}>
+              <Link to="/places" hash={step.caseId} className={`flex h-11 items-center justify-center border border-fg/20 text-xs text-muted hover:border-fg/40 hover:text-fg ${step.placeId ? "" : "col-span-2"}`}>
                 {isZh ? "案件档案" : "Case file"}
               </Link>
             )

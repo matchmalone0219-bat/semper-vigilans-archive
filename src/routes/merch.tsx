@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LayoutGrid, LayoutList, RotateCcw, Search, X } from "lucide-react";
-import { MERCH, type MerchCover, type MerchItem } from "@/lib/merch";
+import { MERCH, type MerchCover } from "@/lib/merch";
 import type { Still } from "@/lib/gallery";
 import { pageTitle } from "@/lib/film";
 import { TOP_MAKERS, parseMerchFilters } from "@/lib/merch-filters";

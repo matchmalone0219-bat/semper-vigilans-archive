@@ -2,6 +2,7 @@ import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises"
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { canonicalUrl } from "../src/lib/page-url.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
@@ -9,8 +10,8 @@ const routesDir = path.join(root, "src", "routes");
 const indexFile = path.join(distDir, "index.html");
 const spaIndexFile = path.join(distDir, "index.github.html");
 export const publicBase = "https://matchmalone0219-bat.github.io/semper-vigilans-archive/";
-// Redirect-only routes: their static copies keep old links working but are not indexed.
-export const SITEMAP_SKIP = new Set(["login", "theories", "map"]);
+// Redirect-only routes and the retired standalone case entry are not indexed.
+export const SITEMAP_SKIP = new Set(["login", "theories", "map", "cases"]);
 
 const routeMeta = {
   dossier: ["电影档案", "《新蝙蝠侠2》基本信息、演员阵容、剧情线索与拍摄日志。"],
@@ -37,7 +38,7 @@ function htmlForRoute(html, route, base = publicBase, recordName) {
   ];
   const label = recordName ?? sectionLabel;
   const title = `${label} · Semper Vigilans`;
-  const url = `${base}${route}/`;
+  const url = pageUrl(route, base);
 
   return html
     .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
@@ -132,7 +133,7 @@ function escapeXml(value) {
 }
 
 export function pageUrl(route = "", base = publicBase) {
-  return route ? `${base}${route}/` : base;
+  return canonicalUrl(route, base);
 }
 
 export function sitemapUrls(routes, base = publicBase) {

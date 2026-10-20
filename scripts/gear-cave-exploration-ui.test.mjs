@@ -78,7 +78,7 @@ test(
         await signal.getByRole("button", { name: "合闸", exact: true }).click();
         assert.equal(await signal.getByRole("button", { name: "拉闸", exact: true }).getAttribute("aria-pressed"), "true");
         assert.equal(await signal.locator(".gear-related-strip button:enabled").count(), 4);
-        await signal.getByRole("button", { name: "看夜空", exact: true }).click();
+        await signal.getByRole("button", { name: /看夜空|仰望天幕/ }).click();
         assert.equal(await signal.locator('img[data-frame="2"]').getAttribute("data-active"), "true");
         await signal.getByRole("button", { name: "拉闸", exact: true }).click();
         assert.equal(await signal.locator(".gear-signal-model").getAttribute("data-active"), "true");
@@ -255,6 +255,7 @@ test(
           await page.goto(`${base}/gear#${id}`, { waitUntil: "networkidle" });
           assert.equal(await scene.getAttribute("data-area"), area, "former section links open their cave area");
         }
+        await page.locator(".gear-batmobile").waitFor({ state: "visible" });
         assert.equal(await page.locator(".gear-batmobile").count(), 1, "the former vehicles link opens the Batmobile stage");
         // The former engine anchor now opens the engine page of the Batmobile.
         await page.goto(`${base}/gear#turbine`, { waitUntil: "networkidle" });

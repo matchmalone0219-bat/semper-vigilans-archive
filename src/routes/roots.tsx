@@ -619,7 +619,7 @@ function Roots() {
             {isEn ? "Recap & Universe" : "前作回顾"}
           </Link>
           {isEn ? "; for criminal evidence, visit " : "；查阅重案卷宗，请前往 "}
-          <Link to="/cases" className="text-muted underline-offset-4 hover:text-fg hover:underline">
+          <Link to="/places" hash="case-01-mitchell" className="text-muted underline-offset-4 hover:text-fg hover:underline">
             {isEn ? "Forensic Cases" : "重案卷宗"}
           </Link>
           {isEn ? "; for latest shoot updates, visit " : "；查阅最新拍摄进展，请前往 "}

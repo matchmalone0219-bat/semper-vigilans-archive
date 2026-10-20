@@ -2,15 +2,8 @@ import data from "@/data/gct-regions.json";
 import { GCT_BUILDINGS, GCT_GROUND_STYLE, GCT_LANDMARKS, type GCTGroundKind } from "@/lib/gct-building-plan";
 import { planSurfaces } from "@/lib/gotham-plan";
 
-export type TransitRegionId = keyof typeof data.regions;
-export type TransitStation = (typeof data.regions.uptown.stations)[number];
-export const TRANSIT_REGIONS = data.regions;
-export const TRANSIT_LINES = data.lines;
+import { getTransitStationDisplayName, type TransitRegionId, type TransitStation } from "@/lib/gotham-transit-data";
 
-export function getTransitStationDisplayName(station: TransitStation, isZh: boolean) {
-  if (!isZh) return station.nameEn;
-  return station.nameZh.replace(/（字样待辨）/g, "");
-}
 type Props = {
   regionId: TransitRegionId;
   isZh: boolean;

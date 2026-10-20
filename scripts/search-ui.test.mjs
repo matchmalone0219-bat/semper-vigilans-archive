@@ -334,7 +334,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
     page.setDefaultTimeout(12000);
     for (const entry of [
       { category: "interviews", query: "incredibly dense", href: "/interviews#pattinson-collider-2026-dense-script" },
-      { category: "cases", query: "市长唐·米切尔官邸遇害案", href: "/cases#case-01-mitchell" },
+      { category: "cases", query: "市长唐·米切尔官邸遇害案", href: "/places#case-01-mitchell" },
       { category: "cases", query: "希望的火种", href: "/gear#journal-nov-06" },
     ]) {
       await page.goto(`${BASE}/search?q=${encodeURIComponent(entry.query)}&category=${entry.category}`, {
@@ -344,8 +344,12 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
       await result.waitFor({ state: "visible" });
       await result.click();
       await page.waitForURL((url) => url.pathname + url.hash === entry.href);
-      // The journal now lives on the workbench (/gear), which scrolls its own records and opens the entry in its
-      // reading dialog instead of the shared hash highlight.
+      if (entry.href.startsWith("/places#")) {
+        await page.locator(`#drawer-${entry.href.split("#")[1]}`).waitFor({ state: "visible" });
+        await page.getByRole("button", { name: "收起案卷 (Esc)" }).click();
+        continue;
+      }
+      // The journal opens in the workbench reading dialog instead of the shared hash highlight.
       await page.waitForFunction(([anchor, inDialog]) => {
         const el = document.getElementById(anchor);
         if (!el || el.getBoundingClientRect().height <= 0) return false;

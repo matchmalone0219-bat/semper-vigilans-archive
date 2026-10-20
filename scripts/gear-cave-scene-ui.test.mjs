@@ -27,6 +27,11 @@ test(
           await page.waitForFunction(() => !document.querySelector(".gear-form-picker"));
           await page.waitForFunction(() => document.querySelector("#loadout").getBoundingClientRect().top >= 55);
           const topbar = page.locator(".gear-stage-bar:visible");
+          // A newly mounted stage animates its controls; measure the settled layout, not that transform.
+          await topbar.evaluate(async (el) => {
+            await document.fonts.ready;
+            await Promise.all(el.getAnimations().filter(a => a.effect?.getTiming().iterations !== Infinity).map(a => a.finished.catch(() => {})));
+          });
           const bounds = await topbar.boundingBox();
           assert.ok(bounds.y >= 55 && bounds.y + bounds.height < viewport.height, "return and form controls stay in the viewport");
           if (id === "suit") {

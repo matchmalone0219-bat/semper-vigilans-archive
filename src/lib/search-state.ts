@@ -15,3 +15,10 @@ export function parseSearchState(raw: Record<string, unknown>): {
     shown: Number.isSafeInteger(shown) && shown > SEARCH_PAGE_SIZE ? Math.min(shown, 10000) : undefined,
   };
 }
+
+export function searchLinkProps(href: string) {
+  const hashIndex = href.indexOf("#");
+  const pathname = (hashIndex === -1 ? href : href.slice(0, hashIndex)) || "/";
+  const hash = hashIndex === -1 ? undefined : href.slice(hashIndex + 1);
+  return { to: pathname as "/", hash };
+}

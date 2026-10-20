@@ -11,7 +11,7 @@ import {
 
 test("sitemap includes the homepage and public archive routes", () => {
   const xml = buildSitemap(
-    sitemapUrls(["dossier", "search", "people/bruce", "places/iceberg-lounge", "login"]),
+    sitemapUrls(["dossier", "search", "people/bruce", "places/iceberg-lounge", "login", "cases"]),
   );
 
   assert.match(xml, /xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9"/);
@@ -20,6 +20,7 @@ test("sitemap includes the homepage and public archive routes", () => {
   assert.match(xml, /<loc>https:\/\/matchmalone0219-bat.github.io\/semper-vigilans-archive\/search\/<\/loc>/);
   assert.match(xml, /<loc>https:\/\/matchmalone0219-bat.github.io\/semper-vigilans-archive\/people\/bruce\/<\/loc>/);
   assert.doesNotMatch(xml, /\/login\//);
+  assert.doesNotMatch(xml, /\/cases\//);
   assert.equal(SITEMAP_SKIP.has("login"), true);
 });
 
@@ -37,4 +38,8 @@ test("robots.txt points crawlers at the GitHub Pages sitemap", () => {
 test("pageUrl keeps trailing slashes consistent with canonicals", () => {
   assert.equal(pageUrl(), publicBase);
   assert.equal(pageUrl("gallery"), `${publicBase}gallery/`);
+  assert.equal(pageUrl("/people/bruce/"), `${publicBase}people/bruce/`);
+  assert.equal(pageUrl("/", "https://archive.batcavecn.com"), "https://archive.batcavecn.com/");
+  assert.equal(pageUrl("/places/arkham", "https://archive.batcavecn.com/"), "https://archive.batcavecn.com/places/arkham/");
+  assert.equal(pageUrl("/gear/", "https://example.com/archive/"), "https://example.com/archive/gear/");
 });

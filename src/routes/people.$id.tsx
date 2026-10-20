@@ -27,7 +27,7 @@ export const Route = createFileRoute("/people/$id")({
   },
   head: ({ params }) => {
     const person = getPerson(params.id);
-    return { meta: [{ title: pageTitle(person?.name ?? "人物") }] };
+    return { meta: [{ title: pageTitle(person?.name ?? "人物", PEOPLE_EN[params.id]?.name) }] };
   },
   component: PersonPage,
 });

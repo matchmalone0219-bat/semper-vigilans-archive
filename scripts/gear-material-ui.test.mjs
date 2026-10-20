@@ -35,7 +35,9 @@ test("PhotoCraft material regions preserve boundaries, selection and view scope"
         // Every plate is pinned at once: the physical photograph first, then the art-book concept.
         const plates = dossier.locator(".gear-attachment");
         assert.equal(await plates.count(), 2, "each garment has a physical photograph and an art-book concept");
-        assert.match(await plates.nth(0).locator(".gear-sheet-page img").getAttribute("src"), /dossier-.*-photo(-preview)?\.jpg$/, "physical photograph comes first");
+        const physicalPhoto = await plates.nth(0).locator(".gear-sheet-page img").getAttribute("src");
+        if (zh === "披风与翼装") assert.equal(physicalPhoto, "/media/gear-archive/cape-real.jpg", "the current cape photograph comes first");
+        else assert.match(physicalPhoto, /dossier-.*-photo(-preview)?\.jpg$/, "physical photograph comes first");
         assert.match(await plates.nth(1).locator(".gear-attachment-label").textContent(), locale === "zh" ? /设定集/ : /Art-book/);
         assert.equal(await dossier.locator(".gear-plate-options").count(), 0, "no plate switching");
 

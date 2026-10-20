@@ -113,10 +113,10 @@ test("user-facing copy avoids over-embellished or purple prose phrasing across a
     }
   }
 });
-test("Bruce journal archive contains only authenticated opening and closing voiceovers", () => {
+test("Bruce journal archive contains only authenticated opening, return-to-base, and closing voiceovers", () => {
   assert.deepEqual(
     cases.BRUCE_JOURNALS.map((entry) => entry.id),
-    ["journal-oct-31", "journal-nov-06"],
+    ["journal-oct-31", "journal-nov-01", "journal-nov-06"],
   );
 });
 

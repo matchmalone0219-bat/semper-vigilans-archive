@@ -75,7 +75,7 @@
 - 原有用户胸甲／徽记轮廓：网站 `output/gear-chest-refinement-20261010/site-materials/paths.json`；本轮快照 `references/site-chest-paths.json`。
 - 来源与用途：`references/source-map.json`。这些参考都不加载为模型贴图；原图不覆盖。
 - 六组 ID：`compact-nunchucks`、`zip-tie-cuffs`、`lens-reader`、`ballistics-bench`、`batarang-launcher`、`gotham-journal`。
-- 前五项装备各四张近景；第六项日记点击直接阅读，不先打开装备近景。日记有两篇：`journal-oct-31`、`journal-nov-06`。
+- 前五项装备各四张近景；第六项日记点击直接阅读，不先打开装备近景。日记有三篇：`journal-oct-31`、`journal-nov-01`、`journal-nov-06`。
 - 弹道组四张图的含义已经调整：`0` 整体台、`1` 头罩与台钳、`2` 胸腹甲样件、`3` 静态枪械外形；不再把四张都解释为整台的四角度。
 - 照明／信号棒、注射器、黏弹备弹、护臂短刺已从桌面移除，人物原有挂载入口保留；双节棍、双环束带保留为概念样品，不虚构随身袋位。历史核对见 `../v04/PLACEMENT_AUDIT.md`。
 - 试验台和轨道的成人尺度保留：弹道台 0.98 × 2.44 m，胸甲试块 0.65 × 0.24 × 0.84 m，落地靶架约 2 m，蝙蝠镖轨道 2.38 m、承托台 2.66 m。均为复原工作尺寸，不写成电影道具测绘值。

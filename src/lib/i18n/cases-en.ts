@@ -202,13 +202,19 @@ export const BRUCE_JOURNALS_EN: Record<string, BruceJournalEn> = {
     title: "Halloween Patrol · Shadows of Fear",
     day: "Thursday, October 31st",
     context:
-      "The film's opening voiceover. Bruce records his Halloween patrol and describes fear as a tool against street crime.",
+      "The film's opening voiceover on the streets. Bruce observes Gotham's underworld on a rainy Halloween night, establishing the Bat-Signal as a warning and framing fear as his primary weapon.",
+  },
+  "journal-nov-01": {
+    title: "Return to Tower · Pushing Myself",
+    day: "Friday, November 1st · Dawn",
+    context:
+      "After investigating Mayor Mitchell's murder, Bruce returns to Wayne Tower and writes in 'The Gotham Project' notebook, confronting two years of rising crime rates and forcing himself to push forward.",
   },
   "journal-nov-06": {
     title: "Spark of Hope · Moving Beyond Vengeance",
     day: "Wednesday, November 6th (Post-Flood)",
     context:
-      "The film's closing voiceover. After the flood rescue, Bruce recognizes that fear and vengeance alone cannot change Gotham and resolves to become a symbol of hope.",
+      "The film's closing voiceover. After leading flood victims through the darkness, Bruce recognizes that vengeance won't change the past and resolves to become a symbol of hope and endurance.",
   },
 }
 

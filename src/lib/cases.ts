@@ -273,6 +273,8 @@ export const CASE_FILES: CaseFile[] = [
         nameEn: "The Riddler's Handwritten Journal · July 16th",
         type: "手写日记",
         desc: "在谜语人公寓起获的手写日记，7 月 16 日这一页。中译：“7 月 16 日，星期五。我的人生一直是一个我解不开的残忍谜题，窒息着我的心智，无处可逃。但就在今天，我看到了它。放在我桌旁账本上的一个词：‘焕新’。那是他们在我还是孤儿院长大的孩子时卖给我的空洞诺言。只需往里看上一眼，我终于明白了。我的一生都在为这一刻做准备。为获知真相的时刻。为了我终于能够反击、揭穿他们谎言的时刻。……如果你想让人们明白，真正地明白，你不能直接给他们答案。你必须当面逼问他们，用那些可怕的问题折磨他们，就像他们曾经折磨我一样。现在我知道我必须成为什么了。” 原文：“Friday, July 16th -- My life has been a cruel riddle I could not solve, suffocating my mind, no escape. But then today, I saw it, a single word sitting on this ledger sitting on the desk beside me -- 'Renewal.' The empty promise they sold to me as a child in that orphanage. One look inside, and finally I understood. My whole life has been preparing me for this. The moment when I would learn the truth. When I could finally strike back and expose their lies... If you want people to understand, really understand, you can't just give them the answers. You have to confront them. Torture them with the horrifying questions, just like they tortured me. I know now what I must become.”",
+        image: "/media/people-dossier/riddler-journal.jpg",
+        imageAlt: "在谜语人公寓起获的手写犯罪日记原件",
       },
       {
         id: "ev-05-confession",
@@ -326,7 +328,19 @@ export const BRUCE_JOURNALS: JournalEntry[] = [
       "“10 月 31 日，星期四。节日期间，城市街道挤满了人，哪怕下着雨。混乱中藏着那些伺机而动的人，像蛇一样等待出手。而我也在那里，观察着。两年的夜晚让我变成了夜行动物。我必须谨慎选择目标。这座城市很大，我不可能无处不在。但他们不知道我在哪里。现在我们有了一个信号，在需要我的时候点亮。那束光照向天空时，不只是在召唤我——也是对他们的警告。恐惧是一种工具。他们以为我藏在阴影里，但我就是阴影。”",
     excerptEn:
       "“Thursday, October 31st. The city streets are crowded for the holiday. Even with the rain. Hidden in the chaos is the element, waiting to strike like snakes. And I'm there too. Watching. Two years of nights have turned me into a nocturnal animal. I must choose my targets carefully. It's a big city. I can't be everywhere. But they don't know where I am. We have a signal now, for when I'm needed. When that light hits the sky, it's not just a call-it's a warning. To them. Fear is a tool. They think I am hiding in the shadows. But I am the shadows.”",
-    context: "电影开场旁白。布鲁斯以日记记录万圣节夜巡，并把恐惧视为打击街头犯罪的工具。",
+    context: "电影开场旁白。布鲁斯在万圣节雨夜俯瞰哥谭街头罪恶，确立蝙蝠信号的威慑力，并将恐惧视为打击街头罪犯的工具。",
+  },
+  {
+    id: "journal-nov-01",
+    date: "11 月 1 日",
+    day: "星期五 · 凌晨 (Friday, November 1st · Dawn)",
+    title: "夜巡归途 · 徒劳与反思",
+    excerptZh:
+      "“我希望可以说我带来了改变，但我不知道。谋杀、抢劫、袭击——两年过去了，全都在上升。而现在又发生了这个。这座城市正在自食其肉。也许它已经无药可救。但我必须试一试。逼自己一把。戴上面具的这些夜晚全都仓促地混成了一团。有时候在早晨，我必须强迫自己回想发生过的一切。”",
+    excerptEn:
+      "“I wish I could say I'm making a difference, but I don't know. Murder, robberies, assault—two years later, they're all up. And now this. The city's eating itself. Maybe it's beyond saving. But I have to try. Push myself. These nights all roll together in a rush, behind the mask. Sometimes, in the morning, I have to force myself to remember everything that happened.”",
+    context:
+      "勘察完市长命案后，布鲁斯骑摩托返回韦恩塔，脱下战衣坐在书桌前翻开《哥谭项目》黑皮笔记本亲自落笔记录。他直面打击犯罪两年犯罪率反升的徒劳感，强迫自己在疲惫与迷失中继续前行。",
   },
   {
     id: "journal-nov-06",
@@ -334,10 +348,11 @@ export const BRUCE_JOURNALS: JournalEntry[] = [
     day: "星期三 · 洪灾余波 (Post-Flood)",
     title: "希望的火种 · 告别复仇",
     excerptZh:
-      "“11 月 6 日，星期三。城市伤痕累累。洪水冲走了旧秩序，却留下成千上万需要帮助的人。当我在水中伸出手，而他们握住我的手时，我从他们眼中看到的不是恐惧，而是希望。我曾经以为恐惧就是答案。现在我明白了。复仇改变不了过去，也改变不了这座城市。我必须成为更多。我必须成为希望的灯塔。”",
+      "“11 月 6 日，星期三。城市被淹没在水下。国民警卫队正在开进，戒严令已经生效……但犯罪分子从不休眠。在无人能及的城区，抢劫与无法无天将肆意蔓延。我预见到情况在好转之前还会变得更糟，有些人会趁机掠夺他们能夺走的一切。我现在开始明白了。我确实对这里产生了影响……但绝非我原本的意图。复仇改变不了过去，无论是我的过去还是其他任何人的过去。我必须成为更多。人们需要希望，需要知道有人在为他们守望。这座城市满腔愤怒、伤痕累累，就像我一样。伤疤会摧毁我们，哪怕肉体的创口已经愈合；但如果我们能挺过来，伤痕就能改变我们，赋予我们忍耐的力量……以及战斗的勇气。”",
     excerptEn:
-      "“Wednesday, November 6th. The city is scarred. The waters washed away the old order, but left behind thousands who need help. When I reached out into the water and they took my hand, I saw it in their eyes: not terror, but hope. I used to think fear was the answer. Now I know. Vengeance won't change the past. It won't change the city. I have to become more. I have to be a beacon of hope.”",
-    context: "电影终局旁白。洪灾救援之后，布鲁斯明确意识到单靠恐惧与复仇无法改变哥谭，并转向成为希望的象征。",
+      "“Wednesday, November 6th. The city is underwater. The National Guard is coming. Martial law is in effect... but the criminal element never sleeps. Looting and lawlessness will be rampant in the parts of the city no one can get to. I can already see things will get worse before they get better. And some will seize the chance to grab everything they can. I'm starting to see now. I have had an effect here... but not the one I intended. Vengeance won't change the past, mine or anyone else's. I have to become more. People need hope. To know someone's out there for them. The city's angry, scarred, like me. Our scars can destroy us, even after the physical wounds have healed. But if we survive them, they can transform us. They can give us the power to endure... and the strength to fight.”",
+    context:
+      "电影终局旁白。洪灾救援之后，布鲁斯目睹市民在信号弹火光下握住他的手，深刻体悟到纯粹的复仇与恐惧只会招致毁灭，立誓超越复仇，成为带给哥谭坚韧与希望的象征。",
   },
 ]
 

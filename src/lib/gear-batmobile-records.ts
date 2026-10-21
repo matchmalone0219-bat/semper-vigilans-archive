@@ -96,7 +96,11 @@ const part = (id: string, record: Omit<ArchiveGear, "id" | "category" | "sources
   id: `batmobile-${id}`,
   category: CATEGORY,
   usageLabel: USAGE,
-  sources: [BOOK],
+  sources: id === "engine" ? [BOOK, {
+    source: "Road & Track · Dominic Tuohy / James Chinlund",
+    sourceUrl: "https://www.roadandtrack.com/car-culture/a40773532/the-batman-batmobile/",
+    sourceTier: "press",
+  }] : [BOOK],
   ...record,
   designDetails: [record.design, ...(record.designDetails ?? [])],
 });
@@ -197,21 +201,21 @@ export const BATMOBILE_PART_RECORDS: Readonly<Record<string, ArchiveGear>> = Obj
   part("engine", {
     name: b("后置引擎", "Rear engine"),
     summary: b(
-      "重载后置双涡轮增压引擎总成，搭载中置液态喷射火箭推进喷口，瞬间喷射烈焰释放破障推力。",
-      "Rear-mounted twin-turbo powerplant equipped with a central liquid-injected rocket thruster, discharging flame bursts for rapid kinetic acceleration.",
+      "后置双涡轮引擎造型与中央喷焰口，构成战车最醒目的机械轮廓；实拍车以假引擎外壳容纳喷火特效装置。",
+      "An exposed twin-turbo engine design and central flame outlet define the rear silhouette; the filming cars housed flame effects within a dummy engine assembly.",
     ),
     film: b(
-      "特效团队为战车实装了真实的喷气推进火焰系统：深红尾灯之间喷出尾焰，在夜景追逐戏中带来强烈的视听冲击与压迫感。",
+      "特效团队在车尾安装喷火装置：深红尾灯之间喷出真实火焰，在夜景追逐戏中带来强烈的视听冲击与压迫感。",
       "The special effects unit rigged genuine ignition flues into the tail assembly: framed by glowing red lights, roaring jet flame blasts into the dark, creating powerful visual impact during night chases.",
     ),
     design: b(
-      "外露后置引擎直接坐落在驱动后桥上方，利用后轴重压获得极高抓地力；中央加装推进器喷口，专用于在极端突击与飞跃障碍时注入爆发性推力。",
-      "The exposed engine sits directly over the rear drive axle for maximum mechanical traction; a central jet thruster injects explosive chemical thrust for high-speed intercepts and aerial leaps.",
+      "概念图将外露引擎放在后轴上方，中央喷口强化加速时的力量感。实拍汽油车的工作发动机设在前舱，车尾则以塑料和铝制假引擎搭配甲醇喷火装置完成效果。",
+      "The concept places an exposed engine over the rear axle, with a central outlet emphasizing acceleration. On the petrol filming cars, the working engine was up front; a plastic-and-aluminum dummy rear engine housed methanol flame effects.",
     ),
     designDetails: [
       b(
-        "全开放式机械构造暴露出不锈钢排气弯管、抛光涡轮增压立管与暗黑钢制缸体，在车尾疾驰中利用自然气流实现极限强制风冷，化解巨大的热负荷聚集。",
-        "The open architecture exposes stainless-steel headers, polished turbo risers, and a cast block, using high-speed slipstream airflow to dissipate massive thermal loads without radiator mass.",
+        "全开放式造型展现银色金属引擎外壳、排气弯管与涡轮立管；密集管路和喷口让车尾保留强烈的高温机械观感。",
+        "The open design exposes a silver metallic engine shell, headers and turbo risers, using dense pipework and the flame outlet to suggest heat and mechanical force.",
       ),
       b(
         "实拍阶段剧组共打造四台战车实车（含三台重型内燃机动力车与一台定制大扭矩静音电动特技车）。电动底盘节省出的前舱空间为精密车载特技液压设备提供了充足的配装容积。",

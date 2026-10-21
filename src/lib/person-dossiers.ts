@@ -55,7 +55,7 @@ export const PERSON_DOSSIERS: Record<string, PersonDossier> = {
         heading: b("角色塑造", "Characterisation"),
         paragraphs: [
           b(
-            "蝙蝠侠自称为复仇；而作为他的极端对照，谜语人宣称自己所执行的是“正义”。导演马特·里夫斯摒弃了传统超英起源设定，将谜语人的犯罪行动设计为对哥谭权力阶层的系统性清算：一张张血腥谜语卡与层层嵌套的十六进制密码，将布鲁斯·韦恩与托马斯·韦恩当年的隐秘交易牵扯其中，层层揭开横跨数十年的制度性腐败与虚伪谎言。",
+            "蝙蝠侠自称为复仇；而作为他的极端对照，谜语人宣称自己所执行的是“正义”。导演马特·里夫斯摒弃了传统超英起源设定，将谜语人的犯罪行动设计为对哥谭权力阶层的系统性清算：一张张血腥谜语卡与层层铺陈的符号代换密码，将布鲁斯·韦恩与托马斯·韦恩当年的隐秘交易牵扯其中，层层揭开横跨数十年的制度性腐败与虚伪谎言。",
             "If Batman claims vengeance, The Riddler envisions his crusade as raw justice. Steering away from conventional origin tropes, Matt Reeves designs The Riddler's crimes as a systematic indictment of Gotham's ruling class: cipher-laden cards drag Bruce Wayne into his family's buried past, peeling back decades of institutional decay.",
           ),
         ],
@@ -93,7 +93,7 @@ export const PERSON_DOSSIERS: Record<string, PersonDossier> = {
         heading: b("账本、密码与谜语卡", "Ledgers, ciphers and riddle cards"),
         paragraphs: [
           b(
-            "道具与平面设计团队融合古美索不达米亚楔形文字、中世纪手抄本与十二宫密码，构建出一套专属于谜语人的密码符号体系。所有的手账与给蝙蝠侠的贺卡均由真实墨水手写，纸背上凹陷的重笔压记录着凶手作案时的偏执状态；而用于杀害市长并切割指骨的镀铬地毯压边器，则属于随手可得的铺地毯工装五金工具，展现出冷峻、不带任何修饰的务实凶残。",
+            "道具与平面设计团队融合古美索不达米亚楔形文字、中世纪手抄本与十二宫密码，构建出一套专属于谜语人的密码符号体系。所有的手账与给蝙蝠侠的贺卡均由真实墨水手写，纸背上凹陷的重笔压记录着凶手作案时的偏执状态；而用于袭击市长的镀铬地毯压边器，则属于随手可得的铺地毯工装五金工具，展现出冷峻、不带任何修饰的务实凶残。",
             "The graphic and prop teams combined cuneiform glyphs, medieval script, and Zodiac ciphers into a custom cryptographic alphabet. All notebooks and greeting cards were written by hand with heavy pen pressure that physically grooved the paper; meanwhile, the murder weapon—a chrome carpet tucker adapted from everyday flooring trade tools—delivers blunt utility without theatrical ornamentation.",
           ),
         ],
@@ -107,7 +107,7 @@ export const PERSON_DOSSIERS: Record<string, PersonDossier> = {
       { label: b("见 地点：谜语人出租公寓", "See the location: The Riddler's apartment"), href: "/places/riddler-room" },
     ],
     evidence: [
-      ev("/media/people-dossier/riddler-mask.jpg", "/media/people-dossier/riddler-mask-preview.jpg", STAGE.unit, b("胶带面罩", "Taped mask"), b("极寒作战面罩与透明封口胶带，正面用粗黑油墨标注挑衅口号 NO MORE LIES。", "Cold-weather combat mask bound in clear packaging tape, scrawled with NO MORE LIES.")),
+      ev("/media/people-dossier/riddler-mask.jpg", "/media/people-dossier/riddler-mask-preview.jpg", STAGE.unit, b("市长面部封口胶带", "The mayor's taped face"), b("米切尔市长头部缠裹的银色管道胶带，正面写着红色 NO MORE LIES。", "Silver duct tape wrapped around Mayor Mitchell's head, bearing NO MORE LIES in red.")),
       ev("/media/people-dossier/riddler-persona.jpg", "/media/people-dossier/riddler-persona-preview.jpg", STAGE.unit, b("面罩与便装", "Mask and street clothes"), b("战术面罩伪装状态，与爱德华·纳什顿退去面具后的苍白真实面容。", "The tactical mask persona contrasted with Edward Nashton’s unmasked, pale civilian countenance.")),
       ev("/media/people-dossier/riddler-cipher.jpg", "/media/people-dossier/riddler-cipher-preview.jpg", STAGE.graphic, b("密码符号表", "Cipher icons"), b("剧组原创手绘密码字母对照表，融合楔形符号与现代几何图形。", "Original hand-drawn cipher alphabet correlating ancient cuneiform angles to Latin script.")),
       ev("/media/people-dossier/riddler-ledger.jpg", "/media/people-dossier/riddler-ledger-preview.jpg", STAGE.unit, b("账本", "Account book"), b("绘制巨大问号的破旧账本，内页密布着推算哥谭政客洗钱流向的法务审计笔记。", "Weathered ledger emblazoned with a question mark, filled with forensic audit calculations tracing corrupt money flows.")),
@@ -131,8 +131,8 @@ export const PERSON_DOSSIERS: Record<string, PersonDossier> = {
         heading: b("尚未上位的黑道之王", "A kingpin in waiting"),
         paragraphs: [
           b(
-            "在三角桥桥墩下的“冰山俱乐部”内，奥斯瓦尔德·科波特坚持别人称他为“奥兹”——带有嘲弄意味的“企鹅人”是他厌恶的绰号。在法尔科内家族的组织架构中，奥兹既是周旋于政客、警员与帮派之间的经营者，也是暗藏野心的中层骨干。他尚不是日后的黑道之王，但在他身上已经能看到未来黑帮巨头的雏形。",
-            "Operating the Iceberg Lounge under the Tricorner Bridge, Oswald Cobblepot insists on being called “Oz”—resenting the mocking moniker “Penguin.” Within Carmine Falcone's syndicate hierarchy, Oz manages the club while brokering contacts between corrupt officials and the street. He is not yet the underworld kingpin, but the ambition and ruthlessness are already clearly seeded.",
+            "在三角桥桥墩下的“冰山俱乐部”内，奥兹·科布坚持别人称他为“奥兹”——带有嘲弄意味的“企鹅人”是他厌恶的绰号。在法尔科内家族的组织架构中，奥兹既是周旋于政客、警员与帮派之间的经营者，也是暗藏野心的中层骨干。他尚不是日后的黑道之王，但在他身上已经能看到未来黑帮巨头的雏形。",
+            "Operating the Iceberg Lounge under the Tricorner Bridge, Oz Cobb insists on being called “Oz”—resenting the mocking moniker “Penguin.” Within Carmine Falcone's syndicate hierarchy, Oz manages the club while brokering contacts between corrupt officials and the street. He is not yet the underworld kingpin, but the ambition and ruthlessness are already clearly seeded.",
           ),
         ],
         quotes: [

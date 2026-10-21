@@ -21,8 +21,8 @@ export const CASE_FILES_EN: Record<string, CaseFileEn> = {
     date: "October 31st · Halloween",
     location: "Mayor's Private Residence, 2nd Floor Study",
     summary:
-      "On Halloween night, while watching election coverage in his study, Mayor Mitchell was ambushed by the Riddler lurking within the residence. The assailant fractured the victim's cranium with a blunt instrument, suffocated him by binding his face in industrial duct tape, and scrawled 'NO MORE LIES' in blood across the tape.",
-    method: "Residential ambush · Blunt cranial trauma · Duct tape asphyxiation · Blood message scrawled on scene",
+      "On Halloween night, while watching election coverage in his study, Mayor Mitchell was ambushed by the Riddler lurking within the residence. The assailant repeatedly struck his head with a blunt instrument and bound his face in industrial duct tape bearing 'NO MORE LIES'.",
+    method: "Residential ambush · Blunt head trauma · Duct-taped face · Written message",
     revelation:
       "Directly exposed the collusion network between top municipal officials and Carmine Falcone's crime syndicate, pointing investigators toward the Iceberg Lounge laundering hub.",
     evidences: {
@@ -34,7 +34,7 @@ export const CASE_FILES_EN: Record<string, CaseFileEn> = {
       "ev-01-knife": {
         name: "Carpet Tucker & Duct Tape",
         type: "Breach & Bludgeon Tool",
-        desc: "Multiple layers of silver industrial duct tape bound around the victim's head, along with a chrome-plated carpet tucker tool with ruler markings left at the scene, functioning as both blunt-force bludgeon and precise tape cutter.",
+        desc: "Silver duct tape wrapped the victim's head. The chrome carpet tucker used in the attack was later recovered from the Riddler's apartment; Martinez recognized its flooring purpose, helping Batman discover the plan beneath the carpet.",
       },
       "ev-01-shears": {
         name: "Blood-Stained Poultry Shears (Embedded in Tire)",
@@ -102,7 +102,7 @@ export const CASE_FILES_EN: Record<string, CaseFileEn> = {
       "ev-03-envelope": {
         name: "Chest-Taped 'To the Batman' Envelope",
         type: "Evidence Packaging",
-        desc: "Yellow envelope taped horizontally across the victim's chest with industrial duct tape, handwritten 'TO THE BATMAN', enclosing interrogation instructions.",
+        desc: "Yellow envelope taped horizontally across the victim's chest with industrial duct tape, handwritten 'TO THE BATMAN', enclosing an encrypted greeting card directing the live interrogation (Exhibit D).",
       },
       "ev-03-phone": {
         name: "Livestream iPhone & Two-Way Audio Feed",
@@ -110,9 +110,9 @@ export const CASE_FILES_EN: Record<string, CaseFileEn> = {
         desc: "Smartphone taped to the victim's chest with an active encrypted FaceTime feed broadcasting modulated audio of the Riddler demanding answers over speakerphone.",
       },
       "ev-03-matrix": {
-        name: "To the Batman Encrypted Greeting Card (Phone Clue)",
+        name: "\"Just a Phone Call Away\" Encrypted Greeting Card",
         type: "Encrypted Document",
-        desc: "Handwritten folding greeting card recovered from the yellow envelope taped to Colson's chest. Cover features vintage illustration reading 'IN THESE TRYING TIMES... NEVER FORGET...', inside features substitution cipher grid and underlined scrawl '...I'm just a Phone Call Away / ANSWER.' directing Batman to answer the taped smartphone for the live FaceTime interrogation (all three riddles were delivered verbally during the call, not written across three cards).",
+        desc: "Handwritten folding greeting card recovered from the yellow envelope taped to Colson's chest. The cover bears a vintage illustration reading 'IN THESE TRYING TIMES... NEVER FORGET...', while the interior features a substitution cipher alongside underlined scrawl: '...I'm just a Phone Call Away / ANSWER.' Serving as an operational directive, the card instructed investigators to answer the chest-mounted phone, through which the Riddler delivered his three interrogation riddles verbally over live FaceTime.",
       },
     },
   },

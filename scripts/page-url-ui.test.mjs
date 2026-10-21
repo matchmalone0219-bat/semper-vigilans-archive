@@ -1,13 +1,26 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { dirname, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { cp, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 test("static page URLs stay unique across route navigation, history and reload", { timeout: 120000 }, async (t) => {
+  // Static Router and Start generate different route-tree footers. A private source copy prevents
+  // their watchers from endlessly rewriting the same file while the 8080 preview stays running.
+  const workspace = await mkdtemp(join(tmpdir(), "semper-page-urls-"));
+  t.after(() => rm(workspace, { recursive: true, force: true }));
+  for (const name of ["src", "scripts", "server", "package.json", "tsconfig.json", "vite.config.ts", "index.html"]) {
+    await cp(join(root, name), join(workspace, name), { recursive: true, filter: source => source !== join(root, "src/local-tools") });
+  }
+  for (const name of ["node_modules", "public", "src/local-tools"]) await symlink(join(root, name), join(workspace, name), "dir");
+  await writeFile(join(workspace, "vite.acceptance.config.mjs"), `import config from "./vite.config.ts";
+export default env => ({ ...config(env), cacheDir: "./.vite-acceptance" });
+`);
   const browser = await chromium.launch({ headless: true });
   t.after(() => browser.close());
 
@@ -17,8 +30,8 @@ test("static page URLs stay unique across route navigation, history and reload",
   ]) {
     await t.test(mode, async (t) => {
       const base = `http://127.0.0.1:${port}${pathBase}`;
-      const server = spawn("npx", ["vite", "dev", "--mode", mode, "--host", "127.0.0.1", "--port", String(port), "--strictPort"], {
-        cwd: root, stdio: "pipe", detached: true, env: { ...process.env, BROWSER: "none", VITE_PUBLIC_URL: publicBase },
+      const server = spawn("npx", ["vite", "dev", "--config", "vite.acceptance.config.mjs", "--mode", mode, "--host", "127.0.0.1", "--port", String(port), "--strictPort"], {
+        cwd: workspace, stdio: "pipe", detached: true, env: { ...process.env, BROWSER: "none", VITE_PUBLIC_URL: publicBase },
       });
       let log = "";
       for (const stream of [server.stdout, server.stderr]) stream.on("data", (chunk) => { log = (log + chunk).slice(-4000); });

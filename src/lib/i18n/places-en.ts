@@ -53,11 +53,11 @@ export const PLACES_EN: Record<string, PlaceEnData> = {
   gcpd: {
     name: "GCPD Headquarters",
     status: "Operational",
-    also: "Morgue & Rooftop Bat-Signal",
+    also: "Morgue & Rooftop Escape",
     works: "The Batman · The Batman: Part II",
     body: [
       "The nerve center of Gotham municipal law enforcement, plagued by systemic corruption under Falcone's long reign. Lieutenant Jim Gordon operates from here, repeatedly defying departmental opposition to bring Batman into forensics and the morgue.",
-      "The roof holds the iconic Bat-Signal. With Gordon and Martinez returning and set leaks showing SWAT encirclements, GCPD remains in severe internal upheaval.",
+      "Batman escapes from this roof in a wingsuit; the Bat-Signal stands on a separate, unfinished skyscraper. With Gordon and Martinez returning and set leaks showing SWAT encirclements, GCPD remains in severe internal upheaval.",
     ],
   },
   iceberg: {
@@ -91,11 +91,11 @@ export const PLACES_EN: Record<string, PlaceEnData> = {
   },
   gsg: {
     name: "Gotham Square Garden",
-    status: "Restored Post-Flood",
+    status: "Flood-damaged",
     also: "Mayoral Rally Point & Flood Shelter",
     works: "The Batman",
     body: [
-      "Gotham's premier civic arena, modeled on Madison Square Garden and filmed at London's O2 Arena. When the sea wall gave way, surging waters trapped thousands of citizens and Mayor-Elect Bella Reál inside.",
+      "Gotham's premier civic arena, modeled on Madison Square Garden and built from London's O2 Arena as a reference, location plates, studio sets and digital effects. When the sea wall gave way, surging waters trapped thousands of citizens and Mayor-Elect Bella Reál inside.",
       "Batman dove into the floodwaters, severed a lethal high-voltage cable, and lit an emergency flare to guide citizens to safety, completing his transformation from an instrument of vengeance into a guardian of hope.",
     ],
   },

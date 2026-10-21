@@ -39,7 +39,7 @@ export const PEOPLE_EN: Record<string, LocalizedPersonData> = {
     sections: [
       {
         heading: "Surgeon & Philanthropic Leader",
-        body: "Thomas Wayne was a renowned thoracic surgeon and respected civic leader in Gotham. He converted his ancestral Wayne Manor into the Gotham Orphanage and pledged a multi-billion-dollar fund into the Gotham Renewal Trust as part of his mayoral campaign.",
+        body: "Thomas Wayne was a renowned thoracic surgeon and respected civic leader in Gotham. He converted his ancestral Wayne Manor into the Gotham Orphanage and pledged a billion-dollar fund into the Gotham Renewal Trust as part of his mayoral campaign.",
       },
       {
         heading: "Family Secrets & Park Row Murders",
@@ -312,7 +312,7 @@ export const PEOPLE_EN: Record<string, LocalizedPersonData> = {
       },
       {
         heading: "Abduction of Annika & Trunk Interrogation",
-        body: "Tasked with tracking down Annika after she overheard Falcone's rat informant secret, Kenzie was ambushed at the docks by Batman and Selina Kyle. Swiftly beaten and shoved into a car trunk for interrogation, his capture provided physical proof linking precinct corruption directly to Falcone.",
+        body: "Tasked with tracking down Annika after she overheard Falcone's rat informant secret, Kenzie was later captured by Selina and brought to the Bat-Signal. When Batman and Gordon arrived, the message on the phone he had taken revealed Annika's murder and Falcone's involvement.",
       },
     ],
     appearances: [
@@ -344,7 +344,7 @@ export const PEOPLE_EN: Record<string, LocalizedPersonData> = {
     sections: [
       {
         heading: "The Puppet Master of Gotham",
-        body: "Reigning supreme over Gotham for three decades, Falcone wielded the multi-billion Renewal fund to control judges, commissioners, and politicians, ruling from his luxury penthouse.",
+        body: "Reigning supreme over Gotham for three decades, Falcone wielded the billion-dollar Renewal fund to control judges, commissioners, and politicians, ruling from his luxury penthouse.",
       },
       {
         heading: "Assassination by the Riddler",
@@ -633,7 +633,7 @@ export const RELATION_DESCS_EN: Record<string, string> = {
   "线索互信": "From initial precinct friction to identifying the carpet tucker weapon and defending flood victims together, forging battlefield trust.",
   "警队内鬼": "A veteran detective secretly reporting to Falcone, embodying the deep institutional corruption rotting the GCPD.",
   "黑金买通": "Falcone's paid informant and enforcer inside the precinct, bribed with drops-drug money to suppress warrants and bury evidence.",
-  "制服后备箱": "Involved in Annika's abduction, Kenzie was ambushed at the docks by Batman and Selina and stuffed into a trunk for interrogation.",
+  "制服后备箱": "Involved in Annika's abduction, Kenzie was captured by Selina and brought to the Bat-Signal, where the message on his phone exposed Falcone's involvement in her murder.",
   "市政合作": "Newly elected Mayor Bella Reál relies on Jim Gordon to spearhead police reform and rebuild municipal order after the seawall breach.",
   "洪灾救援": "When Riddler loyalists sniped at the Gotham Square Garden rally, Batman severed the high-voltage cable and carried stranded citizens to safety.",
   "复杂情感 / 前搭档": "Allies brought together during the 44 Below and Falcone probes who developed an intimate bond before Selina departed for Blüdhaven.",
@@ -644,7 +644,7 @@ export const RELATION_DESCS_EN: Record<string, string> = {
   "门禁控制": "Guarding the ground vestibule and screening VIP patrons for Oz Cobb, forming the core security perimeter of the Iceberg Lounge.",
   "首桩暗杀": "Mayor Mitchell was bludgeoned to death in his study on Halloween night, exposing municipal kickbacks and inaugurating Riddler's crusade.",
   "项圈炸弹处决": "Kidnapped and fitted with a collar bomb, District Attorney Colson was detonated live when he refused to name Falcone on camera.",
-  "黑金贿赂控制": "Falcone controlled municipal funds, judges, and prosecutors for decades through the corrupt multi-billion dollar Renewal Trust.",
+  "黑金贿赂控制": "Falcone controlled municipal funds, judges, and prosecutors for decades through the corrupt billion dollar Renewal Trust.",
   "父女血缘": "Selina Kyle is Falcone's estranged illegitimate daughter, driven by vengeance for her mother Maria's abandonment and murder.",
   "同父异母姐妹": "Half-sisters through Carmine Falcone, their brief encounter at the cemetery marked by intense psychological tension.",
   "狱中信件联络": "While locked away in Arkham, Sofia received letters from Selina; upon release, their shared bloodline remains an explosive wildcard.",

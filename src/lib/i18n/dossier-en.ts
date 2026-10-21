@@ -60,8 +60,8 @@ export const FACTS_EN: Record<
   "前作全球票房": {
     label: "First Film Global Box Office",
     value:
-      "$770,836,163 worldwide ($369,345,583 domestic, 47.9%; $401,490,580 international, 52.1%) against a $185M–$200M production budget. Debuted on HBO Max 45 days post-release, drawing 4.1 million smart TV households in its opening week.",
-    source: "Box Office Mojo / Warner Bros.",
+      "$772,775,278 worldwide across all releases ($369,801,546 domestic, 47.9%; $402,973,732 international, 52.1%) against a $185M–$200M production budget. Debuted on HBO Max 45 days post-release, reaching an estimated 4.1 million US smart-TV households in its first streaming week according to Samba TV.",
+    source: "Box Office Mojo · Box-office statistics",
   },
   "电影工业与学院奖项": {
     label: "Industry Honors & Academy Awards",
@@ -72,7 +72,7 @@ export const FACTS_EN: Record<
   "实体蓝光与重磅特辑": {
     label: "Home Video & Bonus Featurettes",
     value:
-      "Released on 4K Ultra HD, Blu-ray, and Digital. Key bonus materials include the 53-minute comprehensive documentary 'Vengeance In The Making', feature-length commentary by director Matt Reeves, two deleted scenes (Scene 52 Arkham Joker interrogation and Scene 56 Selina lounge standoff), Colin Farrell's 4-hour prosthetic makeup doc 'A Transformation: The Penguin', and stunt breakdown 'Anatomy of the Car Chase'.",
+      "Released on 4K Ultra HD, Blu-ray, and Digital. Key bonus materials include the 53-minute comprehensive documentary 'Vengeance In The Making', two deleted scenes with Reeves' commentary (Scene 52 Arkham Joker interrogation and Scene 56 Selina obtains the 44 Below keycard), the prosthetic makeup featurette 'A Transformation: The Penguin', and stunt breakdown 'Anatomy of the Car Chase'.",
     source: "Warner Bros. Home Entertainment",
   },
 };
@@ -270,13 +270,13 @@ export const LOG_EN: Record<
     source: "Variety / The Hollywood Reporter",
   },
   "log-2019-01-30": {
-    title: "Release Slated for 2021; Ben Affleck Retires From The Cowl",
-    body: "Warner Bros. dated Matt Reeves' reboot for June 2021 focusing on a younger Bruce Wayne. Ben Affleck tweeted his blessing to the new team, formally concluding his tenure as Batman.",
+    title: "Release Slated for 2021; Ben Affleck Exits the Solo Film",
+    body: "Warner Bros. dated Matt Reeves' reboot for June 2021 focusing on a younger Bruce Wayne. Ben Affleck tweeted his blessing to the new team, confirming his departure from this solo Batman project.",
     source: "Deadline",
   },
   "log-2019-05-16": {
-    title: "Pattinson & Nicholas Hoult Emerge as Frontrunners in Burbank Screen Tests",
-    body: "Reports confirmed the search narrowed to Robert Pattinson and Nicholas Hoult, who both underwent intensive 35mm camera tests wearing vintage Batsuits inside Warner Bros. Burbank soundstages.",
+    title: "Pattinson & Nicholas Hoult Emerge as Finalists",
+    body: "Reports narrowed the search to Robert Pattinson and Nicholas Hoult. Pattinson was preparing to attend The Lighthouse premiere at Cannes; his final Batsuit screen test followed, with Warner Bros. selecting him at the end of May.",
     source: "Variety / The Hollywood Reporter",
   },
   "log-2019-05-31": {
@@ -502,8 +502,8 @@ export const LOG_EN: Record<
   },
   "log-2026-10-16-soderbergh-assist": {
     title: "Steven Soderbergh Steps In to Help Finish The Batman Part II Shoot; Matt Reeves & DC Studios Clarify He Remains Director",
-    body: `Warner Bros. and DC Studios confirmed that Oscar-winning director Steven Soderbergh has stepped in with DC Studios' full support to assist writer-director Matt Reeves in completing the final weeks of principal photography on The Batman: Part II. Reeves temporarily stepped away from physical sets to attend to an ongoing family matter, while remaining actively engaged remotely to guide cast and crew according to his established vision. Once filming wraps, Reeves will resume full control over post-production. Soderbergh praised Reeves' first film as stunning and rigorously coherent, emphasizing that his goal is to seamlessly capture the remaining footage so Reeves can properly finish his own film. Reeves also clarified on social media that he is not departing the project. The ${FILM.releaseLabelEn} theatrical release date remains unchanged.`,
-    source: "Deadline · Warner Bros. / DC Studios statement",
+    body: `Warner Bros. and DC Studios confirmed that Oscar-winning director Steven Soderbergh has stepped in with DC Studios' full support to assist writer-director Matt Reeves in completing the final weeks of principal photography on The Batman: Part II. Reeves temporarily stepped away from physical sets to attend to an ongoing family matter, and will work closely with Soderbergh, the cast and crew to fulfill his vision of the film. Soderbergh praised Reeves' first film as stunning and rigorously coherent, emphasizing that his goal is to seamlessly capture the remaining footage so Reeves can properly finish his own film. Reeves also clarified on social media that he is not departing the project. The ${FILM.releaseLabelEn} theatrical release date remains unchanged.`,
+    source: "TheWrap · Warner Bros. / DC Studios statement",
     locationLabel: "Production status · Principal photography wrap assist",
   },
   "log-2026-10-16-henry-jhud": {

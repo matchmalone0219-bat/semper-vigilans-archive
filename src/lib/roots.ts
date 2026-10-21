@@ -193,7 +193,7 @@ export const ROOTS: RootWork[] = [
       },
       {
         comic: "刚正不阿的戈登警官在腐败警局内部艰难抉择，最终与暗夜义警结成同盟。",
-        film: "戈登中尉力排众议与蝙蝠侠并肩进出案发现场，并在片尾正式启用楼顶蝙蝠信号灯。",
+        film: "戈登中尉力排众议与蝙蝠侠并肩进出案发现场，通过未完工大楼顶层的蝙蝠信号灯联络。",
       },
     ],
     sections: [
@@ -207,7 +207,7 @@ export const ROOTS: RootWork[] = [
       },
       {
         heading: "体制内外的正义共鸣",
-        body: "影片深刻刻画了戈登中尉与蝙蝠侠之间的默契发展。两人同为哥谭体制内外的孤勇者，从最初的相互试探到后期的生死相托，最终在警局天台点亮蝙蝠信号灯，为整座黑夜笼罩的城市确立了正义的坐标。",
+        body: "影片深刻刻画了戈登中尉与蝙蝠侠之间的默契发展。两人同为哥谭体制内外的孤勇者，从最初的相互试探到后期的生死相托，在未完工大楼的信号灯旁交换线索，为整座黑夜笼罩的城市确立了正义的坐标。",
       },
     ],
   },
@@ -424,7 +424,7 @@ export const CINEMA_ROOTS: CinemaWork[] = [
     parallels: [
       {
         cinema: "私家侦探杰克·吉蒂斯（Jack Gittes）顺着一起看似普通的通奸案，层层揭开洛杉矶水务局侵吞公共资源的惊天阴谋。",
-        batman: "蝙蝠侠从市长唐·米切尔的私情密照入手，逐步撕开法尔科内掌控百亿「新生」基金与哥谭水利大坝的腐败巨网。",
+        batman: "蝙蝠侠从市长唐·米切尔的私情密照入手，逐步撕开法尔科内掌控十亿「新生」基金与哥谭水利大坝的腐败巨网。",
       },
       {
         cinema: "权贵寡头诺亚·克罗斯（Noah Cross）不仅一手遮天控制全城水源，更隐瞒着丑陋的家族乱伦丑闻。",
@@ -545,7 +545,7 @@ export const CINEMA_ROOTS: CinemaWork[] = [
     parallels: [
       {
         cinema: "华盛顿邮报记者鲍勃·伍德沃德顺着竞选洗钱支票‘Follow the Money’，步步逼近水门事件最高权力中枢。",
-        batman: "蝙蝠侠与戈登顺着《谜语人元年》中的收容所账本与海滨实业空壳公司，层层查清百亿「新生」基金的洗钱路线。",
+        batman: "《谜语人元年》中，爱德华从收容所账本与海滨实业空壳公司追查洗钱；电影里，蝙蝠侠与戈登沿凶案线索揭开十亿「新生」基金的腐败网络。",
       },
       {
         cinema: "记者与神秘线人‘深喉’（Deep Throat）在昏暗阴冷的地下停车场进行充满戒备的密会。",
@@ -595,7 +595,7 @@ export const CINEMA_ROOTS: CinemaWork[] = [
     director: "威廉·弗莱德金（William Friedkin）",
     year: "1971 年",
     thesis: "摒弃绿幕特效的实拍公路追逐、大马力引擎声浪与粗粝纪实机位。",
-    lede: "第一部中最为影迷津津乐道的战车雨夜追击企鹅人戏份，导演里夫斯与摄影弗雷泽明确以威廉·弗莱德金 1971 年的经典公路追逐为标杆，坚持全实车特技与车体机位拍摄。DC FanDome 上他把这部片子和《唐人街》放在一起，说那种「粗糙、有缺陷的人性」来自这类 70 年代街头警匪片。",
+    lede: "第一部中最为影迷津津乐道的战车雨夜追击企鹅人戏份，导演里夫斯与摄影弗雷泽明确以威廉·弗莱德金 1971 年的经典公路追逐为标杆，以实车特技与车体机位为基础，结合 Wētā FX 的数字视效。DC FanDome 上他把这部片子和《唐人街》放在一起，说那种「粗糙、有缺陷的人性」来自这类 70 年代街头警匪片。",
     image: "/media/roots/french-connection.jpg",
     imageAlt: "《法国贩毒网》1971 年官方海报：吉恩·哈克曼举枪冲前",
     quote:
@@ -605,7 +605,7 @@ export const CINEMA_ROOTS: CinemaWork[] = [
     parallels: [
       {
         cinema: "吉恩·哈克曼驾驶庞蒂亚克在布鲁克林高架桥下疯狂追击高架轻轨列车，纯实拍镜头带来扑面而来的车祸震颤感。",
-        batman: "蝙蝠侠驾驶后置涡轮战车在暴雨滂沱的高速公路上疯狂穿插追击企鹅人的玛莎拉蒂，火舌喷涌与连环追尾全部采用特技实拍。",
+        batman: "蝙蝠侠驾驶后置涡轮战车在暴雨滂沱的高速公路上疯狂穿插追击企鹅人的玛莎拉蒂，将实拍喷焰、特技驾驶与数字车辆碰撞结合。",
       },
       {
         cinema: "摄影机被直接绑在保险杠与副驾驶座，粗暴的颠簸与刮擦声打破了一切好莱坞商业片的平滑感。",
@@ -818,7 +818,7 @@ export const RIDDLE_LORE: RiddleLoreItem[] = [
     literalMeaningEn: "A corpse lies motionless on the ground or the morgue slab, physically lifeless.",
     linguisticTrap: "英语中‘Lie’具备双重释义：既是‘平躺（Lie down）’，也是‘撒谎（Tell lies）’；而‘Still’既是‘静止不动的’，也是副词‘依然、仍然’。中文翻译只能顾及其一，完全无法同时传达这句双关语的双层含义。",
     linguisticTrapEn: "English 'Lie' is polysemous: both 'to recline horizontally' and 'to speak untruths'. Similarly, 'Still' means both 'motionless' and 'continually'. A single sentence yields two grammatical truths.",
-    narrativeTruth: "米切尔市长虽然已被谜语人处决，但他生前参与掩盖的百亿‘新生救赎基金’黑幕、与黑帮教父法尔科内的勾结谎言，在死后依旧如毒瘤般支配着整座哥谭市，因此‘死后依然在对全城说谎’。",
+    narrativeTruth: "米切尔市长虽然已被谜语人处决，但他生前参与掩盖的十亿‘新生救赎基金’黑幕、与黑帮教父法尔科内的勾结谎言，在死后依旧如毒瘤般支配着整座哥谭市，因此‘死后依然在对全城说谎’。",
     narrativeTruthEn: "Though Mayor Mitchell is dead, the colossal Renewal Fund embezzlement and his mafia collusion continue to deceive Gotham. Even in the grave, his political deceit lies still intact.",
     image: "/media/case-riddle-card.jpg",
     imageAlt: "市长谋杀案现场遗留的绿色猫头鹰谜语贺卡道具",

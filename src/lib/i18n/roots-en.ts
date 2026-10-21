@@ -160,7 +160,7 @@ export const ROOTS_EN: Record<string, RootWorkEn> = {
       },
       {
         comic: "An incorruptible Jim Gordon navigates a rotten GCPD, forming a secret alliance with the vigilante.",
-        film: "Lieutenant Gordon defends Batman at crime scenes and officially activates the rooftop Bat-Signal.",
+        film: "Lieutenant Gordon defends Batman at crime scenes and uses the Bat-Signal on an unfinished skyscraper to contact him.",
       },
     ],
     sections: [
@@ -174,7 +174,7 @@ export const ROOTS_EN: Record<string, RootWorkEn> = {
       },
       {
         heading: "Symbiosis of Justice Inside and Outside Law",
-        body: "The narrative chronicles the growing bond between Gordon and Batman—two lone crusaders navigating institutional rot until they stand together on the precinct roof.",
+        body: "The narrative chronicles the growing bond between Gordon and Batman—two lone crusaders navigating institutional rot as they exchange clues beside the signal on an unfinished skyscraper.",
       },
     ],
   },
@@ -427,7 +427,7 @@ export const CINEMA_ROOTS_EN: Record<string, CinemaWorkEn> = {
     parallels: [
       {
         cinema: "Bob Woodward follows campaign money laundering to trace the Watergate conspiracy to the highest office.",
-        batman: "Batman and Gordon audit orphan fund records and shell companies to expose the Renewal laundering operation.",
+        batman: "In Riddler: Year One, Edward follows shelter accounts and shell companies; in the film, Batman and Gordon trace the murders to the Renewal corruption network.",
       },
       {
         cinema: "Reporters meet 'Deep Throat' in dimly lit, freezing underground parking structures.",
@@ -469,7 +469,7 @@ export const CINEMA_ROOTS_EN: Record<string, CinemaWorkEn> = {
     parallels: [
       {
         cinema: "Gene Hackman's Pontiac pursues an elevated train through Brooklyn beneath the tracks, delivering raw crash impacts.",
-        batman: "The Batmobile weaves through storm-drenched traffic chasing Penguin's Maserati, using real pyro and practical collisions.",
+        batman: "The Batmobile weaves through storm-drenched traffic chasing Penguin's Maserati, combining practical pyro and stunt driving with digital vehicle collisions.",
       },
       {
         cinema: "Cameras bolted to front bumpers capture rough vibrations and water splashes, shattering Hollywood polish.",

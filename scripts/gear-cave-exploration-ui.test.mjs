@@ -93,6 +93,14 @@ test(
         assert.equal(await scene.getAttribute("data-area"), "vehicle");
         assert.match(page.url(), /#batmobile-look$/);
         assert.equal(await batmobile.locator(".gear-batmobile-part-picker").getAttribute("open"), null);
+        // Safari can blur the summary on mouse-down without focusing the button. Reproduce that
+        // default action after React handles the event, so the menu cannot disappear before click.
+        await page.evaluate(() => {
+          window.__safariPickerBlur = event => {
+            if (!event.defaultPrevented && event.target.closest(".gear-batmobile-parts button")) document.activeElement?.blur();
+          };
+          document.addEventListener("mousedown", window.__safariPickerBlur);
+        });
         await batmobile.locator(".gear-batmobile-part-picker summary").click();
         await batmobile.locator(".gear-batmobile-parts").getByRole("button", { name: "后置引擎", exact: true }).click();
         assert.equal(await batmobile.locator(".gear-batmobile-part-picker").getAttribute("open"), null, "selection closes the part index");
@@ -117,6 +125,7 @@ test(
         assert.deepEqual(await cockpitCard.locator(".gear-batmobile-selection-actions button").allTextContents(), ["上车"]);
         await cockpitCard.getByRole("button", { name: "上车", exact: true }).click();
         await page.waitForFunction(() => document.querySelector(".gear-batmobile")?.dataset.mode === "cockpit");
+        await page.evaluate(() => document.removeEventListener("mousedown", window.__safariPickerBlur));
         const stepOut = batmobile.locator(".gear-stage-bar").getByRole("button", { name: "下车", exact: true });
         await page.waitForFunction(el => el === document.activeElement, await stepOut.elementHandle());
         await stepOut.click();

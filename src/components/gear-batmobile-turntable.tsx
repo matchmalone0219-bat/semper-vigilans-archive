@@ -46,6 +46,7 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
   const [boarding, setBoarding] = useState(false);
   // X-ray: a lens follows the pointer while X is held, or the whole view switches over.
   const [xray, setXray] = useState(false);
+  const [narrow, setNarrow] = useState(false);
   const [holdingX, setHoldingX] = useState(false);
   const [lens, setLens] = useState<{ x: number; y: number } | null>(null);
   const [xrayHover, setXrayHover] = useState<BatmobilePartId | null>(null);
@@ -229,6 +230,12 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
     focusStepOut.current = false;
     root.current?.querySelector<HTMLElement>('.gear-batmobile-step-out')?.focus({ preventScroll: true });
   }, [inside]);
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 640px)');
+    const update = () => setNarrow(query.matches);
+    update(); query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
   const { setMuted: setAudioMuted } = voice;
   useEffect(() => { setAudioMuted(muted); }, [muted, setAudioMuted]);
   useEffect(() => {
@@ -270,10 +277,9 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
     setXray(false); setHoldingX(false); setSelected(id);
   }
   // Labels that would overlap are nudged apart vertically (phones draw them larger).
-  const narrow = typeof window !== 'undefined' && window.innerWidth < 640;
   const labels = INSIDE_PARTS.filter(id => shapes[id]).map(id => ({ id, x: shapes[id]!.focus[0] * 16, y: shapes[id]!.focus[1] * 10 })).sort((a, b) => a.y - b.y);
   for (let i = 1; i < labels.length; i++) for (let j = 0; j < i; j++) {
-    const gap = narrow ? 110 : 58, reach = narrow ? 420 : 220;
+    const gap = narrow ? 110 : 80, reach = narrow ? 640 : 340;
     if (Math.abs(labels[i].x - labels[j].x) < reach && labels[i].y - labels[j].y < gap) labels[i].y = labels[j].y + gap;
   }
   // Press-and-hold on pointer and on Space/Enter.
@@ -409,7 +415,9 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
           }}>
           <summary><span>{part ? part.name[locale] : locale === 'zh' ? '探索部位' : 'Explore parts'}</span><ChevronDown size={15} aria-hidden="true" /></summary>
           <div className="gear-batmobile-parts" role="group" aria-label={locale === 'zh' ? '车辆部位' : 'Vehicle parts'}>
-            {BATMOBILE_PARTS.filter(item => shapes[item.id]).map(item => <button key={item.id} type="button" aria-pressed={selected === item.id} onClick={() => {
+            {BATMOBILE_PARTS.filter(item => shapes[item.id]).map(item => <button key={item.id} type="button" aria-pressed={selected === item.id}
+              onMouseDown={event => event.preventDefault()}
+              onClick={() => {
               setSelected(item.id);
               if (partPicker.current) { partPicker.current.open = false; partPicker.current.querySelector('summary')?.focus({ preventScroll: true }); }
             }}><span>{item.name[locale]}</span>{selected === item.id ? <Check size={14} aria-hidden="true" /> : null}</button>)}

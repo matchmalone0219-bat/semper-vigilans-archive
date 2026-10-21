@@ -199,11 +199,11 @@ export const INTERVIEWS: InterviewQuote[] = [
     outlet: "Happy Sad Confused · Josh Horowitz",
     sourceUrl: "https://www.youtube.com/watch?v=h6ctwgdICXs",
     quoteZh:
-      "这真的是我职业生涯中面临保密压力最大、最难谈论的局面之一。我觉得只要自己一开口，哪怕只言片语，立刻就会被外界某个角落无限放大、演变成铺天盖地的猜测。",
+      "这是我经历过的最具挑战性的情况之一。我觉得很难谈论它，又不让它变成从某个角落传出的猜测。",
     quoteEn:
       "It's one of the most challenging situations I've been involved in. I feel like it's hard to talk about it without it becoming some speculative thing from some corner.",
     note:
-      "2026 年 10 月 5 日做客 Josh Horowitz 播客《Happy Sad Confused》（第 4 次作客，正片约第 35 分钟谈及《新蝙蝠侠2》）。谈及全网对其神秘角色的疯狂揣测（如哈维·丹特/双面人、缄默等），斯坦直言保密压力极大；现场甚至以「其实我演的是蝙蝠侠」的幽默玩笑化解追问。官方至今未公布其确切角色身份。",
+      "2026 年 10 月 5 日做客 Josh Horowitz 播客《Happy Sad Confused》（第 4 次作客，约 34 分 31 秒起谈及《新蝙蝠侠2》）。斯坦谈到参与制作的挑战与里夫斯的构想；随后主持人追问角色，他用「其实我演的是蝙蝠侠」开玩笑，未透露具体身份。",
   },
   {
     id: "stan-hsc-2026-reeves",

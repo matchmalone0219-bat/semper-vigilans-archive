@@ -14,7 +14,7 @@ async function instrumentCamera(page) {
       update.apply(this, args);
       if (this.isPerspectiveCamera && this.near === .01 && this.far === 40) {
         window.__lastCabinMatrix = Array.from(this.matrixWorldInverse.elements);
-        window.__cabinMatrices.push({ matrix: window.__lastCabinMatrix, phase: document.querySelector(".gear-batmobile-interior")?.dataset.enginePhase });
+        window.__cabinMatrices.push({ matrix: window.__lastCabinMatrix, phase: document.querySelector(".gear-batmobile-interior")?.dataset.enginePhase, held: document.querySelector(".gear-batmobile-ignite")?.dataset.held, powered: document.querySelector(".gear-batmobile-tacho")?.dataset.lit });
         if (window.__cabinMatrices.length > 2400) window.__cabinMatrices.shift();
       }
     };
@@ -67,10 +67,10 @@ test("cockpit phases, real camera feedback and cleanup", { timeout: 160000 }, as
       await page.evaluate(() => { window.__cabinMatrices.length = 0; });
       await press(page, ".gear-batmobile-ignite");
       await phase(page, "cranking");
-      assert.equal(await page.locator(".gear-batmobile-ignite").getAttribute("data-held"), "true");
-      assert.equal(await page.locator(".gear-batmobile-tacho").getAttribute("data-lit"), "true", "gauges power before the engine catches");
       await page.locator(".gear-batmobile-throttle").waitFor(); await page.keyboard.up("Space");
       await phase(page, "idle");
+      // Read the short phase from its rendered frames; the live ignition button is removed at the catch.
+      assert.ok(await page.evaluate(() => window.__cabinMatrices.some(frame => frame.phase === "cranking" && frame.held === "true" && frame.powered === "true")), "the held ignition powers the gauges before the catch");
       const crank = await cameraSpan(page, "cranking"), caught = await cameraSpan(page, "catching");
       // Software-rendered browsers draw only a few frames a second, so idle is sampled long enough for several.
       const idle = await sampleCamera(page, 1500);

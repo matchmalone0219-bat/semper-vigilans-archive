@@ -26,7 +26,7 @@ export const TIMELINE_BEATS_EN: Record<string, { when: string; span: string; tit
     when: "One Year Prior to Film (6-Issue Canon Arc)",
     span: "KTMJ accounting audits to Halloween infiltration",
     title: "Riddler: Year One",
-    line: "Forensic accountant Edward Nashton uncovers the multi-billion Renewal fund laundering conspiracy, witnesses Batman in action, launches rataalada.com, and descends into vigilante terror.",
+    line: "Forensic accountant Edward Nashton uncovers the billion-dollar Renewal fund laundering conspiracy, witnesses Batman in action, launches rataalada.com, and descends into vigilante terror.",
     published: "2022–2023",
     form: "DC Black Label Limited Series",
   },
@@ -68,7 +68,7 @@ export const GOTHAM_ERAS_EN: Record<number, { era: string; note: string; beats: 
         source: "The Batman",
       },
       {
-        when: "1997",
+        when: "Infancy",
         title: "Edward Abandoned at Orphanage",
         line: "Infant Edward Nashton is left on the steps of Gotham Orphanage; his mother, suffering from severe mental illness, commits suicide inside Arkham State Hospital.",
         source: "Riddler: Year One",
@@ -82,7 +82,7 @@ export const GOTHAM_ERAS_EN: Record<number, { era: string; note: string; beats: 
       {
         when: "1997",
         title: "Thomas Runs for Mayor & Founds Renewal",
-        line: "Thomas Wayne announces his mayoral candidacy and establishes the multibillion-dollar Gotham Renewal Fund; young Edward catches his first glimpse of Bruce in the orphanage choir.",
+        line: "Thomas Wayne announces his mayoral candidacy and establishes the billion-dollar Gotham Renewal Fund; young Edward catches his first glimpse of Bruce in the orphanage choir.",
         source: "Before the Batman",
       },
       {
@@ -220,13 +220,13 @@ export const GOTHAM_ERAS_EN: Record<number, { era: string; note: string; beats: 
       {
         when: "Day 6",
         title: "Annika's Murder & Falcone's Assassination",
-        line: "Annika's murder leads Selina to discover that Falcone is both her father and the informant who betrayed Maroni. As Falcone is brought out of the club under arrest, the Riddler shoots him from across the street.",
+        line: "Annika's recording exposes Falcone as the informant who betrayed Maroni. Selina confronts the father whose identity she already knew; as he is brought out of the club under arrest, the Riddler shoots him from across the street.",
         source: "The Batman",
       },
       {
         when: "Election Night",
         title: "Seawall Bombing & Gotham Square Garden Siege",
-        line: "Although the Riddler is confined to Arkham, his followers detonate explosive vans along the seawall. Water floods Gotham Square Garden as they attempt to assassinate the newly elected mayor, Bella Reál.",
+        line: "Although the Riddler is confined to Arkham, the explosive vans he planted breach the seawall. Water floods Gotham Square Garden, where his armed followers attempt to assassinate mayor-elect Bella Reál.",
         source: "The Batman",
       },
       {
@@ -237,8 +237,8 @@ export const GOTHAM_ERAS_EN: Record<number, { era: string; note: string; beats: 
       },
       {
         when: "Flood Aftermath",
-        title: "Selina Leaves Gotham & the Bat-Signal Lights Up",
-        line: "Selina heads to Blüdhaven while Bruce stays in Gotham. Gordon activates the Bat-Signal on the rooftop, and the Joker shares an unsettling smile with the Riddler inside Arkham.",
+        title: "Selina Leaves Gotham & Laughter at Arkham",
+        line: "Selina heads to Blüdhaven while Bruce stays in Gotham to continue his work. Inside Arkham, the Joker shares an unsettling smile with the defeated Riddler.",
         source: "The Batman",
       },
     ],
@@ -254,21 +254,21 @@ export const GOTHAM_ERAS_EN: Record<number, { era: string; note: string; beats: 
         source: "The Penguin",
       },
       {
-        when: "Episodes 2–3",
+        when: "Episodes 1–4",
         title: "Sofia Returns from Arkham & Purges the Family",
-        line: "After her father framed her as a serial killer and had her confined to Arkham for ten years, Sofia Falcone regains her freedom, purges those who betrayed the family and contests Oz for power.",
+        line: "Sofia has already been released when she appears in episode one. Episode four reveals her ten years of confinement; she then kills multiple family members with gas to seize power.",
         source: "The Penguin",
       },
       {
-        when: "Episodes 4–5",
+        when: "From Episode 1",
         title: "Victor Becomes Oz's Trusted Deputy",
         line: "Oz takes in Victor Aguilar, a street teenager who lost his parents in the flood, and trains him as his deputy to help navigate the rival Falcone and Maroni families.",
         source: "The Penguin",
       },
       {
-        when: "Episodes 6–7",
-        title: "Gang Warfare in Crown Point",
-        line: "Oz provokes a brutal clash between the Falcone remnants and Maroni forces in impoverished Crown Point, using underground tunnels and drug laboratories to strike at both syndicates.",
+        when: "Episode 7",
+        title: "Maroni's Death & the Crown Point Bombing",
+        line: "Maroni dies of a heart attack while fighting Oz. Sofia then destroys Oz's underground drug operation with a car bomb, devastating the Crown Point neighborhood and its residents.",
         source: "The Penguin",
       },
       {

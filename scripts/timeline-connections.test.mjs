@@ -33,6 +33,13 @@ test("every timeline event keeps its original chronology, words, source and stab
   assert.equal(timelineEventFromHash("timeline-missing"), undefined);
 });
 
+test("each localized timeline era has exactly one translation per event", () => {
+  assert.equal(Object.keys(GOTHAM_ERAS_EN).length, GOTHAM.length);
+  for (const [index, era] of GOTHAM.entries()) {
+    assert.equal(GOTHAM_ERAS_EN[index].beats.length, era.beats.length, `era ${index}: translation order must preserve event-to-source pairing`);
+  }
+});
+
 test("timeline relations use existing bilingual dossiers and local imagery without guessing unpublished roles or equipment versions", () => {
   for (const event of TIMELINE_EVENTS) {
     assert.equal(new Set(event.archives).size, event.archives.length);

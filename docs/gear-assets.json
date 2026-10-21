@@ -1408,7 +1408,7 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 166714,
+      "bytes": 558468,
       "view": "front",
       "stance": {
         "rakeDegrees": 0,
@@ -1436,13 +1436,29 @@
       },
       "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "9a6ed39c3216179cfa7575825a65d2db4aaf80a64b09ccc53fdbc4059835c815",
+      "sha256": "2923d1038ce1d5d4b61932f2d810db44da7b75282fab46cfef7debf02d4086a6",
       "rerender": {
         "date": "2026-10-17",
         "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
         "render": "batmobile/rear-fix-20261017/render-delivery.py",
         "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
         "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
+      },
+      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
+      "materialRevision": {
+        "date": "2026-10-21",
+        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
+        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
+        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
+        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/front-color.png",
+        "sourcePngSha256": "6c94294c4c638db84a11d7cdecb5ac6b8cff467a9ff630ce841d786a5745b2a3",
+        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
+        "references": [
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
+        ]
       }
     },
     "supplement": {
@@ -1470,7 +1486,7 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 144956,
+      "bytes": 525958,
       "view": "front-left",
       "stance": {
         "rakeDegrees": 0,
@@ -1498,13 +1514,29 @@
       },
       "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "5ad765cfce136de83443425fb693aa5cf32673c610b91088e9c73027ca7b25a7",
+      "sha256": "cadc6f75f62e017d3ee29dfb8c9a17b06c5c0bfe18ba12477069fea209a9354a",
       "rerender": {
         "date": "2026-10-17",
         "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
         "render": "batmobile/rear-fix-20261017/render-delivery.py",
         "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
         "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
+      },
+      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
+      "materialRevision": {
+        "date": "2026-10-21",
+        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
+        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
+        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
+        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/front-left-color.png",
+        "sourcePngSha256": "d413313fa35d4a72cc07a4851a6e0ba8ee090b99d4eabd2915e5d217c97db8a9",
+        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
+        "references": [
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
+        ]
       }
     },
     "supplement": {
@@ -1532,7 +1564,7 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 104600,
+      "bytes": 484370,
       "view": "left",
       "stance": {
         "rakeDegrees": 0,
@@ -1560,13 +1592,29 @@
       },
       "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "58eff2f476a249391a7a3920261715557a8e7c7c4b32d800cbdbfeddb418019d",
+      "sha256": "d0483b660c0dd1620d3367c6b348abdcf4031a46da8bed6530d60f29fc980dcc",
       "rerender": {
         "date": "2026-10-17",
         "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
         "render": "batmobile/rear-fix-20261017/render-delivery.py",
         "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
         "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
+      },
+      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
+      "materialRevision": {
+        "date": "2026-10-21",
+        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
+        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
+        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
+        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/left-color.png",
+        "sourcePngSha256": "d51d032788b7c417179f9933eb969ee491a57b407bd95043a95cc1e81b63a882",
+        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
+        "references": [
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
+        ]
       }
     },
     "supplement": {
@@ -1594,7 +1642,7 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 134710,
+      "bytes": 521114,
       "view": "rear-left",
       "stance": {
         "rakeDegrees": 0,
@@ -1622,13 +1670,29 @@
       },
       "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "162ffcee5febe30e81c7ee9056d12816c72c72a82e4b1f813e97582dc67d37eb",
+      "sha256": "27ca76d2fac967357f5dda7bf9c1dbd02cd46fd59e092ed1b3faf1e6a9a69e43",
       "rerender": {
         "date": "2026-10-17",
         "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
         "render": "batmobile/rear-fix-20261017/render-delivery.py",
         "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
         "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
+      },
+      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
+      "materialRevision": {
+        "date": "2026-10-21",
+        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
+        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
+        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
+        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/rear-left-color.png",
+        "sourcePngSha256": "02dc1a17bf78a0c7224317d9db46ad6ec9fc346c3a3d84aa7e8173307daff50d",
+        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
+        "references": [
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
+        ]
       }
     },
     "supplement": {
@@ -1656,7 +1720,7 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 171528,
+      "bytes": 616138,
       "view": "rear",
       "stance": {
         "rakeDegrees": 0,
@@ -1684,13 +1748,29 @@
       },
       "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "ef9514ff7a261b2a3a0cec81c18dbbed88e86acf8676b4499486a3d7897ee8e8",
+      "sha256": "5e15d25dc491293ef7642efa57beea0a4078ac3bae81f2f6a4f7b4f710536d35",
       "rerender": {
         "date": "2026-10-17",
         "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
         "render": "batmobile/rear-fix-20261017/render-delivery.py",
         "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
         "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
+      },
+      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
+      "materialRevision": {
+        "date": "2026-10-21",
+        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
+        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
+        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
+        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/rear-color.png",
+        "sourcePngSha256": "017e913f7740afcc91fd45612597121b93e3b549ae70ab8845c0513a231d4e03",
+        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
+        "references": [
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
+        ]
       }
     },
     "supplement": {
@@ -1718,7 +1798,7 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 135674,
+      "bytes": 514168,
       "view": "rear-right",
       "stance": {
         "rakeDegrees": 0,
@@ -1746,13 +1826,29 @@
       },
       "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "6d032b097531cf4b3b035e38085a9d147884110d945fada4e3cebdefbb4b98c6",
+      "sha256": "f0baf661b6d620a4336a8e0fa89a161ca3ff5010bb427ec4312cee761fab8125",
       "rerender": {
         "date": "2026-10-17",
         "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
         "render": "batmobile/rear-fix-20261017/render-delivery.py",
         "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
         "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
+      },
+      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
+      "materialRevision": {
+        "date": "2026-10-21",
+        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
+        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
+        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
+        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/rear-right-color.png",
+        "sourcePngSha256": "c044c1ea767cb1af76c92dba2f8cb63d120d13da1ba0d1cfbe77910a35562516",
+        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
+        "references": [
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
+        ]
       }
     },
     "supplement": {
@@ -1780,7 +1876,7 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 107516,
+      "bytes": 488690,
       "view": "right",
       "stance": {
         "rakeDegrees": 0,
@@ -1808,13 +1904,29 @@
       },
       "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "8b36eef41594f9dbd55b2258c4252bc47e65186a4f6efc9e3614a57a872becd5",
+      "sha256": "65124a02b3cc806009d703ca50c734c6a5d0ac3436ea8c8ee7cbb28670d42e7d",
       "rerender": {
         "date": "2026-10-17",
         "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
         "render": "batmobile/rear-fix-20261017/render-delivery.py",
         "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
         "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
+      },
+      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
+      "materialRevision": {
+        "date": "2026-10-21",
+        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
+        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
+        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
+        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/right-color.png",
+        "sourcePngSha256": "10306b528e986f562f6f6715cf873df95ef83ad0ae36847630718788313f5566",
+        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
+        "references": [
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
+        ]
       }
     },
     "supplement": {
@@ -1842,7 +1954,7 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 145862,
+      "bytes": 523002,
       "view": "front-right",
       "stance": {
         "rakeDegrees": 0,
@@ -1870,13 +1982,29 @@
       },
       "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "7875aa037935cd0bd9a3b4742dad55ca9ab617ec8f054051e7d9dbdf28a0efff",
+      "sha256": "c329e0a1576611e57b2cd1a4cec2b6cfc00de66dcf05c81057c931a840411c13",
       "rerender": {
         "date": "2026-10-17",
         "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
         "render": "batmobile/rear-fix-20261017/render-delivery.py",
         "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
         "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
+      },
+      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
+      "materialRevision": {
+        "date": "2026-10-21",
+        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
+        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
+        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
+        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/front-right-color.png",
+        "sourcePngSha256": "c0ef8b31ac201d882b9c57adc9cdc2b25b7e86e2b659478f9ceb936bbe4282aa",
+        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
+        "references": [
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
+          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
+        ]
       }
     },
     "supplement": {
@@ -4461,7 +4589,7 @@
     "provenance": "Film still (night beam and bat on the cloud base); no retouching",
     "delivery": "JPEG quality 90; rows 1-303 of the 735 x 920 collage, 735 x 303",
     "sha256": "396c701f191d70d1def4bb57b4e0335185c78ff445e7d0e65f96d3be081c6582",
-    "todo": "Replace with the full-resolution frame under the same file name when supplied"
+    "maintenance": "2026-10-21: full-resolution replacement skipped and closed by user decision; retain current original crop"
   },
   {
     "asset": "/media/gear-archive/signal-sky-dusk.jpg",
@@ -4470,7 +4598,7 @@
     "provenance": "Film still (bat on the clouds beside a Gothic spire); no retouching",
     "delivery": "JPEG quality 90; rows 615-918 of the 735 x 920 collage, 735 x 304",
     "sha256": "aabc96fdb005ffc52d14bc513b7c249fc1737e68af44625c6441085882162677",
-    "todo": "Replace with the full-resolution frame under the same file name when supplied"
+    "maintenance": "2026-10-21: full-resolution replacement skipped and closed by user decision; retain current original crop"
   },
   {
     "asset": "/media/gear-archive/drifter-evidence/shirt-0.webp",

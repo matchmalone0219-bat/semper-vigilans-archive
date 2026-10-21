@@ -52,7 +52,7 @@ export const PRODUCTION_PHASES_EN: Record<
     tag: "Crisis & Turning Point",
     title: "Personal Crisis, Affleck's Directorial Exit & Reeves' Takeover",
     summary:
-      "Strained by the critical disappointment of 'Live by Night', personal health challenges, and the chaotic production of 'Justice League', Affleck stepped down as director in January 2017. Warner Bros. then courted Matt Reeves, who negotiated complete creative independence and insisted on completely tossing out the existing script.",
+      "Strained by the critical disappointment of 'Live by Night' and personal health challenges, Affleck stepped down as director in January 2017. Warner Bros. then courted Matt Reeves, who negotiated complete creative independence and insisted on completely tossing out the existing script.",
     bulletPoints: [
       "Affleck later recalled that a friend thought the script itself was good but warned that enduring another production experience under similar pressure could threaten his sobriety and health.",
       "On January 30, 2017, Affleck formally stepped down as director, initially intending to remain as star and producer to focus entirely on the performance.",
@@ -82,10 +82,10 @@ export const PRODUCTION_PHASES_EN: Record<
     tag: "Reboot & Casting Duel",
     title: "DCEU Separation, the Elseworlds Pivot & Final Screen Tests",
     summary:
-      "In January 2019, Affleck stepped away from the role and Warner Bros. dated a new version of the film. After months of casting, Robert Pattinson and Nicholas Hoult reached the final round and underwent screen tests for Reeves' reworked project.",
+      "In January 2019, Affleck stepped away from this solo film and Warner Bros. dated a new version of the film. After months of casting, Robert Pattinson and Nicholas Hoult reached the final round and underwent screen tests for Reeves' reworked project.",
     bulletPoints: [
-      "On January 30, 2019, Warner Bros. announced the revised release window; Affleck tweeted his blessing to the new filmmakers, marking the definitive conclusion of the DCEU Batman era.",
-      "2018 Secret LA Meeting: After watching Pattinson's transformative turns in indie gems (Good Time, The Lighthouse, High Life, The Lost City of Z, Cosmopolis), Reeves secretly met with him in Los Angeles. Pattinson had no idea Reeves was writing Batman until the director showed him the early draft.",
+      "On January 30, 2019, Warner Bros. announced the revised release window; Affleck tweeted his blessing to the new filmmakers, confirming his exit from this solo Batman film.",
+      "The Los Angeles meeting: Pattinson had heard Reeves was writing a younger Batman and actively sought a meeting. After Reeves finished the script, they met in Los Angeles. Pattinson read the script while attending The Lighthouse premiere at Cannes in May 2019, then returned to Los Angeles for his final Batsuit screen test.",
       "Reeves conceived his young Bruce Wayne while writing with Robert Pattinson in mind, inspired by his frantic, brooding, and dangerous turn in the Safdie brothers' 'Good Time' (2017).",
       "By mid-May 2019, casting had narrowed to two British finalists: Robert Pattinson and Nicholas Hoult, both of whom reached the final screen-test stage.",
       "Pattinson later described testing in a vintage Val Kilmer-era Batsuit from Batman Forever (1995) with several crew members helping him into it. Though stifling and rigid, putting on the cowl imparted an immediate 'transformative' conviction.",
@@ -97,7 +97,7 @@ export const PRODUCTION_PHASES_EN: Record<
         role: "Bruce Wayne / Batman",
         text: "Pattinson recalled that the vintage screen-test suit required several crew members to help him into it and was extremely hot, but immediately created a strong sense of physical power and absolute character conviction.",
         source: "Variety Cover Story",
-        sourceUrl: "https://variety.com/2019/film/features/robert-pattinson-batman-the-lighthouse-tenet-1203319822/",
+        sourceUrl: "https://variety.com/2019/film/features/robert-pattinson-batman-the-lighthouse-1203319866/",
       },
       {
         speaker: "Peter Sarsgaard",
@@ -162,7 +162,7 @@ export const SCRIPT_COMPARISONS_EN: ScriptComparison[] = [
     affleckScript:
       "Deathstroke (Slade Wilson / Joe Manganiello); motivated by personal vendetta, executing a targeted infiltration to dismantle Bruce Wayne's life from the outside in.",
     reevesReboot:
-      "The Riddler (Edward Nashton / Paul Dano); a grassroots anti-establishment extremist unmasking forty years of institutional corruption and Wayne philanthropy fraud.",
+      "The Riddler (Edward Nashton / Paul Dano); a grassroots anti-establishment extremist unmasking twenty years of institutional corruption and Wayne philanthropy fraud.",
   },
   {
     dimension: "Primary Setting & Scale",
@@ -183,7 +183,7 @@ export const SCRIPT_COMPARISONS_EN: ScriptComparison[] = [
     affleckScript:
       "Heavily armored military combat vehicle mounted with turrets and twin machine cannons; advanced carbon-weave tactical armor.",
     reevesReboot:
-      "Hand-welded American muscle car (1969 Dodge Charger chassis with Chevy V8 block); battle-scarred leather and ballistic plate DIY tactical suit.",
+      "Hand-welded American muscle car with a custom tubular chassis and Chevy V8 power; a battle-scarred DIY suit combining leather-like surfaces and segmented armor.",
   },
 ];
 
@@ -202,7 +202,7 @@ export const SCREEN_TEST_DUEL_EN: ScreenTestDuel = {
       outcome:
         "Warner Bros. confirmed Robert Pattinson as the new Bruce Wayne / Batman on May 31, 2019.",
       laterDcuFate:
-        "Headlines 'The Batman' feature trilogy and the overarching Epic Crime Saga.",
+        "Stars in The Batman and The Batman: Part II, leading Reeves' independent crime saga.",
     },
     {
       name: "Nicholas Hoult",

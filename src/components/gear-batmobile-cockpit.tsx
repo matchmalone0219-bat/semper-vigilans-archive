@@ -6,6 +6,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { useI18n } from '@/lib/i18n';
 import { BATMOBILE_COPY as COPY, BATMOBILE_MEDIA } from '@/lib/gear-batmobile-data';
 import { advanceNeedle, sampleCockpitMotion, type CockpitMotion } from '@/lib/gear-batmobile-motion';
+import { createHoodHeat } from '@/lib/gear-batmobile-heat';
 
 // Driver eye in assembled source coordinates (STL units, Z up): seated behind the wheel, clear of the roof lining.
 const SOURCE_EYE = new THREE.Vector3(172, 282, 117);
@@ -189,7 +190,8 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
     const objects: THREE.Object3D[] = [];
     const needles = createNeedles(reduceMotion);
     scene.add(needles.group); objects.push(needles.group);
-    let needlesMoving = false;
+    const hoodHeat = createHoodHeat(renderer, reduceMotion); scene.add(hoodHeat.group);
+    let needlesMoving = false, heatMoving = false;
     // Instrument materials, found by name once the model loads.
     const readouts: THREE.MeshStandardMaterial[] = [], gauges: THREE.MeshStandardMaterial[] = [];
     function release(object: THREE.Object3D) {
@@ -218,6 +220,7 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
       // The car faces +Z while a three.js camera looks down -Z, so yaw 0 is offset by half a turn.
       const { lit, rpm, motion } = current.current.engine;
       const movement = sampleCockpitMotion(motion, rpm, now, reduceMotion);
+      heatMoving = hoodHeat.update(current.current.engine, now);
       camera.position.copy(eye);
       camera.position.x += movement.x; camera.position.y += movement.y; camera.position.z += movement.z;
       camera.rotation.set(view.pitch + movement.pitch, view.yaw + Math.PI, movement.roll);
@@ -226,7 +229,9 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
       for (const material of gauges) material.emissiveIntensity = lit * (.04 + rpm * .12);
       const fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(baseFov) / 2) / view.zoom));
       if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
-      if (ready && !disposed && current.current.active && element!.clientWidth && element!.clientHeight) renderer.render(scene, camera);
+      if (ready && !disposed && current.current.active && element!.clientWidth && element!.clientHeight) {
+        renderer.render(scene, camera); hoodHeat.render(camera);
+      }
       announce();
     }
     function tick(time: number) {
@@ -255,7 +260,7 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
       needlesMoving = needles.update(dt, current.current.engine, time);
       draw(time);
       const engineOn = current.current.engine.lit > 0;
-      if (current.current.active && (!settled || held.size || velocity.yaw || velocity.pitch || needlesMoving || (engineOn && !reduceMotion))) frame = requestAnimationFrame(tick);
+      if (current.current.active && (!settled || held.size || velocity.yaw || velocity.pitch || needlesMoving || heatMoving || (engineOn && !reduceMotion))) frame = requestAnimationFrame(tick);
       else lastTime = 0;
     }
     function wake() { if (!frame && !disposed) frame = requestAnimationFrame(tick); }
@@ -393,7 +398,7 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
       element.removeEventListener('wheel', wheel);
       element.removeEventListener('keydown', keydown); element.removeEventListener('keyup', keyup); element.removeEventListener('blur', blur);
       renderer.domElement.removeEventListener('webglcontextlost', lost);
-      objects.forEach(release); environment.dispose(); pmrem.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
+      hoodHeat.dispose(); objects.forEach(release); environment.dispose(); pmrem.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
     };
   }, []);
   useEffect(() => { if (active && !loading && !failed) { actions.current?.resize(); actions.current?.reset(); } }, [active, loading, failed]);

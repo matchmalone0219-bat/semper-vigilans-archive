@@ -78,6 +78,16 @@ const THORP: GearSource = {
   sourceUrl: "https://www.altcinc.com/work/batman",
   sourceTier: "official",
 };
+const PREQUEL: GearSource = {
+  source: "Before the Batman · Random House / Google Books",
+  sourceUrl: "https://books.google.com/books?id=66ljEAAAQBAJ",
+  sourceTier: "archive",
+};
+const BIKE_INTERVIEW: GearSource = {
+  source: "Bike EXIF · Ash Thorp",
+  sourceUrl: "https://www.bikeexif.com/batcycle-batman-motorcycle",
+  sourceTier: "press",
+};
 const CONCEPT = bilingual("概念设计", "Concept design");
 const SHEET = bilingual("设定集图版", "Art-book plate");
 
@@ -125,8 +135,8 @@ const PLATE_ANNOTATIONS: Record<string, NonNullable<GearPlate["annotation"]>> = 
     width: 31,
     height: 23.8,
     text: bilingual(
-      "头罩早期草图借鉴了头骨的凹陷与眼窝骨相。材质选用天然皮革手工缝制，呈现出布鲁斯自制装备的粗粝感，彻底摒弃传统橡胶模具的观感。",
-      "Early cowl drawings drew on the hollows and eye sockets of a skull. Hand-stitched leather conveys a homemade artifact, dispensing with smooth molded rubber.",
+      "头罩早期草图借鉴头骨的凹陷与眼窝骨相。实物采用聚氨酯橡胶，并在模制凹槽中缝入真线，营造布鲁斯自制皮革装备的粗粝观感。",
+      "Early sketches draw on skull anatomy and recessed eye sockets. The prop is polyurethane rubber with real thread sewn into molded grooves to suggest handmade leather gear.",
     ),
   },
   "/media/gear-archive/belt.jpg": {
@@ -186,6 +196,8 @@ export const BODY_PLATE = plate(
 export const SUIT_OVERVIEW: ArchiveGear = {
   id: "suit",
   name: bilingual("蝙蝠战衣", "Batsuit"),
+  usageLabel: bilingual("故事与使用", "Story & use"),
+  sources: [BOOK_4, BOOK_3, { ...PREQUEL, sourceUrl: `${PREQUEL.sourceUrl}&pg=PA81` }],
   category: bilingual("战衣结构", "Suit construction"),
   summary: bilingual(
     "以防暴分块装甲、高压服系带与高耐磨内层构建的重装外骨骼原型，专为抵御零距离枪弹与高强度近战而生。",
@@ -253,16 +265,16 @@ export const LOADOUT: ArchiveGear[] = [
     category: bilingual("头部", "Head"),
     hotspot: { x: 64, y: 12 },
     summary: bilingual(
-      "厚质植鞣皮手工缝合而成的深陷骨相头罩，配备仿生仿椎骨节活动颈圈，实现转头自由与实战抗击。",
-      "A hand-stitched thick leather cowl with sunken cranial planes and an articulated bionic vertebra neck collar, granting unhindered head rotation and blunt-force protection.",
+      "聚氨酯橡胶塑形、缝入真线并呈现皮革观感的深陷骨相头罩，配备仿生仿椎骨节活动颈圈，实现转头自由与实战抗击。",
+      "A skull-shaped polyurethane-rubber cowl with a stitched leather appearance and articulated vertebra-like neck protection, preserving mobility for close combat.",
     ),
     film: bilingual(
       "硬朗折线紧贴面部骨骼，外露下颌与深邃眼周让视线表演极具杀伤力，摘下头罩后眼周残存的油彩更彰显执法的病态投入。",
       "Crisp angular contours hug the facial skull while an exposed jaw and shadowed eyes focus Bruce's penetrating gaze, with smeared black eye makeup underscoring obsessive nocturnal commitment.",
     ),
     design: bilingual(
-      "摒弃传统乳胶注模的光滑质感，选用手工皮革拼接与深陷眼眶雕琢，颈部多节活动甲片彻底解决了历代战衣转头受阻的机械痼疾。",
-      "Rejecting smooth molded latex, the cowl adopts hand-pieced leather with deep skull-like indentations, while articulated neck vertebrae permanently resolve the head-turning mobility limitations of previous Batsuits.",
+      "以数字雕刻、打印和模制塑造聚氨酯橡胶头罩，在凹槽缝入真线形成手工皮革观感；深陷眼眶与分节护颈兼顾轮廓和转头活动。",
+      "Digitally sculpted, printed and molded in polyurethane rubber, with real thread sewn into grooves for a handmade leather appearance; deep eye sockets and a segmented neck preserve the silhouette and mobility.",
     ),
     plates: [
       plate(
@@ -604,7 +616,7 @@ export const VEHICLES: ArchiveGear[] = [
       "美术指导 James Chinlund 设想这是布鲁斯能自己造出来的车；特效总监 Dominic Tuohy 的团队把概念做成了四辆实车。",
       "Production designer James Chinlund imagined a car Bruce could build himself; special effects supervisor Dominic Tuohy's team turned the concept into four working vehicles.",
     ),
-    usageLabel: bilingual("用途与制作", "Use & production"),
+    usageLabel: bilingual("故事与制作", "Story & production"),
     filmDetails: [
       bilingual(
         "Reeves 在设定集中说：“我希望蝙蝠战车的用途非常清楚，那就是让人恐惧、起威慑作用——而且它必须是一辆肌肉车，因为它需要有性能。”",
@@ -637,11 +649,12 @@ export const VEHICLES: ArchiveGear[] = [
       BATMOBILE_PLATES.engine,
       BATMOBILE_PLATES.thorpSide,
     ],
-    sources: [BOOK_CAR],
+    sources: [BOOK_CAR, { ...PREQUEL, sourceUrl: `${PREQUEL.sourceUrl}&pg=PA16` }],
   },
   {
     id: "batcycle",
     name: bilingual("蝙蝠机车", "Batcycle"),
+    sources: [THORP, BOOK_BRUCE, BIKE_INTERVIEW],
     category: bilingual("载具", "Vehicle"),
     summary: bilingual(
       "与战衣同源的黑色高机动突击机车，以紧凑窄身、裸露机械与极简涂装穿透哥谭复杂的狭窄街巷。",
@@ -679,6 +692,8 @@ export const VEHICLES: ArchiveGear[] = [
   {
     id: "drifter",
     name: bilingual("流浪者机车", "Drifter motorcycle"),
+    usageLabel: bilingual("故事与使用", "Story & use"),
+    sources: [THORP, BOOK_BRUCE, { ...PREQUEL, sourceUrl: `${PREQUEL.sourceUrl}&pg=PA90` }],
     category: bilingual("载具", "Vehicle"),
     summary: bilingual(
       "以 Honda CB750 车架为基底深度改装的 Café Racer 复古街跑，秉承‘功能第一、零件易修’美学，助布鲁斯以平民身份隐匿潜行。",
@@ -731,6 +746,10 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
   suit: {
     filmDetails: [
       bilingual(
+        "前传小说《蝙蝠侠之前》第十四章把战衣的起点落在韦恩塔地下车间：布鲁斯调取韦恩工业的研发资料，寻找兼顾防弹与格斗活动的材料，亲手制作护具；工作台旁飞过的蝙蝠又给了他造型灵感。",
+        "Chapter 14 of Before the Batman traces the suit to Bruce's underground workshop. He consults Wayne Industries research for materials combining ballistic protection with fighting flexibility, then builds the armor himself. A bat passing his workbench inspires its identity.",
+      ),
+      bilingual(
         "这套战衣属于布鲁斯出勤第二年的战术原型：它绝非无懈可击的完美战甲，而是一套留满弹坑、裂口与油泥的硬核工装。胸部与主要脏器由重型分块装甲严密覆盖，在走廊交火中能够硬抗霰弹枪近距离轰击；而内衬贴身层与外置绑带则确保他在高空跃降、极限冲刺和洪灾重水中能够维持连续作战。",
         "This suit is Bruce's Year Two tactical prototype: far from an immaculate uniform, it is a battle-worn working kit pitted with ballistic scars, gouges, and grime. Heavy segmented plates guard the chest and vital organs—stopping point-blank shotgun blasts in hallway ambushes—while the fitted underlayer and exterior strapping sustain mobility across roof jumps, sprints, and floodwaters.",
       ),
@@ -741,8 +760,8 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
     ],
     designDetails: [
       bilingual(
-        "设计总监 Glyn Dillon 与服装总监 Pierre Bohanna 面临的核心命题是‘重装防御与极端敏捷的妥协’。他们借鉴俄罗斯高空压力服的侧肋与后背系带系统，使护甲能随剧烈呼吸和体格起伏自由收放；同时解构现代马术越野防护背心（Equestrian Vest）的分块浮动结构，将胸腹护甲切分为彼此咬合又互不阻碍的多边形滑移模块。",
-        "Costume supervisors Glyn Dillon and Pierre Bohanna tackled the central challenge of reconciling heavy armor with extreme agility. They adapted the side and back lacing from Russian high-altitude pressure suits, allowing the rig to expand with heavy breathing and exertion, while deconstructing modern equestrian shock vests into segmented, floating ballistic tiles that articulate without pinching.",
+        "设计总监 Glyn Dillon 与服装特效主管 Pierre Bohanna 面临的核心命题是‘重装防御与极端敏捷的妥协’。他们借鉴俄罗斯高空压力服的侧肋与后背系带系统，使护甲能随剧烈呼吸和体格起伏自由收放；同时解构现代马术越野防护背心（Equestrian Vest）的分块浮动结构，将胸腹护甲切分为彼此咬合又互不阻碍的多边形滑移模块。",
+        "Batsuit designer Glyn Dillon and costume effects supervisor Pierre Bohanna tackled the central challenge of reconciling heavy armor with extreme agility. They adapted the side and back lacing from Russian high-altitude pressure suits, allowing the rig to expand with heavy breathing and exertion, while deconstructing modern equestrian shock vests into segmented, floating ballistic tiles that articulate without pinching.",
       ),
       bilingual(
         "整套战衣的明缝粗线、工业卡扣与织物折痕均具备明确的工程荷载用途。它们并非平面美术的装饰性肌理，而是承担着分摊防弹板撞击动能、固定内层防割衬垫与锚定披风拉力的机械系统，直观呈现出布鲁斯在韦恩塔地下车间手工车削、铆接与缝制的粗粝工程起源。",
@@ -761,7 +780,7 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
         "The cowl tightly traces the nasal bridge, brow, and jawline, preserving subtle facial expressions. In rain-soaked interrogations and crime scenes, Bruce's gaze remains distinct within deep ocular shadows; stripped of the mask, the remaining black eye makeup visually reflects the dual state of vigilante duty and exhausted civilian life.",
       ),
       bilingual(
-        "紧绷的皮革外壳在低照度街灯与枪火映照下泛出哑光质感，耳部短促尖锐的几何折角不仅构筑了辨识度极高的头部外廓与威慑剪影，更在近距离头部撞击与地面缠斗中承受着直接的钝器刮蹭。",
+        "紧绷的仿皮表面在低照度街灯与枪火映照下泛出哑光质感，耳部短促尖锐的几何折角不仅构筑了辨识度极高的头部外廓与威慑剪影，更在近距离头部撞击与地面缠斗中承受着直接的钝器刮蹭。",
         "The taut leather shell yields a muted, matte sheen under sodium streetlamps and muzzle flashes. Sharp angular ear profiles cast an unmistakable silhouette, while the rugged hide absorbs direct scuffs and blunt abrasions during close-quarters headbutts and ground grappling.",
       ),
     ],
@@ -771,8 +790,8 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
         "In his earliest concept sketches, Glyn Dillon endowed the cowl with skull-like anatomical contours: hollowed temples, stark orbital cutouts, and severe zygomatic planes, mapping closely to facial bone structure with visible hand-stitched workshop seams.",
       ),
       bilingual(
-        "制作团队敲定采用厚质天然皮革进行立体分片剪裁与重磅针脚手工缝线。粗粝的手作针脚、皮革受压后的细密微皱以及边缘包边处理，赋予了这件头盔令人信服的‘车间自制’工业实体质感，呈现出布鲁斯在工作台上亲手组装测试的实体工具属性。",
-        "The fabrication team committed to thick full-grain leather, sculpted through multi-panel patterning and hand-stitched with heavy industrial thread. Visible saddle stitches, natural hide grain under tension, and reinforced rolled edges endow the cowl with a convincing handmade workshop reality—embodying an authentic tool Bruce assembled at his workbench.",
+        "制作团队以聚氨酯橡胶塑形，并在头罩的凹槽中缝入真线。皮革般的表面微皱、粗粝针脚与边缘处理，赋予这件头罩令人信服的“车间自制”实体质感。",
+        "The team molded the cowl in polyurethane rubber and sewed real thread into its grooves. Leather-like wrinkles, visible stitches and worked edges give the prop a convincing workshop-made presence.",
       ),
       bilingual(
         "为了彻底解决历代银幕蝙蝠侠因一体式橡胶领无法扭头的结构痼疾，颈部创新性地引入了重叠咬合的仿生颈椎鳞片（Vertebra-like plates）。这些铰接硬片随着头部左右偏转与仰卧位自然滑移，既构筑了无懈可击的防割喉保护层，又赋予帕丁森 180 度毫无阻滞的实战观察视野。",
@@ -941,6 +960,10 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
   car: {
     filmDetails: [
       bilingual(
+        "前传小说《蝙蝠侠之前》中，十七岁的布鲁斯在韦恩塔地下改装一辆旧肌肉车，化名「保罗」参加街头竞速。成年后，他继续强化这辆车，并用它追查爆炸凝胶的供货者：少年时期的赛车手艺，逐渐变成了蝙蝠侠的追缉工具。",
+        "In Before the Batman, seventeen-year-old Bruce modifies an old muscle car beneath Wayne Tower and races as Paul. Years later, he further upgrades the car and uses it to pursue an explosive-gel supplier, turning his teenage racing project into a crime-fighting vehicle.",
+      ),
+      bilingual(
         "在冰山俱乐部后巷的雨夜追逐中，蝙蝠战车完成首次正式亮相。点火前，双涡轮增压排气阀泄压声与后置引擎喷出的火焰直接给企鹅人带来强烈的威慑；在随后的逆行公路追逐中，战车凭借重型钢管防撞架与大马力推进穿透火海，完成了冲出爆炸火圈的飞跃镜头。",
         "In the rain-soaked alleys behind the Iceberg Lounge, the Batmobile executes a legendary cinematic entrance. Before moving an inch, the guttural roar of its exhaust, twin-turbo blow-off whistles, and blue jet afterburner flame terrorize the Penguin psychologically; during the reverse-flow highway carnage that follows, its sheer unyielding tonnage punches clean through wall-of-fire tanker explosions.",
       ),
@@ -977,6 +1000,10 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
     ],
     designDetails: [
       bilingual(
+        "蝙蝠机车延续了流浪者机车的改装思路。Ash Thorp 在 Bike EXIF 访谈中将那辆低调、破旧却足够快的 Café Racer 视为布鲁斯打造蝙蝠机车「下一版本」的设计基础；到了蝙蝠机车，他放大发动机比例、拉长轴距，加入更具威慑力的车身轮廓，把街头暗访的座驾理念推向高速追缉。",
+        "The Batcycle develops the Drifter bike's custom-built identity. In his Bike EXIF interview, Ash Thorp describes the discreet, battered but fast café racer as the DNA for Bruce's next version, the Batcycle. Exaggerated engine proportions, a longer wheelbase and an intimidating silhouette develop that idea for high-speed pursuit.",
+      ),
+      bilingual(
         "Ash Thorp 在概念探索中聚焦于机车车架、宽扁轮胎与骑手人机三角的紧凑工程布局。车体前脸采用了几乎没有装饰的纯几何装甲护板，车把、倒置减震与仪表盘高度紧缩，营造出一种紧绷、俯冲且极具压迫感的进攻性骑姿。",
         "Ash Thorp's conceptual studies focused on the ergonomic rider triangle between frame, wide tires, and controls. The minimalist front cowl features stark geometric armor plate, while clip-on handlebars and inverted forks tuck tightly into the chassis to establish an aggressive, forward-crouching attack posture.",
       ),
@@ -988,6 +1015,10 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
   },
   drifter: {
     filmDetails: [
+      bilingual(
+        "前传小说《蝙蝠侠之前》第十五章中，布鲁斯把战衣与手套装进旧背包，以流浪者装束掩饰身份，骑一辆黑色的 1960 年代摩托开始夜巡。小说强调它小巧、灵活又快，能够钻进狭窄巷道，将便装侦查与隐蔽换装串成一套行动方式。",
+        "In Chapter 15 of Before the Batman, Bruce packs his suit and gloves into an old backpack and begins patrolling in his drifter disguise on a black 1960s motorcycle. Its compact, agile form lets him negotiate narrow alleys, linking covert reconnaissance with concealed costume changes.",
+      ),
       bilingual(
         "流浪者机车是布鲁斯穿行哥谭市井的掩护载具。当他脱下披风与重铠、套上宽大的兜帽工装穿过人流密集的广场与码头时，这辆低调平实的街头机车让他完全融入数以万计的蓝领骑手之中，既不会引起巡警盘查，也不会让暗处的黑帮分子联想到韦恩家族的显赫财富。",
         "The Drifter bike serves as Bruce's urban stealth transport. Shedding cape and armor for oversized workwear to traverse crowded plazas and docks, this unassuming street machine disguises him among thousands of blue-collar commuters, drawing neither police scrutiny nor mob suspicion toward the Wayne billionaire lineage.",

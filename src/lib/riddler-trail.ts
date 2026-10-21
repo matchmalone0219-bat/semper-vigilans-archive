@@ -147,13 +147,12 @@ export const RIDDLER_TRAIL: TrailStep[] = [
   {
     id: "signal",
     when: { zh: "案发第 6 天", en: "Day 6" },
-    title: { zh: "GCPD 天台 · 蝙蝠信号灯", en: "GCPD rooftop · the Bat-Signal" },
+    title: { zh: "未完工大楼 · 蝙蝠信号灯", en: "Unfinished skyscraper · the Bat-Signal" },
     line: {
       zh: "蝙蝠信号灯亮起，蝙蝠侠和戈登都以为是对方点的。原来是瑟琳娜抓住了肯齐；肯齐拿走的手机里，有安妮卡被带走那晚打来的语音：逼问她市长说过什么、又扼死她的，是法尔科内。",
       en: "The Bat-Signal is lit, and the Batman and Gordon each think the other lit it. Selina has caught Kenzie; on the phone he took from her is the message Annika left the night she was taken, in which Falcone asks what the mayor told her and then strangles her.",
     },
-    placeId: "gcpd",
-    region: "downtown",
+    caseId: "case-04-annika",
   },
   {
     id: "falcone",

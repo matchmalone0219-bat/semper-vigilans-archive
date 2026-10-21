@@ -275,8 +275,8 @@ function Dossier() {
           <SectionHeading title={locale === "zh" ? "前作 · 实体典藏与官方特辑" : "The Batman (2022) · Home Media & Extras"} />
           <p className="mt-3 max-w-[42em] text-pretty text-sm text-muted">
             {locale === "zh"
-              ? "《新蝙蝠侠》4K UHD 蓝光与数字典藏版收录了超过两小时的高清制作花絮、未公映删减片段与主创逐帧视听讲评，是研究本片电影工业与幕后工艺的重要视听档案："
-              : "The Batman 4K UHD Blu-ray and digital editions include over two hours of exclusive making-of documentaries, unreleased deleted scenes, and full-length filmmaker commentary:"}
+              ? "《新蝙蝠侠》4K UHD 蓝光与数字典藏版收录了超过两小时的高清制作花絮、删减片段及其导演解说，是研究本片电影工业与幕后工艺的重要视听档案："
+              : "The Batman 4K UHD Blu-ray and digital editions include over two hours of exclusive making-of documentaries, deleted scenes with director's commentary:"}
           </p>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -317,8 +317,8 @@ function Dossier() {
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-muted">
                 {locale === "zh"
-                  ? "好莱坞顶级特效化妆师 Mike Marino 记录单次 4 小时将科林·法瑞尔塑造成奥兹·科布的全流程。"
-                  : "Mike Marino's Oscar-nominated prosthetic artistry documenting Colin Farrell's 4-hour daily transformation."}
+                  ? "特辑介绍 Mike Marino 的假体化妆工艺，展现科林·法瑞尔如何经过数小时化妆变成奥兹·科布。"
+                  : "A featurette on Mike Marino's Oscar-nominated prosthetic artistry and the hours-long transformation of Colin Farrell into Oz Cobb."}
               </p>
             </div>
 

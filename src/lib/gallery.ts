@@ -152,7 +152,7 @@ export const GALLERIES: GalleryGroup[] = [
       {
         src: "/media/signal.jpg",
         title: "蝙蝠信号灯",
-        caption: "架设于哥谭市警察局楼顶的探照灯，投射在云层上的蝙蝠徽记成为正义与希望的象征。",
+        caption: "架设于未完工摩天楼顶层的探照灯，投射在云层上的蝙蝠徽记成为正义与希望的象征。",
         source: "华纳官方物料 · TheWrap",
       },
     ],

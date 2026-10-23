@@ -87,7 +87,7 @@ export const FILES: Record<string, PersonFile> = {
     sections: [
       {
         heading: "义警生涯第二年",
-        body: "布鲁斯化身蝙蝠侠的第二年，白天深居简出，夜晚在街头以严苛私刑打击暴力犯罪。在阿尔弗雷德的训练与后勤支持下，他最初将自己视为纯粹的「复仇」代名词。",
+        body: "布鲁斯作为蝙蝠侠行动的第二年，白天深居简出，夜晚在街头以严厉私刑打击暴力犯罪。在阿尔弗雷德的训练与后勤支持下，他最初将自己视为纯粹的「复仇」代名词。",
       },
       {
         heading: "「蝙蝠侠版柯特·柯本」",
@@ -255,7 +255,7 @@ export const FILES: Record<string, PersonFile> = {
     sections: [
       {
         heading: "法尔科内安插在警局的黑道内鬼",
-        body: "威廉·肯齐表面上是哥谭市警局的资深警探，实则是黑帮教父卡尔迈恩·法尔科内以「滴答」黑金和毒品利润长期买通的高级眼线。他在警局内部监视调查进展，向黑帮通风报信，是警局内部体制性腐败的典型化身。",
+        body: "威廉·肯齐表面上是哥谭市警局的资深警探，实则是黑帮教父卡尔迈恩·法尔科内以「滴答」黑金和毒品利润长期买通的高级眼线。他在警局内部监视调查进展，向黑帮通风报信，是法尔科内控制警局基层与中层的关键中介。",
       },
       {
         heading: "绑架安妮卡与后备箱人赃俱获",
@@ -352,7 +352,7 @@ export const FILES: Record<string, PersonFile> = {
     appearances: [
       { work: "电影《新蝙蝠侠》", note: "冰山俱乐部服务生兼神偷，协助蝙蝠侠后前往布鲁德海文。", href: "/recap", hash: "the-batman" },
       { work: "限定剧《企鹅人》", note: "未正面出场，剧末向阿卡姆中的索菲亚寄送来信。", href: "/recap", hash: "the-penguin" },
-      { work: "电影《新蝙蝠侠2》", note: "续集回归状态待定。", href: "/dossier" },
+      { work: "电影《新蝙蝠侠2》", note: "前作核心搭档；第一部结局离开哥谭前往布鲁德海文。", href: "/dossier" },
     ],
     places: ["iceberg", "orphanage"],
     stills: [
@@ -429,7 +429,7 @@ export const FILES: Record<string, PersonFile> = {
       },
       {
         heading: "帮派清洗与上位",
-        body: "在《企鹅人》八集剧集中，他击溃法尔科内与马罗尼家族核心势力，甚至灭口唯一信任的心腹维克托，彻底登顶哥谭地下新王。科林·法瑞尔确认回归后，登顶后的奥兹也重新进入续集棋局：城市重建、警政资源与黑市网络都可能成为他继续扩张的筹码。",
+        body: "在《企鹅人》八集剧集中，他击溃法尔科内与马罗尼家族核心势力，甚至灭口唯一信任的心腹维克托，掌控了哥谭地下主要权力网络。科林·法瑞尔确认回归后，掌握地下话语权的奥兹也重新进入续集棋局：城市重建、警政资源与黑市网络都可能成为他继续扩张的筹码。",
       },
     ],
   },
@@ -441,7 +441,7 @@ export const FILES: Record<string, PersonFile> = {
     sections: [
       {
         heading: "街头少年的结局",
-        body: "在洪灾中失去家人的贫困少年，因偷窃企鹅人车轮而被奥兹收留并成为其心腹助手。在奥兹掌控哥谭地下网络之际，奥兹为了消除自身的情感软肋亲手将其灭口，展现了黑帮争斗冷酷的一面。",
+        body: "在洪灾中失去家人的贫困少年，因偷窃企鹅人车轮而被奥兹收留并成为其心腹助手。在奥兹接管哥谭地下网络之际，奥兹为了消除自身的情感软肋亲手将其掐死灭口。",
       },
     ],
   },
@@ -470,14 +470,14 @@ export const FILES: Record<string, PersonFile> = {
       { work: "官方前传小说", note: "孤儿院成长的童年阴影与仇恨萌芽。", href: "/recap", hash: "before" },
       { work: "漫画《谜语人元年》", note: "担任司法会计师时期发现城市黑幕与黑化全过程。", href: "/recap", hash: "year-one" },
       { work: "电影《新蝙蝠侠》", note: "策划连环暗杀与大堤决口，现关押于阿卡姆疯人院。", href: "/recap", hash: "the-batman" },
-      { work: "电影《新蝙蝠侠2》", note: "续集回归状态待定。", href: "/dossier" },
+      { work: "电影《新蝙蝠侠2》", note: "前作核心反派；首部结局被捕收监于阿卡姆。", href: "/dossier" },
     ],
     places: ["orphanage", "arkham", "riddler-room", "seawall"],
     stills: ["/media/riddler.jpg", "/media/still-lair.jpg", "/media/still-riddler-unmask.jpg"],
     sections: [
       {
         heading: "法务会计师的犯罪计划",
-        body: "在哥谭孤儿院长大，成年后担任法务会计师。在核查账目时发现了“新生”基金与政商勾结的隐秘账目，化身谜语人针对涉案官员与权贵策划了一系列连环谋杀。",
+        body: "在哥谭孤儿院长大，成年后担任法务会计师。在核查账目时发现了“新生”基金与政商勾结的隐秘账目，自称“谜语人”针对涉案官员与权贵策划了一系列连环谋杀。",
       },
       {
         heading: "与蝙蝠侠的思想镜像",
@@ -489,7 +489,7 @@ export const FILES: Record<string, PersonFile> = {
     also: ["神秘重犯", "小丑"],
     appearances: [
       { work: "电影《新蝙蝠侠》", note: "阿卡姆疯人院邻近病房囚徒，与谜语人展开对话。", href: "/recap", hash: "the-batman" },
-      { work: "电影《新蝙蝠侠2》", note: "续集加盟状态待定。", href: "/dossier" },
+      { work: "电影《新蝙蝠侠2》", note: "阿卡姆神秘囚徒；首部结局客串登场。", href: "/dossier" },
     ],
     places: ["arkham"],
     stills: ["/media/portraits/joker-v2.jpg"],

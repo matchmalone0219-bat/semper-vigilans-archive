@@ -273,8 +273,8 @@ export const GOTHAM_ERAS_EN: Record<number, { era: string; note: string; beats: 
       },
       {
         when: "Episode 8 Finale",
-        title: "Oz Murders Victor & Claims the Underworld Throne",
-        line: "After eliminating his rivals and becoming Gotham's new crime boss, Oz strangles his loyal deputy Victor to remove an emotional vulnerability that others could exploit.",
+        title: "Oz Murders Victor & Consolidates Power",
+        line: "After eliminating his rivals and seizing control of Gotham's underworld network, Oz strangles his deputy Victor to remove an emotional vulnerability that others could exploit.",
         source: "The Penguin",
       },
       {
@@ -340,7 +340,7 @@ export const GOTHAM_ERAS_EN: Record<number, { era: string; note: string; beats: 
       {
         when: "Day Exterior",
         title: "London Protest Scene: Bruce Escorted Through Crowd",
-        line: "The September 13 St Paul's Cathedral shoot showed Pattinson's Bruce escorted by GCPD through protesters, with Gordon also present. Signs and costumes prompted Court of Owls and Anarky theories, but those character readings remain fan speculation.",
+        line: "The September 13 St Paul's Cathedral shoot showed Pattinson's Bruce escorted by GCPD through protesters, with Gordon also present. Signs and costumes prompted discussion among fans regarding potential connections to the Court of Owls and Anarky.",
         source: "IGN · Sept. 13, 2026 London set report",
       },
       {

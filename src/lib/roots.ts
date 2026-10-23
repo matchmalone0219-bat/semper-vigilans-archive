@@ -71,7 +71,7 @@ export const ROOTS: RootWork[] = [
       "我想深入到这个角色的思维状态里。《自我》是其中一部很适合深入挖掘的作品。布鲁斯在里面面对的，是那个名为“蝙蝠侠”的野兽。",
     quoteSrc: "导演马特·里夫斯，Esquire 专访与 DC FanDome 官方发言",
     thesis: "导演明确确认的心理构建蓝本：探讨布鲁斯·韦恩如何在义警初期直面内心阴暗面与道德边界。",
-    lede: "《蝙蝠侠：自我》并非案件侦破故事，而是里夫斯构建年轻布鲁斯心理世界的核心切入点。影片深刻继承了布鲁斯对义警身份的正当性拷问与自我救赎历程。",
+    lede: "《蝙蝠侠：自我》并非案件侦破故事，而是里夫斯构建年轻布鲁斯心理世界的核心切入点。影片继承了布鲁斯对私刑义警行动代价的审视，展现其早期执勤的心理变化。",
     sources: [
       {
         label: "Esquire 专访",
@@ -89,10 +89,10 @@ export const ROOTS: RootWork[] = [
       },
       {
         comic: "质疑义警私刑究竟是捍卫正义，还是在宣泄无法释怀的复仇欲望。",
-        film: "开场冷酷宣称「我是复仇」，在洪灾救援中救助受困市民，最终升华为守护城市的希望象征。",
+        film: "开场冷酷宣称「我是复仇」，在洪灾救援中救助受困市民，最终从以暴制暴转为确立守护者的行为基准。",
       },
       {
-        comic: "聚焦于人性与图腾之间的撕扯，淡化超级反派对决。",
+        comic: "聚焦于义警行动背后的心理代价与现实损耗，淡化超级反派对决。",
         film: "帕丁森的演绎极具内敛与脆弱感，不仅打击罪犯，更深入展现凡人承受沉重使命时的创伤状态。",
       },
     ],
@@ -818,7 +818,7 @@ export const RIDDLE_LORE: RiddleLoreItem[] = [
     literalMeaningEn: "A corpse lies motionless on the ground or the morgue slab, physically lifeless.",
     linguisticTrap: "英语中‘Lie’具备双重释义：既是‘平躺（Lie down）’，也是‘撒谎（Tell lies）’；而‘Still’既是‘静止不动的’，也是副词‘依然、仍然’。中文翻译只能顾及其一，完全无法同时传达这句双关语的双层含义。",
     linguisticTrapEn: "English 'Lie' is polysemous: both 'to recline horizontally' and 'to speak untruths'. Similarly, 'Still' means both 'motionless' and 'continually'. A single sentence yields two grammatical truths.",
-    narrativeTruth: "米切尔市长虽然已被谜语人处决，但他生前参与掩盖的十亿‘新生救赎基金’黑幕、与黑帮教父法尔科内的勾结谎言，在死后依旧如毒瘤般支配着整座哥谭市，因此‘死后依然在对全城说谎’。",
+    narrativeTruth: "米切尔市长虽然已被谜语人处决，但他生前参与掩盖的十亿‘焕新基金’黑幕、与黑帮教父法尔科内的勾结谎言，在死后依旧影响着整座哥谭市，因此‘死后依然在对全城说谎’。",
     narrativeTruthEn: "Though Mayor Mitchell is dead, the colossal Renewal Fund embezzlement and his mafia collusion continue to deceive Gotham. Even in the grave, his political deceit lies still intact.",
     image: "/media/case-riddle-card.jpg",
     imageAlt: "市长谋杀案现场遗留的绿色猫头鹰谜语贺卡道具",
@@ -843,7 +843,7 @@ export const RIDDLE_LORE: RiddleLoreItem[] = [
     literalMeaningEn: "The abstract moral and legal concept of societal fairness and retribution.",
     linguisticTrap: "本题完全基于西方法理成语典故：‘Blind justice’源于西方正义女神朱斯蒂提亚蒙眼执秤的雕像典故（不偏不倚但亦可沦为对罪恶视而不见的借口）；‘Poetic justice’是经典戏剧术语，特指‘善恶终有报、以其人之道还治其人之身’的讽刺性报应。",
     linguisticTrapEn: "Rooted in classical legal idioms: 'Blind justice' (Lady Justice blindfolded) and 'Poetic justice' (an ironic, deserved retribution). Translated literally, Chinese audiences miss the established idioms.",
-    narrativeTruth: "萨维奇局长充当黑帮走狗、对底层孤儿院与毒品泛滥视而不见（Blind）；谜语人用饿鼠啃噬他的面部作为最严酷的讽刺报应（Poetic & Cruel）；当体制内的正义被腐败阻断（Denied），极端的私刑报复便席卷哥谭。",
+    narrativeTruth: "萨维奇局长长期庇护黑帮毒品网络、对底层孤儿院境况视而不见（Blind）；谜语人用饿鼠啃噬其面部实施讽刺性处决（Poetic & Cruel）；当体制内的正义被腐败阻断（Denied），私刑暗杀便随即爆发。",
     narrativeTruthEn: "Savage enabled Falcone's empire and ignored urban decay (blind); the Riddler devises the rat trap as ironic vengeance (poetic & cruel). Denied legitimate justice, violence erupts.",
     image: "/media/case-rat-cage.jpg",
     imageAlt: "萨维奇局长受刑头部鼠笼机关与现场迷宫卡片",

@@ -295,12 +295,12 @@ export const TOOLS: ArchiveGear[] = [
     ),
     filmDetails: [
       b(
-        "护臂外侧成排装载的高抗拉钢制投掷短刺（Bō-Shuriken），是蝙蝠侠在不使用火器的前提下实现中远距离战术压制的利器。在潜行渗透或正面遭遇战中，布鲁斯可顺着挥臂动作从前臂储架上行云流水般拔出钢刺甩手飞掷，精准击碎高处探照灯具、切断悬吊缆绳或击穿敌方持枪手腕。",
-        "The parallel high-tensile steel throwing rods (Bō-Shuriken) mounted along the outer gauntlet afford standoff kinetic suppression without resorting to firearms. In infiltration sweeps, Bruce draws these spikes in one fluid sweeping motion to smash overhead floodlights, sever counterweight cables, or disable weapon hands across the room.",
+        "护臂外侧成排装载的高抗拉钢制投掷短刺（Bō-Shuriken），是蝙蝠侠在不使用火器的前提下实现中远距离压制的投掷装具。在潜行渗透或遭遇对抗中，布鲁斯可顺着挥臂动作自前臂外侧储架拔取投掷，用于击毁探照灯具、切断悬吊缆绳或击落敌方武器。",
+        "The parallel high-tensile steel throwing rods (Bō-Shuriken) mounted along the outer gauntlet afford standoff kinetic suppression without resorting to firearms. In infiltration sweeps, Bruce draws these spikes smoothly from the outer forearm rack to smash overhead floodlights, sever cables, or disarm adversaries across the room.",
       ),
       b(
-        "这些短刺在全身装甲轮廓中形成了极具辨识度的前臂线条。它们既是取用迅速的锋利暗器，也是前臂外侧天然的防劈砍格挡加强筋，在近身战中能直接弹开砍刀和钢管的横扫，将武器携带与肢体防御合二为一。",
-        "These cylindrical steel spikes form a menacing visual signature along the forearm. Functioning simultaneously as rapid-draw throwing weapons and rigid sacrificial ribs to deflect machete chops, they merge ammunition carriage and limb armor into one solid assembly.",
+        "这些短刺在外形轮廓中构成了特征鲜明的前臂结构。它们在提供远程投掷功能的同时，也作为前臂外侧的硬质强化筋，在近身格挡中抵御劈砍冲击，将携行功能与肢体防御结合在同一组件上。",
+        "These cylindrical steel spikes form a distinct mechanical profile along the forearm. Functioning both as rapidly accessible throwing rods and rigid exterior reinforcements to deflect edge impacts, they integrate equipment carriage and passive arm defense into a single assembly.",
       ),
     ],
     designDetails: [
@@ -337,9 +337,9 @@ export const TOOLS: ArchiveGear[] = [
     category: b("概念工具", "Concept tool"),
     usageLabel: USE,
     summary: b("柔性双环束带式约束工具构想，作为桌面设计样品陈列。", "A flexible double-loop restraint concept displayed as a desktop design specimen."),
-    film: b("该束带形式的具体随身袋位尚未定位。", "A specific carry pouch for this flex-cuff design has not been located."),
+    film: b("实拍战衣外层未见专门收纳该束带的专属袋位。", "No dedicated pouch for this flex-cuff design is visible on the film suit."),
     design: b("腰带图版提供装具与附包布局参考；Hot Toys 的配件清单另列手铐，未细分为本图中的双环束带。", "The belt plate supplies pouch-layout context. Hot Toys lists handcuffs separately without identifying them as this double-loop flex-cuff design."),
-    filmDetails: [b("桌面陈列的是双环束带式约束工具构想。", "The desktop specimen is a double-loop flex-cuff concept."), b("该形式的具体随身袋位尚未定位。", "A specific carry pouch for this form has not been located.")],
+    filmDetails: [b("桌面陈列的是双环束带式约束工具构想。", "The desktop specimen is a double-loop flex-cuff concept."), b("实拍战衣外层未见对应规格的随身袋位。", "No dedicated carry pouch matching this form is visible on the film suit.")],
     designDetails: [b("腰带图版提供闭合附包与扣具的外形参考。", "The belt plate provides closed-pouch and buckle reference."), b("Hot Toys 1/6 清单列有手铐，但未将其细分为这件双环束带。", "The Hot Toys 1/6 list includes handcuffs without identifying them as this double-loop flex-cuff form.")],
     plates: [
       plate(

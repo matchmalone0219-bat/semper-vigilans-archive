@@ -91,7 +91,7 @@ export const PEOPLE_EN: Record<string, LocalizedPersonData> = {
       },
       {
         heading: "From Vengeance to Hope",
-        body: "Clashing with the Riddler forces Bruce to confront the corruption baked into his parents' legacy. When explosive sea wall charges flood Gotham Square Garden, Bruce severs a live high-voltage cable and ignites a flare in the dark waters, guiding stranded citizens to safety and evolving from an instrument of revenge into a beacon of hope.",
+        body: "Clashing with the Riddler forces Bruce to confront the corruption baked into his parents' legacy. When explosive sea wall charges flood Gotham Square Garden, Bruce severs a live high-voltage cable and ignites a flare in the dark waters, guiding stranded citizens to safety and shifting from pure vengeance toward active rescue and protection.",
       },
       {
         heading: "Sequel Trajectory: Facing Systemic Retaliation",
@@ -373,8 +373,9 @@ export const PEOPLE_EN: Record<string, LocalizedPersonData> = {
       },
     ],
     appearances: [
-      { work: "Prequel Novel", note: "Navigates 44 Below night shifts and underground cat burglary." },
-      { work: "The Batman (2022)", note: "Partners with Batman, confronts Falcone, and departs the submerged city." },
+      { work: "The Batman (2022)", note: "Waitress and cat burglar at 44 Below; partners with Batman before departing for Blüdhaven." },
+      { work: "The Penguin", note: "Does not appear on screen; sends a letter to Sofia in Arkham at series end." },
+      { work: "The Batman: Part II", note: "Key partner from the first film; departed for Blüdhaven at the conclusion of Part I." },
     ],
   },
   annika: {
@@ -515,8 +516,10 @@ export const PEOPLE_EN: Record<string, LocalizedPersonData> = {
       },
     ],
     appearances: [
-      { work: "Riddler: Year One", note: "Comic miniseries written by Paul Dano chronicling his descent into madness." },
+      { work: "Prequel Novel", note: "Childhood trauma and origins of resentment at the orphanage." },
+      { work: "Riddler: Year One", note: "Comic miniseries written by Paul Dano chronicling his forensic audits and descent into violence." },
       { work: "The Batman (2022)", note: "Primary antagonist orchestrating the puzzle murders and harbor bombings." },
+      { work: "The Batman: Part II", note: "Primary antagonist of the first film; currently incarcerated at Arkham." },
     ],
   },
   joker: {
@@ -535,7 +538,7 @@ export const PEOPLE_EN: Record<string, LocalizedPersonData> = {
     ],
     appearances: [
       { work: "The Batman (2022)", note: "Appears in cellblock 44 whispering to Edward Nashton; extended Arkham scene released online." },
-      { work: "The Batman: Part II", note: "Barry Keoghan has been linked to a return, with no Part II casting announcement for the role." },
+      { work: "The Batman: Part II", note: "Arkham inmate; appeared in a cameo at the conclusion of Part I." },
     ],
   },
 };

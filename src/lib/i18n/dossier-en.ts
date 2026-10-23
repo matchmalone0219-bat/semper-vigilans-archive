@@ -497,7 +497,7 @@ export const LOG_EN: Record<
   },
   "log-2026-10-12-stan-winter": {
     title: "Sebastian Stan on the Sequel: A Very Deep Winter",
-    body: "In an IndieWire interview, Sebastian Stan said they are in a very deep, deep winter on the Batman movie. Asked if that means 2028, he said yes. The same piece calls Harvey Dent / Two-Face a widely reported but unconfirmed role. He did not confirm it.",
+    body: "In an IndieWire interview, Sebastian Stan noted that production on The Batman: Part II is set in a deep winter; asked whether the film remains on track for 2028, he answered affirmatively. When the profile raised widely circulated rumors linking him to Harvey Dent, Stan declined to comment.",
     source: "IndieWire · Anne Thompson",
   },
   "log-2026-10-16-soderbergh-assist": {

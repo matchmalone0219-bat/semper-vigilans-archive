@@ -204,8 +204,8 @@ export const SUIT_OVERVIEW: ArchiveGear = {
     "A heavy prototype exoskeleton marrying segmented riot plating, flight-suit lacing, and abrasion-resistant underlayers to withstand point-blank gunfire and grueling melee.",
   ),
   film: bilingual(
-    "出勤第二年的实战护具：弹痕凹坑、擦伤与泥水浸润其上，在暴烈肉搏与洪灾救援中直面肉体凡胎的生理极限。",
-    "Year Two working armor bearing ballistic dents, abrasions, and grime, confronting the mortal physiological limits of its wearer across brutal brawls and flood rescues.",
+    "出勤第二年的实战护具：外覆防弹凹坑、擦伤与泥渍，记录了高强度近战对抗与灾后搜救中的实战损耗。",
+    "Year Two working armor bearing ballistic dents, abrasions, and grime, reflecting cumulative wear from intense close-quarters combat and post-flood rescue operations.",
   ),
   design: bilingual(
     "Glyn Dillon 与 Pierre Bohanna 融合俄罗斯高空压力服侧背系带与专业马术防护背心分块，兼顾重型防护与躯干大幅度搏击延展。",
@@ -938,8 +938,8 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
   "sticky-bomb-gun": {
     filmDetails: [
       bilingual(
-        "黏弹发射器属于布鲁斯随身武器库中的攻坚利器。面对加固防盗门或坚固障碍物，蝙蝠侠无需靠近即可在安全距离内将一枚高爆磁吸黏弹精准投送至目标铰链或锁具核心，凭借定向聚能爆破瞬间撕裂防线，为突入创造战术窗口。",
-        "The sticky bomb gun is the heavy breach asset in Bruce's tactical quiver. Facing fortified blast doors or barricades, Batman projects a high-explosive magnetic charge against hinge pins or locks from standoff distance, breaching defenses with shaped-charge precision to force an instant tactical breach.",
+        "黏弹发射器主要用于定向破拆作业。面对加固防盗门或建筑障碍物，布鲁斯可在安全距离内向目标铰链或锁具核心投送磁吸弹药，利用定向聚能爆破破坏锁体，快速建立突入通道。",
+        "The sticky bomb gun is designed primarily for deliberate breaching operations. Facing fortified doors or structural barriers, Bruce can project magnetic charges against hinge pins or lock mechanisms from a safe standoff distance, utilizing directional explosive force to disrupt hardware and create entry points.",
       ),
       bilingual(
         "工具的实战逻辑突出了‘多用途投送’：黏弹既可手工直接贴附目标设定延时，也可装填入发射筒借助高压气体激发射出。这种双模部署让布鲁斯在瞬息万变的近距遭遇战中拥有极高的战术容错率。",

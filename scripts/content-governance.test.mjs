@@ -52,6 +52,7 @@ test("user-facing copy avoids defensive self-certifying phrasing across primary 
     "src/data/recap.ts",
     "src/lib/people.ts",
     "src/lib/rataalada.ts",
+    "src/lib/gear-tools.ts",
   ];
 
   const forbiddenPatterns = [
@@ -60,7 +61,12 @@ test("user-facing copy avoids defensive self-certifying phrasing across primary 
     { pattern: /本站判断/, label: "本站判断" },
     { pattern: /本站预计/, label: "本站预计" },
     { pattern: /以成片为准/, label: "以成片为准" },
+    { pattern: /待官方正式揭晓/, label: "待官方正式揭晓" },
+    { pattern: /华纳未单独确认/, label: "华纳未单独确认" },
+    { pattern: /仅为影迷推测/, label: "仅为影迷推测" },
     { pattern: /传闻均已标明出处/, label: "传闻均已标明出处" },
+    { pattern: /状态待定/, label: "状态待定" },
+    { pattern: /袋位尚未定位/, label: "袋位尚未定位" },
     { pattern: /verified set leaks/i, label: "verified set leaks" },
     { pattern: /verified UK filming/i, label: "verified UK filming" },
   ];
@@ -88,6 +94,7 @@ test("user-facing copy avoids over-embellished or purple prose phrasing across a
     "src/lib/cases.ts",
     "src/lib/roots.ts",
     "src/lib/craft.ts",
+    "src/lib/person-dossiers.ts",
   ];
 
   const forbiddenOrOverEmbellishedPatterns = [
@@ -100,6 +107,18 @@ test("user-facing copy avoids over-embellished or purple prose phrasing across a
     { pattern: /希望灯塔/, label: "希望灯塔" },
     { pattern: /死神颅骨/, label: "死神颅骨" },
     { pattern: /负空间几何/, label: "负空间几何" },
+    { pattern: /行云流水般/, label: "行云流水般" },
+    { pattern: /甩手飞掷/, label: "甩手飞掷" },
+    { pattern: /锋利暗器/, label: "锋利暗器" },
+    { pattern: /瞬间撕裂防线/, label: "瞬间撕裂防线" },
+    { pattern: /肉体凡胎的生理极限/, label: "肉体凡胎的生理极限" },
+    { pattern: /编织成破案铁证/, label: "编织成破案铁证" },
+    { pattern: /殊死肉搏/, label: "殊死肉搏" },
+    { pattern: /图腾之间的撕扯/, label: "图腾之间的撕扯" },
+    { pattern: /正当性拷问与自我救赎/, label: "正当性拷问与自我救赎" },
+    { pattern: /毒瘤般支配/, label: "毒瘤般支配" },
+    { pattern: /黑帮走狗/, label: "黑帮走狗" },
+    { pattern: /最严酷的讽刺报应/, label: "最严酷的讽刺报应" },
   ];
 
   for (const relPath of targetFiles) {

@@ -55,8 +55,8 @@ export const PERSON_DOSSIERS: Record<string, PersonDossier> = {
         heading: b("角色塑造", "Characterisation"),
         paragraphs: [
           b(
-            "蝙蝠侠自称为复仇；而作为他的极端对照，谜语人宣称自己所执行的是“正义”。导演马特·里夫斯摒弃了传统超英起源设定，将谜语人的犯罪行动设计为对哥谭权力阶层的系统性清算：一张张血腥谜语卡与层层铺陈的符号代换密码，将布鲁斯·韦恩与托马斯·韦恩当年的隐秘交易牵扯其中，层层揭开横跨数十年的制度性腐败与虚伪谎言。",
-            "If Batman claims vengeance, The Riddler envisions his crusade as raw justice. Steering away from conventional origin tropes, Matt Reeves designs The Riddler's crimes as a systematic indictment of Gotham's ruling class: cipher-laden cards drag Bruce Wayne into his family's buried past, peeling back decades of institutional decay.",
+            "蝙蝠侠自称为复仇；而作为他的极端对照，谜语人宣称自己所执行的是“正义”。导演马特·里夫斯摒弃了传统超英起源设定，将谜语人的犯罪行动设计为对哥谭权力阶层的系统性清算：留在凶案现场的加密贺卡与符号密码将布鲁斯·韦恩与托马斯·韦恩的过往牵扯其中，逐步揭开市政高层与黑帮数十年来的利益输送。",
+            "If Batman claims vengeance, The Riddler envisions his crusade as justice. Steering away from conventional superhero tropes, Matt Reeves designs The Riddler's crimes as a systematic indictment of Gotham's ruling class: cipher-marked cards left at murder scenes drag Bruce Wayne into his family's past, peeling back decades of municipal kickbacks and syndicate collusion.",
           ),
         ],
         quotes: [

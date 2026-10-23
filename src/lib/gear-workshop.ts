@@ -105,8 +105,8 @@ export const WORKSHOP: ArchiveGear[] = [
       "A decommissioned private subway station beneath Wayne Tower, housing vehicle lifts, investigation display banks, and heavy fabrication benches.",
     ),
     film: bilingual(
-      "暗夜执勤归来的庇护所与研判中枢：在这里冲洗泥泞战车、缝补撕裂战衣、反复逐帧解密视网膜录像，将街头线索编织成破案铁证。",
-      "Sanctuary and investigative brain center: washing mud from the car, repairing armor, and scrubbing through retinal feeds to assemble the syndicate puzzle.",
+      "执勤归来的维护据点与分析中枢：在此冲洗维护战车、修补防护甲片、逐帧比对视网膜隐形眼镜记录的影像，汇总调查线索。",
+      "Maintenance staging ground and analytical workspace: washing mud from the car, repairing protective plating, and scrubbing through retinal camera feeds to assemble case evidence.",
     ),
     design: bilingual(
       "艺术指导 James Chinlund 依托历史车站挑高拱券与旧轨道，以工业钢架、垂落管线与局部作业照明勾勒出仍在生长的私法基地。",
@@ -183,8 +183,8 @@ export const WORKSHOP: ArchiveGear[] = [
         "The opening sequence establishes the Bat-Signal as Gotham's law of terror. Gordon throws a heavy breaker switch, projecting an immense beam that casts a jagged bat silhouette against rain-swollen clouds. Thugs, muggers, and street gangs look up and retreat into the dark—the signal is an inescapable psychic deterrent turning every unlit alley into an ambush.",
       ),
       bilingual(
-        "在废弃大楼顶层风雨飘摇的天台上，这盏信号灯是布鲁斯与戈登跨越体制隔阂的秘密交汇点。两人在刺骨寒风与灯光下交换案情卷宗，在整座城市的注视下缔结信任；而至片尾大洪水退去后，同一道划破夜空的光芒，已悄然从复仇的恐吓演变为引导哥谭重生的希望象征。",
-        "Perched atop a decaying roof in the gale, the light serves as the illicit junction point between Bruce and Gordon. Standing beside the glaring arc, they trade homicide files under the gaze of the city; by the time the floodwaters recede in the finale, that same silhouette in the sky has subtly transformed from an emblem of vengeance into a beacon of rebirth.",
+        "位于废弃大楼天台的改造探照灯，是布鲁斯与戈登跨越警局常规程序的直接联络通道。两人在强光与风雨下交接案卷线索；大水退去后，这道灯光也由单纯的罪犯威慑信号转变为灾后维持秩序的信标。",
+        "Mounted on the roof of an abandoned building, the converted searchlight serves as a direct, irregular liaison point between Bruce and Gordon. Beside the glaring arc, they exchange case files and intelligence; after the floodwaters recede, the projected beam evolves from an instrument of street deterrence into a signal for post-flood public order.",
       ),
     ],
     designDetails: [

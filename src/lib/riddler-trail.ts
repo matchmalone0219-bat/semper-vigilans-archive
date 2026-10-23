@@ -18,7 +18,7 @@ export type TrailStep = {
   /** The case this scene belongs to: its case sheet (title, victim, briefing) opens at the first step naming it. */
   caseId?: string;
   /**
-   * Case-folder exhibits unlocked on reaching this step; each of the 21 exhibits belongs to exactly one step, and
+   * Case-folder exhibits unlocked on reaching this step; each of the 22 exhibits belongs to exactly one step, and
    * one may come from a case whose sheet is still sealed (an exhibit found before its case is understood).
    */
   evidenceIds?: string[];
@@ -142,7 +142,8 @@ export const RIDDLER_TRAIL: TrailStep[] = [
       en: "A mail bomb meant for Bruce leaves Alfred badly hurt. Selina tells the Batman that Annika's body was found in Kenzie's car, and in the argument that follows says who her father is: Falcone.",
     },
     caseId: "case-04-annika",
-    evidenceIds: ["ev-04-portrait", "ev-04-trunk"],
+    // The card that came with the mail bomb belongs to case five: it is answered only in Arkham.
+    evidenceIds: ["ev-04-portrait", "ev-04-trunk", "ev-05-hellcard"],
   },
   {
     id: "signal",

@@ -51,7 +51,7 @@ test("the case folder opens exhibit by exhibit as the trail goes on", async () =
 
   // Every exhibit is unlocked by exactly one step, and every case's revelations open exactly once.
   const listed = RIDDLER_TRAIL.flatMap((step) => step.evidenceIds ?? []);
-  assert.equal(evidence.length, 21);
+  assert.equal(evidence.length, 22);
   assert.deepEqual([...listed].sort(), [...evidence].sort());
   const reveals = RIDDLER_TRAIL.flatMap((step) => step.reveals ?? []);
   assert.deepEqual([...reveals].sort(), [...caseIds].sort());
@@ -84,6 +84,11 @@ test("the case folder opens exhibit by exhibit as the trail goes on", async () =
   assert.equal(at(12).caseLockedUntil("case-05-flood"), null);
   assert.equal(at(12).evidenceLockedUntil("ev-05-confession"), 13);
   assert.equal(at(15).sheetLockedUntil("case-05-flood"), 16);
+  // The mail bomb's card (clue 10) opens case five's tab early; its sheet still waits for the seawall.
+  assert.equal(at(8).evidenceLockedUntil("ev-05-hellcard"), 9);
+  assert.equal(at(9).evidenceLockedUntil("ev-05-hellcard"), null);
+  assert.equal(at(9).caseLockedUntil("case-05-flood"), null);
+  assert.equal(at(9).sheetLockedUntil("case-05-flood"), 16);
   // At the end of the trail nothing is sealed.
   const end = at(RIDDLER_TRAIL.length - 1);
   assert.ok(evidence.every((id) => end.evidenceLockedUntil(id) === null));

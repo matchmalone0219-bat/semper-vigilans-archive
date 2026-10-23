@@ -175,6 +175,15 @@
   box-shadow: 0 6px 14px #1a0e0873;
 }
 .cf-exhibit-print img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; filter: grayscale(0.25); }
+/* Riddle cards that open in 3D (10-22): a chip on the photo's lower right corner. */
+.cf-card-handle {
+  position: absolute; right: 18px; bottom: 20px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px;
+  background: #0b0c0ee6; color: #f1ece2; border: 1px solid #f1ece259;
+  font: 600 12px var(--font-sans); letter-spacing: 0.04em; cursor: pointer;
+}
+.cf-card-handle:hover { border-color: #f1ece2; }
+.cf-card-handle:focus-visible { outline: 2px solid var(--cf-red); outline-offset: 2px; }
 .cf-exhibit-tag {
   flex: 1;
   margin-top: -2px;
@@ -218,4 +227,35 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .cf-photo, .cf-exhibit { transform: none; }
+}
+
+/* The riddle card viewer's hotspot (10-23): a warm-white point with a breathing halo, placed over the 3D scene on
+   the flap's tip or the card's outer edge. A 44 px target around a small light. */
+.cf-card-hotspot {
+  position: absolute; left: 0; top: 0; z-index: 2;
+  width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; cursor: pointer;
+}
+.cf-card-hotspot[hidden] { display: none; }
+.cf-card-hotspot::before, .cf-card-hotspot::after {
+  content: ""; position: absolute; left: 50%; top: 50%; border-radius: 50%; pointer-events: none;
+}
+.cf-card-hotspot::before {
+  width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  /* A thin dark edge, so the point still reads on white paper. */
+  background: #fff4e0; box-shadow: 0 0 0 1.5px #3a2a1499, 0 0 6px 2px #ffe9c2e6, 0 0 16px 4px #ffd89a80;
+}
+.cf-card-hotspot::after {
+  width: 26px; height: 26px; margin: -13px 0 0 -13px;
+  border: 1.5px solid #ffecc8cc; box-shadow: 0 0 0 1px #3a2a1466, inset 0 0 0 1px #3a2a1466;
+  animation: cf-hotspot-breathe 1.8s ease-out infinite;
+}
+.cf-card-hotspot:hover::before { box-shadow: 0 0 0 1.5px #3a2a14b3, 0 0 8px 3px #fff0d4f2, 0 0 22px 6px #ffd89aa6; }
+.cf-card-hotspot:focus-visible { outline: 2px solid #ffecc8; outline-offset: 2px; }
+@keyframes cf-hotspot-breathe {
+  0% { transform: scale(0.55); opacity: 0.95; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-card-hotspot::after { animation: none; transform: none; opacity: 0.8; }
 }

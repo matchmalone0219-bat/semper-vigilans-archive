@@ -3,6 +3,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { ARKHAM_SCENE, type CaseFile } from "@/lib/cases";
 import { ARKHAM_SCENE_EN, CASE_FILES_EN } from "@/lib/i18n";
+import { CASE_CARD_MODELS } from "@/lib/case-cards";
+import { CaseCardButton } from "@/components/case-card-viewer";
 import "@/components/case-file.css";
 
 /** The redweld folder: tab row, typed case sheet with the scene photo, and the evidence prints. */
@@ -105,6 +107,10 @@ export function CaseFileBody({ file, isEn, tab, idPrefix = "", highlightId, evid
                   {ev.image ? (
                     <div className="cf-exhibit-print">
                       <img src={ev.image} alt={ev.imageAlt ?? ev.name} loading="lazy" decoding="async" />
+                      {CASE_CARD_MODELS[ev.id] ? (
+                        <CaseCardButton model={CASE_CARD_MODELS[ev.id]} name={isEn ? ev.nameEn : ev.name}
+                          poster={ev.image} posterAlt={ev.imageAlt ?? ev.name} isEn={isEn} />
+                      ) : null}
                     </div>
                   ) : null}
                   <div className="cf-exhibit-tag">

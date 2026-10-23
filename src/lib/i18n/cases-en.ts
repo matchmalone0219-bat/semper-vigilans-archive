@@ -172,6 +172,11 @@ export const CASE_FILES_EN: Record<string, CaseFileEn> = {
         type: "Handwritten Journal",
         desc: "The page for July 16th in the handwritten journal recovered from the Riddler's apartment: “Friday, July 16th -- My life has been a cruel riddle I could not solve, suffocating my mind, no escape. But then today, I saw it, a single word sitting on this ledger sitting on the desk beside me -- 'Renewal.' The empty promise they sold to me as a child in that orphanage. One look inside, and finally I understood. My whole life has been preparing me for this. The moment when I would learn the truth. When I could finally strike back and expose their lies... If you want people to understand, really understand, you can't just give them the answers. You have to confront them. Torture them with the horrifying questions, just like they tortured me. I know now what I must become.”",
       },
+      "ev-05-hellcard": {
+        name: "Letter-Bomb Card: \"See you in hell\"",
+        type: "Encrypted Document",
+        desc: "A black greeting card found with the C4 mail bomb addressed to Bruce Wayne, in an aluminium-coloured fire-resistant fabric envelope lettered 'For the Batman' in red. The cover shows only a pair of yellow eyes; inside, in scratchy white, 'See you in hell'. Alfred was badly hurt opening the package; at the hospital a detective hands it to Bruce: 'We found this, too.' Locked up in Arkham, the Riddler's first words to the Batman are 'I told you I'd see you in hell.'",
+      },
       "ev-05-confession": {
         name: "Final Confession Folded Riddle Card",
         type: "Encrypted Document",

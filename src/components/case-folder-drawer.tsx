@@ -47,6 +47,8 @@ export function CaseFolderDrawer({
     // Listened for on window in the capture phase, ahead of the map's own Esc handlers on document, so one Esc
     // closes only the drawer even when a place card is open underneath it.
     const handleKeyDown = (event: KeyboardEvent) => {
+      // A viewer opened from inside the drawer (the 3D riddle card) handles its own Esc and Tab.
+      if (document.querySelector("[data-nested-modal]")) return;
       if (event.key === "Escape") {
         event.preventDefault();
         event.stopPropagation();

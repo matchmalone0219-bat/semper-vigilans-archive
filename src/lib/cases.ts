@@ -259,6 +259,15 @@ export const CASE_FILES: CaseFile[] = [
     method: "7 辆炸药货车同步定向起爆 · 水利基础设施结构性破坏 · 海水倒灌城市 · 体育馆穹顶高处狙击",
     evidences: [
       {
+        id: "ev-05-hellcard",
+        name: "邮包炸弹附卡「See you in hell」",
+        nameEn: "Letter-Bomb Card: \"See you in hell\"",
+        type: "加密文书",
+        desc: "随寄给布鲁斯·韦恩的 C4 邮包炸弹一同找到的黑色贺卡，装在写着红字「For the Batman」的铝色防火布信封里。封面只有一对黄色圆眼，内页用刮擦般的白字写着「See you in hell」。阿尔弗雷德拆开邮包时被炸成重伤；医院里，警探把它交给布鲁斯：「我们还找到了这个。」谜语人被关进阿卡姆后，对蝙蝠侠说的第一句话就是「我说过会在地狱见你」。",
+        image: "/media/people-dossier/riddler-card-hell.jpg",
+        imageAlt: "设定集中的邮包炸弹附卡：铝色防火布信封「For the Batman」、黄眼睛黑色封面与内页「See you in hell」",
+      },
+      {
         id: "ev-05-blueprint",
         name: "防洪大堤定向爆破工程蓝图",
         nameEn: "Seawall Demolition Engineering Blueprint",

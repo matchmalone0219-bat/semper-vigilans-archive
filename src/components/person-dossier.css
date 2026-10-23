@@ -189,6 +189,22 @@
   line-height: var(--pd-line);
 }
 .pd-section cite { display: block; font: normal 12px/var(--pd-line) var(--font-mono); color: var(--pd-label); }
+/* Relations: one ruled line each, a small print, the tie typed, the name; following one opens that file. */
+.pd-rel { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); column-gap: 18px; }
+.pd-rel a {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; height: var(--pd-line); margin-block: 6px 6px;
+  color: var(--pd-ink); text-decoration: none;
+}
+.pd-rel img, .pd-rel-blank {
+  width: 30px; height: 36px; flex-shrink: 0; object-fit: cover; object-position: 50% 20%;
+  border: 2px solid #f1ece0; box-shadow: 0 1px 3px #0006; filter: grayscale(0.5); background: #2a2620;
+}
+.pd-rel-kind { flex-shrink: 0; font: 500 12px var(--font-mono); letter-spacing: 0.06em; color: var(--pd-label); }
+.pd-rel-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 15px; }
+.pd-rel a:hover .pd-rel-name, .pd-rel a:focus-visible .pd-rel-name { text-decoration: underline; text-underline-offset: 4px; }
+.pd-rel a:focus-visible { outline: 2px solid var(--pd-ink); outline-offset: 2px; }
+.pd-head h2:focus { outline: none; }
+
 .pd-links { list-style: none; margin: 0; padding: 0; }
 .pd-links a {
   display: inline-block;

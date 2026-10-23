@@ -104,7 +104,6 @@ export const zh: TranslationDictionary = {
       minutes: "分",
       seconds: "秒",
     },
-    viewDossier: "调阅卷宗",
     exploreBatcave: "进入蝙蝠洞",
     exploreMap: "哥谭人物关系网",
     coreLinksKicker: "CORE ARCHIVES",

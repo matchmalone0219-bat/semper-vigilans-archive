@@ -1,7 +1,8 @@
 // The four entry buttons under the homepage hero (10-23). Each has a short cue taken from what its page holds,
 // played once in turn as the page opens and again on hover or keyboard focus; only the rataalada cursor keeps going:
-// - the file: a GCPD evidence stamp slams onto the button (it jolts), its ink fades to a faint imprint behind the
-//   label, and the folder opens;
+// - the roster: the button is a drawer front; a kraft file (number, name, paper-clipped photo) is pulled up from
+//   behind its top edge and let back down until only its tab shows, and the folder icon opens; each hover pulls
+//   another person's file;
 // - the Batcave: a yellow headlight beam sweeps from left to right, as when the bike rides into the cave, lighting
 //   the label and the emblem as it passes; on hover, after the beam, dark bats fly up from the lower right and out
 //   to the left, passing in front of the label;
@@ -65,15 +66,30 @@ function replay(el: HTMLElement | null) {
   el.setAttribute("data-cue", "");
 }
 
+// Files pulled from the drawer, one per hover, in this order: roster number, names, portrait (10-23; values from
+// src/lib/people.ts, kept here so the homepage does not load the whole roster).
+const FILES = [
+  { id: "edward", no: "SV-PE-024", zh: "爱德华·纳什顿", en: "Edward Nashton", photo: "/media/portraits/edward.jpg" },
+  { id: "bruce", no: "SV-PE-003", zh: "布鲁斯·韦恩", en: "Bruce Wayne", photo: "/media/portraits/bruce.jpg" },
+  { id: "oz", no: "SV-PE-021", zh: "奥兹·科布", en: "Oz Cobb", photo: "/media/portraits/oz.jpg" },
+  { id: "selina", no: "SV-PE-017", zh: "瑟琳娜·凯尔", en: "Selina Kyle", photo: "/media/portraits/selina.jpg" },
+  { id: "gordon", no: "SV-PE-007", zh: "吉姆·戈登", en: "Jim Gordon", photo: "/media/portraits/gordon.jpg" },
+  { id: "carmine", no: "SV-PE-016", zh: "卡尔迈恩·法尔科内", en: "Carmine Falcone", photo: "/media/portraits/carmine.jpg" },
+  { id: "alfred", no: "SV-PE-004", zh: "阿尔弗雷德", en: "Alfred Pennyworth", photo: "/media/portraits/alfred.jpg" },
+];
+
 // Keystrokes (ms) a little uneven, as typed by hand; a pause, then the <?>.
 const KEYS = [..."rataalada"].map((ch, i) => ({ ch, at: [0, 85, 150, 245, 310, 400, 455, 550, 620][i] }));
 const MARK = [..."<?>"].map((ch, i) => ({ ch, at: 940 + i * 95 }));
 const STROKES = [...KEYS, ...MARK];
 
-export function HomeEntries({ isZh, fileLabel, caveLabel }: { isZh: boolean; fileLabel: string; caveLabel: string }) {
+export function HomeEntries({ isZh, peopleLabel, caveLabel }: { isZh: boolean; peopleLabel: string; caveLabel: string }) {
   const refs = useRef<(HTMLAnchorElement | null)[]>([]);
   const [route, setRoute] = useState(0);
   const patrol = () => { setRoute((r) => (r + 1) % ROUTES.length); replay(refs.current[2]); };
+  const [fileIndex, setFileIndex] = useState(0);
+  const file = FILES[fileIndex]!;
+  const pull = () => { setFileIndex((i) => (i + 1) % FILES.length); replay(refs.current[0]); };
   const entry = (index: number) => ({
     ref: (el: HTMLAnchorElement | null) => { refs.current[index] = el; },
     "data-cue": "",
@@ -86,27 +102,23 @@ export function HomeEntries({ isZh, fileLabel, caveLabel }: { isZh: boolean; fil
     return <span key={i} className="hk-key" style={{ "--hk-at": `${at}ms`, "--hk-hold": `${next - at}ms` } as CSSProperties}>{ch}</span>;
   };
   return (
-    <div className="hk-entries mt-8 grid max-w-[26.75rem] grid-cols-2 gap-3 [&>a]:gap-1 [&>a]:px-1.5 [&>a]:text-xs [&>a]:tracking-normal [&>a]:whitespace-nowrap sm:[&>a]:gap-2 sm:[&>a]:px-6 sm:[&>a]:text-sm sm:[&>a]:tracking-widest lg:w-fit lg:max-w-none lg:grid-cols-[repeat(4,13rem)]">
-      <Button asChild size="lg" className="hk-file h-14 w-full">
-        <Link to="/dossier" aria-label={fileLabel} {...entry(0)}>
-          {/* A GCPD evidence stamp across most of the button, ink worn by the noise mask; it
-              lands behind the label, then stays as a faint imprint. */}
-          <svg className="hk-stamp" viewBox="0 0 132 36" aria-hidden="true">
-            <defs>
-              <filter id="hk-ink" x="0" y="0" width="100%" height="100%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="7" result="noise" />
-                <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.5 0 0 0 1.55" result="wear" />
-                <feComposite in="SourceGraphic" in2="wear" operator="in" />
-              </filter>
-            </defs>
-            <g filter="url(#hk-ink)" fill="none" stroke="currentColor">
-              <rect x="2" y="2" width="128" height="32" rx="3" strokeWidth="2.4" />
-              <rect x="5.5" y="5.5" width="121" height="25" rx="1.5" strokeWidth="0.9" />
-              <text x="66" y="23.5" textAnchor="middle" fill="currentColor" stroke="none" fontSize="13" fontWeight="800" letterSpacing="2.2"
-                fontFamily="ui-monospace, 'SFMono-Regular', Menlo, monospace">GCPD·EVIDENCE</text>
-            </g>
-          </svg>
-          {fileLabel}
+    <div className="hk-entries mt-12 grid max-w-[26.75rem] grid-cols-2 gap-3 [&>a]:gap-1 [&>a]:px-1.5 [&>a]:text-xs [&>a]:tracking-normal [&>a]:whitespace-nowrap sm:[&>a]:gap-2 sm:[&>a]:px-6 sm:[&>a]:text-sm sm:[&>a]:tracking-widest lg:w-fit lg:max-w-none lg:grid-cols-[repeat(4,13rem)]">
+      <Button asChild variant="ghost" size="lg"
+        className="hk-file h-14 w-full bg-bg/90 text-[#e2d9c3] shadow-[0_0_0_1px_#e2d9c366] hover:bg-[#e2d9c3]/10 hover:shadow-[0_0_0_1px_#e2d9c399]">
+        <Link to="/people" aria-label={peopleLabel} {...entry(0)} onMouseEnter={pull} onFocus={pull}>
+          {/* The button is a drawer front; a kraft file is pulled up from behind its top edge, then let back down
+              until only its tab shows. */}
+          <span className="hk-drawer" aria-hidden="true">
+            <span key={file.id} className="hk-pull">
+              <span className="hk-pull-tab"><span className="hk-pull-label"><span className="hk-pull-no">{file.no}</span>{isZh ? file.zh : file.en}</span></span>
+              <span className="hk-pull-body">
+                <span className="hk-pull-photo"><img src={file.photo} alt="" decoding="async" /></span>
+                <svg className="hk-pull-clip" viewBox="0 0 24 70"><path d="M8 22V58a7 7 0 0 0 14 0V12a10 10 0 0 0-20 0v46" fill="none" stroke="#5a5f64" strokeWidth="3.4" strokeLinecap="round" /></svg>
+                <span className="hk-pull-lines" />
+              </span>
+            </span>
+          </span>
+          {peopleLabel}
           <span className="hk-folder" aria-hidden="true">
             <Folder className="hk-folder-shut size-4" />
             <FolderOpen className="hk-folder-open size-4" />

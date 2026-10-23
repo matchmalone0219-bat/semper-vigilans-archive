@@ -41,7 +41,6 @@ function getNav(t: TranslationDictionary): NavItem[] {
         { to: "/dossier", hash: "drama", label: t.nav.productionOdyssey },
         { to: "/dossier", hash: "log", label: t.nav.log },
         { to: "/people", label: t.nav.people, dividerBefore: true },
-        { to: "/places", label: t.nav.places },
       ],
     },
     {

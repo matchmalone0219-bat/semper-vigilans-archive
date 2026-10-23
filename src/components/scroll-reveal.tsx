@@ -41,10 +41,21 @@ export function ScrollReveal() {
       });
     }, { rootMargin: `0px 0px -${Math.round((1 - LINE) * 100)}% 0px` });
 
+    // Server-rendered route content is hydrated after this shell (routes load on their own), and React must find it
+    // exactly as rendered: an element is left alone until React has taken it over (it then carries React's own
+    // keys), and looked at again a moment later.
+    const hydrated = (el: Element) => Object.keys(el).some((key) => key.startsWith("__reactFiber"));
+    let retry = 0;
+    let retries = 0;
     const scan = () => {
       const fold = window.innerHeight * LINE;
+      let pending = false;
       document.querySelectorAll<HTMLElement>(TARGETS).forEach((el) => {
         if (seen.has(el)) return;
+        if (!hydrated(el)) {
+          pending = true;
+          return;
+        }
         seen.add(el);
         if (el.closest('[role="dialog"]')) return;
         const box = el.getBoundingClientRect();
@@ -53,6 +64,9 @@ export function ScrollReveal() {
         el.dataset.revealState = "wait";
         observer.observe(el);
       });
+      window.clearTimeout(retry);
+      if (!pending) retries = 0;
+      else if (retries++ < 100) retry = window.setTimeout(scan, 100);
     };
 
     // Routes and lists render after this mounts; look again whenever the page changes.
@@ -71,6 +85,7 @@ export function ScrollReveal() {
       mutations.disconnect();
       observer.disconnect();
       window.cancelAnimationFrame(frame);
+      window.clearTimeout(retry);
       timers.forEach((timer) => window.clearTimeout(timer));
     };
   }, []);

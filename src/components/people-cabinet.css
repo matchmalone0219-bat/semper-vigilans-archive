@@ -1,0 +1,174 @@
+/* The roster as a filing cabinet (10-23); see people-cabinet.tsx. Kraft and grain follow the person file
+   (person-dossier.css). Measures: --pc-guide is the index card's visible height above the first folder, --pc-step
+   how far each folder stands in front of the last, --pc-lift how far a folder comes up when picked. */
+.pc-cabinet {
+  --pc-kraft: #b3a07a;
+  --pc-ink: #1f1b15;
+  --pc-red: #9e2a1f;
+  --pc-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --pc-steel-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='60'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.9 .02' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>");
+  --pc-guide: 150px;
+  --pc-step: 38px;
+  --pc-lift: 150px;
+  --pc-tab: 30px;
+  --pc-tail: 14px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  background: linear-gradient(#17191c, #101113);
+  border: 1px solid #ffffff12;
+  box-shadow: inset 0 1px 0 #ffffff0d, 0 30px 60px -30px #000;
+}
+
+/* The top rail: a stencilled mark and the link to the relationship map. */
+.pc-rail {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 0 16px;
+  background: var(--pc-steel-grain), linear-gradient(#24272b, #1a1c1f); border: 1px solid #00000080;
+  box-shadow: inset 0 1px 0 #ffffff17;
+}
+.pc-rail-mark { font: 600 12px var(--font-mono); letter-spacing: 0.32em; color: #8d9399; }
+.pc-rail-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font: 600 13px var(--font-sans); letter-spacing: 0.08em; color: #d8d1bd;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 12px) / 0% 1px no-repeat;
+  transition: background-size 250ms cubic-bezier(0.6, 0, 0.2, 1), color 200ms ease;
+}
+.pc-rail-link:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; background-size: 100% 1px; }
+@media (hover: hover) { .pc-rail-link:hover { color: #fff; background-size: 100% 1px; } }
+
+/* A drawer: its contents above, the front plate below (the plate comes first in the markup, as the control). */
+.pc-drawer { display: flex; flex-direction: column-reverse; }
+
+/* ── The front plate: brushed steel, a label holder with a typed card, a pull ── */
+.pc-front {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  width: 100%; min-height: 76px; padding: 0 28px; cursor: pointer; text-align: left;
+  background: var(--pc-steel-grain), linear-gradient(#2c2f33, #1d1f22 70%, #191a1c);
+  border: 1px solid #00000080; box-shadow: inset 0 1px 0 #ffffff1c, inset 0 -2px 0 #0000004d;
+  transition: box-shadow 300ms ease;
+}
+.pc-drawer[data-open] .pc-front { box-shadow: inset 0 1px 0 #ffffff1c, inset 0 -2px 0 #0000004d, 0 10px 18px -8px #000c; }
+.pc-front:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.pc-holder {
+  padding: 4px; min-width: 0; flex: 0 1 340px;
+  background: linear-gradient(#9a9ea3, #5d6166); border-radius: 2px; box-shadow: 0 1px 2px #000a, inset 0 1px 0 #ffffff55;
+}
+.pc-card {
+  display: flex; align-items: baseline; gap: 12px; padding: 7px 12px;
+  background: var(--pc-grain), #e6dfcc; color: var(--pc-ink); box-shadow: inset 0 1px 3px #0005;
+}
+.pc-card-no { font: 600 13px var(--font-mono); color: var(--pc-red); }
+.pc-card-label { flex: 1; min-width: 0; font: 800 16px var(--font-sans); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-card-count { font: 500 12px var(--font-mono); color: #5a4d36; white-space: nowrap; }
+.pc-pull { display: grid; place-items: center; width: 132px; height: 34px; flex-shrink: 0; }
+.pc-handle {
+  display: block; width: 100%; height: 14px; border-radius: 7px;
+  background: linear-gradient(#c9ccd0, #7d8186 55%, #4b4e52); box-shadow: 0 3px 5px #000b, inset 0 1px 0 #fff8;
+  transition: filter 220ms ease, transform 220ms ease;
+}
+@media (hover: hover) { .pc-front:hover .pc-handle { filter: brightness(1.18); transform: translateY(1px); } }
+
+/* ── The well: opens from nothing to its full height; folders sink behind the plate at the bottom ── */
+.pc-well { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 480ms cubic-bezier(0.3, 0.7, 0.2, 1); }
+.pc-drawer[data-open] .pc-well { grid-template-rows: 1fr; }
+.pc-well-inner {
+  position: relative; min-height: 0; overflow: hidden; padding: 0 14px;
+  background: linear-gradient(90deg, #0a0b0c, #121416 14px, #0f1012 calc(100% - 14px), #0a0b0c);
+}
+/* The dark of the drawer's inside, over the folders' lower edges, so they go down into it. */
+.pc-well-inner::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 26px; z-index: 40; pointer-events: none;
+  background: linear-gradient(#0000, #000c);
+}
+.pc-stack { position: relative; height: calc(var(--pc-guide) + var(--n) * var(--pc-step) + var(--pc-tail)); margin-top: 14px; }
+
+/* The index card at the back: pressboard, a tab on the right, the faction's name and note. */
+.pc-guide {
+  position: absolute; inset: 0 0 auto; height: calc(var(--pc-guide) + 60px); z-index: 0;
+  padding: 34px 26px 0; color: #d8d1bd;
+  background: var(--pc-grain), #3b4740; border-radius: 0 4px 0 0;
+}
+.pc-guide-tab {
+  position: absolute; top: -12px; right: 18px; height: 20px; padding: 0 14px; display: grid; place-items: center;
+  background: var(--pc-grain), #3b4740; border-radius: 6px 6px 0 0; font: 600 11px var(--font-mono); letter-spacing: 0.18em;
+}
+.pc-guide-label { display: block; font: 800 20px var(--font-sans); letter-spacing: 0.04em; }
+.pc-guide-note { display: block; margin-top: 8px; max-width: 46em; font-size: 13px; line-height: 1.6; color: #b9b29f; }
+
+/* ── The folders ── */
+.pc-folders { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.pc-slot { position: absolute; left: 0; right: 0; top: calc(var(--pc-guide) + var(--i) * var(--pc-step)); height: 260px; }
+.pc-folder {
+  position: absolute; inset: 0; display: block; color: var(--pc-ink); outline: none;
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pc-tab {
+  position: absolute; top: 0; height: calc(var(--pc-tab) + 2px); width: 31%;
+  left: calc(var(--tab3) * 34.5%); display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  background: var(--pc-grain), color-mix(in oklab, var(--pc-kraft), #3a2c14 calc(var(--pc-shade) * 100%));
+  border-radius: 8px 8px 0 0; box-shadow: 0 -2px 6px -2px #0009; white-space: nowrap; overflow: hidden;
+}
+.pc-no { font: 500 11px var(--font-mono); letter-spacing: 0.06em; color: #5a4a2c; }
+.pc-tab-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; font: 700 14px var(--font-sans); }
+.pc-cover {
+  position: absolute; inset: var(--pc-tab) 0 0; display: flex; gap: 22px; padding: 20px 26px;
+  background: var(--pc-grain), color-mix(in oklab, var(--pc-kraft), #3a2c14 calc(var(--pc-shade) * 100%));
+  border-radius: 0 4px 0 0; box-shadow: 0 -6px 12px -6px #000b, inset 0 1px 0 #fff3;
+}
+.pc-photo { position: relative; width: 96px; flex-shrink: 0; align-self: flex-start; padding: 5px 5px 14px; background: #f1ece0; box-shadow: 0 2px 5px #0006; transform: rotate(var(--pc-tilt)); }
+.pc-photo img, .pc-nophoto { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; filter: grayscale(0.4) contrast(1.05); }
+.pc-photo img.pc-gray { filter: grayscale(1) contrast(1.05); }
+.pc-nophoto { display: grid; place-items: center; background: #2a2620; color: #8c826c; font: 500 10px var(--font-mono); letter-spacing: 0.1em; }
+.pc-clip { position: absolute; z-index: 2; top: -18px; left: 12px; width: 16px; height: 46px; }
+.pc-id { display: flex; flex-direction: column; min-width: 0; padding-top: 2px; }
+.pc-sub { font: 600 11px var(--font-mono); letter-spacing: 0.12em; color: #5a4a2c; text-transform: uppercase; }
+.pc-name { margin-top: 4px; font: 900 26px/1.15 var(--font-sans); letter-spacing: -0.01em; }
+.pc-actor { margin-top: 4px; font-size: 13px; color: #4a4030; }
+.pc-mark { margin-top: 10px; font: 600 11px var(--font-mono); letter-spacing: 0.1em; color: var(--pc-red); }
+.pc-stamp {
+  position: absolute; top: 22px; right: 28px; padding: 1px 10px; border: 2.5px solid var(--pc-red); border-radius: 4px;
+  color: var(--pc-red); font: 800 15px var(--font-sans); letter-spacing: 0.2em; opacity: 0.85; transform: rotate(-6deg);
+  mix-blend-mode: multiply;
+}
+
+/* At rest a folder shows plain kraft under its tab; what is clipped inside comes into view as it is picked. */
+.pc-cover > * { opacity: 0; transition: opacity 200ms ease 40ms; }
+.pc-folder:focus-visible .pc-cover > *, .pc-folder[data-lifted] .pc-cover > * { opacity: 1; }
+@media (hover: hover) { .pc-folder:hover .pc-cover > * { opacity: 1; } }
+
+/* Picked: the folder comes up out of the drawer; it stays behind the ones in front of it. */
+.pc-folder:focus-visible, .pc-folder[data-lifted] { transform: translateY(calc(-1 * var(--pc-lift))); }
+.pc-folder:focus-visible .pc-tab { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+@media (hover: hover) { .pc-folder:hover { transform: translateY(calc(-1 * var(--pc-lift))); } }
+
+/* Opening: the folders come up into place one after another as the drawer slides out. */
+.pc-drawer[data-open] .pc-slot { animation: pc-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) calc(120ms + var(--i) * 35ms) backwards; }
+.pc-drawer[data-open] .pc-guide { animation: pc-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 60ms backwards; }
+@keyframes pc-rise { from { transform: translateY(36px); } }
+
+/* Phones: two tab positions, a smaller plate, a taller index card for the wrapped note. */
+@media (max-width: 639px) {
+  .pc-cabinet { --pc-guide: 178px; --pc-step: 34px; --pc-lift: 160px; --pc-tab: 28px; padding: 8px; gap: 8px; }
+  .pc-front { min-height: 64px; padding: 0 14px; gap: 12px; }
+  .pc-pull { width: 64px; }
+  .pc-card { gap: 8px; padding: 6px 9px; }
+  .pc-card-label { font-size: 14px; }
+  .pc-well-inner { padding: 0 8px; }
+  .pc-guide { padding: 26px 16px 0; }
+  .pc-guide-label { font-size: 17px; }
+  .pc-guide-note { font-size: 12px; }
+  .pc-tab { width: 48%; left: calc(var(--tab2) * 52%); padding: 0 10px; gap: 6px; }
+  .pc-no { display: none; }
+  .pc-tab-name { font-size: 13px; }
+  .pc-cover { padding: 16px 14px; gap: 14px; }
+  .pc-photo { width: 80px; }
+  .pc-name { font-size: 21px; }
+  .pc-stamp { position: static; align-self: flex-start; margin-top: 10px; font-size: 12px; transform: rotate(-4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-well, .pc-folder, .pc-handle, .pc-front, .pc-cover > *, .pc-rail-link { transition: none; }
+  .pc-drawer[data-open] .pc-slot, .pc-drawer[data-open] .pc-guide { animation: none; }
+}

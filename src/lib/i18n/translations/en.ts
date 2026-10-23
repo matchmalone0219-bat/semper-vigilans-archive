@@ -104,7 +104,6 @@ export const en: TranslationDictionary = {
       minutes: "MINS",
       seconds: "SECS",
     },
-    viewDossier: "Open the File",
     exploreBatcave: "Enter the Batcave",
     exploreMap: "Gotham Intel Map",
     coreLinksKicker: "CORE ARCHIVES",

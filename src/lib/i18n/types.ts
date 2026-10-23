@@ -103,7 +103,6 @@ export interface TranslationDictionary {
       minutes: string;
       seconds: string;
     };
-    viewDossier: string;
     exploreBatcave: string;
     exploreMap: string;
     coreLinksKicker: string;

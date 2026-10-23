@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { ArchiveModal } from "@/components/archive-modal";
 import { Lightbox } from "@/components/lightbox";
-import type { Person } from "@/lib/people";
-import type { Bilingual, PersonDossier } from "@/lib/person-dossiers";
+import { relatedPeople, type Person } from "@/lib/people";
+import type { Bilingual } from "@/lib/person-dossiers";
+import type { PersonFileView } from "@/lib/person-file-view";
 import { seededRandom } from "@/lib/paper-aging";
-import { PEOPLE_EN } from "@/lib/i18n/people-en";
+import { PEOPLE_EN, RELATION_LABELS_EN } from "@/lib/i18n/people-en";
 import { STATUS_LABEL } from "@/lib/relations";
 import "./person-dossier.css";
 
@@ -43,12 +44,15 @@ export function PersonDossierModal({
   fileNo,
   locale,
   onClose,
+  onOpenPerson,
 }: {
   person: Person;
-  dossier: PersonDossier;
+  dossier: PersonFileView;
   fileNo: string;
   locale: "zh" | "en";
   onClose: () => void;
+  /** Opens another person's file in place (the relations list). */
+  onOpenPerson?: (id: string) => void;
 }) {
   const zh = locale === "zh";
   const t = (value: Bilingual) => value[locale];
@@ -58,12 +62,26 @@ export function PersonDossierModal({
   const status = zh ? STATUS_LABEL[person.status] : STAMPS[person.status].en;
   const stamp = dossier.stamp ?? STAMPS[person.status];
   const [viewer, setViewer] = useState<number | null>(null);
+  const relations = relatedPeople(person.id);
+  // Following a relation swaps the file in place: back to the top of the new one, focus on its name.
+  const layer = useRef<HTMLDivElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  const shown = useRef(person.id);
+  useEffect(() => {
+    if (shown.current === person.id) return;
+    shown.current = person.id;
+    setViewer(null);
+    title.current?.focus({ preventScroll: true });
+    // After the new file has laid out (the old one's height would clamp the scroll first).
+    const frame = window.requestAnimationFrame(() => layer.current?.scrollTo({ top: 0 }));
+    return () => window.cancelAnimationFrame(frame);
+  }, [person.id]);
   const titleId = `pd-title-${person.id}`;
   return (
     <ArchiveModal label={name} onClose={onClose}>
-      <div className="pd-layer" style={paperStyle(person.id)}>
+      <div className="pd-layer" ref={layer} style={paperStyle(person.id)}>
         <div className="pd-overlay" onClick={onClose} aria-hidden="true" />
-        <div className="pd-folder-wrap" role="document" aria-labelledby={titleId}>
+        <div key={person.id} className="pd-folder-wrap" role="document" aria-labelledby={titleId}>
           <div className="pd-tabs" aria-hidden="true">
             <span className="pd-tab">{fileNo}</span>
             <span className="pd-tab pd-tab-kind">{zh ? "人物" : "PERSON"}</span>
@@ -72,7 +90,7 @@ export function PersonDossierModal({
             <header className="pd-head">
               <div>
                 <p className="pd-kicker">GOTHAM CITY POLICE DEPARTMENT · SUBJECT FILE</p>
-                <h2 id={titleId}>{name}</h2>
+                <h2 id={titleId} ref={title} tabIndex={-1}>{name}</h2>
                 <p className="pd-sub">{t(dossier.alias)} · {en?.name ?? person.name}</p>
               </div>
               <button type="button" className="pd-close" data-modal-close onClick={onClose} aria-label={zh ? "返回人物名册" : "Back to the roster"}>
@@ -97,7 +115,7 @@ export function PersonDossierModal({
                     </figure>
                   ) : null}
                   <dl className="pd-fields">
-                    <dt>{zh ? "别名" : "Alias"}</dt><dd>{t(dossier.alias)}</dd>
+                    <dt>{dossier.aliasLabel ? t(dossier.aliasLabel) : (zh ? "别名" : "Alias")}</dt><dd>{t(dossier.alias)}</dd>
                     {actor ? <><dt>{zh ? "饰演" : "Played by"}</dt><dd>{actor}</dd></> : null}
                     {dossier.occupation ? <><dt>{zh ? "职业" : "Occupation"}</dt><dd>{t(dossier.occupation)}</dd></> : null}
                     <dt>{zh ? "阵营" : "Faction"}</dt><dd>{person.factionLabel}</dd>
@@ -119,6 +137,30 @@ export function PersonDossierModal({
                   </section>
                 ))}
 
+                {relations.length ? (
+                  <section className="pd-section" aria-labelledby={`${titleId}-rel`}>
+                    <h3 id={`${titleId}-rel`}><span>{String(dossier.sections.length + 1).padStart(2, "0")}</span>{zh ? "关系" : "Relations"}</h3>
+                    <ul className="pd-rel">
+                      {relations.map((rel) => {
+                        const other = rel.person!;
+                        const otherName = zh ? other.name : (PEOPLE_EN[other.id]?.name ?? other.name);
+                        const relLabel = zh ? rel.label : (RELATION_LABELS_EN[rel.label] ?? rel.label);
+                        return (
+                          <li key={`${rel.a}-${rel.b}-${rel.label}`}>
+                            <a href={`#file-${other.id}`} aria-haspopup="dialog"
+                              aria-label={zh ? `${relLabel}：打开${otherName}的档案` : `${relLabel}: open the file on ${otherName}`}
+                              onClick={(event) => { if (!onOpenPerson) return; event.preventDefault(); onOpenPerson(other.id); }}>
+                              {other.portrait ? <img src={other.portrait.src} alt="" loading="lazy" decoding="async" /> : <span className="pd-rel-blank" />}
+                              <span className="pd-rel-kind">{relLabel}</span>
+                              <span className="pd-rel-name">{otherName}</span>
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                ) : null}
+
                 <ul className="pd-links" aria-label={zh ? "交叉引用" : "Cross references"}>
                   {dossier.links.map((link) => (
                     <li key={link.href + link.label.en}><a href={`${import.meta.env.BASE_URL}${link.href.slice(1)}`}>→ {t(link.label)}</a></li>
@@ -126,14 +168,18 @@ export function PersonDossierModal({
                   <li><a href={`${import.meta.env.BASE_URL}people/${person.id}`}>→ {zh ? "完整人物页：出场、关系与地点" : "Full person page: appearances, relations, places"}</a></li>
                 </ul>
 
-                <footer className="pd-source">
-                  <span>{zh ? "参考来源" : "Source"}</span>
-                  <a href={dossier.source.url} target="_blank" rel="noopener noreferrer">{dossier.source.title}</a>
-                </footer>
+                {dossier.source ? (
+                  <footer className="pd-source">
+                    <span>{zh ? "参考来源" : "Source"}</span>
+                    <a href={dossier.source.url} target="_blank" rel="noopener noreferrer">{dossier.source.title}</a>
+                  </footer>
+                ) : null}
               </article>
 
               <section className="pd-evidence" aria-labelledby={`${titleId}-evidence`}>
-                <h3 id={`${titleId}-evidence`}>{zh ? `证物 · 设定集 ${dossier.evidence.length} 件` : `Evidence · ${dossier.evidence.length} from the art book`}</h3>
+                <h3 id={`${titleId}-evidence`}>{dossier.artBook
+                  ? (zh ? `证物 · 设定集 ${dossier.evidence.length} 件` : `Evidence · ${dossier.evidence.length} from the art book`)
+                  : (zh ? `剧照 · ${dossier.evidence.length} 张` : `Stills · ${dossier.evidence.length}`)}</h3>
                 {dossier.evidence.map((item, index) => {
                   const r = seededRandom(`${person.id}#${index}`);
                   const style = { "--pd-tilt": `${((0.5 + r() * 1.4) * (r() < 0.5 ? -1 : 1)).toFixed(2)}deg`, "--pd-tape-x": `${(32 + r() * 36).toFixed(1)}%`, "--pd-tape-tilt": `${(-6 + r() * 12).toFixed(1)}deg` } as React.CSSProperties;
@@ -156,7 +202,7 @@ export function PersonDossierModal({
         {viewer !== null ? (
           <Lightbox
             locale={locale}
-            items={dossier.evidence.map((item) => ({ src: item.src, title: t(item.title), caption: t(item.caption), source: dossier.source.title }))}
+            items={dossier.evidence.map((item) => ({ src: item.src, title: t(item.title), caption: t(item.caption), source: dossier.source?.title ?? "" }))}
             index={viewer}
             onClose={() => setViewer(null)}
             onIndex={setViewer}

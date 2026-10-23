@@ -106,7 +106,7 @@ function Home() {
               )}
             </p>
             <Countdown className="mt-8" />
-            <HomeEntries isZh={locale === "zh"} fileLabel={t.home.viewDossier} caveLabel={t.home.exploreBatcave} />
+            <HomeEntries isZh={locale === "zh"} peopleLabel={t.nav.people} caveLabel={t.home.exploreBatcave} />
           </div>
         </div>
       </section>

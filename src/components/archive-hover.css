@@ -1,0 +1,50 @@
+/* Card hover (10-23, motion pass round 2): pointing at or focusing an entry draws a blood-red rule along its top
+   edge, left to right.
+   - Image cards (.archive-card): along the card's top edge.
+   - Record rows (a row link that is, or sits directly in, an .archive-record): over the record's grey rule, which
+     lies 1px above the link either way.
+   Pagers and small inline links that share .archive-row-link are left out. With reduced motion the rule shows at
+   once. Imported by __root.tsx. Never mark entries with a vertical bar on the left edge (user rule, 10-23). */
+
+.archive-card::after,
+:is(.archive-record > .archive-row-link, .archive-row-link.archive-record)::after {
+  content: ""; position: absolute; z-index: 2; inset: 0 0 auto; height: 2px; pointer-events: none;
+  background: var(--color-blood); transform: scaleX(0); transform-origin: left;
+  transition: transform 300ms cubic-bezier(0.6, 0, 0.2, 1);
+}
+:is(.archive-record > .archive-row-link, .archive-row-link.archive-record) { position: relative; }
+:is(.archive-record > .archive-row-link, .archive-row-link.archive-record)::after { top: -1px; }
+
+.archive-card:focus-visible::after,
+:is(.archive-record > .archive-row-link, .archive-row-link.archive-record):focus-visible::after { transform: scaleX(1); }
+
+/* Touch screens keep a tapped link "hovered"; only real pointers get the hover mark. */
+@media (hover: hover) {
+  .archive-card:hover::after,
+  :is(.archive-record > .archive-row-link, .archive-row-link.archive-record):hover::after { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-card::after,
+  :is(.archive-record > .archive-row-link, .archive-row-link.archive-record)::after { transition: none; }
+}
+
+/* Text links (10-23, round 3): the underline is drawn left to right under the words instead of appearing at once,
+   following them across a line break. Only plain inline links (`hover:underline` with no inline-flex/inline-block/
+   block/flex box, whose bottom edge would not sit under the text); the others keep the usual underline. The line is
+   a 1px background strip in the text colour, at the same 4px below the baseline as the underline it replaces. */
+a.hover\:underline:not([class*="inline-"], [class*="flex"], [class*="block"], [class*="grid"]) {
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.06em) / 0% 1px no-repeat;
+  transition: background-size 250ms cubic-bezier(0.6, 0, 0.2, 1);
+}
+a.hover\:underline:not([class*="inline-"], [class*="flex"], [class*="block"], [class*="grid"]):focus-visible {
+  text-decoration-line: none; background-size: 100% 1px;
+}
+@media (hover: hover) {
+  a.hover\:underline:not([class*="inline-"], [class*="flex"], [class*="block"], [class*="grid"]):hover {
+    text-decoration-line: none; background-size: 100% 1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  a.hover\:underline:not([class*="inline-"], [class*="flex"], [class*="block"], [class*="grid"]) { transition: none; }
+}

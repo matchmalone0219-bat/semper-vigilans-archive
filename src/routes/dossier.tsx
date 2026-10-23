@@ -356,5 +356,5 @@ function Dossier() {
 }
 
 function SectionHeading({ title }: { title: string }) {
-  return <h2 className="font-sans text-3xl font-black leading-tight tracking-tight sm:text-4xl">{title}</h2>;
+  return <h2 data-reveal className="font-sans text-3xl font-black leading-tight tracking-tight sm:text-4xl">{title}</h2>;
 }

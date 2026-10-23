@@ -125,7 +125,7 @@ function Home() {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg/75 via-bg/20 to-transparent" />
 
         <div className="relative z-10 mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16 lg:py-20">
-          <div>
+          <div data-reveal>
             <p className="text-sm tracking-[0.32em]">
               <Kicker no="01">Prologue</Kicker>
             </p>
@@ -135,7 +135,7 @@ function Home() {
                 : "As the floodwaters recede, Gotham faces a brutal winter."}
             </h2>
           </div>
-          <div className="space-y-6">
+          <div className="space-y-6" data-reveal>
             <p className="text-pretty leading-relaxed text-muted sm:text-base">
               {locale === "zh"
                 ? `前作《新蝙蝠侠》（The Batman）以谜语人引爆防洪大坝、暴洪淹没哥谭落幕；而在衍生限定剧《企鹅人》（The Penguin）中，奥兹·科布（Oz Cobb）夺取地下黑道王座数周后，整座城市步入严酷凛冬，《新蝙蝠侠2》（The Batman: Part II）的故事由此正式拉开帷幕。续集以「Semper Vigilans」（永远警惕）为项目代号在英国展开主摄影。2026 年 10 月 16 日，华纳兄弟与 DC Studios 宣布史蒂文·索德伯格进组，协助马特·里夫斯完成最后数周主体拍摄；里夫斯澄清自己并未退出，北美档期仍为 ${FILM.releaseLabel}。`
@@ -155,7 +155,7 @@ function Home() {
 
       {/* 03 / Core Archives · 核心档案导航 */}
       <section className="mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-6 sm:pt-8 sm:pb-20">
-        <div>
+        <div data-reveal>
           <p className="text-sm tracking-[0.32em]">
             <Kicker no="03">{t.home.coreLinksKicker}</Kicker>
           </p>
@@ -166,7 +166,7 @@ function Home() {
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {coreLinks.map((item) => (
             <li key={item.to}>
-              <Link to={item.to} className="archive-card group relative isolate block min-h-72 overflow-hidden border-t border-fg/25">
+              <Link to={item.to} data-reveal="rule" className="archive-card group relative isolate block min-h-72 overflow-hidden border-t border-fg/25 [--reveal-rule:color-mix(in_oklab,var(--color-fg)_25%,transparent)]">
                 <img
                   src={item.image}
                   alt=""

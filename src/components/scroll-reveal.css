@@ -1,0 +1,42 @@
+/* Section entrance (10-23); see scroll-reveal.tsx. "wait" is set only on content still below the fold, "in" plays
+   the entrance once, "done" is the normal look. */
+
+/* Plain targets rise 10px and fade in. */
+[data-reveal-state="wait"] { opacity: 0; }
+[data-reveal-state="in"] { animation: sr-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards; }
+@keyframes sr-rise { from { opacity: 0; transform: translateY(10px); } }
+
+/* Records are filed: the rule above the entry is drawn left to right, then the entry rises beneath it. The rule is
+   painted as a 1px background strip under the border while the border itself is clear, so it lands exactly where
+   the border is once the animation ends. */
+:is(.archive-record, [data-reveal="rule"]) {
+  --reveal-rule: var(--archive-rule, color-mix(in srgb, var(--color-fg) 15%, transparent));
+}
+:is(.archive-record, [data-reveal="rule"])[data-reveal-state="wait"] { opacity: 1; border-top-color: transparent; }
+:is(.archive-record, [data-reveal="rule"])[data-reveal-state="wait"] > * { opacity: 0; }
+:is(.archive-record, [data-reveal="rule"])[data-reveal-state="in"] {
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-position: 0 0;
+  animation: sr-rule 450ms cubic-bezier(0.6, 0, 0.2, 1) var(--reveal-delay, 0ms) backwards;
+}
+:is(.archive-record, [data-reveal="rule"])[data-reveal-state="in"] > * {
+  animation: sr-rise 450ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 120ms) backwards;
+}
+@keyframes sr-rule {
+  from {
+    border-top-color: transparent;
+    background-image: linear-gradient(var(--reveal-rule), var(--reveal-rule));
+    background-size: 0% 1px;
+  }
+  to {
+    border-top-color: transparent;
+    background-image: linear-gradient(var(--reveal-rule), var(--reveal-rule));
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  [data-reveal-state], [data-reveal-state] > * { opacity: 1 !important; animation: none !important; }
+  :is(.archive-record, [data-reveal="rule"])[data-reveal-state] { border-top-color: var(--reveal-rule); }
+}

@@ -94,10 +94,10 @@ function PeopleIndex() {
         return (
           <section key={faction.id} className="border-t border-fg/10">
             <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-              <h2 className="font-display text-sm font-semibold tracking-[0.28em] text-blood uppercase">
+              <h2 data-reveal className="font-display text-sm font-semibold tracking-[0.28em] text-blood uppercase">
                 {locale === "zh" ? faction.label : (enFaction?.label ?? faction.label)}
               </h2>
-              <p className="mt-2 max-w-[42em] text-pretty text-sm text-muted">
+              <p data-reveal className="mt-2 max-w-[42em] text-pretty text-sm text-muted">
                 {locale === "zh" ? faction.note : (enFaction?.note ?? faction.note)}
               </p>
               <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">

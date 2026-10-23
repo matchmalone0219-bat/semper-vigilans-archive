@@ -4,6 +4,8 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { HashTarget } from "@/components/hash-target";
 import { Atmosphere } from "@/components/atmosphere";
+import { ScrollReveal } from "@/components/scroll-reveal";
+import "@/components/archive-hover.css";
 import { SiteChrome } from "@/components/site-chrome";
 import { pageTitle, siteDescription } from "@/lib/film";
 import { useI18n } from "@/lib/i18n";
@@ -79,6 +81,7 @@ function AppShell() {
         <AuthProvider>
           <HashTarget />
           <Atmosphere />
+          <ScrollReveal />
           <SiteChrome>
             <Outlet />
           </SiteChrome>

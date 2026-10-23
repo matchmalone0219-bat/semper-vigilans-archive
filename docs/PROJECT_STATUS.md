@@ -1,6 +1,6 @@
 # Semper Vigilans 当前状态
 
-更新日期：2026-10-23。最新交接见 [10-23 工作交接](SESSION_HANDOFF_2026-10-23.md)；下一轮是交互效果优化（第 3 节）。本文件是当前状态的统一入口；长期规则见 [AGENTS.project.md](../AGENTS.project.md)，史料与前台文案见 [CONTENT_GUIDE.md](../CONTENT_GUIDE.md)。
+更新日期：2026-10-23。最新交接见 [10-23 工作交接](SESSION_HANDOFF_2026-10-23.md)；交互效果优化第一轮（区块进场、卡片悬停、正文链接下划线）已在本地完成、未提交，记录见第 3.1 节。本文件是当前状态的统一入口；长期规则见 [AGENTS.project.md](../AGENTS.project.md)，史料与前台文案见 [CONTENT_GUIDE.md](../CONTENT_GUIDE.md)。
 
 ## 工作与发布
 
@@ -18,6 +18,8 @@
 分支数量是本次快照，后续工作以实际 Git 状态为准。原目录 `/Users/dinghaowei/Downloads/batcavecn/semper-vigilans-archive` 只保留旧版本，不作为当前开发或覆盖同步来源。
 
 ## 已完成
+
+- 交互效果优化第一轮（10-23，未提交、未推送）：用户觉得页面太“静”，本轮做了三类、逐类经用户确认。一是区块进场：内容第一次滚进屏幕时，记录顶部的分隔线先从左向右画出，条目再上浮淡入，只播一次（首页下半部分、/people、/dossier 章节标题，以及精修页面的所有记录条目）。二是卡片悬停：图片卡和记录行在悬停或键盘选中时，顶边血红线从左向右画出。三是正文链接：下划线从左向右画出。首屏、手机点按、减弱动态效果都不播动画。用户明令禁止卡片或条目左侧的竖线。实现见 `src/components/scroll-reveal.tsx`、`scroll-reveal.css`、`archive-hover.css`，细节和检查脚本见 [10-23 交接](SESSION_HANDOFF_2026-10-23.md) 第 3.1 节。typecheck、ESLint、相关 11 组 95 项 UI 测试通过。
 
 - 文案语感修订（10-23，另一会话完成，经用户要求一并提交到本地 main）：延续冷静档案语感，禁用的找补句式补入“待官方正式揭晓”“华纳未单独确认”“仅为影迷推测”“尚未定位”和机械重复的“状态待定”；装备、人物、关系、剧情回顾、续集资讯的夸张说法改为具体事实，中英文同步，`content-governance` 测试加了对应检查。见 [10-23 交接](SESSION_HANDOFF_2026-10-23.md) 第 1.3 节。
 

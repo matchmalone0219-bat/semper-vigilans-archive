@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Compass, MapPin, Terminal, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { X } from "lucide-react";
+import { HomeEntries } from "@/components/home-entries";
 import { Countdown } from "@/components/countdown";
 import { Snow } from "@/components/atmosphere";
 import { BiliPlayer } from "@/components/bili-player";
@@ -106,42 +106,7 @@ function Home() {
               )}
             </p>
             <Countdown className="mt-8" />
-            <div className="mt-8 grid max-w-[26.75rem] grid-cols-2 gap-3 [&>a]:gap-1 [&>a]:px-1.5 [&>a]:text-xs [&>a]:tracking-normal [&>a]:whitespace-nowrap sm:[&>a]:gap-2 sm:[&>a]:px-6 sm:[&>a]:text-sm sm:[&>a]:tracking-widest lg:w-fit lg:max-w-none lg:grid-cols-[repeat(4,13rem)]">
-              <Button asChild size="lg" className="h-14 w-full">
-                <Link to="/dossier">
-                  {t.home.viewDossier}
-                  <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                variant="ghost"
-                size="lg"
-                className="h-14 w-full bg-bg/90 text-[#a8bfcd] shadow-[0_0_0_1px_#a8bfcd66] hover:bg-[#a8bfcd]/10 hover:shadow-[0_0_0_1px_#a8bfcd99]"
-              >
-                <Link to="/gear" hash="batcave">
-                  {t.home.exploreBatcave}
-                  <Compass className="size-4 shrink-0" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                variant="ghost"
-                size="lg"
-                className="h-14 w-full bg-bg/90 text-[#c9b38b] shadow-[0_0_0_1px_#c9b38b66] hover:bg-[#c9b38b]/10 hover:shadow-[0_0_0_1px_#c9b38b99]"
-              >
-                <Link to="/places">
-                  {locale === "zh" ? "打开互动地图" : "Interactive Map"}
-                  <MapPin className="size-4" />
-                </Link>
-              </Button>
-              <Button asChild variant="phosphor" size="lg" className="h-14 w-full">
-                <Link to="/rataalada">
-                  rataalada
-                  <Terminal className="size-4" />
-                </Link>
-              </Button>
-            </div>
+            <HomeEntries isZh={locale === "zh"} fileLabel={t.home.viewDossier} caveLabel={t.home.exploreBatcave} />
           </div>
         </div>
       </section>

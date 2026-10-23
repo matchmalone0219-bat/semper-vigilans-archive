@@ -503,7 +503,20 @@ function RelationSvg({
   );
 }
 
-export function RelationMap() {
+/** Opens a person: the paper file over the page where the page provides one, else the person page. */
+function PersonLink({ id, onOpenFile, className, children }: { id: string; onOpenFile?: (id: string) => void; className?: string; children: React.ReactNode }) {
+  return onOpenFile ? (
+    <a href={`#file-${id}`} aria-haspopup="dialog" className={className} onClick={(event) => { event.preventDefault(); onOpenFile(id); }}>{children}</a>
+  ) : (
+    <Link to="/people/$id" params={{ id }} className={className}>{children}</Link>
+  );
+}
+
+/**
+ * The character network. On its own page (`page`) the canvas takes the height of the screen and people open as
+ * paper files (`onOpenFile`); elsewhere it keeps the inline height and links to the person pages.
+ */
+export function RelationMap({ page = false, onOpenFile }: { page?: boolean; onOpenFile?: (id: string) => void } = {}) {
   const { locale, t } = useI18n();
   const [active, setActive] = useState<string | null>("bruce");
   const [activeFaction, setActiveFaction] = useState<string | null>(null);
@@ -511,6 +524,7 @@ export function RelationMap() {
   const [activeEdge, setActiveEdge] = useState<RelEdge | null>(null);
   const [hoveredEdge, setHoveredEdge] = useState<RelEdge | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const openFile = onOpenFile ? (id: string) => { setIsFullscreen(false); onOpenFile(id); } : undefined;
   const [showMobileDrawer, setShowMobileDrawer] = useState(false);
   const focusDetail = useRef(false);
   const root = useRef<HTMLDivElement>(null);
@@ -993,14 +1007,14 @@ export function RelationMap() {
               </div>
             </div>
             <div className="flex items-center gap-1">
-              <Link
-                to="/people/$id"
-                params={{ id: person.id }}
+              <PersonLink
+                id={person.id}
+                onOpenFile={openFile}
                 className="inline-flex items-center gap-1 bg-blood/20 text-blood border border-blood/40 px-2 py-1 text-[11px] font-bold"
               >
                 {locale === "zh" ? "档案" : "Dossier"}
                 <ExternalLink className="size-2.5" />
-              </Link>
+              </PersonLink>
               <button
                 type="button"
                 onClick={() => setShowMobileDrawer(false)}
@@ -1076,7 +1090,9 @@ export function RelationMap() {
           className={cn(
             isFullscreen
               ? "relative flex-1 overflow-hidden"
-              : "h-[58svh] min-h-[420px] max-h-[720px] w-full",
+              : page
+                ? "h-[calc(100svh-13rem)] min-h-[480px] w-full"
+                : "h-[58svh] min-h-[420px] max-h-[720px] w-full",
           )}
         >
           {canvasContent}
@@ -1086,12 +1102,15 @@ export function RelationMap() {
 
   return (
     <div ref={root} className="relation-map">
-      <p className="max-w-[42em] text-pretty text-sm text-muted">
-        {t.relations.description}
-      </p>
+      {/* On its own page the page header says this. */}
+      {page ? null : (
+        <p className="max-w-[42em] text-pretty text-sm text-muted">
+          {t.relations.description}
+        </p>
+      )}
 
       {/* Dual Dimension Filter Bar */}
-      <div className="mt-5 space-y-3">
+      <div className={cn(page ? "space-y-3" : "mt-5 space-y-3")}>
         {/* 1. Faction Filters */}
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="font-display text-xs font-semibold tracking-[0.2em] text-faint uppercase mr-1 flex items-center gap-1">
@@ -1320,13 +1339,13 @@ export function RelationMap() {
                 ))}
               </div>
               <p className="mt-5">
-                <Link
-                  to="/people/$id"
-                  params={{ id: person.id }}
+                <PersonLink
+                  id={person.id}
+                  onOpenFile={openFile}
                   className="font-display text-sm font-semibold tracking-[0.18em] text-blood uppercase hover:text-fg inline-flex items-center gap-1.5"
                 >
                   {locale === "zh" ? "打开完整人物档案 →" : "Open Full Dossier →"}
-                </Link>
+                </PersonLink>
               </p>
             </div>
           </div>
@@ -1451,13 +1470,13 @@ export function RelationMap() {
                       </span>
                     </button>
                     <p className="mt-3">
-                      <Link
-                        to="/people/$id"
-                        params={{ id: n.id }}
+                      <PersonLink
+                        id={n.id}
+                        onOpenFile={openFile}
                         className="font-display text-xs font-semibold tracking-[0.18em] text-blood uppercase hover:text-fg"
                       >
                         {locale === "zh" ? "打开档案 →" : "Open Dossier →"}
-                      </Link>
+                      </PersonLink>
                     </p>
                     <div className="mt-3 max-w-3xl space-y-3 text-pretty text-sm leading-relaxed text-muted sm:text-base">
                       {displayBio.map((p) => (

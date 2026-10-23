@@ -158,7 +158,7 @@ function PersonPage() {
                 {locale === "zh" ? "人物" : "Characters"}
               </Link>
               <span className="mx-2">/</span>
-              <Link to="/dossier" hash="relations" className="hover:text-fg">
+              <Link to="/people/relations" className="hover:text-fg">
                 {locale === "zh" ? "关系图" : "Topology Map"}
               </Link>
             </p>

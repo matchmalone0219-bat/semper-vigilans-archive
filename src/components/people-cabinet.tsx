@@ -51,10 +51,10 @@ export function PeopleCabinet({
 
   return (
     <div className="pc-cabinet">
-      {/* The top rail: whose records these are, and the way to the full relationship map in the film dossier. */}
+      {/* The top rail: whose records these are, and the way to the character network page. */}
       <div className="pc-rail">
         <span className="pc-rail-mark" aria-hidden="true">GCPD · RECORDS</span>
-        <Link to="/dossier" hash="relations" className="pc-rail-link">
+        <Link to="/people/relations" className="pc-rail-link">
           {zh ? "关系网" : "Relationship map"} <span aria-hidden="true">→</span>
         </Link>
       </div>

@@ -3,7 +3,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageTitle } from "@/lib/film";
 import { CAST, FACTS, FILM, LOG, PLOT } from "@/data/film";
 import { SORTED_SOCIAL_DROPS } from "@/lib/social";
-import { RelationMap } from "@/components/relation-map";
 import { PLACES } from "@/lib/places";
 import { ChapterNav } from "@/components/chapter-nav";
 import { DossierFacts } from "@/components/dossier/dossier-facts";
@@ -98,28 +97,17 @@ function Dossier() {
         {/* 04 / 人物关系 */}
         <section id="relations" className="scroll-mt-24">
           <SectionHeading title={locale === "zh" ? "人物关系" : "Character Relations"} />
+          {/* The network has its own page (10-23); this section only points there. */}
           <p className="mt-3 max-w-[42em] text-pretty text-sm text-muted">
-            {locale === "zh" ? (
-              <>
-                点击人物节点可查看彼此关联与简介，支持直接跳转至该角色的独立人物档案。完整人物列表请访问{" "}
-                <Link to="/people" className="text-fg underline-offset-4 hover:underline">
-                  人物
-                </Link>
-                。
-              </>
-            ) : (
-              <>
-                Click character nodes to inspect alliances, rivalries, and dossier briefs. View full character dossiers at{" "}
-                <Link to="/people" className="text-fg underline-offset-4 hover:underline">
-                  Characters
-                </Link>
-                .
-              </>
-            )}
+            {locale === "zh"
+              ? "血缘、同盟、雇佣与敌对关系汇成一张可拖动、缩放和筛选的关系网，点人物即可调阅其档案。"
+              : "Blood, alliance, employment and enmity in one network you can drag, zoom and filter; select a person to pull their file."}
           </p>
-          <div className="mt-8">
-            <RelationMap />
-          </div>
+          <p className="mt-4">
+            <Link to="/people/relations" className="text-fg underline-offset-4 hover:underline">
+              {locale === "zh" ? "打开人物关系网 →" : "Open the character network →"}
+            </Link>
+          </p>
         </section>
 
         {/* 05 / 哥谭地点 */}

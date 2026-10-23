@@ -1,15 +1,11 @@
-import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { STATUS_LABEL } from "@/lib/relations";
-import { PEOPLE } from "@/lib/people";
+import { FILE_NUMBERS, usePersonFile } from "@/lib/use-person-file";
 import { pageTitle } from "@/lib/film";
 import { useI18n } from "@/lib/i18n";
 import { personFile } from "@/lib/person-file-view";
 import { PersonDossierModal } from "@/components/person-dossier";
 import { PeopleCabinet } from "@/components/people-cabinet";
-
-// Catalogue number printed on each person file tab.
-const FILE_NUMBERS = new Map(PEOPLE.map((p, index) => [p.id, `SV-PE-${String(index + 1).padStart(3, "0")}`]));
 
 export const Route = createFileRoute("/people/")({
   head: () => ({
@@ -21,25 +17,7 @@ export const Route = createFileRoute("/people/")({
 function PeopleIndex() {
   const { locale, t } = useI18n();
   // Every person opens as a paper file (the art-book dossier where there is one); #file-<id> deep-links to it.
-  const [openId, setOpenId] = useState<string | null>(null);
-  useEffect(() => {
-    const read = () => {
-      const id = decodeURIComponent(window.location.hash.replace(/^#file-/, ""));
-      setOpenId(window.location.hash.startsWith("#file-") && PEOPLE.some((p) => p.id === id) ? id : null);
-    };
-    read();
-    window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
-  }, []);
-  const openFile = (id: string) => {
-    window.history.pushState(null, "", `#file-${id}`);
-    setOpenId(id);
-  };
-  const closeFile = () => {
-    if (window.location.hash.startsWith("#file-")) window.history.replaceState(null, "", window.location.pathname + window.location.search);
-    setOpenId(null);
-  };
-  const openPerson = openId ? PEOPLE.find((p) => p.id === openId) : null;
+  const { openPerson, openFile, closeFile } = usePersonFile();
 
   return (
     <main className="archive-refined people-page">
@@ -61,24 +39,16 @@ function PeopleIndex() {
             {locale === "zh" ? (
               <>
                 收录哥谭各派系核心角色的生平履历与出场档案，按阵营分抽屉存放。拉开抽屉、点开档案夹即可调阅；查看全景人物关系网络请前往{" "}
-                <Link
-                  to="/dossier"
-                  hash="relations"
-                  className="text-fg underline-offset-4 hover:underline"
-                >
-                  电影档案 · 人物关系
+                <Link to="/people/relations" className="text-fg underline-offset-4 hover:underline">
+                  人物关系网
                 </Link>
                 。
               </>
             ) : (
               <>
                 Files on key figures across Gotham&apos;s factions, one drawer per faction. Open a drawer and pull a folder to read the file. For the full relationship map, visit{" "}
-                <Link
-                  to="/dossier"
-                  hash="relations"
-                  className="text-fg underline-offset-4 hover:underline"
-                >
-                  Dossier · Character Network
+                <Link to="/people/relations" className="text-fg underline-offset-4 hover:underline">
+                  Character Network
                 </Link>
                 .
               </>

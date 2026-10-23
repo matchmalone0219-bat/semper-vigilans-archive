@@ -130,10 +130,33 @@
 
 已知旧问题（不是这一轮引入的）：打开带 `#` 的地址（如 `/dossier#cast`、`/people#file-bella`）时，顶部栏服务器渲染的选中项和页面加载后不一致，开发环境报一条水合警告；显示正常，待单独修。
 
+### 3.3 人物关系网独立页面（10-23，紧接 3.2）
+
+用户认为档案柜做好后，关系网不该再是电影档案页里的一块，要单独成页；卷宗页留简短入口（用户选定）。
+
+| 改动 | 效果 |
+| --- | --- |
+| 新页面 `/people/relations` | 页头“FILES / NETWORK · 人物关系网”和用法说明；关系图原有功能不变（阵营、关系类型筛选，拖动缩放，全屏，点连线看关系），画布高度随屏幕（`calc(100svh - 13rem)`，最低 480px）。图自带的说明段在此页不显示，避免和页头重复 |
+| 点人物开纸质档案 | 关系图里的“打开档案 / 打开完整人物档案”在此页改为当页弹出纸质档案（`#file-<id>`），档案里的关系可继续翻，关闭后回到图上原选中状态；手机全屏里打开时先退出全屏，不叠两层弹窗。组件不传 `onOpenFile` 时仍链接旧人物详情页（目前没有别处使用） |
+| 卷宗页“人物关系”一节 | 去掉关系图，只留一句说明和“打开人物关系网 →”；章节目录里的“人物关系”保留 |
+| 入口改指向新页面 | 顶部栏“电影档案”下拉的“人物关系”、档案柜顶部“关系网 →”、人物名册页头链接、人物详情页的“关系图”链接。回顾页“查看完整演职员名册与关系图谱，请前往电影档案”未改（同时指演职员） |
+| 顶部栏 | “电影档案”下拉再去掉“人物名册”（首页已有入口）；页脚和正文链接保留，打开 `/people` 时“电影档案”仍高亮 |
+
+实现要点：
+
+- 页面 `src/routes/people.relations.tsx`（静态路由优先于 `people.$id`，`src/routeTree.gen.ts` 已随之重新生成）；关系图外层仍是 `<section id="relations">`，原测试选择器可沿用。
+- `src/components/relation-map.tsx` 新增可选参数 `page`（整页高度、不显示自带说明）和 `onOpenFile`（打开纸质档案），三处人物链接改用内部 `PersonLink`。
+- `#file-<id>` 的读写抽到 `src/lib/use-person-file.ts`（`usePersonFile`、`FILE_NUMBERS`），人物名册和关系网两页共用。
+- 测试 `exploration-feedback-ui`、`ui-recovery-ui` 里打开关系图的地址由 `/dossier#relations` 改为 `/people/relations`。
+- 检查脚本（忽略目录）：`network-page-check.mjs`、`dossier-entry-shot.mjs`、`nav-links.mjs`。
+
+验证：typecheck、ESLint、`i18n:check`、`content:check` 通过；人物档案、内容治理、时间线关联与 12 组 UI 测试共 123 项通过；`/people/relations`、`/dossier`、`/people` 无水合警告；桌面 1280、手机 390、减弱动态效果下打开档案、翻关系、关闭、全屏打开都正常。
+
 ## 4. 关键文件
 
 - 首页按钮：`src/components/home-entries.tsx`、`src/components/home-entries.css`、`src/routes/index.tsx`
-- 人物名册：`src/components/people-cabinet.tsx`/`.css`、`src/lib/person-file-view.ts`、`src/components/person-dossier.tsx`/`.css`、`src/routes/people.index.tsx`
+- 人物名册：`src/components/people-cabinet.tsx`/`.css`、`src/lib/person-file-view.ts`、`src/lib/use-person-file.ts`、`src/components/person-dossier.tsx`/`.css`、`src/routes/people.index.tsx`
+- 人物关系网：`src/routes/people.relations.tsx`、`src/components/relation-map.tsx`
 - 全站动效：`src/components/scroll-reveal.tsx`/`.css`、`src/components/archive-hover.css`
 - 全局样式与动画：`src/styles.css`
 - 贺卡：`src/lib/case-cards.ts`、`src/components/case-card-*.tsx`、`public/media/case-cards/`

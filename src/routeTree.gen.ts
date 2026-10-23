@@ -29,6 +29,7 @@ import { Route as TheoriesRouteImport } from './routes/theories'
 import { Route as NotesWaitingForGothamRouteImport } from './routes/notes.waiting-for-gotham'
 import { Route as PeopleIndexRouteImport } from './routes/people.index'
 import { Route as PeopleIdRouteImport } from './routes/people.$id'
+import { Route as PeopleRelationsRouteImport } from './routes/people.relations'
 import { Route as PlacesIndexRouteImport } from './routes/places.index'
 import { Route as PlacesIdRouteImport } from './routes/places.$id'
 
@@ -132,6 +133,11 @@ const PeopleIdRoute = PeopleIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => PeopleRoute,
 } as any)
+const PeopleRelationsRoute = PeopleRelationsRouteImport.update({
+  id: '/relations',
+  path: '/relations',
+  getParentRoute: () => PeopleRoute,
+} as any)
 const PlacesIndexRoute = PlacesIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -163,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/theories': typeof TheoriesRoute
   '/notes/waiting-for-gotham': typeof NotesWaitingForGothamRoute
   '/people/$id': typeof PeopleIdRoute
+  '/people/relations': typeof PeopleRelationsRoute
   '/places/$id': typeof PlacesIdRoute
   '/people/': typeof PeopleIndexRoute
   '/places/': typeof PlacesIndexRoute
@@ -185,6 +192,7 @@ export interface FileRoutesByTo {
   '/theories': typeof TheoriesRoute
   '/notes/waiting-for-gotham': typeof NotesWaitingForGothamRoute
   '/people/$id': typeof PeopleIdRoute
+  '/people/relations': typeof PeopleRelationsRoute
   '/places/$id': typeof PlacesIdRoute
   '/people': typeof PeopleIndexRoute
   '/places': typeof PlacesIndexRoute
@@ -210,6 +218,7 @@ export interface FileRoutesById {
   '/theories': typeof TheoriesRoute
   '/notes/waiting-for-gotham': typeof NotesWaitingForGothamRoute
   '/people/$id': typeof PeopleIdRoute
+  '/people/relations': typeof PeopleRelationsRoute
   '/places/$id': typeof PlacesIdRoute
   '/people/': typeof PeopleIndexRoute
   '/places/': typeof PlacesIndexRoute
@@ -236,6 +245,7 @@ export interface FileRouteTypes {
     | '/theories'
     | '/notes/waiting-for-gotham'
     | '/people/$id'
+    | '/people/relations'
     | '/places/$id'
     | '/people/'
     | '/places/'
@@ -258,6 +268,7 @@ export interface FileRouteTypes {
     | '/theories'
     | '/notes/waiting-for-gotham'
     | '/people/$id'
+    | '/people/relations'
     | '/places/$id'
     | '/people'
     | '/places'
@@ -282,6 +293,7 @@ export interface FileRouteTypes {
     | '/theories'
     | '/notes/waiting-for-gotham'
     | '/people/$id'
+    | '/people/relations'
     | '/places/$id'
     | '/people/'
     | '/places/'
@@ -450,6 +462,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PeopleIdRouteImport
       parentRoute: typeof PeopleRoute
     }
+    '/people/relations': {
+      id: '/people/relations'
+      path: '/relations'
+      fullPath: '/people/relations'
+      preLoaderRoute: typeof PeopleRelationsRouteImport
+      parentRoute: typeof PeopleRoute
+    }
     '/places/': {
       id: '/places/'
       path: '/'
@@ -469,11 +488,13 @@ declare module '@tanstack/react-router' {
 
 interface PeopleRouteChildren {
   PeopleIdRoute: typeof PeopleIdRoute
+  PeopleRelationsRoute: typeof PeopleRelationsRoute
   PeopleIndexRoute: typeof PeopleIndexRoute
 }
 
 const PeopleRouteChildren: PeopleRouteChildren = {
   PeopleIdRoute: PeopleIdRoute,
+  PeopleRelationsRoute: PeopleRelationsRoute,
   PeopleIndexRoute: PeopleIndexRoute,
 }
 

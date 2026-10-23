@@ -36,11 +36,10 @@ function getNav(t: TranslationDictionary): NavItem[] {
         { to: "/dossier", hash: "facts", label: t.nav.facts },
         { to: "/dossier", hash: "plot", label: t.nav.plot },
         { to: "/dossier", hash: "cast", label: t.nav.cast },
-        { to: "/dossier", hash: "relations", label: t.nav.relationsNav },
+        { to: "/people/relations", label: t.nav.relationsNav },
         { to: "/dossier", hash: "features", label: t.nav.features },
         { to: "/dossier", hash: "drama", label: t.nav.productionOdyssey },
         { to: "/dossier", hash: "log", label: t.nav.log },
-        { to: "/people", label: t.nav.people, dividerBefore: true },
       ],
     },
     {

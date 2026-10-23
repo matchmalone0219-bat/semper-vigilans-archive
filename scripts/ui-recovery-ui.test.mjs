@@ -71,7 +71,7 @@ test("archive recovery and remaining mobile paths", { timeout: 180000 }, async t
   for (const [width,locale] of [[1280,"zh"],[320,"en"]]) {
     await t.test(`relations fullscreen ${width}px ${locale}: focus stays inside and returns with selection preserved`, async () => {
       const page=await pageFor(width,locale);
-      await page.goto(`${base}/dossier#relations`,{waitUntil:"networkidle"});
+      await page.goto(`${base}/people/relations`,{waitUntil:"networkidle"});
       const ribbon=page.locator('[data-relation-select="bruce"]');
       assert.match(await ribbon.innerText(), locale==="zh"?/布鲁斯/:/Bruce Wayne/);
       await ribbon.press("Enter");

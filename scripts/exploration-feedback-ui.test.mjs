@@ -57,7 +57,7 @@ test("relationship selection and gallery feedback", { timeout: 180000 }, async t
 
   await t.test("rapid person selection keeps the latest dossier and original relationship semantics", async () => {
     const page = await newPage();
-    await page.goto(`${base}/dossier#relations`, { waitUntil: "networkidle" });
+    await page.goto(`${base}/people/relations`, { waitUntil: "networkidle" });
     const lines = page.locator(".relation-edge-line");
     const semantics = await lines.evaluateAll(els => els.map(el => [el.getAttribute("stroke"), el.getAttribute("stroke-dasharray")]));
     for (const id of ["selina", "bruce", "edward"]) await page.locator(`[data-relation-select="${id}"]`).press("Enter");
@@ -103,7 +103,7 @@ test("relationship selection and gallery feedback", { timeout: 180000 }, async t
   for (const [width, locale, reducedMotion] of [[390, "zh", "no-preference"], [320, "en", "reduce"]]) {
     await t.test(`relationship drawer ${width}px ${locale} transfers keyboard focus to the new person`, async () => {
       const page = await newPage({ viewport: { width, height: 844 }, reducedMotion, hasTouch: true }, locale);
-      await page.goto(`${base}/dossier#relations`, { waitUntil: "networkidle" });
+      await page.goto(`${base}/people/relations`, { waitUntil: "networkidle" });
       await page.locator('[data-relation-select="bruce"]').press("Enter");
       const drawer = page.locator(".relation-mobile-detail");
       await drawer.getByRole("button").nth(1).press("Enter");

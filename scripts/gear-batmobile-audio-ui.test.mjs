@@ -41,6 +41,8 @@ async function board(page) {
   await page.locator(".gear-batmobile-parts").getByRole("button", { name: "驾驶位", exact: true }).click();
   await page.locator(".gear-batmobile-selection").getByRole("button", { name: "上车", exact: true }).click();
   await page.waitForFunction(() => document.querySelector(".gear-batmobile")?.dataset.mode === "cockpit");
+  await page.waitForFunction(() => document.activeElement?.classList.contains("gear-batmobile-step-out"));
+  await page.waitForFunction(() => document.querySelector("[data-detail]")?.dataset.detail === "ultra", undefined, { timeout: 60000 });
 }
 
 async function hold(page, selector, ms) {
@@ -53,23 +55,29 @@ async function hold(page, selector, ms) {
 }
 
 async function ignite(page) {
+  await pauseGearClock(page);
   await page.locator(".gear-batmobile-ignite").focus();
   await page.keyboard.down("Space");
+  await renderGearAfter(page, 1400);
   await page.locator(".gear-batmobile-throttle").waitFor();
   await page.keyboard.up("Space");
+  await page.clock.resume();
 }
 
 async function revToRedline(page) {
+  await pauseGearClock(page);
   await page.locator(".gear-batmobile-throttle").focus();
   await page.keyboard.down("Space");
+  await renderGearAfter(page, 2400);
   await page.waitForFunction(() => document.querySelector(".gear-batmobile-throttle")?.dataset.redline === "true");
   await page.keyboard.up("Space");
+  await page.clock.resume();
 }
 
 const activeVoices = page => page.evaluate(() => window.__engineAudio.sources.filter(s => s.started && !s.ended).length);
 const waitSilent = page => page.waitForFunction(() => window.__engineAudio.sources.every(s => !s.started || s.ended));
 
-test("Batmobile original engine recording follows cockpit controls", { timeout: 360000 }, async t => {
+test("Batmobile original engine recording follows cockpit controls", { timeout: 600000 }, async t => {
   const { base, browser } = await startGearPreview(t, 4209);
   for (const [name, viewport] of [["desktop", { width: 1440, height: 1000 }], ["mobile", { width: 390, height: 844 }]]) {
     await t.test(name, async () => {

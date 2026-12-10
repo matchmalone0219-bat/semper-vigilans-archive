@@ -82,18 +82,21 @@ test("runMediaCheck reports an unreferenced fixture without deleting it", async 
   await mkdir(path.join(root, "public", "media"), { recursive: true });
   await mkdir(path.join(root, "src"), { recursive: true });
   await writeFile(path.join(root, "public", "media", "orphan.png"), PNG_1X1);
+  await writeFile(path.join(root, "public", "media", "draft.psd"), "8BPS");
+  await writeFile(path.join(root, "public", "media", ".DS_Store"), "junk");
   await writeFile(path.join(root, "src", "page.ts"), `export const x = "/media/missing.jpg";\n`);
 
   const result = await runMediaCheck({ rootDir: root });
   assert.equal(result.files.length, 1);
   assert.equal(result.warnings.some((item) => item.kind === "orphan"), true);
   assert.equal(result.warnings.some((item) => item.kind === "small"), true);
+  assert.equal(result.warnings.filter((item) => item.kind === "stray").length, 2);
 });
 
 
-test("repository has no duplicate, orphan, or MIME-mismatched media assets", async () => {
+test("repository has no duplicate, orphan, MIME-mismatched, or stray media assets", async () => {
   const result = await runMediaCheck();
-  const blockingKinds = new Set(["duplicate", "orphan", "mime"]);
+  const blockingKinds = new Set(["duplicate", "orphan", "mime", "stray"]);
   const blocking = result.warnings.filter((item) => blockingKinds.has(item.kind));
   assert.deepEqual(
     blocking,

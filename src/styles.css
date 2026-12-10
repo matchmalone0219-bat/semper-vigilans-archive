@@ -481,3 +481,47 @@ body:has(.crt-page) .grain-layer {
   height: 2px;
   background: linear-gradient(90deg, var(--color-blood) 0%, color-mix(in oklab, var(--color-blood) 40%, transparent) 40%, transparent 80%);
 }
+
+dialog {
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    overlay 180ms allow-discrete,
+    display 180ms allow-discrete;
+}
+
+dialog:not([open]) {
+  opacity: 0;
+  transform: translateY(8px) scale(0.99);
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+
+dialog::backdrop {
+  transition:
+    opacity 180ms ease,
+    overlay 180ms allow-discrete,
+    display 180ms allow-discrete;
+}
+
+dialog:not([open])::backdrop {
+  opacity: 0;
+}
+
+@starting-style {
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog,
+  dialog::backdrop {
+    transition: none !important;
+  }
+}

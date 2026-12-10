@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import type { ArchiveGear, GearPlate } from "@/lib/gear-archive";
 import { useI18n } from "@/lib/i18n";
-import { PERSON_FORM_PORTRAITS } from "@/lib/gear-turntable-assets";
+import { PERSON_FORM_PORTRAITS } from "@/lib/gear-suit-meta";
 
 export type FormGroup = "body" | "motorcycle";
 

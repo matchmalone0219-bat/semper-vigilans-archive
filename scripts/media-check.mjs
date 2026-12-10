@@ -12,6 +12,16 @@ export const LARGE_BYTES = 2 * 1024 * 1024;
 export const HUGE_BYTES = 3 * 1024 * 1024;
 export const MIN_WIDTH = 600;
 export const IMAGE_EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".avif"]);
+export const ALLOWED_MEDIA_EXT = new Set([
+  ...IMAGE_EXT,
+  ".glb",
+  ".mp4",
+  ".m4a",
+  ".mp3",
+  ".webm",
+  ".ogg",
+  ".json",
+]);
 
 const EXT_MIME = {
   ".jpg": "image/jpeg",
@@ -126,15 +136,15 @@ export function webPathFor(relFromPublic) {
   return `/${relFromPublic.split(path.sep).join("/")}`;
 }
 
-async function walkFiles(dir, filter, acc = []) {
+async function walkFiles(dir, filter, acc = [], { includeDotfiles = false } = {}) {
   if (!existsSync(dir)) return acc;
   const entries = await readdir(dir, { withFileTypes: true });
   for (const entry of entries) {
-    if (entry.name.startsWith(".")) continue;
+    if (!includeDotfiles && entry.name.startsWith(".")) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       if (SKIP_DIR.has(entry.name)) continue;
-      await walkFiles(full, filter, acc);
+      await walkFiles(full, filter, acc, { includeDotfiles });
     } else if (filter(full, entry.name)) {
       acc.push(full);
     }
@@ -243,6 +253,25 @@ export async function runMediaCheck(options = {}) {
   }
 
   const warnings = classifyMedia(files, referenced);
+  const strayPaths = await walkFiles(
+    mediaDir,
+    (_full, name) => {
+      if (name === ".DS_Store") return true;
+      if (name.startsWith(".")) return false;
+      return !ALLOWED_MEDIA_EXT.has(path.extname(name).toLowerCase());
+    },
+    [],
+    { includeDotfiles: true },
+  );
+  for (const full of strayPaths) {
+    const rel = path.relative(rootDir, full).split(path.sep).join("/");
+    const ext = path.extname(full).toLowerCase() || path.basename(full);
+    warnings.push({
+      kind: "stray",
+      file: rel,
+      detail: `non-web source or OS file (${ext}) should not ship in public/media/`,
+    });
+  }
   return { files, referenced, warnings };
 }
 

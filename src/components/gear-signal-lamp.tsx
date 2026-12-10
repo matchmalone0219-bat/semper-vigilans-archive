@@ -16,8 +16,7 @@ const AXIS = new THREE.Vector3(-0.0247, 0.4213, 0.9066).normalize();
 const LEVER_THROW = -0.95; // radians about the lever's hinge, from off to on
 const STRIKE = [0, 0.9, 0.15, 0.7, 0.25, 1]; // lens brightness keyframes across the strike
 
-// Blackened iron with rust, after INART's 1/6 Bat-Signal: object-space noise mixes rust and grime into the base
-// colour, raises roughness and drops metalness where rusted, and lets rust gather on upward-facing surfaces.
+// Break up the sheen of the dark finish, with isolated oxidation at moisture traps.
 const NOISE = `
   float svHash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
   float svNoise(vec3 x) {
@@ -26,22 +25,35 @@ const NOISE = `
       mix(mix(svHash(i + vec3(0, 0, 1)), svHash(i + vec3(1, 0, 1)), f.x), mix(svHash(i + vec3(0, 1, 1)), svHash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
   }
   float svFbm(vec3 p) { float a = 0.5, s = 0.0; for (int k = 0; k < 4; k++) { s += a * svNoise(p); p *= 2.03; a *= 0.5; } return s; }`;
-function weathered(material: THREE.MeshStandardMaterial, amount: number) {
+function weatheredHousing(material: THREE.MeshStandardMaterial, restPose: THREE.Matrix4) {
   material.onBeforeCompile = (shader) => {
-    shader.uniforms.svAmount = { value: amount };
+    shader.uniforms.svRestPose = { value: restPose };
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 svObj;\nvarying vec3 svObjNormal;")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nsvObj = position;\nsvObjNormal = normal;");
+      .replace("#include <common>", "#include <common>\nuniform mat4 svRestPose;\nvarying vec3 svPos;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nsvPos = (svRestPose * vec4(position, 1.0)).xyz;");
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", `#include <common>\nuniform float svAmount;\nvarying vec3 svObj;\nvarying vec3 svObjNormal;\n${NOISE}`)
+      .replace("#include <common>", `#include <common>\nvarying vec3 svPos;\n${NOISE}`)
       .replace("#include <color_fragment>", `#include <color_fragment>
-        float svGrime = svFbm(svObj * 23.0);
-        float svRust = smoothstep(0.6, 0.74, svFbm(svObj * 17.0 + 3.7) + 0.12 * smoothstep(0.55, 1.0, svObjNormal.y)) * svAmount;
-        diffuseColor.rgb = mix(diffuseColor.rgb * (0.75 + 0.5 * svGrime), vec3(0.15, 0.07, 0.035) * (0.7 + 0.6 * svGrime), svRust);`)
-      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = clamp(mix(roughnessFactor, 0.92, svRust) + (svGrime - 0.5) * 0.25, 0.0, 1.0);")
-      .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, 0.1, svRust);");
+        float patina = svFbm(svPos * 5.5);
+        float grain = svNoise(svPos * 91.0);
+        float base = 1.0 - smoothstep(0.10, 0.32, svPos.y);
+        vec3 fromLens = svPos - vec3(0.0026, 1.3073, 0.3104);
+        vec3 axis = normalize(vec3(-0.0247, 0.4213, 0.9066));
+        float depth = dot(fromLens, axis);
+        float radius = length(fromLens - depth * axis);
+        float lip = smoothstep(0.61, 0.66, radius) * (1.0 - smoothstep(0.72, 0.76, radius))
+                  * (1.0 - smoothstep(0.06, 0.14, abs(depth)))
+                  * (1.0 - smoothstep(0.94, 1.25, svPos.y));
+        float exposure = max(base, lip);
+        float mottling = svFbm(svPos * vec3(23.0, 13.0, 23.0) + 3.7);
+        float oxide = smoothstep(0.59, 0.71, mottling + 0.13 * exposure + 0.07 * (grain - 0.5))
+                    * mix(0.07, 0.62, exposure);
+        diffuseColor.rgb *= 0.90 + 0.22 * patina;
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.064, 0.034, 0.023) * (0.80 + 0.35 * grain), oxide);`)
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + (patina - 0.47) * 0.30 + (grain - 0.5) * 0.05 + oxide * 0.23, 0.0, 1.0);")
+      .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, 0.16, oxide);");
   };
-  material.customProgramCacheKey = () => `sv-weathered-${amount}`;
+  material.customProgramCacheKey = () => "signal-housing-patina";
   return material;
 }
 
@@ -100,8 +112,10 @@ export default function GearSignalLamp({ lit, onToggle, label, onReady }: Props)
     controls.maxPolarAngle = polar + 0.12;
     controls.update();
 
-    const iron = weathered(new THREE.MeshStandardMaterial({ color: 0x22201e, metalness: 0.7, roughness: 0.58 }), 0.45);
-    const steel = weathered(new THREE.MeshStandardMaterial({ color: 0x1e1c1a, metalness: 0.68, roughness: 0.54 }), 0.6);
+    const housingPose = new THREE.Matrix4();
+    const iron = weatheredHousing(new THREE.MeshStandardMaterial({ color: 0x302f2d, metalness: 0.60, roughness: 0.53 }), housingPose);
+    const bat = new THREE.MeshStandardMaterial({ color: 0x222321, metalness: 0.59, roughness: 0.64 });
+    const handle = new THREE.MeshStandardMaterial({ color: 0x373633, metalness: 0.71, roughness: 0.43 });
     // Off, the reflector behind the slats is pale frosted glass; on, it burns amber.
     const lens = new THREE.MeshStandardMaterial({ color: 0xa9a49a, metalness: 0.1, roughness: 0.45, emissive: 0xff8a24, emissiveIntensity: 0 });
     // The beam: an open cone along the drum axis, brightest at the lamp and fading outwards and towards its rim.
@@ -196,10 +210,12 @@ export default function GearSignalLamp({ lit, onToggle, label, onReady }: Props)
     MeshoptDecoder.useWorkers?.(1);
     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(SIGNAL_MODEL).then((gltf) => {
       if (disposed) return;
+      gltf.scene.updateMatrixWorld(true);
       gltf.scene.traverse((object) => {
         if (!(object instanceof THREE.Mesh)) return;
         object.geometry.deleteAttribute("color");
-        object.material = object.name === "lens" ? lens : object.name === "iron" ? iron : steel;
+        if (object.name === "iron") housingPose.copy(object.matrixWorld);
+        object.material = object.name === "iron" ? iron : object.name === "lens" ? lens : object.name === "lever" ? handle : bat;
       });
       lever = gltf.scene.getObjectByName("lever") ?? null;
       if (lever instanceof THREE.Mesh) {
@@ -235,7 +251,7 @@ export default function GearSignalLamp({ lit, onToggle, label, onReady }: Props)
       renderer.domElement.removeEventListener("pointerup", onUp);
       controls.dispose();
       scene.traverse((object) => { if (object instanceof THREE.Mesh) object.geometry.dispose(); });
-      for (const material of [iron, steel, lens, beamMaterial]) material.dispose();
+      for (const material of [iron, bat, handle, lens, beamMaterial]) material.dispose();
       environment.dispose();
       pmrem.dispose();
       renderer.dispose();

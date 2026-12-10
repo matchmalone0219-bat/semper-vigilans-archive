@@ -49,10 +49,10 @@ async function observeHeat(page) {
         const group = scene.getObjectByName("Hood pipe heat"), cores = group.children.filter(c => c.isMesh);
         const sample = { visible: cores.some(core => core.visible), red: cores[0].material.color.r, phase: document.querySelector(".gear-batmobile-interior")?.dataset.enginePhase };
         state.last = sample; state.samples.push(sample);
-        scene.getObjectByName("Hood_far")?.traverse(object => {
+        scene.getObjectByName("Hood_insert")?.traverse(object => {
           for (const material of object.material ? (Array.isArray(object.material) ? object.material : [object.material]) : []) {
             const program = renderer.properties.get(material).currentProgram;
-            if (material.name === "Bare hood steel.001" && program) state.hoodPrograms.add(program.id);
+            if (material.name === "Gunmetal hood insert" && program) state.hoodPrograms.add(program.id);
           }
         });
         state.positions = cores.map(c => c.position.toArray());
@@ -83,7 +83,7 @@ async function waitIdle(page) {
   await page.waitForFunction(() => document.querySelector(".gear-batmobile-interior")?.dataset.enginePhase === "idle");
 }
 
-test("hood pipe glow and local refraction follow the engine without losing detail", { timeout: 180000 }, async t => {
+test("hood pipe glow and local refraction follow the engine without losing detail", { timeout: 240000 }, async t => {
   const { base, browser } = await startGearPreview(t, 4212);
   for (const [name, viewport, reducedMotion, deviceScaleFactor] of [
     ["desktop", { width: 1440, height: 1000 }, "no-preference", 1],
@@ -103,7 +103,7 @@ test("hood pipe glow and local refraction follow the engine without losing detai
       const positions = await page.evaluate(() => window.__hood.positions);
       assert.equal(positions.length, 6);
       assert.equal(positions.filter(p => p[0] < 0).length, 3);
-      assert.ok(positions.every(([x, y, z]) => Math.abs(x) > .4 && y < 1.02 && z >= 1.2 && z <= 1.68), "sources stay inside the two rows of pipe mouths");
+      assert.ok(positions.every(([x, y, z]) => Math.abs(Math.abs(x) - .54) < .001 && y >= 1.005 && y < 1.011 && z >= 1.196 && z <= 1.675), "sources stay inside the two rows of pipe mouths");
       await page.locator(".gear-batmobile-ignite").focus(); await page.keyboard.down("Space");
       await page.locator(".gear-batmobile-throttle").waitFor(); await page.keyboard.up("Space"); await waitIdle(page);
       await page.waitForFunction(() => window.__hood.last.red > 1.9);
@@ -136,12 +136,14 @@ test("hood pipe glow and local refraction follow the engine without losing detai
           await page.waitForFunction(count => window.__hood.air > count, away.air);
         }
       }
-      await page.evaluate(async () => {
+      await page.evaluate(() => {
         const button = document.querySelector(".gear-batmobile-throttle");
         button.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
-        await new Promise(done => setTimeout(done, 1200));
-        button.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
       });
+      // The full cabin can render slowly in software. Observe its actual heat
+      // response before release, keeping the same minimum enhancement assertion.
+      await page.waitForFunction(idle => window.__hood.samples.some(sample => sample.phase === "throttle" && sample.red > idle * 1.15), idle);
+      await page.evaluate(() => document.querySelector(".gear-batmobile-throttle").dispatchEvent(new PointerEvent("pointerup", { bubbles: true })));
       await waitIdle(page);
       const peak = await page.evaluate(() => Math.max(...window.__hood.samples.filter(s => s.phase === "throttle").map(s => s.red)));
       assert.ok(peak > idle * 1.15, "throttle raises pipe heat above idle");

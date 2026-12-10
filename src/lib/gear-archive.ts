@@ -269,7 +269,7 @@ export const LOADOUT: ArchiveGear[] = [
       "A skull-shaped polyurethane-rubber cowl with a stitched leather appearance and articulated vertebra-like neck protection, preserving mobility for close combat.",
     ),
     film: bilingual(
-      "硬朗折线紧贴面部骨骼，外露下颌与深邃眼周让视线表演极具杀伤力，摘下头罩后眼周残存的油彩更彰显执法的病态投入。",
+      "硬朗折线紧贴面部骨骼，外露下颌与深邃眼周让视线表演更突出，摘下头罩后眼周残存的油彩也直接外化了高强度夜巡的消耗。",
       "Crisp angular contours hug the facial skull while an exposed jaw and shadowed eyes focus Bruce's penetrating gaze, with smeared black eye makeup underscoring obsessive nocturnal commitment.",
     ),
     design: bilingual(
@@ -754,7 +754,7 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
         "This suit is Bruce's Year Two tactical prototype: far from an immaculate uniform, it is a battle-worn working kit pitted with ballistic scars, gouges, and grime. Heavy segmented plates guard the chest and vital organs—stopping point-blank shotgun blasts in hallway ambushes—while the fitted underlayer and exterior strapping sustain mobility across roof jumps, sprints, and floodwaters.",
       ),
       bilingual(
-        "影片彻底剥离了超级英雄装备的‘无敌光环’，将穿着者的生理局限转化为真实的银幕压迫感。沉重的防弹插板带来了不可避免的自重负担与迟滞钝感，每一次格挡、摔击和踉跄受创都清晰可辨，体现出依靠物理护具抵御高强度冲击的实战负荷。",
+        "影片剥离了传统超级英雄装备的‘无敌设定’，将穿着者的生理局限转化为真实的银幕负担。沉重的防弹插板带来了不可避免的自重与迟滞感，每一次格挡、摔击和踉跄受创都清晰可辨，体现出依靠物理护具抵御高强度冲击的实战负荷。",
         "The film strips away all invulnerable superhero armor tropes, turning mortal physical limits into visceral screen tension. Heavy ballistic plates carry palpable mass and fatigue; every parry, impact, and staggering fall registers physically, reflecting the mechanical load of physical body armor under combat stress.",
       ),
     ],
@@ -794,7 +794,7 @@ const ARCHIVE_DETAILS: Record<string, GearDetails> = {
         "The team molded the cowl in polyurethane rubber and sewed real thread into its grooves. Leather-like wrinkles, visible stitches and worked edges give the prop a convincing workshop-made presence.",
       ),
       bilingual(
-        "为了彻底解决历代银幕蝙蝠侠因一体式橡胶领无法扭头的结构痼疾，颈部创新性地引入了重叠咬合的仿生颈椎鳞片（Vertebra-like plates）。这些铰接硬片随着头部左右偏转与仰卧位自然滑移，既构筑了无懈可击的防割喉保护层，又赋予帕丁森 180 度毫无阻滞的实战观察视野。",
+        "为了解决历代银幕蝙蝠侠因一体式橡胶领无法扭头的结构限制，颈部引入了重叠咬合的仿生颈椎鳞片（Vertebra-like plates）。这些铰接硬片随着头部左右偏转与仰卧位自然滑移，在提供颈部防割保护的同时，保留了近战所需的 180 度转头视野。",
         "To permanently solve the infamous screen limitation where rigid rubber cowls prevented actors from turning their necks, the collar introduces overlapping bionic vertebra-like articulated plates. These interlocking tiles slide smoothly across each other as the head turns and tilts, providing impenetrable slash protection to the throat while granting Pattinson full, effortless 180-degree combat vision.",
       ),
     ],

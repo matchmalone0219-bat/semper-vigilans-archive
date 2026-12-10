@@ -11,6 +11,8 @@ export const COMMANDS_EN: Record<string, string> = {
   LS: "List unlocked classified dossiers",
   "OPEN <file>": "View an unlocked image file",
   "CAT <file>": "Read an unlocked text document",
+  CIPHER: "Open the geometric cipher workbench",
+  "ENCODE <text>": "Encode A–Z text into geometric cipher glyphs",
   TIMELINE: "View real-world 2021–2022 ARG evolution timeline",
   ABOUT: "Terminal background and history",
   CLEAR: "Clear the current terminal screen",

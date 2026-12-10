@@ -107,6 +107,7 @@ function calibrationSession(storage) {
   const set = (name, value) => { assert.ok(names.includes(name)); states[names.indexOf(name)] = value; };
   find(() => false);
   set("caveArea", "body"); set("editorOpen", true); set("localEditor", editor);
+  set("suitOutlines", jiti(join(root, "src/lib/gear-suit-outlines.ts")));
   for (let angle = 0; angle < 3; angle++) {
     find((node) => node.props.className === "gear-body-stage").props.onKeyDown({ key: "ArrowRight", preventDefault() {} });
   }

@@ -4,6 +4,7 @@ import { spawn } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { waitForHydrationOnGoto } from "./ui-test-helpers.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const base = "http://127.0.0.1:4204";
 // The suit stage peels by layer; only the current layer's parts are on the figure, and the cape is worn only on the first.
@@ -19,7 +20,7 @@ test("PhotoCraft material regions preserve boundaries, selection and view scope"
   browser = await chromium.launch({ headless: true });
   for (const [width, height, locale, motion] of [[1280, 720, "zh", "no-preference"], [390, 844, "zh", "no-preference"], [320, 568, "en", "reduce"]]) {
     await t.test(`${width}px ${locale} ${motion}`, async () => {
-      const page = await browser.newPage({ viewport: { width, height }, reducedMotion: motion });
+      const page = waitForHydrationOnGoto(await browser.newPage({ viewport: { width, height }, reducedMotion: motion }));
       const errors = []; page.on("pageerror", (error) => errors.push(error.message));
       await page.addInitScript((value) => { localStorage.setItem("sv_lang", JSON.stringify({ state: { locale: value }, version: 0 })); }, locale);
       await page.goto(`${base}/gear#batsuit-look`, { waitUntil: "networkidle" });

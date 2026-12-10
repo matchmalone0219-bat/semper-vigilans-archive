@@ -22,8 +22,8 @@ export const CORVETTE_FRAMES: CorvetteFrame[] = [
     src: "/media/corvette.jpg",
     position: "38% 50%",
     caption: bilingual(
-      "市政厅台阶前：1963 款雪佛兰 Corvette Sting Ray 伏在湿冷石街上。车牌 Y29 1XL，低矮机盖在冷雨反光下如黑曜石般凝重。",
-      "At the City Hall steps: the 1963 Corvette Sting Ray on wet cobblestones. Bearing Gotham plate Y29 1XL, its cowl gleaming like obsidian in the downpour.",
+      "市政厅台阶前：1963 款雪佛兰 Corvette Sting Ray 停在湿冷石街上。车牌 Y29 1XL，低矮机盖在冷雨下泛出深黑反光。",
+      "At the City Hall steps: the 1963 Corvette Sting Ray on wet cobblestones. Bearing Gotham plate Y29 1XL, its low cowl catching the cold rain.",
     ),
     credit: bilingual("哥谭市政厅现场抓拍", "Gotham City Hall press photojournalism"),
     hotspots: [
@@ -31,7 +31,7 @@ export const CORVETTE_FRAMES: CorvetteFrame[] = [
         x: 44,
         y: 58,
         label: bilingual("发动机盖双凹槽与中央脊线", "Twin recessed hood grilles & central spine"),
-        detail: bilingual("修长低矮的玻璃纤维机盖嵌有仿战机进气口凹槽，在冷雨反光下呈现如黑曜石般的漆面。", "Sculpted fiberglass cowl with jet-inspired recessed vents, gleaming like wet obsidian in the downpour."),
+        detail: bilingual("修长低矮的玻璃纤维机盖嵌有进气口凹槽，在冷雨下反出深黑色漆面。", "Sculpted fiberglass cowl with recessed vents, catching the rain across its black finish."),
       },
       {
         x: 31,
@@ -54,13 +54,13 @@ export const CORVETTE_FRAMES: CorvetteFrame[] = [
         x: 45,
         y: 60,
         label: bilingual("修长机盖与中央脊线", "Elongated hood & central spine ridge"),
-        detail: bilingual("经典的长车头短车尾比例，容纳着大排量 V8 的低频轰鸣，与地下蝙蝠战车形成文明与野性的对照。", "Classic long-hood short-deck proportions housing a roaring V8, the civilian counterweight to the savage Batmobile."),
+        detail: bilingual("经典的长车头短车尾比例，搭载大排量 V8，与地下改造的蝙蝠战车形成公开身份与夜巡载具的对照。", "Classic long-hood short-deck proportions housing a V8, contrasting the civilian coupe with the modified Batmobile."),
       },
       {
         x: 66,
         y: 16,
         label: bilingual("身后成列的现代黑色警车", "GCPD sedans forming the blockade"),
-        detail: bilingual("严密包围市政厅的警灯与黑轿车群，将孤身前来的韦恩继承人烘托为格格不入的异类。", "Modern black sedans and flashing lightbars isolate the reclusive heir as an alienated ghost in the crowd."),
+        detail: bilingual("停在市政厅外的警灯与黑色轿车群，将独身到场的布鲁斯衬得格格不入。", "Modern black sedans and flashing lightbars set the solitary Bruce apart from the crowd."),
       },
     ],
   },
@@ -68,16 +68,16 @@ export const CORVETTE_FRAMES: CorvetteFrame[] = [
     src: "/media/gear-archive/corvette-sheet.jpg",
     position: "50% 100%",
     caption: bilingual(
-      "车尾：绝版分体式后窗（Split Window）。仅存在于 1963 单一年份的传奇设计，将外界窥探视线隔绝于阴影之后。",
-      "The tail: the legendary split rear window. A one-year-only icon from 1963, sealing off peering eyes behind shadows.",
+      "车尾：分体式后窗（Split Window）。仅在 1963 年款出现一年的设计，把车内视线收在阴影后方。",
+      "The tail: the split rear window. A one-year-only 1963 design that keeps the cabin recessed behind shadow.",
     ),
     credit: bilingual("底片档案 · 尾部结构", "Negative Archive · Rear Architecture"),
     hotspots: [
       {
         x: 49,
         y: 25,
-        label: bilingual("1963 绝版分体式后窗脊柱", "1963-exclusive split-window central pillar"),
-        detail: bilingual("由拉里·筱田与比尔·米切尔操刀的中央脊线后窗。因阻隔后视镜视线次年即遭取消，却成为影史与车史绝唱。", "Central dorsal seam designed by Larry Shinoda and Bill Mitchell, cancelled in 1964 for rearview obstruction, now an immortal classic."),
+        label: bilingual("1963 款分体式后窗脊柱", "1963-exclusive split-window central pillar"),
+        detail: bilingual("由拉里·筱田与比尔·米切尔操刀的中央脊线后窗，因影响后视视野次年即取消，只保留在 1963 年款上。", "Central dorsal seam designed by Larry Shinoda and Bill Mitchell, discontinued in 1964 for rearview visibility."),
       },
       {
         x: 76,
@@ -137,8 +137,8 @@ export const RELATED_COPY = {
     title: bilingual("合闸点亮", "Throw the switch"),
     on: bilingual("合闸", "Switch on"),
     off: bilingual("拉闸", "Switch off"),
-    offCaption: bilingual("未完工摩天楼顶，锈蚀的防空探照灯在冷雨中沉寂。开关断开，阴影仍在蛰伏。", "Rusted searchlight silent in the rain atop an unfinished tower. The switch is open; the shadows wait."),
-    litCaption: bilingual("电闸合上，高压弧光撕裂黑夜。粗钢遮片的巨幅阴影投向低垂铅云——这不只是召唤，更是对整座城市的警告。", "The switch throws home, arc light tearing through the rain. A jagged bat silhouette brands the low clouds—not just a call, but a warning to the whole city."),
+    offCaption: bilingual("未完工摩天楼顶，锈蚀的防空探照灯在冷雨中保持熄灭状态。", "A rusted searchlight sits unlit in the rain atop an unfinished tower."),
+    litCaption: bilingual("电闸合上，强光穿过雨幕，粗钢遮片的蝙蝠轮廓投向低垂铅云——这不只是召唤，更是对全城的警告。", "The switch closes and the beam cuts through the rain, casting the steel bat silhouette onto the low clouds—not just a call, but a warning to the city."),
     dragHint: bilingual("拖动旋转灯身巡视方位；亦可扳动控制箱手柄切断/接通电源。", "Drag to direct the beam; pull the lever on the control box to toggle power."),
     toSky: bilingual("仰望天幕", "To the clouds"),
     modelLabel: bilingual("蝙蝠信号灯三维模型", "3D model of the Bat-Signal"),

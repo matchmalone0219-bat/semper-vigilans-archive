@@ -6,6 +6,7 @@
 // sees it, so the first screen, pages without scripts and reduced motion all show everything at once. Looks are in
 // scroll-reveal.css.
 import { useEffect } from "react";
+import { isElementCommitted } from "@/lib/dom-hydrated";
 import "@/components/scroll-reveal.css";
 
 const TARGETS = "main [data-reveal], main .archive-refined .archive-record, main.archive-refined .archive-record";
@@ -42,9 +43,7 @@ export function ScrollReveal() {
     }, { rootMargin: `0px 0px -${Math.round((1 - LINE) * 100)}% 0px` });
 
     // Server-rendered route content is hydrated after this shell (routes load on their own), and React must find it
-    // exactly as rendered: an element is left alone until React has taken it over (it then carries React's own
-    // keys), and looked at again a moment later.
-    const hydrated = (el: Element) => Object.keys(el).some((key) => key.startsWith("__reactFiber"));
+    // exactly as rendered: leave an element untouched until its fiber tree has committed.
     let retry = 0;
     let retries = 0;
     const scan = () => {
@@ -52,7 +51,7 @@ export function ScrollReveal() {
       let pending = false;
       document.querySelectorAll<HTMLElement>(TARGETS).forEach((el) => {
         if (seen.has(el)) return;
-        if (!hydrated(el)) {
+        if (!isElementCommitted(el)) {
           pending = true;
           return;
         }

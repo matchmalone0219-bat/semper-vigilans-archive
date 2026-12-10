@@ -10,7 +10,8 @@ import { useFilterFeedback } from "@/components/filter-feedback";
 import { SourceLink } from "@/components/source-link";
 import { ChapterNav } from "@/components/chapter-nav";
 import { cn } from "@/lib/cn";
-import { useI18n, MERCH_INTRO_EN, MERCH_GROUPS_EN } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
+import { MERCH_INTRO_EN, MERCH_GROUPS_EN } from "@/lib/i18n/merch-en";
 
 export const Route = createFileRoute("/merch")({
   validateSearch: parseMerchFilters,
@@ -43,7 +44,7 @@ function MerchCoverGrid({ covers, isEn }: { covers: MerchCover[]; isEn: boolean 
             <button
               type="button"
               onClick={() => setOpen(i)}
-              className="group block w-full text-left"
+              className="archive-card relative group block w-full text-left"
               aria-label={
                 isEn
                   ? `View full image: ${cover.title}, ${cover.coverArtist}`
@@ -360,7 +361,7 @@ function Merch() {
           return (
             <section key={group.id} id={group.id} className="scroll-mt-36 border-t border-fg/10">
               <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-2" data-reveal="">
                   <div>
                     <p className="font-display text-sm font-semibold tracking-[0.36em] text-blood uppercase">
                       {kicker} / {group.titleEn}
@@ -441,7 +442,7 @@ function Merch() {
                       const itemSub = isEn ? item.name : item.nameEn;
 
                       return (
-                        <li key={item.id} id={item.id} className="min-w-0">
+                        <li key={item.id} id={item.id} data-reveal="" className="min-w-0">
                           <button
                             type="button"
                             onClick={() =>
@@ -452,7 +453,7 @@ function Merch() {
                                 source: item.sourceLabel ?? (isEn ? "Official Material Archive" : "官方物料档案"),
                               })
                             }
-                            className="archive-image-entry group flex h-full w-full flex-col text-left"
+                            className="archive-card relative archive-image-entry group flex h-full w-full flex-col text-left"
                             aria-label={isEn ? `View full image for ${itemName}` : `查看 ${itemName} 大图`}
                           >
                             <span className="archive-image merch-mount relative block aspect-square w-full overflow-hidden">

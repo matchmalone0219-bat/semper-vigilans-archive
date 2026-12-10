@@ -2,15 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { createFasciaEdges } from '@/lib/gear-batmobile-panel-edges';
+import { cabinEnvironment, prepareCabinFinishes } from '@/lib/gear-batmobile-finishes';
 import { useI18n } from '@/lib/i18n';
 import { BATMOBILE_COPY as COPY, BATMOBILE_MEDIA } from '@/lib/gear-batmobile-data';
 import { advanceNeedle, sampleCockpitMotion, type CockpitMotion } from '@/lib/gear-batmobile-motion';
 import { createHoodHeat } from '@/lib/gear-batmobile-heat';
 
-// Driver eye in assembled source coordinates (STL units, Z up): seated behind the wheel, clear of the roof lining.
-const SOURCE_EYE = new THREE.Vector3(172, 282, 117);
-const PITCH_DEFAULT = -.2;
+// The seated eye is expressed in the exported Gambody cabin's glTF coordinates.
+const DRIVER_EYE = new THREE.Vector3(.506, 1.408, -.705);
+const PITCH_DEFAULT = -.25;
 const PITCH_MIN = THREE.MathUtils.degToRad(-55), PITCH_MAX = THREE.MathUtils.degToRad(40);
 // Frame the cabin by horizontal field of view so wide desktops and portrait phones feel alike.
 const HFOV = THREE.MathUtils.degToRad(78), VFOV_MIN = 44, VFOV_MAX = 72;
@@ -18,15 +19,17 @@ const ZOOM_MIN = .8, ZOOM_MAX = 1.8;
 
 export type CockpitEngine = { lit: number; rpm: number; motion: CockpitMotion };
 
-// Dials of the cockpit asset (glTF axes): centre, face normal (towards the driver) and radius, from the
-// 'Gauge face' clusters (batmobile/cockpit-hd-20261016/gauges.py). The model has no needles, so they are added here.
+// Centres and radii follow the native dashboard (#2) and passenger instruments (#66).
 type DialRole = 'tach' | 'speed' | 'aux';
-const DIALS: { centre: [number, number, number]; normal: [number, number, number]; radius: number; role: DialRole; settle: number }[] = [
-  { centre: [0.439, 0.910, 0.274], normal: [0, 0.34, -0.94], radius: 0.040, role: 'tach', settle: 0 },
-  { centre: [0.338, 0.909, 0.289], normal: [0.01, 0.21, -0.98], radius: 0.026, role: 'speed', settle: 0 },
-  { centre: [0.270, 0.909, 0.292], normal: [0, 0.34, -0.94], radius: 0.022, role: 'aux', settle: 0.55 },
-  { centre: [0.043, 0.785, 0.288], normal: [0, 0.05, -1], radius: 0.026, role: 'aux', settle: 0.45 },
-  { centre: [-0.036, 0.787, 0.288], normal: [0.01, 0.05, -1], radius: 0.029, role: 'aux', settle: 0.62 },
+const DIALS: { centre: [number, number, number]; normal: [number, number, number]; radius: number; role: DialRole; ivory?: boolean; settle: number }[] = [
+  { centre: [0.5951, 0.9506, 0.0646], normal: [0, 0, -1], radius: 0.0452, role: 'tach', settle: 0 },
+  { centre: [0.403, 0.9506, 0.0646], normal: [0, 0, -1], radius: 0.0452, role: 'speed', settle: 0 },
+  { centre: [0.5001, 0.977, 0.0646], normal: [0, 0, -1], radius: 0.0263, role: 'aux', settle: 0.55 },
+  // Two small auxiliary dials on the sloped fascia, inboard of the steering column.
+  { centre: [-.58652, .78408, -.03004], normal: [.20, 0, -.98], radius: .028, role: 'aux', ivory: true, settle: .51 },
+  { centre: [-.45012, .77418, .0034], normal: [.20, 0, -.98], radius: .032, role: 'aux', ivory: true, settle: .59 },
+  { centre: [-0.895, 0.53075, -0.7057], normal: [0, 0.37, -0.93], radius: 0.0682, role: 'aux', settle: 0.45 },
+  { centre: [-0.6961, 0.53075, -0.7057], normal: [0, 0.37, -0.93], radius: 0.0682, role: 'aux', settle: 0.62 },
 ];
 // Needle travel, clockwise from twelve o'clock as the driver sees it.
 const NEEDLE_REST = THREE.MathUtils.degToRad(-130), NEEDLE_MAX = THREE.MathUtils.degToRad(130);
@@ -39,7 +42,7 @@ const SCALES: Record<DialRole, { labels: string[]; minors: number; redFrom?: num
 };
 
 /** The dial's face print on a transparent disc, drawn once per dial. */
-function dialFace(role: DialRole) {
+function dialFace(role: DialRole, ivory = false) {
   const size = 256, c = size / 2, canvas = document.createElement('canvas');
   canvas.width = canvas.height = size;
   const g = canvas.getContext('2d')!;
@@ -48,6 +51,15 @@ function dialFace(role: DialRole) {
   // Angles run clockwise from twelve o'clock, the needle's own convention.
   const at = (t: number) => NEEDLE_REST + (NEEDLE_MAX - NEEDLE_REST) * t;
   const point = (angle: number, r: number) => [c + Math.sin(angle) * r, c - Math.cos(angle) * r] as const;
+  const ink = ivory ? '#292721' : '#e9e6db';
+  g.fillStyle = ivory ? '#d9d5bd' : '#222326';
+  g.beginPath(); g.arc(c, c, c * .97, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = ivory ? '#958e77' : '#555651'; g.lineWidth = 2;
+  g.beginPath(); g.arc(c, c, c * .94, 0, Math.PI * 2); g.stroke();
+  if (role === 'tach') {
+    g.fillStyle = ink; g.textAlign = 'center'; g.font = '15px Arial';
+    g.fillText('RPM × 1000', c, c * 1.57);
+  }
   if (redFrom !== undefined) {
     g.strokeStyle = '#c4161c'; g.lineWidth = 10; g.beginPath();
     g.arc(c, c, c * 0.84, at(redFrom) - Math.PI / 2, at(1) - Math.PI / 2); g.stroke();
@@ -55,10 +67,10 @@ function dialFace(role: DialRole) {
   for (let i = 0; i <= steps; i++) {
     const t = i / steps, major = i % (minors + 1) === 0, angle = at(t);
     const [x0, y0] = point(angle, c * (major ? 0.72 : 0.79)), [x1, y1] = point(angle, c * 0.9);
-    g.strokeStyle = redFrom !== undefined && t >= redFrom ? '#e0262b' : '#ece8df';
+    g.strokeStyle = redFrom !== undefined && t >= redFrom ? '#e0262b' : ink;
     g.lineWidth = major ? 7 : 3; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
   }
-  g.fillStyle = '#ece8df'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.font = `600 ${role === 'tach' ? 34 : 28}px "Helvetica Neue", Arial, sans-serif`;
   labels.forEach((label, i) => {
     if (!label) return;
@@ -74,9 +86,61 @@ function dialFace(role: DialRole) {
   });
 }
 
+// The passenger display recess on part 2 is 7.86 × 4.39 model mm, with clipped top corners.
+function createDiagnosticDisplay() {
+  const group = new THREE.Group();
+  group.name = 'Passenger diagnostic display';
+  const normal = new THREE.Vector3(.347427, .000148, -.937707).normalize();
+  const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), normal).normalize();
+  const up = normal.clone().cross(right);
+  group.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, up, normal));
+  group.position.set(-1.007377, .824868, .023655)
+    .addScaledVector(normal, .0005).addScaledVector(right, .006).addScaledVector(up, -.005);
+  // Inset the active area beneath the upper and side lips as seen from the driver’s seat.
+  group.scale.set(.140, .073, 1);
+  const corners = [[0, 0], [1, 0], [1, .90], [.945, 1], [.055, 1], [0, .90]];
+  const face = new THREE.BufferGeometry();
+  face.setAttribute('position', new THREE.Float32BufferAttribute(corners.flatMap(([x, y]) => [x - .5, y - .5, 0]), 3));
+  face.setAttribute('uv', new THREE.Float32BufferAttribute(corners.flat(), 2));
+  face.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5]);
+  face.computeVertexNormals();
+  const glass = new THREE.Mesh(face,
+    new THREE.MeshStandardMaterial({ color: 0x161714, roughness: .2, metalness: .16 }));
+  const canvas = document.createElement('canvas');
+  canvas.width = 384; canvas.height = 192;
+  const ctx = canvas.getContext('2d')!;
+  ctx.strokeStyle = '#79451c'; ctx.lineWidth = 2;
+  ctx.strokeRect(10, 12, 364, 168);
+  for (const y of [48, 114]) { ctx.beginPath(); ctx.moveTo(10, y); ctx.lineTo(374, y); ctx.stroke(); }
+  ctx.fillStyle = '#ffb44e'; ctx.font = 'bold 22px monospace';
+  ctx.fillText('SYSTEM MONITOR', 22, 37);
+  ctx.font = '18px monospace'; ctx.fillText('ENGINE', 22, 78); ctx.fillText('ONLINE', 276, 78);
+  ctx.fillText('RPM', 22, 153);
+  for (let i = 0; i <= 20; i++) ctx.fillRect(95 + i * 13, 157, 2, i % 5 === 0 ? 10 : 5);
+  const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace;
+  const print = new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false });
+  const text = new THREE.Mesh(glass.geometry, print); text.position.z = .0002;
+  const bar = new THREE.Mesh(new THREE.PlaneGeometry(.64, .060), new THREE.MeshBasicMaterial({ color: 0xffa333 }));
+  bar.geometry.translate(.32, 0, 0); bar.position.set(-.25, -.29, .0004);
+  group.add(glass, text, bar);
+  function update(lit: number, rpm: number) {
+    print.opacity = lit;
+    bar.visible = lit > .1;
+    bar.scale.x = .06 + THREE.MathUtils.clamp(rpm, 0, 1) * .94;
+  }
+  return { group, update };
+}
+
 /** Powered needles twitch during cranking, then settle with weight as the revs change. */
 function createNeedles(reduceMotion: boolean) {
   const group = new THREE.Group();
+  // A thin convex cover reflects the windows while the dark face and needle remain readable.
+  const lensMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0x030303, roughness: .105, metalness: 0, ior: 1.51,
+    transparent: true, opacity: .64, blending: THREE.AdditiveBlending, depthWrite: false,
+  });
+  const lensGeometry = new THREE.SphereGeometry(1, 48, 12, 0, 2 * Math.PI, 0, Math.PI / 2);
+  lensGeometry.rotateX(Math.PI / 2);
   const needles = DIALS.map((dial) => {
     const n = new THREE.Vector3(...dial.normal).normalize();
     // Twelve o'clock is world up projected onto the dial; "right" follows for a viewer looking along -n.
@@ -92,12 +156,18 @@ function createNeedles(reduceMotion: boolean) {
     const material = new THREE.MeshBasicMaterial({ color: 0xa3141a, side: THREE.DoubleSide });
     const needle = new THREE.Mesh(shape, material);
     needle.rotation.z = -NEEDLE_REST;
-    const faceMaterial = dialFace(dial.role);
+    const faceMaterial = dialFace(dial.role, dial.ivory);
     const face = new THREE.Mesh(new THREE.PlaneGeometry(dial.radius * 2, dial.radius * 2), faceMaterial);
     face.position.z = -0.0015;   // between the model's dial and the needle
     face.renderOrder = 1;
     const cap = new THREE.Mesh(new THREE.CircleGeometry(dial.radius * 0.12, 20), new THREE.MeshBasicMaterial({ color: 0x1c1f22, side: THREE.DoubleSide }));
     cap.position.z = 0.0005;
+    if (dial.role === 'tach' || dial.role === 'speed') {
+      const lens = new THREE.Mesh(lensGeometry, lensMaterial);
+      lens.scale.set(dial.radius * .985, dial.radius * .985, dial.radius * .065);
+      lens.position.z = .001; lens.renderOrder = 2;
+      pivot.add(lens);
+    }
     pivot.add(face, needle, cap); group.add(pivot);
     return { dial, needle, material, faceMaterial, angle: NEEDLE_REST, velocity: 0, settleProgress: 0 };
   });
@@ -158,22 +228,29 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.setClearColor(0x11171c);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.domElement.setAttribute('aria-hidden', 'true');
     element.append(renderer.domElement);
     const scene = new THREE.Scene();
-    // Polished tanks, cast aluminium and chrome need something to reflect.
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
-    scene.environment = environment; scene.environmentIntensity = .45;
-    scene.add(new THREE.HemisphereLight(0xe9f0f5, 0x566574, 2.8));
-    const key = new THREE.DirectionalLight(0xffffff, 3.5);
-    key.position.set(-3, 4, 4); scene.add(key);
-    const fill = new THREE.DirectionalLight(0xd5e3ef, 1.5);
+    const environment = cabinEnvironment(renderer);
+    scene.environment = environment.texture;
+    scene.add(new THREE.HemisphereLight(0xe6edf5, 0x4a4540, 1.04));
+    const key = new THREE.DirectionalLight(0xfff2df, 2.0);
+    key.position.set(-2.6, 3.8, 2.7); key.target.position.set(0, .7, -.55);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    Object.assign(key.shadow.camera, { left: -2.1, right: 2.1, top: 2.1, bottom: -2.1, near: .5, far: 9 });
+    key.shadow.camera.updateProjectionMatrix();
+    key.shadow.normalBias = .003; key.shadow.bias = -.00035;
+    key.shadow.autoUpdate = false;
+    scene.add(key, key.target);
+    const fill = new THREE.DirectionalLight(0xd5e3ef, .38);
     fill.position.set(2, 2, -3); scene.add(fill);
     const camera = new THREE.PerspectiveCamera(60, 1, .01, 40);
-    camera.position.set((SOURCE_EYE.x - 130.7) / 100, SOURCE_EYE.z / 100, -(SOURCE_EYE.y - 250) / 100);
+    camera.position.copy(DRIVER_EYE);
     camera.rotation.order = 'YXZ';
     // Seated eye position; the engine's vibration is added on top of it each frame.
     const eye = camera.position.clone();
@@ -189,7 +266,9 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const objects: THREE.Object3D[] = [];
     const needles = createNeedles(reduceMotion);
-    scene.add(needles.group); objects.push(needles.group);
+    const diagnostic = createDiagnosticDisplay();
+    const fasciaEdges = createFasciaEdges();
+    scene.add(needles.group, diagnostic.group, fasciaEdges); objects.push(needles.group, diagnostic.group, fasciaEdges);
     const hoodHeat = createHoodHeat(renderer, reduceMotion); scene.add(hoodHeat.group);
     let needlesMoving = false, heatMoving = false;
     // Instrument materials, found by name once the model loads.
@@ -219,6 +298,7 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
     function draw(now = performance.now()) {
       // The car faces +Z while a three.js camera looks down -Z, so yaw 0 is offset by half a turn.
       const { lit, rpm, motion } = current.current.engine;
+      diagnostic.update(lit, rpm);
       const movement = sampleCockpitMotion(motion, rpm, now, reduceMotion);
       heatMoving = hoodHeat.update(current.current.engine, now);
       camera.position.copy(eye);
@@ -339,6 +419,8 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
     actions.current = { reset, resize }; resize();
     let model: THREE.Object3D | null = null;
     function prepare(root: THREE.Object3D) {
+      prepareCabinFinishes(root);
+      key.shadow.needsUpdate = true;
       readouts.length = 0; gauges.length = 0;
       root.traverse(object => {
         // Matte body panels and the black steel floor should stay dark rather than mirror the room light.
@@ -348,7 +430,9 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
         if (object instanceof THREE.Mesh)
           for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
             if (!(material instanceof THREE.MeshStandardMaterial)) continue;
-            if (material.name === 'Lit readout' && !readouts.includes(material)) { material.emissiveIntensity = 0; readouts.push(material); }
+            if ((material.name === 'Lit readout' || material.name === 'Amber pilot lens') && !readouts.includes(material)) {
+              material.emissive.set(0xffa126); material.emissiveIntensity = 0; readouts.push(material);
+            }
             if (material.name === 'Gauge face' && !gauges.includes(material)) { material.emissive.set(0xff8a3d); material.emissiveIntensity = 0; gauges.push(material); }
           }
         if (!(object instanceof THREE.Mesh) || object.userData.surface !== 'glass') return;
@@ -387,7 +471,7 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
         if (disposed) return;
         gltf.scene.visible = true;
         if (previous) { scene.remove(previous); objects.splice(objects.indexOf(previous), 1); release(previous); }
-        model = gltf.scene; objects.push(gltf.scene);
+        model = gltf.scene; objects.push(gltf.scene); key.shadow.needsUpdate = true;
         setDetail('ultra'); wake();
       }).catch(() => { if (!disposed) { setDetail('light'); upgrading = false; } });
     };
@@ -398,7 +482,7 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
       element.removeEventListener('wheel', wheel);
       element.removeEventListener('keydown', keydown); element.removeEventListener('keyup', keyup); element.removeEventListener('blur', blur);
       renderer.domElement.removeEventListener('webglcontextlost', lost);
-      hoodHeat.dispose(); objects.forEach(release); environment.dispose(); pmrem.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
+      hoodHeat.dispose(); objects.forEach(release); key.shadow.dispose(); environment.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
     };
   }, []);
   useEffect(() => { if (active && !loading && !failed) { actions.current?.resize(); actions.current?.reset(); } }, [active, loading, failed]);

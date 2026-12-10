@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { ArrowLeftRight, X } from "lucide-react";
 import { ArchiveModal } from "@/components/archive-modal";
-import { PERSON_FORM_PORTRAITS } from "@/lib/gear-turntable-assets";
+import { PERSON_FORM_PORTRAITS } from "@/lib/gear-suit-meta";
 import type { ArchiveGear } from "@/lib/gear-archive";
 import { useI18n } from "@/lib/i18n";
 

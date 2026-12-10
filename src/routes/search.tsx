@@ -7,6 +7,7 @@ import { parseSearchState, searchLinkProps, SEARCH_PAGE_SIZE } from "@/lib/searc
 import { useI18n } from "@/lib/i18n";
 import { pageTitle } from "@/lib/film";
 import { useI18nStore } from "@/lib/i18n/store";
+import { useFilterFeedback } from "@/components/filter-feedback";
 
 const SUGGESTED_TAGS_ZH = [
   "布鲁斯·韦恩",
@@ -193,6 +194,7 @@ function SearchPage() {
   }, [trimmed, query, activeCategory, currentCategory]);
 
   const results = matches.slice(0, visibleCount);
+  const { resultsRef } = useFilterFeedback(JSON.stringify([trimmed, activeCategory]));
 
   useEffect(() => {
     setSelectedIndex(0);
@@ -442,7 +444,7 @@ function SearchPage() {
                       : `正在浏览「${currentCategory.labelZh}」分类档案（输入关键词可直接过滤）`}
                   </p>
                 )}
-                <ul id="archive-search-results" role="listbox" aria-label={isEn ? "Search results" : "搜索结果"} className="space-y-1">
+                <ul ref={resultsRef} id="archive-search-results" role="listbox" aria-label={isEn ? "Search results" : "搜索结果"} className="space-y-1">
                 {results.map((result, idx) => {
                   const isSelected = idx === selectedIndex;
                   const kindLabel = isEn ? (KIND_MAP_EN[result.kind] ?? result.kind) : result.kind;

@@ -127,7 +127,7 @@ export const RIDDLER_TRAIL: TrailStep[] = [
     when: { zh: "案发第 4–5 天深夜", en: "Days 4–5 · night" },
     title: { zh: "韦恩孤儿院", en: "Wayne orphanage" },
     line: {
-      zh: "谜题指向韦恩家捐出的旧庄园，后来改成的孤儿院早已烧毁，幼年的爱德华·纳什顿就在这里长大。蝙蝠侠和戈登在废墟墙上看到 RENEWAL IS A LIE，还看到托马斯·韦恩当年宣布设立“焕新基金”的竞选录像。",
+      zh: "谜题指向韦恩家捐出的旧庄园，后来改成的孤儿院早已烧毁，幼年的爱德华·纳什顿就在这里长大。蝙蝠侠和戈登在废墟墙上看到 RENEWAL IS A LIE，还看到托马斯·韦恩当年宣布设立“新生基金”的竞选录像。",
       en: "The riddle points to the old manor the Waynes gave away, later an orphanage, long since burned, where young Edward Nashton grew up. In the ruin the Batman and Gordon find RENEWAL IS A LIE on the wall and the campaign film in which Thomas Wayne announced the Renewal Fund.",
     },
     placeId: "orphanage",

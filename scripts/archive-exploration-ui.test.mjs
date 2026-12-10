@@ -4,6 +4,7 @@ import { spawn } from "node:child_process";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { waitForHydrationOnGoto, waitForLayoutMotion } from "./ui-test-helpers.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const base = "http://127.0.0.1:4195";
 const noOverflow = async page => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "no page overflow");
@@ -23,7 +24,7 @@ test("connected reading paths and independent full-screen gear comparisons", { t
   assert.ok(ready, log);
   browser = await chromium.launch({ headless: true });
   const newPage = async (width, locale, reducedMotion = "reduce") => {
-    const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion });
+    const page = waitForHydrationOnGoto(await browser.newPage({ viewport: { width, height: 844 }, reducedMotion }));
     page.setDefaultTimeout(10000);
     await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.abort());
     await page.addInitScript(locale => localStorage.setItem("sv_lang", JSON.stringify({ state: { locale }, version: 0 })), locale);
@@ -153,6 +154,7 @@ test("connected reading paths and independent full-screen gear comparisons", { t
     await form.locator(".gear-person-compare").click();
     const dialog = page.locator(".gear-comparison");
     await dialog.waitFor();
+    await waitForLayoutMotion(dialog);
     for (const image of await dialog.locator("figure img").all()) assert.ok((await image.boundingBox()).height > 120);
     for (const control of await dialog.locator("button, select").all()) {
       const box = await control.boundingBox();

@@ -19,8 +19,11 @@ test(
       ["node_modules/vite/bin/vite.js", "dev", "--host", "127.0.0.1", "--port", "4181"],
       { stdio: "pipe", detached: true },
     );
+    let serverLog = "";
+    for (const stream of [server.stdout, server.stderr]) stream.on("data", data => { serverLog = (serverLog + data).slice(-4000); });
     let browser;
     t.after(async () => {
+      if (server.exitCode !== null && server.exitCode !== 0) t.diagnostic(serverLog);
       await browser?.close();
       if (server.pid) {
         try {

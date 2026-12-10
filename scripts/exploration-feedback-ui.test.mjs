@@ -77,12 +77,12 @@ test("relationship selection and gallery feedback", { timeout: 180000 }, async t
     await focusIs(page.locator(".relation-person-detail [data-relation-heading]"));
     assert.equal(await page.locator(".relation-person-detail").getAttribute("id"), "person-thomas");
     // Filtering and camera controls stay usable after repeated selections.
-    await page.locator("#relations").getByRole("button", { name: /^宿敌 \(/ }).click();
+    await page.locator("#relations").getByRole("button", { name: /^敌对 \(/ }).click();
     assert.ok(await page.locator('.relation-edge-line[stroke-dasharray="5 4"]').count() > 0);
     await page.locator("#relations").getByRole("button", { name: /^全部关系/ }).click();
     const camera = page.locator(".relation-camera");
     const before = await camera.getAttribute("style");
-    await page.locator("#relations").getByRole("button", { name: "放大画布 (+)", exact: true }).click();
+    await page.locator("#relations").getByRole("button", { name: "放大 (+)", exact: true }).click();
     await page.waitForFunction(before => document.querySelector(".relation-camera")?.getAttribute("style") !== before, before);
     assert.notEqual(await camera.getAttribute("style"), before);
     const focusedPerson = await page.locator(".relation-person-detail").getAttribute("id");

@@ -159,8 +159,8 @@ function Recap() {
             {PLACES.map((rawPlace) => {
               const place = getLocalizedPlace(rawPlace, locale);
               return (
-                <li key={place.id}>
-                  <Link to="/places/$id" params={{ id: place.id }} className="group block">
+                <li key={place.id} data-reveal="">
+                  <Link to="/places/$id" params={{ id: place.id }} className="archive-card relative group block">
                     <div className="aspect-[16/9] overflow-hidden bg-elevated">
                       <img
                         src={place.image}
@@ -226,7 +226,7 @@ function Recap() {
 
               <div className="mt-12 space-y-10">
                 {work.sections.map((section) => (
-                  <section key={section.heading} className="grid gap-3 sm:grid-cols-12 sm:gap-8">
+                  <section key={section.heading} data-reveal="" className="grid gap-3 sm:grid-cols-12 sm:gap-8">
                     <h3 className="font-sans text-lg font-black tracking-tight sm:col-span-4">
                       {section.heading}
                     </h3>
@@ -292,8 +292,8 @@ function Recap() {
                 ? ROOT_KIND[work.kind]
                 : (work.kind === "confirmed" ? "Official Core Inspiration" : work.kind === "cited" ? "Direct Filmmaker Citation" : "Thematic & Visual Parallel");
               return (
-                <li key={work.id}>
-                  <Link to="/roots" hash={work.id} className="group block">
+                <li key={work.id} data-reveal="">
+                  <Link to="/roots" hash={work.id} className="archive-card relative group block">
                     <div className="flex aspect-[3/4] items-center justify-center overflow-hidden bg-elevated">
                       <img
                         src={work.image}
@@ -327,7 +327,7 @@ function Recap() {
             {BOARD.map((row, index) => {
               const rowEn = BOARD_EN[index];
               return (
-                <li key={row.who} className="bg-bg p-6">
+                <li key={row.who} data-reveal="" className="bg-bg p-6">
                   <p className="font-display text-sm font-semibold tracking-[0.22em] text-muted uppercase">
                     {isZh ? row.who : (rowEn?.who ?? row.who)}
                   </p>

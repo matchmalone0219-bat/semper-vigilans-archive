@@ -1,16 +1,17 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { createRootRoute, HeadContent, Outlet, Scripts, useRouter } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { HashTarget } from "@/components/hash-target";
 import { Atmosphere } from "@/components/atmosphere";
+import { HeaderSpotlight } from "@/components/header-spotlight";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import "@/components/archive-hover.css";
+import "@/components/archive-motion.css";
 import { SiteChrome } from "@/components/site-chrome";
 import { pageTitle, siteDescription } from "@/lib/film";
 import { useI18n } from "@/lib/i18n";
 import { canonicalUrl } from "@/lib/page-url";
-import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 
 const BASE_URL = import.meta.env.BASE_URL;
@@ -66,7 +67,10 @@ function HydrationMarker() {
 function LocaleMetadata() {
   const { locale } = useI18n();
   const router = useRouter();
+  const prevLocale = useRef(locale);
   useEffect(() => {
+    if (prevLocale.current === locale) return;
+    prevLocale.current = locale;
     void router.invalidate();
   }, [locale, router]);
   return null;
@@ -81,18 +85,12 @@ function AppShell() {
         <AuthProvider>
           <HashTarget />
           <Atmosphere />
+          <HeaderSpotlight />
           <ScrollReveal />
           <SiteChrome>
             <Outlet />
           </SiteChrome>
         </AuthProvider>
-        <Toaster
-          theme="dark"
-          position="bottom-center"
-          toastOptions={{
-            className: "!bg-surface !text-fg !border-border !shadow-none font-sans",
-          }}
-        />
     </>
   );
 }

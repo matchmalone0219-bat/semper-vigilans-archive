@@ -5,6 +5,7 @@ import { spawn } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { waitForHydrationOnGoto, waitForLayoutMotion } from "../ui-test-helpers.mjs";
 
 // Clicks a point that actually belongs to the element: the emblem's bounding-box centre is chest armour.
 export const insidePoint = (locator) => locator.evaluate(async (el) => {
@@ -47,6 +48,7 @@ export async function enterCaveArea(page, name) {
 export async function assertFullScreenPicker(page, viewport) {
   const picker = page.locator(".gear-form-picker");
   await picker.waitFor({ state: "visible" });
+  await waitForLayoutMotion(picker);
   const box = await picker.boundingBox();
   assert.ok(Math.abs(box.x) < 1 && Math.abs(box.y) < 1 && Math.abs(box.width - viewport.width) < 1 && Math.abs(box.height - viewport.height) < 1, "selection fills the viewport");
   const choices = picker.locator("[data-form-choice]");
@@ -74,6 +76,8 @@ export async function startGearPreview(t, port) {
     detached: true,
     env: { ...process.env, BROWSER: "none" },
   });
+  let log = "";
+  for (const stream of [server.stdout, server.stderr]) stream.on("data", data => { log = (log + data).slice(-4000); });
   let browser;
   t.after(async () => {
     await browser?.close();
@@ -95,7 +99,9 @@ export async function startGearPreview(t, port) {
     if (ready) break;
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
-  assert.ok(ready, "local gear preview starts");
+  assert.ok(ready, `local gear preview starts\n${log}`);
   browser = await chromium.launch({ headless: true });
+  const newPage = browser.newPage.bind(browser);
+  browser.newPage = async options => waitForHydrationOnGoto(await newPage(options));
   return { base, browser };
 }

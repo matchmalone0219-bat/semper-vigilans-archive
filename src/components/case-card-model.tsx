@@ -114,6 +114,10 @@ export default function CaseCardModelView({ model, open, turned, resetKey, unsea
     // A low light raking across from the left: it catches the raised lettering's edges (placed in fit()).
     const rake = new THREE.DirectionalLight(0xfff4e6, solid ? 0.9 : 0);
     camera.add(rake);
+    // A soft desk-flashlight following the pointer (in camera space), catching embossed ink and foil weave.
+    const inspectLight = new THREE.PointLight(0xfff1dc, 0, 4.8, 1.5);
+    inspectLight.position.set(0, 0.2, 0.8);
+    camera.add(inspectLight);
     if (solid) {
       hemi.intensity = 0.8;
       key.intensity = 1.9;
@@ -195,6 +199,9 @@ export default function CaseCardModelView({ model, open, turned, resetKey, unsea
     let lift = 0.72, zoom = 1, slideFrom: number | null = null;
     let frame = 0;
     let last = 0;
+    // Normalized pointer position (-1..1) driving the raking inspect light; settles back to rest on leave.
+    const lightNow = { x: 0, y: 0, active: 0 };
+    const lightTarget = { x: 0, y: 0, active: 0 };
     const backPage = new THREE.Group(); // the back page, also hinged at the fold
     card.add(backPage);
 
@@ -301,6 +308,27 @@ export default function CaseCardModelView({ model, open, turned, resetKey, unsea
         }
         moving = controls.update() || moving;
       }
+      if (!reduced) {
+        const lk = 1 - Math.exp(-dt * 9);
+        const easeLight = (v: number, to: number) => (Math.abs(to - v) < 0.002 ? to : v + (to - v) * lk);
+        lightNow.x = easeLight(lightNow.x, lightTarget.x);
+        lightNow.y = easeLight(lightNow.y, lightTarget.y);
+        lightNow.active = easeLight(lightNow.active, lightTarget.active);
+        if (
+          lightNow.x !== lightTarget.x ||
+          lightNow.y !== lightTarget.y ||
+          lightNow.active !== lightTarget.active
+        ) {
+          moving = true;
+        }
+        const dist = camera.position.distanceTo(controls.target);
+        // Subtle grazing offset across the card face so embossing, gloss ink and foil weave shimmer under the cursor.
+        inspectLight.position.set(lightNow.x * 1.15, lightNow.y * 0.95, Math.max(0.55, 0.9 - dist * 0.15));
+        inspectLight.intensity = (solid || foil ? 1.15 : 0.65) * lightNow.active;
+        if (solid) {
+          rake.position.set(-2.4 + lightNow.x * 1.1, 0.4 + lightNow.y * 0.8, 0.7 - dist);
+        }
+      }
       apply();
       if (wall) wall.position.set(0, 0, -(camera.position.distanceTo(controls.target) + 0.32));
       renderer.render(scene, camera);
@@ -387,12 +415,35 @@ export default function CaseCardModelView({ model, open, turned, resetKey, unsea
       if (press && phase === "sealed" && overFlap(event)) unseal();
     };
     const onPointerMove = (event: PointerEvent) => {
-      if (event.buttons) return;
+      if (event.buttons) {
+        if (lightTarget.active !== 0) {
+          lightTarget.active = 0;
+          invalidate();
+        }
+        return;
+      }
+      if (!reduced) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          lightTarget.x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+          lightTarget.y = Math.max(-1, Math.min(1, -((event.clientY - rect.top) / rect.height) * 2 + 1));
+          lightTarget.active = 1;
+          invalidate();
+        }
+      }
       renderer.domElement.style.cursor = phase === "sealed" && overFlap(event) ? "pointer" : "";
+    };
+    const onPointerLeave = () => {
+      if (lightTarget.active === 0 && lightTarget.x === 0 && lightTarget.y === 0) return;
+      lightTarget.x = 0;
+      lightTarget.y = 0;
+      lightTarget.active = 0;
+      invalidate();
     };
     renderer.domElement.addEventListener("pointerdown", onPointerDown);
     renderer.domElement.addEventListener("pointerup", onPointerUp);
     renderer.domElement.addEventListener("pointermove", onPointerMove);
+    renderer.domElement.addEventListener("pointerleave", onPointerLeave);
     const invalidate = () => {
       if (!frame && !disposed) frame = requestAnimationFrame(tick);
     };
@@ -637,6 +688,7 @@ export default function CaseCardModelView({ model, open, turned, resetKey, unsea
       renderer.domElement.removeEventListener("pointerdown", onPointerDown);
       renderer.domElement.removeEventListener("pointerup", onPointerUp);
       renderer.domElement.removeEventListener("pointermove", onPointerMove);
+      renderer.domElement.removeEventListener("pointerleave", onPointerLeave);
       renderer.domElement.removeEventListener("dblclick", onDoubleClick);
       hotspotElement?.removeEventListener("click", onHotspotClick);
       controls.removeEventListener("change", invalidate);

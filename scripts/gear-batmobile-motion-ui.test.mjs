@@ -42,13 +42,21 @@ async function cameraSpan(page, phase) {
     return { count: matrices.length, span: Math.max(...spans), roll: Math.max(spans[1], spans[4]) };
   }, phase);
 }
-async function sampleCamera(page, ms) {
+async function sampleCamera(page, ms, reduced) {
   await page.evaluate(() => { window.__cabinMatrices.length = 0; });
   await page.waitForTimeout(ms);
+  if (!reduced) {
+    // updateMatrixWorld can run twice per rendered frame. Wait for distinct
+    // rendered positions rather than counting two identical calls as two frames.
+    await page.waitForFunction(() => {
+      const frames = window.__cabinMatrices;
+      return frames.length > 1 && frames.some(frame => frame.matrix.some((value, index) => Math.abs(value - frames[0].matrix[index]) > 1e-5));
+    });
+  }
   return cameraSpan(page);
 }
 
-test("cockpit phases, real camera feedback and cleanup", { timeout: 160000 }, async t => {
+test("cockpit phases, real camera feedback and cleanup", { timeout: 360000 }, async t => {
   const { base, browser } = await startGearPreview(t, 4211);
   for (const [name, viewport, reducedMotion] of [
     ["desktop motion", { width: 1440, height: 1000 }, "no-preference"],
@@ -73,7 +81,7 @@ test("cockpit phases, real camera feedback and cleanup", { timeout: 160000 }, as
       assert.ok(await page.evaluate(() => window.__cabinMatrices.some(frame => frame.phase === "cranking" && frame.held === "true" && frame.powered === "true")), "the held ignition powers the gauges before the catch");
       const crank = await cameraSpan(page, "cranking"), caught = await cameraSpan(page, "catching");
       // Software-rendered browsers draw only a few frames a second, so idle is sampled long enough for several.
-      const idle = await sampleCamera(page, 1500);
+      const idle = await sampleCamera(page, 1500, reducedMotion === "reduce");
       await page.evaluate(async () => {
         window.__cabinMatrices.length = 0;
         const button = document.querySelector(".gear-batmobile-throttle");
@@ -106,14 +114,14 @@ test("cockpit phases, real camera feedback and cleanup", { timeout: 160000 }, as
       await page.keyboard.up("ArrowLeft");
       await page.locator(".gear-batmobile-cockpit-controls button").click();
       await page.waitForFunction(before => Math.abs(window.__lastCabinMatrix[2] - before) < .005, beforeLook[2]);
-      await page.locator(".gear-batmobile-step-out").click();
+      await page.locator(".gear-batmobile-step-out").press("Enter");
       await board(page); await phase(page, "idle");
-      await page.locator(".gear-batmobile-step-out").click();
+      await page.locator(".gear-batmobile-step-out").press("Enter");
       await page.locator(".gear-batmobile-engine-state button").click();
       await board(page); await phase(page, "off");
       // Leaving during the catch must cancel the lighting timer, not relight a stopped engine later.
       await press(page, ".gear-batmobile-ignite"); await phase(page, "catching"); await page.keyboard.up("Space");
-      await page.locator(".gear-batmobile-step-out").click();
+      await page.locator(".gear-batmobile-step-out").press("Enter");
       await page.locator(".gear-batmobile-engine-state button").click();
       await page.waitForTimeout(1400);
       await board(page); await phase(page, "off");

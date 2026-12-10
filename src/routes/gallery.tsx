@@ -62,15 +62,17 @@ function Gallery() {
           className="scroll-mt-28 border-t border-fg/10"
         >
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
-            <p className="font-display text-sm font-semibold tracking-[0.36em] text-blood-text uppercase">
-              {group.kicker} / {group.titleEn}
-            </p>
-            <h2 className="mt-3 font-sans text-4xl font-black tracking-tight sm:text-5xl">
-              {isZh ? group.title : group.titleEn}
-            </h2>
-            <p className="mt-4 max-w-[42em] text-pretty leading-relaxed text-muted">
-              {isZh ? group.intro : (GALLERY_INTROS_EN[group.id] ?? group.intro)}
-            </p>
+            <div data-reveal="">
+              <p className="font-display text-sm font-semibold tracking-[0.36em] text-blood-text uppercase">
+                {group.kicker} / {group.titleEn}
+              </p>
+              <h2 className="mt-3 font-sans text-4xl font-black tracking-tight sm:text-5xl">
+                {isZh ? group.title : group.titleEn}
+              </h2>
+              <p className="mt-4 max-w-[42em] text-pretty leading-relaxed text-muted">
+                {isZh ? group.intro : (GALLERY_INTROS_EN[group.id] ?? group.intro)}
+              </p>
+            </div>
             <div className="mt-10">
               <StillGrid stills={group.stills} featuredFirst locale={locale} feedback />
             </div>

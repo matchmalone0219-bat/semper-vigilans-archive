@@ -1,6 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Badge } from "@/components/ui/badge";
+import { useI18n } from "@/lib/i18n";
 
 type SourceLinkProps = {
   label: string;
@@ -12,40 +13,53 @@ type SourceLinkProps = {
 
 const TIER_META = {
   official: {
-    label: "官方资料",
+    label: { zh: "官方资料", en: "Official" },
     dot: "bg-emerald-400",
     variant: "official" as const,
-    tooltip: "官方信源 // 导演个人账号、制片厂公报或官方展陈实录",
+    tooltip: {
+      zh: "官方信源 // 导演个人账号、制片厂公报或官方展陈实录",
+      en: "Official source // Director posts, studio announcements, or official exhibition records",
+    },
   },
   press: {
-    label: "媒体报道",
+    label: { zh: "媒体报道", en: "Press" },
     dot: "bg-sky-400",
     variant: "press" as const,
-    tooltip: "媒体信源 // 主流影视期刊采写、现场专访或官方通告",
+    tooltip: {
+      zh: "媒体信源 // 主流影视期刊采写、现场专访或官方通告",
+      en: "Trade press // Major entertainment journalism, interviews, or official press releases",
+    },
   },
   set: {
-    label: "片场记录",
+    label: { zh: "片场记录", en: "On Set" },
     dot: "bg-amber-400",
     variant: "set" as const,
-    tooltip: "片场记录 // 外景目击路透、特技拍摄影像或市政交通管制记录",
+    tooltip: {
+      zh: "片场记录 // 外景目击路透、特技拍摄影像或市政交通管制记录",
+      en: "Set report // Location sightings, stunt footage, or municipal filming notices",
+    },
   },
   archive: {
-    label: "实物记录",
+    label: { zh: "实物记录", en: "Archive" },
     dot: "bg-violet-400",
     variant: "archive" as const,
-    tooltip: "收藏档案 // 二手实物、藏家实拍、历史零售页或收藏目录",
+    tooltip: {
+      zh: "收藏档案 // 二手实物、藏家实拍、历史零售页或收藏目录",
+      en: "Archive record // Physical items, collector photos, historical listings, or catalogs",
+    },
   },
 } as const;
 
 export function SourceLink({ label, href, tier, className }: SourceLinkProps) {
+  const { locale } = useI18n();
   const meta = tier ? TIER_META[tier] : null;
 
   return (
     <div className={cn("mt-2 flex flex-wrap items-center gap-2 text-xs leading-relaxed text-muted", className)}>
       {meta ? (
-        <span title={meta.tooltip}>
+        <span title={meta.tooltip[locale]}>
           <Badge variant={meta.variant} dotColor={meta.dot} size="sm">
-            {meta.label}
+            {meta.label[locale]}
           </Badge>
         </span>
       ) : null}

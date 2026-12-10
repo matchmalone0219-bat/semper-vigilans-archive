@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { HomeEntries } from "@/components/home-entries";
@@ -23,6 +23,40 @@ export const Route = createFileRoute("/")({
 function Home() {
   const [activeVideo, setActiveVideo] = useState<LogVideo | null>(null);
   const { locale, t } = useI18n();
+  const heroBgRef = useRef<HTMLImageElement>(null);
+  const prologueRef = useRef<HTMLElement>(null);
+  const prologueBgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let rafId = 0;
+    const updateParallax = () => {
+      rafId = 0;
+      const vh = window.innerHeight || 1;
+      const y = window.scrollY;
+      if (heroBgRef.current && y <= vh * 1.4) {
+        const offset = Math.min(48, Math.max(0, y * 0.22));
+        heroBgRef.current.style.setProperty("--hero-parallax", `${offset.toFixed(1)}px`);
+      }
+      if (prologueRef.current && prologueBgRef.current) {
+        const rect = prologueRef.current.getBoundingClientRect();
+        if (rect.bottom >= 0 && rect.top <= vh) {
+          const progress = (vh - rect.top) / (vh + rect.height) - 0.5;
+          const offset = Math.max(-28, Math.min(28, progress * -52));
+          prologueBgRef.current.style.setProperty("--prologue-parallax", `${offset.toFixed(1)}px`);
+        }
+      }
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateParallax);
+    };
+    updateParallax();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   // Holdings counted from the data, so the cards never drift from what the sections contain.
   const logCount = LOG.filter((entry) => !entry.upcoming).length;
@@ -69,11 +103,16 @@ function Home() {
   return (
     <main>
       {/* Hero Section */}
-      <section className="relative isolate min-h-svh overflow-hidden">
+      <section data-spotlight-stage className="relative isolate min-h-svh overflow-hidden">
         <img
+          ref={heroBgRef}
           src="/media/hero-winter.jpg"
-          alt="蝙蝠侠立于屋顶，俯瞰暮色与积云下的哥谭"
-          className="absolute inset-0 size-full object-cover object-[68%_center]"
+          alt={
+            locale === "zh"
+              ? "蝙蝠侠立于屋顶，俯瞰暮色与积云下的哥谭"
+              : "Batman standing on a rooftop overlooking Gotham beneath twilight clouds"
+          }
+          className="home-hero-bg absolute inset-0 size-full object-cover object-[68%_center]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/60 to-bg/25" />
         <div className="absolute inset-0 bg-gradient-to-r from-bg/55 to-transparent" />
@@ -112,14 +151,15 @@ function Home() {
       </section>
 
       {/* 01 / Prologue · 完整背景序言（带暗调雪景氛围过渡） */}
-      <section className="relative isolate overflow-hidden border-b border-fg/10">
+      <section ref={prologueRef} className="relative isolate overflow-hidden border-b border-fg/10">
         <img
+          ref={prologueBgRef}
           src="/media/p2-snow1.jpg"
           alt=""
           aria-hidden="true"
           loading="lazy"
           decoding="async"
-          className="pointer-events-none absolute inset-0 size-full object-cover opacity-55 brightness-110 contrast-110"
+          className="home-prologue-bg pointer-events-none absolute inset-0 size-full object-cover opacity-55 brightness-110 contrast-110"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-bg/80 via-bg/35 to-bg/85" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg/75 via-bg/20 to-transparent" />
@@ -138,8 +178,8 @@ function Home() {
           <div className="space-y-6" data-reveal>
             <p className="text-pretty leading-relaxed text-muted sm:text-base">
               {locale === "zh"
-                ? `前作《新蝙蝠侠》（The Batman）以谜语人引爆防洪大坝、暴洪淹没哥谭落幕；而在衍生限定剧《企鹅人》（The Penguin）中，奥兹·科布（Oz Cobb）夺取地下黑道王座数周后，整座城市步入严酷凛冬，《新蝙蝠侠2》（The Batman: Part II）的故事由此正式拉开帷幕。续集以「Semper Vigilans」（永远警惕）为项目代号在英国展开主摄影。2026 年 10 月 16 日，华纳兄弟与 DC Studios 宣布史蒂文·索德伯格进组，协助马特·里夫斯完成最后数周主体拍摄；里夫斯澄清自己并未退出，北美档期仍为 ${FILM.releaseLabel}。`
-                : `The Batman (2022) concluded with the seawall breach submerging Gotham under catastrophic floods. Following Oz Cobb's rise to the underworld throne in The Penguin, the city plunges into a bitter winter as The Batman: Part II unfolds. Principal photography began in the UK under the production codename 'Semper Vigilans'. On October 16, 2026, Warner Bros. and DC Studios said Steven Soderbergh is helping Matt Reeves finish the final weeks of principal photography. Reeves clarified that he is not leaving the film, and the ${FILM.releaseLabelEn} release date stands.`}
+                ? `前作《新蝙蝠侠》（The Batman）以谜语人引爆防洪大坝、暴洪淹没哥谭落幕；而在衍生限定剧《企鹅人》（The Penguin）中，奥兹·科布（Oz Cobb）夺取地下黑道王座数周后，整座城市步入严酷凛冬，《新蝙蝠侠2》（The Batman: Part II）的故事由此正式拉开帷幕。续集以「Semper Vigilans」（永远警惕）为项目代号在英国展开主摄影。2026 年 10 月 16 日，华纳兄弟与 DC Studios 宣布史蒂文·索德伯格进组，协助马特·里夫斯完成最后数周主体拍摄，北美档期仍为 ${FILM.releaseLabel}。`
+                : `The Batman (2022) concluded with the seawall breach submerging Gotham under catastrophic floods. Following Oz Cobb's rise to the underworld throne in The Penguin, the city plunges into a bitter winter as The Batman: Part II unfolds. Principal photography began in the UK under the production codename 'Semper Vigilans'. On October 16, 2026, Warner Bros. and DC Studios said Steven Soderbergh is helping Matt Reeves finish the final weeks of principal photography, and the ${FILM.releaseLabelEn} release date stands.`}
             </p>
             <p className="text-pretty leading-relaxed text-muted sm:text-base">
               {locale === "zh"
@@ -195,6 +235,7 @@ function Home() {
       {activeVideo && (
         <ArchiveModal label={activeVideo.title} onClose={() => setActiveVideo(null)}>
         <div
+          data-modal-backdrop
           className="fixed inset-0 z-[100] flex items-center justify-center bg-bg/90 p-4 backdrop-blur-md"
           onClick={() => setActiveVideo(null)}
         >

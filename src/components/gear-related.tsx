@@ -68,7 +68,9 @@ function FrameStrip({ frames, current, available, label, onPick, loadImages }: {
       {frames.map((entry, index) => (
         <button key={index} type="button" disabled={!available(index)} aria-pressed={current === index}
           aria-label={locale === "zh" ? `第 ${index + 1} 张` : `Frame ${index + 1}`} onClick={() => onPick(index)}>
-          <img src={loadImages ? entry.thumb ?? entry.src : undefined} alt="" style={{ objectPosition: entry.position }} loading="lazy" />
+          {loadImages ? (
+            <img src={entry.thumb ?? entry.src} alt="" style={{ objectPosition: entry.position }} loading="lazy" />
+          ) : null}
           <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
         </button>
       ))}
@@ -213,12 +215,14 @@ export function GearRelatedCorvette({ item, onRecord }: PanelProps) {
     <article ref={ref} className="gear-related-panel" data-related="corvette">
       <PanelHeading item={item} title={text(COPY.corvette.title)} />
       <div className="gear-related-stage gear-corvette-stage" data-shot={frame >= 0 ? "true" : "false"}>
-        {CORVETTE_FRAMES.map((entry, index) => (
-          <img key={index} src={visible && (index === Math.max(frame, 0) || taken.has(index)) ? entry.src : undefined} alt={index === Math.max(frame, 0) ? text(entry.caption) : ""}
-            aria-hidden={index === Math.max(frame, 0) ? undefined : true}
-            data-active={index === Math.max(frame, 0) ? "true" : "false"}
-            style={{ objectPosition: entry.position }} loading="lazy" draggable={false} />
-        ))}
+        {CORVETTE_FRAMES.map((entry, index) =>
+          visible && (index === Math.max(frame, 0) || taken.has(index)) ? (
+            <img key={index} src={entry.src} alt={index === Math.max(frame, 0) ? text(entry.caption) : ""}
+              aria-hidden={index === Math.max(frame, 0) ? undefined : true}
+              data-active={index === Math.max(frame, 0) ? "true" : "false"}
+              style={{ objectPosition: entry.position }} loading="lazy" draggable={false} />
+          ) : null,
+        )}
 
         <CorvetteViewfinder frame={frame} total={CORVETTE_FRAMES.length} text={text} />
 
@@ -345,7 +349,7 @@ export function GearRelatedSignal({ item, onRecord }: PanelProps) {
       <div ref={stage} className="gear-related-stage gear-signal-stage" data-lit={lit ? "true" : "false"}
         data-frame={frame} data-pulling={pulling ? "true" : "false"} data-model={modelReady ? "ready" : "loading"}>
         <div className="gear-signal-model" data-active={frame === 0 ? "true" : "false"} aria-hidden={frame === 0 ? undefined : true}>
-          <img className="gear-signal-poster" src={visible ? SIGNAL_POSTER : undefined} alt="" draggable={false} />
+          {visible ? <img className="gear-signal-poster" src={SIGNAL_POSTER} alt="" draggable={false} /> : null}
           {near ? (
             <Suspense fallback={null}>
               <SignalLamp lit={lit} onToggle={toggle} onReady={() => setModelReady(true)}
@@ -353,10 +357,10 @@ export function GearRelatedSignal({ item, onRecord }: PanelProps) {
             </Suspense>
           ) : null}
         </div>
-        {SIGNAL_FRAMES.map((entry, index) => index === 0 ? null : (
-          <img key={entry.src} src={visible && index === frame ? entry.src : undefined} alt={index === frame ? text(entry.caption) : ""}
-            aria-hidden={index === frame ? undefined : true} data-frame={index}
-            data-active={index === frame ? "true" : "false"} loading="lazy" draggable={false} />
+        {SIGNAL_FRAMES.map((entry, index) => index === 0 || !visible || index !== frame ? null : (
+          <img key={entry.src} src={entry.src} alt={text(entry.caption)}
+            data-frame={index}
+            data-active="true" loading="lazy" draggable={false} />
         ))}
         {shown.credit ? <span className="gear-related-credit">{text(shown.credit)}</span> : null}
       </div>

@@ -4,6 +4,7 @@ import {
   SITEMAP_SKIP,
   buildRobots,
   buildSitemap,
+  htmlForRoute,
   pageUrl,
   publicBase,
   sitemapUrls,
@@ -42,4 +43,13 @@ test("pageUrl keeps trailing slashes consistent with canonicals", () => {
   assert.equal(pageUrl("/", "https://archive.batcavecn.com"), "https://archive.batcavecn.com/");
   assert.equal(pageUrl("/places/arkham", "https://archive.batcavecn.com/"), "https://archive.batcavecn.com/places/arkham/");
   assert.equal(pageUrl("/gear/", "https://example.com/archive/"), "https://example.com/archive/gear/");
+});
+
+test("htmlForRoute gives /people/relations its own title and description", () => {
+  const template = `<title>Default</title><meta name="description" content="Default" /><link rel="canonical" href="https://example.com/" /><meta property="og:title" content="Default" /><meta property="og:description" content="Default" /><meta property="og:url" content="https://example.com/" />`;
+  const rendered = htmlForRoute(template, "people/relations");
+  assert.match(rendered, /<title>人物关系网 · Semper Vigilans<\/title>/);
+  assert.match(rendered, /<meta property="og:title" content="人物关系网 · Semper Vigilans" \/>/);
+  assert.match(rendered, /关系网/);
+  assert.match(rendered, /<link rel="canonical" href="https:\/\/matchmalone0219-bat\.github\.io\/semper-vigilans-archive\/people\/relations\/" \/>/);
 });

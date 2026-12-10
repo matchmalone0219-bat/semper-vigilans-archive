@@ -11,13 +11,13 @@ import { GearOrbitRing } from './gear-orbit-ring';
 import './gear-batmobile.css';
 
 const Cockpit = lazy(() => import('./gear-batmobile-cockpit'));
-// Headlamp centres per exterior view (percent of the 1600 × 1000 render), estimated from the renders.
+// The engine teardown loads only when someone opens it from the rear engine's card.
+const EngineTeardown = lazy(() => import('./gear-batmobile-v8'));
+// Lens centres projected from the native assembly into each forward-facing view.
 const HEADLIGHTS: Partial<Record<string, [number, number][]>> = {
-  front: [[33, 64], [67, 64]],
-  'front-left': [[13, 52], [30, 58]],
-  'front-right': [[87, 52], [70, 58]],
-  left: [[9, 40]],
-  right: [[91, 40]],
+  'front': [[34.54, 63.68], [65.46, 63.68]],
+  'front-left': [[16.07, 54.25], [32.97, 59.87]],
+  'front-right': [[67.03, 59.87], [83.93, 54.25]],
 };
 // X-ray shows what the bodywork hides; the bodywork itself is selected outside it.
 const INSIDE_PARTS: BatmobilePartId[] = ['frame', 'cage', 'engine', 'cockpit', 'wheels'];
@@ -44,6 +44,7 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
   const [selected, setSelected] = useState<BatmobilePartId | null>(null);
   const [inside, setInside] = useState(false);
   const [boarding, setBoarding] = useState(false);
+  const [teardown, setTeardown] = useState(false);
   // X-ray: a lens follows the pointer while X is held, or the whole view switches over.
   const [xray, setXray] = useState(false);
   const [narrow, setNarrow] = useState(false);
@@ -104,6 +105,15 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
     setInside(false); setRedline(false);
     if (engineOn) { rpmRef.current = IDLE_RPM; setRpm(IDLE_RPM); setJolt(j => j + 1); }
     requestAnimationFrame(() => stage.current?.focus({ preventScroll: true }));
+  }
+  // The engine teardown replaces the exterior; Back to the car returns to the engine still selected.
+  function openTeardown() {
+    setXray(false); setTeardown(true);
+    requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('.gear-batmobile-step-out')?.focus({ preventScroll: true }));
+  }
+  function closeTeardown() {
+    setTeardown(false);
+    requestAnimationFrame(() => root.current?.querySelector<HTMLElement>('.gear-batmobile-selection .gear-batmobile-board')?.focus({ preventScroll: true }));
   }
   function stopEngine() {
     cancelAnimationFrame(bootFrame.current); cancelAnimationFrame(throttleFrame.current);
@@ -289,11 +299,12 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
     onKeyDown: (event: ReactKeyboardEvent) => { if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) { event.preventDefault(); down(); } },
     onKeyUp: (event: ReactKeyboardEvent) => { if (event.key === ' ' || event.key === 'Enter') up(); },
   });
-  return <section ref={root} className="gear-batmobile" tabIndex={-1} aria-label={COPY.title[locale]} data-view={view.id} data-mode={inside ? 'cockpit' : 'exterior'}
+  return <section ref={root} className="gear-batmobile" tabIndex={-1} aria-label={COPY.title[locale]} data-view={view.id} data-mode={inside ? 'cockpit' : teardown ? 'engine' : 'exterior'}
     onKeyDown={event => {
       if (dialogOpen || engineVideoDialog.current?.open || event.key !== 'Escape') return;
       event.preventDefault(); event.stopPropagation();
       if (inside) stepOut();
+      else if (teardown) closeTeardown();
       else if (selected) cancelSelection(); else onBack();
     }}>
     <dialog ref={engineVideoDialog} className="gear-batmobile-engine-video" aria-label={locale === 'zh' ? '蝙蝠车引擎启动' : 'Batmobile engine ignition'}
@@ -311,8 +322,9 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
     </dialog>
     <GearStageBackdrop />
     <GearStageBar onBack={onBack} title={COPY.title[locale]} subtitle={imageFailed ? COPY.reference[locale] : undefined}
-      action={inside ? <button type="button" className="gear-batmobile-step-out" onClick={stepOut}>{COPY.exterior[locale]}</button> : null} />
-    <div hidden={inside}>
+      action={inside ? <button type="button" className="gear-batmobile-step-out" onClick={stepOut}>{COPY.exterior[locale]}</button>
+        : teardown ? <button type="button" className="gear-batmobile-step-out" onClick={closeTeardown}>{COPY.backToCar[locale]}</button> : null} />
+    <div hidden={inside || teardown}>
       <div ref={stage} key={`jolt-${jolt}`} className="gear-batmobile-stage" tabIndex={0} role="group" aria-label={`${view.name[locale]} · ${COPY.rotate[locale]}`}
         data-focused={Boolean(focus)} data-running={engineOn && !inside} data-boarding={boarding} data-xray={lensOn}
         style={{ '--board-x': `${shapes.cockpit?.focus[0] ?? 50}%`, '--board-y': `${shapes.cockpit?.focus[1] ?? 45}%` } as CSSProperties} onKeyDown={event => {
@@ -430,7 +442,10 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
         <div className="gear-batmobile-selection-actions">
           {part.id === 'cockpit'
             ? <button type="button" className="gear-batmobile-board" disabled={boarding} onClick={enterCockpit}>{COPY.enter[locale]}</button>
-            : <button type="button" aria-haspopup="dialog" onClick={() => onDossier(part.id)}>{locale === 'zh' ? '查看档案' : 'View dossier'}<Expand size={13} aria-hidden="true" /></button>}
+            : <>
+              {part.id === 'engine' ? <button type="button" className="gear-batmobile-board" onClick={openTeardown}>{COPY.teardown[locale]}</button> : null}
+              <button type="button" aria-haspopup="dialog" onClick={() => onDossier(part.id)}>{locale === 'zh' ? '查看档案' : 'View dossier'}<Expand size={13} aria-hidden="true" /></button>
+            </>}
         </div>
       </div> : null}
     </div>
@@ -451,9 +466,12 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
         </div>
       </div> : null}
     </div>
-    <GearStageFooter hint={(inside ? COPY.head : COPY.rotate)[locale]}>
+    {teardown ? <div className="gear-batmobile-teardown">
+      <Suspense fallback={<p role="status">{locale === 'zh' ? '正在载入引擎…' : 'Loading the engine…'}</p>}><EngineTeardown active={!dialogOpen} /></Suspense>
+    </div> : null}
+    <GearStageFooter hint={(inside ? COPY.head : teardown ? COPY.teardownHint : COPY.rotate)[locale]}>
       {/* While a part is selected its own card carries its action: the dossier, or boarding for the cockpit. */}
-      <button type="button" className="gear-form-dossier" aria-haspopup="dialog" hidden={Boolean(part) && !inside} onClick={() => onDossier()}>{COPY.archive[locale]}</button>
+      <button type="button" className="gear-form-dossier" aria-haspopup="dialog" hidden={Boolean(part) && !inside && !teardown} onClick={() => onDossier(teardown ? 'engine' : undefined)}>{COPY.archive[locale]}</button>
     </GearStageFooter>
   </section>;
 }

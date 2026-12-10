@@ -1,10 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   COMMANDS,
-  DECODED_MESSAGES,
   RATA_INTRO,
-  RIDDLER_CIPHER_ALPHABET,
   TESTS,
   clearProgress,
   loadProgress,
@@ -14,9 +12,11 @@ import {
 import { pageTitle } from "@/lib/film";
 import { RiddlerTerminal } from "@/components/riddler-terminal";
 import { GcpdSeizurePage } from "@/components/gcpd-seizure-page";
+import { CipherWorkbench } from "@/components/cipher-workbench";
 import { Lightbox } from "@/components/lightbox";
 import { ArchiveModal } from "@/components/archive-modal";
-import { useI18n, RATA_INTRO_EN, CIPHER_SHAPES_EN, RATA_STILLS_EN } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
+import { RATA_INTRO_EN, RATA_STILLS_EN } from "@/lib/i18n/rataalada-en";
 
 export const Route = createFileRoute("/rataalada")({
   head: () => ({
@@ -43,6 +43,35 @@ function Rataalada() {
   const [open, setOpen] = useState<string | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<"files" | "cipher">("files");
+  const [cipherSubTab, setCipherSubTab] = useState<"encode" | "decode" | "ref">("encode");
+  const [cipherPuzzleId, setCipherPuzzleId] = useState<string | undefined>(undefined);
+  const [cipherPlainText, setCipherPlainText] = useState<string | undefined>(undefined);
+
+  // Support deep links from /cases (e.g. /rataalada#decode=card-01 or #cipher).
+  useEffect(() => {
+    const applyHash = () => {
+      const raw = window.location.hash.replace(/^#/, "");
+      if (!raw) return;
+      if (raw === "cipher") {
+        setActiveTab("cipher");
+        setCipherSubTab("encode");
+        setPanelOpen(true);
+        return;
+      }
+      if (raw.startsWith("decode=")) {
+        const id = raw.slice("decode=".length).trim();
+        if (id) {
+          setCipherPuzzleId(id);
+          setCipherSubTab("decode");
+          setActiveTab("cipher");
+          setPanelOpen(true);
+        }
+      }
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, []);
 
   const localizedStills = stills.map((still) => {
     const localized = isEn ? RATA_STILLS_EN[still.file] : undefined;
@@ -61,12 +90,12 @@ function Rataalada() {
     <main className="crt-page flex h-dvh flex-col">
       {!seized ? (
       <header className="relative z-20 flex shrink-0 items-center justify-between gap-3 border-b border-phosphor/20 px-3 py-2 font-mono text-phosphor sm:px-4">
-        <p className="min-w-0 truncate text-xs tracking-[0.18em] uppercase sm:text-sm">
+        <h1 className="min-w-0 truncate text-xs font-normal tracking-[0.18em] uppercase sm:text-sm">
           Rataalada.com
           <span className="ml-2 text-phosphor/55">
             {isEn ? "Terminal & Cipher Key" : "终端与密码本"}
           </span>
-        </p>
+        </h1>
         <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
@@ -106,6 +135,10 @@ function Rataalada() {
               setActiveTab("files");
               setPanelOpen(true);
             }}
+            onOpenCipher={() => {
+              setActiveTab("cipher");
+              setPanelOpen(true);
+            }}
             onRestart={() => {
               clearProgress();
               setStills([]);
@@ -120,6 +153,14 @@ function Rataalada() {
           <RiddlerTerminal
             key={terminalKey}
             keyboardPaused={panelOpen || open !== null}
+            onOpenCipher={() => {
+              setActiveTab("cipher");
+              setPanelOpen(true);
+            }}
+            onEncodeText={(text) => {
+              setCipherPlainText(text);
+              setCipherSubTab("encode");
+            }}
             onUnlock={(next, file) => {
               setStills(next);
               if (file) {
@@ -143,7 +184,7 @@ function Rataalada() {
 
         {panelOpen ? (
           <ArchiveModal label={isEn ? "Files & Cipher Key" : "档案与密码本"} onClose={() => setPanelOpen(false)} portal={false}>
-          <aside className="absolute inset-y-0 right-0 z-20 flex w-full max-w-md flex-col border-l border-phosphor/25 bg-crt/95 font-mono text-phosphor backdrop-blur-sm sm:w-[26rem]">
+          <aside className={`absolute inset-y-0 right-0 z-20 flex w-full flex-col border-l border-phosphor/25 bg-crt/95 font-mono text-phosphor backdrop-blur-sm ${activeTab === "cipher" ? "max-w-lg sm:w-[30rem]" : "max-w-md sm:w-[26rem]"}`}>
             <div className="flex items-center justify-between gap-2 border-b border-phosphor/20 px-3 py-2">
               <div className="flex gap-3 text-xs tracking-[0.18em] uppercase">
                 <button
@@ -216,54 +257,12 @@ function Rataalada() {
                   </ul>
                 )
               ) : (
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-sm font-bold tracking-wider text-phosphor uppercase">
-                      {isEn ? "26-Letter Geometric Cipher Key" : "26 字母几何密码代换表 (Cipher Key)"}
-                    </h3>
-                    <p className="mt-1 text-xs text-phosphor/70 leading-relaxed">
-                      {isEn
-                        ? "The Riddler's custom geometric substitution cipher system used in letters and crime scene scrawls:"
-                        : "谜语人用于手写信件与现场题字的定制几何符号代换体系："}
-                    </p>
-                    <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
-                      {RIDDLER_CIPHER_ALPHABET.map((item) => (
-                        <div
-                          key={item.letter}
-                          className="flex items-center justify-between border border-phosphor/20 bg-phosphor/5 px-2.5 py-1.5"
-                        >
-                          <span className="font-bold text-phosphor">{item.letter}</span>
-                          <span className="text-base text-phosphor">{item.symbol}</span>
-                          <span className="text-[10px] text-phosphor/60">
-                            {isEn && CIPHER_SHAPES_EN[item.shapeName]
-                              ? CIPHER_SHAPES_EN[item.shapeName]
-                              : item.shapeName}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="border-t border-phosphor/20 pt-4">
-                    <h3 className="text-sm font-bold tracking-wider text-phosphor uppercase">
-                      {isEn ? "Film Ciphers & Verbatim Decryptions" : "全片核心密电逐字破译对照"}
-                    </h3>
-                    <div className="mt-3 space-y-4">
-                      {DECODED_MESSAGES.map((msg) => (
-                        <div key={msg.id} className="border border-phosphor/20 bg-phosphor/5 p-3 text-xs">
-                          <p className="font-bold text-phosphor">
-                            {isEn ? msg.sourceEn : msg.source}
-                          </p>
-                          <p className="text-[10px] text-phosphor/60">{msg.sourceEn}</p>
-                          <p className="mt-2 text-phosphor/80 font-mono">
-                            {isEn ? "Decrypted: " : "原文解密："}{msg.decodedEn}
-                          </p>
-                          {!isEn ? <p className="mt-1 text-phosphor/90">{msg.decodedZh}</p> : null}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                <CipherWorkbench
+                  isEn={isEn}
+                  initialSubTab={cipherSubTab}
+                  initialPuzzleId={cipherPuzzleId}
+                  initialPlainText={cipherPlainText}
+                />
               )}
 
               <div className="mt-8 border-t border-phosphor/20 pt-4 text-xs leading-relaxed text-phosphor/60 space-y-3">

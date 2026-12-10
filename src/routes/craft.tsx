@@ -1,8 +1,14 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ALIASES, CITIES, CRAFT_INTRO, LENS, SOUNDTRACK_TRACKS, THEMES } from "@/lib/craft";
+import { PLACE_MAP } from "@/lib/places";
 import { pageTitle } from "@/lib/film";
 import { ChapterNav } from "@/components/chapter-nav";
+import { CraftMotifPlayer } from "@/components/craft-motif-player";
+import { CraftLocationCompare } from "@/components/craft-location-compare";
+import { cn } from "@/lib/cn";
 import { useI18n } from "@/lib/i18n";
+import { getLocalizedPlace } from "@/lib/i18n/places-en";
 import {
   CRAFT_INTRO_EN,
   getLocalizedTheme,
@@ -22,6 +28,9 @@ export const Route = createFileRoute("/craft")({
 function Craft() {
   const { locale } = useI18n();
   const isZh = locale === "zh";
+  const [cityFilter, setCityFilter] = useState<string>("all");
+  const totalPins = CITIES.reduce((sum, city) => sum + city.pins.length, 0);
+  const visibleCities = cityFilter === "all" ? CITIES : CITIES.filter((city) => city.id === cityFilter);
 
   return (
     <main className="archive-refined craft-page">
@@ -109,6 +118,8 @@ function Craft() {
               </nav>
             </div>
           </div>
+
+          <CraftMotifPlayer isZh={isZh} />
 
           <div className="mt-16 space-y-20">
             {THEMES.map((rawTheme) => {
@@ -393,6 +404,7 @@ function Craft() {
                   <a
                     key={row.heard}
                     href={`#${row.mapsTo}`}
+                    onClick={() => setCityFilter("all")}
                     className="archive-row-link grid min-h-11 gap-2 py-4 sm:grid-cols-12 sm:gap-8"
                   >
                     <p className="font-sans text-sm font-black tracking-tight sm:col-span-3 text-blood">
@@ -406,9 +418,42 @@ function Craft() {
               })}
             </div>
           </div>
+
+          <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-fg/10 pt-6">
+            <span className="mr-1 font-display text-xs font-semibold tracking-[0.18em] text-faint uppercase">
+              {isZh ? "城市筛选:" : "City Filter:"}
+            </span>
+            <button
+              type="button"
+              aria-pressed={cityFilter === "all"}
+              onClick={() => setCityFilter("all")}
+              className={cn(
+                "archive-choice flex items-center gap-1.5 font-display text-xs tracking-[0.14em] uppercase",
+                cityFilter === "all" ? "font-bold" : "text-muted hover:text-fg",
+              )}
+            >
+              <span>{isZh ? "全部城市" : "All Cities"}</span>
+              <span className="font-mono text-2xs opacity-75">({totalPins})</span>
+            </button>
+            {CITIES.map((city) => (
+              <button
+                key={city.id}
+                type="button"
+                aria-pressed={cityFilter === city.id}
+                onClick={() => setCityFilter(city.id)}
+                className={cn(
+                  "archive-choice flex items-center gap-1.5 font-display text-xs tracking-[0.14em] uppercase",
+                  cityFilter === city.id ? "font-bold" : "text-muted hover:text-fg",
+                )}
+              >
+                <span>{isZh ? city.city : city.cityEn}</span>
+                <span className="font-mono text-2xs opacity-75">({city.pins.length})</span>
+              </button>
+            ))}
+          </div>
         </section>
 
-        {CITIES.map((city) => {
+        {visibleCities.map((city) => {
           const cityEn = CITIES_EN[city.id];
           return (
             <section key={city.id} id={city.id} className="scroll-mt-24">
@@ -424,13 +469,28 @@ function Craft() {
               <ul className="mt-8 space-y-12">
                 {city.pins.map((pin, pinIndex) => {
                   const pinEn = cityEn?.pins[pinIndex];
+                  const rawPlace = pin.placeId ? PLACE_MAP[pin.placeId] : undefined;
+                  const linkedPlace = rawPlace ? getLocalizedPlace(rawPlace, locale) : undefined;
                   return (
                     <li key={pin.id} id={pin.id} className="scroll-mt-24 grid gap-6 lg:grid-cols-12">
-                      <img
-                        src={pin.image}
-                        alt={pin.imageAlt}
-                        className="aspect-[16/9] w-full object-cover lg:col-span-5"
-                      />
+                      {linkedPlace ? (
+                        <div className="lg:col-span-5">
+                          <CraftLocationCompare
+                            realSrc={pin.image}
+                            realAlt={pin.imageAlt}
+                            filmSrc={linkedPlace.image}
+                            filmAlt={linkedPlace.imageAlt}
+                            placeName={linkedPlace.name}
+                            isZh={isZh}
+                          />
+                        </div>
+                      ) : (
+                        <img
+                          src={pin.image}
+                          alt={pin.imageAlt}
+                          className="aspect-[16/9] w-full object-cover lg:col-span-5"
+                        />
+                      )}
                       <div className="lg:col-span-7">
                         <p className="font-display text-xs font-semibold tracking-[0.2em] text-blood uppercase">
                           {isZh ? pin.filmAs : (pinEn?.filmAs ?? pin.filmAs)}

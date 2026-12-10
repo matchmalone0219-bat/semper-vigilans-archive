@@ -481,20 +481,27 @@ export default function GothamCityModel(props: Props) {
     renderer.domElement.addEventListener("webglcontextlost", onLost);
     // The sea only moves while the model is on screen, the tab is visible and motion is allowed;
     // otherwise the scene renders on demand as before.
-    const clock = new THREE.Clock(false);
+    let running = false;
+    let elapsedSeconds = 0;
+    let lastStamp = 0;
     let onScreen = false;
     function animate() {
       const active = onScreen && document.visibilityState === "visible" && !reducedMotion.matches && !disposed;
-      if (active && !clock.running) {
-        clock.start();
+      if (active && !running) {
+        running = true;
+        lastStamp = performance.now();
         renderer.setAnimationLoop(() => {
-          sea.update(clock.getElapsedTime());
+          const now = performance.now();
+          elapsedSeconds += (now - lastStamp) / 1000;
+          lastStamp = now;
+          sea.update(elapsedSeconds);
           renderer.render(scene, camera);
         });
-      } else if (!active && clock.running) {
-        clock.stop();
+      } else if (!active && running) {
+        running = false;
+        elapsedSeconds += (performance.now() - lastStamp) / 1000;
         renderer.setAnimationLoop(null);
-        sea.update(clock.elapsedTime, !reducedMotion.matches);
+        sea.update(elapsedSeconds, !reducedMotion.matches);
         if (!disposed) renderer.render(scene, camera);
       }
     }

@@ -289,3 +289,29 @@ test("Batmobile parts follow the art book and each has its own dossier page", ()
   assert.match(BATMOBILE_PART_RECORDS["batmobile-wheels"].design.zh, /蝙蝠胎纹/);
   assert.match(BATMOBILE_PART_RECORDS["batmobile-cage"].designDetails[1].en, /100% durability/);
 });
+
+test("gear-suit-meta stays in sync with full Batsuit geometry modules", () => {
+  const { BODY_MATERIALS } = jiti(join(root, "src/lib/gear-front-materials.ts"));
+  const { BODY_VIEW_HOTSPOTS, PERSON_FORM_PORTRAITS } = jiti(join(root, "src/lib/gear-turntable-assets.ts"));
+  const { BODY_REGION_OUTLINES } = jiti(join(root, "src/lib/gear-body-regions.ts"));
+  const meta = jiti(join(root, "src/lib/gear-suit-meta.ts"));
+  assert.deepEqual(meta.PERSON_FORM_PORTRAITS, PERSON_FORM_PORTRAITS);
+  assert.deepEqual(meta.BODY_VIEW_HOTSPOTS, BODY_VIEW_HOTSPOTS);
+  assert.deepEqual(
+    meta.BODY_MATERIAL_META,
+    BODY_MATERIALS.map(({ id, name, recordId, view, focus, armorSrc, capeSrc }) => ({
+      id,
+      name,
+      recordId,
+      view,
+      ...(focus ? { focus } : {}),
+      armorSrc,
+      capeSrc,
+    })),
+  );
+  const expectedRegionIds = new Set([
+    ...BODY_MATERIALS.map((r) => r.id),
+    ...Object.values(BODY_REGION_OUTLINES).flatMap((v) => Object.keys(v)),
+  ]);
+  assert.deepEqual([...meta.BODY_REGION_IDS].sort(), [...expectedRegionIds].sort());
+});

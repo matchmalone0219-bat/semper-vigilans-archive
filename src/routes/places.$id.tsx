@@ -9,7 +9,8 @@ import { pageTitle } from "@/lib/film";
 import { CITIES } from "@/lib/craft";
 import { ARKHAM_SCENE } from "@/lib/cases";
 import { ArkhamSceneBody } from "@/components/case-file-article";
-import { useI18n, ARKHAM_SCENE_EN } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
+import { ARKHAM_SCENE_EN } from "@/lib/i18n/cases-en";
 import { getLocalizedPlace, PLACES_EN } from "@/lib/i18n/places-en";
 import { PEOPLE_EN } from "@/lib/i18n/people-en";
 

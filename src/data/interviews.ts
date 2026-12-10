@@ -173,7 +173,7 @@ export const INTERVIEWS: InterviewQuote[] = [
     quoteZh: "这部蝙蝠侠电影，我们正处在一个很深、很深的寒冬里。",
     quoteEn: "We're in a very deep, deep winter on the Batman movie.",
     note:
-      "2026 年 10 月 12 日 IndieWire 专访。记者问延期之后的近况，下一句问「所以是 2028 年，对吗」，他答 Right。文中把哈维·邓特 / 双面人写成 widely reported but unconfirmed，不是他承认的角色。",
+      "2026 年 10 月 12 日 IndieWire 专访。记者问延期之后的近况，下一句问「所以是 2028 年，对吗」，他答 Right。文中把哈维·丹特 / 双面人写成 widely reported but unconfirmed，不是他承认的角色。",
   },
   {
     id: "pattinson-popdrop-2026-pause",
@@ -214,11 +214,11 @@ export const INTERVIEWS: InterviewQuote[] = [
     outlet: "Happy Sad Confused · Josh Horowitz",
     sourceUrl: "https://www.youtube.com/watch?v=h6ctwgdICXs",
     quoteZh:
-      "我认为这部续集是一件宏大且极具野心的作品，我真切希望它能精准落地。我对它充满信心，因为在我眼中，马特·里夫斯绝对是我们这个时代真正的电影天才之一——他是极少数拥有如此独特审美、又对每一个细节都如此具体清晰的创作者。他已经在这部作品上潜心深耕了整整三年。这绝非偶然，他无比清楚自己在构建什么。能成为这一宏伟蓝图的一部分，我由衷感到荣幸。",
+      "我认为这是一部非常有野心的作品，我希望它能顺利落地。我对它很有信心，因为我真的觉得马特是我们这个时代真正的天才，也是我见过的极少数如此独特、如此具体的创作者之一。他已经在这件事上投入了三年。我的意思是，这不是偶然，他知道自己在做什么。所以我很高兴能成为这一构想的一部分。",
     quoteEn:
       "I think it's a very ambitious thing, and I hope it lands right. I have a lot of faith in it, because I just do feel like Matt is truly a genius of our time, and one of the very few people that I think is so unique and so specific. And he has been at this for three years. I mean, it's not an accident. He knows what he's doing. And so I'm just happy to be part of that vision.",
     note:
-      "同场访谈中对导演马特·里夫斯创作掌控力的极高赞誉。斯坦强调里夫斯历经三年缜密筹备与打磨，拥有罕见而清晰的作者导演意志与电影工业精度，从主创视角印证了续集极具野心的史诗叙事格局。",
+      "同场访谈中，斯坦表示里夫斯已为此筹备三年，拥有独特而具体的创作构想，并对成片很有信心。",
   },
   {
     id: "stan-hsc-2026-different",
@@ -229,11 +229,11 @@ export const INTERVIEWS: InterviewQuote[] = [
     outlet: "Happy Sad Confused · Josh Horowitz",
     sourceUrl: "https://www.youtube.com/watch?v=h6ctwgdICXs",
     quoteZh:
-      "对我个人而言，这次饰演的角色绝对与我以往尝试过的任何银幕形象都大相径庭。而这恰恰是我最渴望的突破，也让我打心底里倍感兴奋。",
+      "对我来说，这确实感觉跟我以前做过的很不一样。这正是我喜欢的，我也很兴奋。",
     quoteEn:
       "This is definitely, for me, feeling like something very different than I've gotten to do. And that's what I love, and I'm excited about.",
     note:
-      "同场访谈中谈及接演该角色的表演动机。继《学徒》（饰演青年特朗普）与《不同的男人》等突破性转型后，斯坦透露本片角色在心理质感与表演空间上完全打破了他以往的戏路边界，进一步引发了外界对其具有灰暗复杂特质角色的猜测。",
+      "同场访谈中，斯坦表示这次参与的项目与自己过往尝试过的内容明显不同，这也是他对此感到兴奋的原因，未透露具体角色设定。",
   },
   {
     id: "johansson-variety-2026-nyff",

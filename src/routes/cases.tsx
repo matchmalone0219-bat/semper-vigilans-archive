@@ -5,7 +5,8 @@ import { ARKHAM_SCENE, CASE_FILES } from "@/lib/cases";
 import { pageTitle } from "@/lib/film";
 import { ChapterNav } from "@/components/chapter-nav";
 import { ArkhamSceneBody, CaseFileBody } from "@/components/case-file-article";
-import { useI18n, ARKHAM_SCENE_EN } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
+import { ARKHAM_SCENE_EN } from "@/lib/i18n/cases-en";
 
 export const Route = createFileRoute("/cases")({
   head: () => ({

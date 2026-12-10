@@ -93,7 +93,7 @@ export const PERSON_DOSSIERS: Record<string, PersonDossier> = {
         heading: b("账本、密码与谜语卡", "Ledgers, ciphers and riddle cards"),
         paragraphs: [
           b(
-            "道具与平面设计团队融合古美索不达米亚楔形文字、中世纪手抄本与十二宫密码，构建出一套专属于谜语人的密码符号体系。所有的手账与给蝙蝠侠的贺卡均由真实墨水手写，纸背上凹陷的重笔压记录着凶手作案时的偏执状态；而用于袭击市长的镀铬地毯压边器，则属于随手可得的铺地毯工装五金工具，展现出冷峻、不带任何修饰的务实凶残。",
+            "道具与平面设计团队融合古美索不达米亚楔形文字、中世纪手抄本与十二宫密码，构建出一套专属于谜语人的密码符号体系。所有的手账与给蝙蝠侠的贺卡均由真实墨水手写，纸背上凹陷的重笔压记录着凶手作案时的偏执状态；而用于袭击市长的镀铬地毯压边器，则属于随手可得的铺地毯五金工具，透出直接而粗粝的实用暴力。",
             "The graphic and prop teams combined cuneiform glyphs, medieval script, and Zodiac ciphers into a custom cryptographic alphabet. All notebooks and greeting cards were written by hand with heavy pen pressure that physically grooved the paper; meanwhile, the murder weapon—a chrome carpet tucker adapted from everyday flooring trade tools—delivers blunt utility without theatrical ornamentation.",
           ),
         ],
@@ -128,10 +128,10 @@ export const PERSON_DOSSIERS: Record<string, PersonDossier> = {
     occupation: b("俱乐部老板", "Club owner"),
     sections: [
       {
-        heading: b("尚未上位的黑道之王", "A kingpin in waiting"),
+        heading: b("尚未掌权的俱乐部经理", "A kingpin in waiting"),
         paragraphs: [
           b(
-            "在三角桥桥墩下的“冰山俱乐部”内，奥兹·科布坚持别人称他为“奥兹”——带有嘲弄意味的“企鹅人”是他厌恶的绰号。在法尔科内家族的组织架构中，奥兹既是周旋于政客、警员与帮派之间的经营者，也是暗藏野心的中层骨干。他尚不是日后的黑道之王，但在他身上已经能看到未来黑帮巨头的雏形。",
+            "在三角桥桥墩下的“冰山俱乐部”内，奥兹·科布坚持别人称他为“奥兹”——带有嘲弄意味的“企鹅人”是他厌恶的绰号。在法尔科内家族的组织架构中，奥兹既是周旋于政客、警员与帮派之间的经营者，也是暗藏野心的中层骨干。他此时还不是地下掌权者，但已经显露出扩张野心。",
             "Operating the Iceberg Lounge under the Tricorner Bridge, Oz Cobb insists on being called “Oz”—resenting the mocking moniker “Penguin.” Within Carmine Falcone's syndicate hierarchy, Oz manages the club while brokering contacts between corrupt officials and the street. He is not yet the underworld kingpin, but the ambition and ruthlessness are already clearly seeded.",
           ),
         ],
@@ -346,7 +346,7 @@ export const PERSON_DOSSIERS: Record<string, PersonDossier> = {
         heading: b("服装与化妆", "Costume and makeup"),
         paragraphs: [
           b(
-            "在白天外出时，布鲁斯驾驶着一辆 1963 年分体后窗的黑色雪佛兰 Corvette Sting Ray；其便装剪裁考究却极度收敛。化妆设计总监内奥米·唐恩去除了常规男主角的柔和修饰，保留了卸下面罩后眼周残留的炭黑眼妆（cowl residue）与湿乱发型。服装与造型设计始终在“做减法”，直观呈现出一个长期处于夜巡消耗与心理创伤中的人物状态。",
+            "在白天外出时，布鲁斯驾驶着一辆 1963 年分体后窗的黑色雪佛兰 Corvette Sting Ray；其便装剪裁考究而收敛。化妆设计总监内奥米·唐恩去除了常规男主角的柔和修饰，保留了卸下面罩后眼周残留的炭黑眼妆（cowl residue）与湿乱发型。服装与造型设计始终在“做减法”，直观呈现出一个长期处于夜巡消耗与心理创伤中的人物状态。",
             "For daylight appearances, Bruce drives a split-window 1963 Chevrolet Corvette Sting Ray; his civilian clothing is cleanly tailored but deliberately stripped of flash. Makeup designer Naomi Donne skipped typical grooming to emphasize the greasy cowl residue lingering around his eyes and unkempt hair. Both wardrobe and makeup consistently 'subtracted' polish, reflecting a man physically and mentally consumed by his nighttime patrols.",
           ),
         ],

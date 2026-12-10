@@ -772,8 +772,8 @@
   },
   {
     "asset": "/media/gear-archive/batmobile/front.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -788,53 +788,17 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 158688,
       "view": "front",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
-      "sha256": "4076fdefd6bf913021f1313b482359cfac0d45136c8609942d047d8a2921cc28",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 369182,
+      "sha256": "9dc21b2d6210b55d533af7d6fc98b6040ba7af3010127be646eb991af714df86",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "f462e61c2e49c03187714b45df1f40b161fce553b6be9a167b6577c3f247ca41"
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/front-left.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -849,53 +813,17 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 132686,
       "view": "front-left",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
-      "sha256": "c6a8bce77eed31d1797c6942dde39785346cb335319b57ab4d86b9a61e0e3ff1",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 360416,
+      "sha256": "a3f9756995c8cd57d9d27f6d9931e206740a4e864b3a69cbcf80c74a825214d0",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "78cf7bf67bbf87fff2fda98209eb8fe919f7100d4c94b5a4b332057f53f216e4"
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/left.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -910,53 +838,17 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 100756,
       "view": "left",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
-      "sha256": "f295c3df08478f7486e788119afadddc1ff56de2fc42a79690ed93e91ea09726",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 372184,
+      "sha256": "31c4df9c7801c67acd6da6f8d03fc374ab5a807496752a437b008921a9c9d633",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "96f9cdc354075ec580d595dfb771380d5abffae69fcc3adc8f88e09d17088dbf"
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/rear-left.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -971,53 +863,17 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 125016,
       "view": "rear-left",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
-      "sha256": "67e595c9d8f7cf90eaf780de5cb48f18631527aa006decdb786d712208c107aa",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 369850,
+      "sha256": "e50bd3d55636e41e8dc910d3f228964f4a1237c17fdb518a02f7942cc10604be",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "59bccf839db6dba5f4f2050c531a464f005e837588689624c6a926536077b97c"
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/rear.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -1032,53 +888,17 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 155874,
       "view": "rear",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
-      "sha256": "c4d7ffe4217e26b6f06c2b3249c46d86cf9d343930c712cfb3fd3a5a508fb9d7",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 477806,
+      "sha256": "e61d5b431cbc547c020b9ae537dc0e58fa31f2f7584a0ad67754cbe0f1a7af3e",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "233fcb08c0881ee267e14e34bb8a89c7fb252753e98c981908faa1c68a5ec975"
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/rear-right.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -1093,53 +913,17 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 127374,
       "view": "rear-right",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
-      "sha256": "59e8f2a4ed6533e3141c920907c1abb8e22b7308a59ee03fc74503bf97cf183a",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 370344,
+      "sha256": "283020e7863f9b3e383007ef8e5146a096919ba9d120fbec2aa7864c64558f6e",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "c4ce8045499d1e5678e0cb70d2764787ffbec4091458e53372cda382eecb01f4"
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/right.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -1154,53 +938,17 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 97974,
       "view": "right",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
-      "sha256": "2302a3d161c5e495b89f4d8311d746aca5e783347285e7b8a190fd7fece635fc",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 370364,
+      "sha256": "f5aad0658dcf9c477b0de91d44132de2abafad904b6b1bc9465148e1772b6296",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "a6d6f69a22084eabfa394f0942a96f340459fa2b3ea069778b6c76786eda270b"
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/front-right.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -1215,53 +963,17 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 124630,
       "view": "front-right",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
-      "sha256": "a21f4c96d38506e5d69fef6f0ec166082d936a0ed1c3deb81c85d4c6f71bd22a",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 354552,
+      "sha256": "a502648bb29bfc257714993845b8ac0d74b6674df5eda39388818d3ea51c3a2f",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "3d4816d55110c9e74cecf19b8307ecd7c7a8fe50f8343d01412bace1f467a855"
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/cockpit.glb",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -1269,65 +981,24 @@
     ],
     "delivery": {
       "format": "GLB",
-      "bytes": 4410816,
       "loading": "preloaded when the Batmobile showcase opens",
-      "material": "PBR reconstruction without source UV or textures",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "sha256": "cdc8ec0ee1eeab9a795049d0c62ed2d2ff6e48a7868098b399ecc4508885a309",
-      "triangles": 589446,
       "compression": "EXT_meshopt_compression (decoder: three/addons/libs/meshopt_decoder.module.js)",
-      "rebuild": {
-        "date": "2026-10-17",
-        "script": "batmobile/cockpit-hybrid-20261017/build-cockpit-hd.py",
-        "method": "Hybrid of the full-resolution source STLs and the curated scene (hood-repair-v5): faces visible from the fixed driver eye; full resolution where the curated surface lies within 1.0 m of the eye, curated faces kept beyond and for glass; materials from the nearest curated face, then same-material specks under 30 cm2 relabelled and each crease-bounded part (35 degrees) given its majority material; dial bezels chrome by position; passenger readout pod coloured by part (black housing, silver controls, two red toggles), red lever button and five lamp discs in 'Lit readout' from reference photos; smooth-by-angle with weighted normals; ambient occlusion baked to vertex colours; meshopt compression",
-        "eye": [
-          0.4129999876022339,
-          0.3199999928474426,
-          1.1699999570846558
-        ],
-        "helpers": [
-          "batmobile/cockpit-hybrid-20261017/part_vote.py",
-          "batmobile/cockpit-hybrid-20261017/pod_recolor.py"
-        ],
-        "budget": 560000,
-        "previous": "batmobile/cockpit-hd-20261016/batmobile-cockpit-light-meshopt.glb"
-      },
-      "previousBytes": 5969836
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 1962096,
+      "sha256": "fc70b0d96c567d03fb06ccebc6a46d1f111cc6bdba266593ce000d6dd8ae7b7e",
+      "triangles": 216056,
+      "meshNodes": 46,
+      "rebuild": "Native Gambody cabin. Conservative driver-eye visibility, two meshopt detail levels.",
+      "driverEye": [
+        0.506,
+        1.408,
+        -0.705
+      ]
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/cockpit-ultra.glb",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -1335,65 +1006,24 @@
     ],
     "delivery": {
       "format": "GLB",
-      "bytes": 8314200,
       "loading": "downloaded after boarding and swapped in for cockpit.glb; skipped with Save-Data",
-      "material": "PBR reconstruction without source UV or textures",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "sha256": "f0a384455d5cc059cd39d4116d1032efa017828bbf6d62a6f4ee7b98f3ee02db",
-      "triangles": 1347568,
       "compression": "EXT_meshopt_compression (decoder: three/addons/libs/meshopt_decoder.module.js)",
-      "rebuild": {
-        "date": "2026-10-17",
-        "script": "batmobile/cockpit-hybrid-20261017/build-cockpit-hd.py",
-        "method": "Hybrid of the full-resolution source STLs and the curated scene (hood-repair-v5): faces visible from the fixed driver eye; full resolution where the curated surface lies within 1.0 m of the eye, curated faces kept beyond and for glass; materials from the nearest curated face, then same-material specks under 30 cm2 relabelled and each crease-bounded part (35 degrees) given its majority material; dial bezels chrome by position; passenger readout pod coloured by part (black housing, silver controls, two red toggles), red lever button and five lamp discs in 'Lit readout' from reference photos; smooth-by-angle with weighted normals; ambient occlusion baked to vertex colours; meshopt compression",
-        "eye": [
-          0.4129999876022339,
-          0.3199999928474426,
-          1.1699999570846558
-        ],
-        "helpers": [
-          "batmobile/cockpit-hybrid-20261017/part_vote.py",
-          "batmobile/cockpit-hybrid-20261017/pod_recolor.py"
-        ],
-        "budget": 1400000,
-        "previous": "batmobile/cockpit-hd-20261016/batmobile-cockpit-ultra-meshopt.glb"
-      },
-      "previousBytes": 9040196
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 4069884,
+      "sha256": "90ec98ce2b3e82241805be094fa15dac5132ff5f16d0f8af0e4517e40d7e3a55",
+      "triangles": 548150,
+      "meshNodes": 46,
+      "rebuild": "Native Gambody cabin. Conservative driver-eye visibility, two meshopt detail levels.",
+      "driverEye": [
+        0.506,
+        1.408,
+        -0.705
+      ]
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/front-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -1408,70 +1038,18 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 558468,
       "view": "front",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "2923d1038ce1d5d4b61932f2d810db44da7b75282fab46cfef7debf02d4086a6",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      },
-      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
-      "materialRevision": {
-        "date": "2026-10-21",
-        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
-        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
-        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
-        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/front-color.png",
-        "sourcePngSha256": "6c94294c4c638db84a11d7cdecb5ac6b8cff467a9ff630ce841d786a5745b2a3",
-        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
-        "references": [
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
-        ]
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 386556,
+      "sha256": "d42407397a48e2b67842348ca1d29d968793029c55932987294fcfa423bd692e",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "8e1a0b3d4d138b042e381b91812b9f1bb25581d5ec4bf553427ec359b72c1b78"
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/front-left-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -1486,70 +1064,18 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 525958,
       "view": "front-left",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "cadc6f75f62e017d3ee29dfb8c9a17b06c5c0bfe18ba12477069fea209a9354a",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      },
-      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
-      "materialRevision": {
-        "date": "2026-10-21",
-        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
-        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
-        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
-        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/front-left-color.png",
-        "sourcePngSha256": "d413313fa35d4a72cc07a4851a6e0ba8ee090b99d4eabd2915e5d217c97db8a9",
-        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
-        "references": [
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
-        ]
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 383514,
+      "sha256": "6fe01877cfa3b5bd7e26ace05341e4980260a94ee551c2a49cce673e9e38a324",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "c6dd2aef5ac77e1de6c192866ad818057973bee6feef9525dd20d8995205a508"
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/left-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -1564,70 +1090,18 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 484370,
       "view": "left",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "d0483b660c0dd1620d3367c6b348abdcf4031a46da8bed6530d60f29fc980dcc",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      },
-      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
-      "materialRevision": {
-        "date": "2026-10-21",
-        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
-        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
-        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
-        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/left-color.png",
-        "sourcePngSha256": "d51d032788b7c417179f9933eb969ee491a57b407bd95043a95cc1e81b63a882",
-        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
-        "references": [
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
-        ]
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 388266,
+      "sha256": "b3152cad12966a9e769506e3eb25cfe42cfaa9ddfdabe955fc559a4eaae5aae7",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "05de0585946784b458067b617495c2ee7a8171a9b054f3e21c386e59fc348f70"
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/rear-left-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -1642,70 +1116,18 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 521114,
       "view": "rear-left",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "27ca76d2fac967357f5dda7bf9c1dbd02cd46fd59e092ed1b3faf1e6a9a69e43",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      },
-      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
-      "materialRevision": {
-        "date": "2026-10-21",
-        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
-        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
-        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
-        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/rear-left-color.png",
-        "sourcePngSha256": "02dc1a17bf78a0c7224317d9db46ad6ec9fc346c3a3d84aa7e8173307daff50d",
-        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
-        "references": [
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
-        ]
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 390894,
+      "sha256": "70b4f35d35d9eb16e871869d854bf8f0c64e04ee5b6fcf163add39775d1777a1",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "649dfb40020b033bd15c6a18278658054a5ccc98758e975f93ad141bd406f213"
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/rear-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -1720,70 +1142,18 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 616138,
       "view": "rear",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "5e15d25dc491293ef7642efa57beea0a4078ac3bae81f2f6a4f7b4f710536d35",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      },
-      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
-      "materialRevision": {
-        "date": "2026-10-21",
-        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
-        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
-        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
-        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/rear-color.png",
-        "sourcePngSha256": "017e913f7740afcc91fd45612597121b93e3b549ae70ab8845c0513a231d4e03",
-        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
-        "references": [
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
-        ]
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 492732,
+      "sha256": "e55a61f858866a269980f7468758ebcc7e057153c03dadb0c22d1ee3bc10b8ce",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "77318d98ad1803db172d970c09efc1912e49caed1a29479a79030e107ccdcf66"
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/rear-right-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -1798,70 +1168,18 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 514168,
       "view": "rear-right",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "f0baf661b6d620a4336a8e0fa89a161ca3ff5010bb427ec4312cee761fab8125",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      },
-      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
-      "materialRevision": {
-        "date": "2026-10-21",
-        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
-        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
-        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
-        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/rear-right-color.png",
-        "sourcePngSha256": "c044c1ea767cb1af76c92dba2f8cb63d120d13da1ba0d1cfbe77910a35562516",
-        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
-        "references": [
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
-        ]
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 389526,
+      "sha256": "c06376f94e2dc6a8acf63c47d4187dabe431ed47e84ca49b7ee96cd5a52e26e0",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "3c05eb94dff1f299c5dfabdeff6621f4f7fb1376ca3bfa81ee09ea24d04d326c"
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/right-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -1876,70 +1194,18 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 488690,
       "view": "right",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "65124a02b3cc806009d703ca50c734c6a5d0ac3436ea8c8ee7cbb28670d42e7d",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      },
-      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
-      "materialRevision": {
-        "date": "2026-10-21",
-        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
-        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
-        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
-        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/right-color.png",
-        "sourcePngSha256": "10306b528e986f562f6f6715cf873df95ef83ad0ae36847630718788313f5566",
-        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
-        "references": [
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
-        ]
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 381840,
+      "sha256": "9f905552d043d82b668976f057e27d56da5cff0f7892e357726d332b576f6cdd",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "1265de5d9656464e631f7ac8a320f0117320df465e8635ec2afdd4bdbda402b0"
     }
   },
   {
     "asset": "/media/gear-archive/batmobile/front-right-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/assembled/Batmobile.7z",
-    "sourceSha256": "ed0ff66cbe7ad116cf6e75f78c4a34a1a28ec7782f15db313c5051db9e69363e",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-full-gambody-20261117/stage/batmobile-native.blend",
+    "sourceSha256": "9a0aaede247ba834b7637304ce0b537f134ca82790bf31a9611c342c7ad19a78",
     "sourceType": "derived-model-render",
     "referencePages": [
       "https://www.jameschinlund.com/features/the-batman",
@@ -1954,64 +1220,12 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 523002,
       "view": "front-right",
-      "stance": {
-        "rakeDegrees": 0,
-        "pivot": [
-          130.7,
-          99.5,
-          39.0
-        ],
-        "rearTyreScale": 1,
-        "status": "original wheel proportions restored; supplementary whole-body pitch and lift withdrawn after user correction",
-        "frontWheelConstraint": "original front wheel dimensions and remaining wheel-arch clearance retained",
-        "bodyLift": 0,
-        "hubFit": {
-          "date": "2026-10-14",
-          "nonWheelLift": 5.8,
-          "relative": {
-            "Bumper": -7.5,
-            "Interior": 5.5,
-            "Roof_Tube_1": 5.0,
-            "Roof_Tube_2": 5.0
-          },
-          "evidence": "semper-vigilans-archive/output/batmobile-assembly-20261014/README.md",
-          "previous": "assembly-transforms-before-hub-fit.json"
-        }
-      },
-      "material": "Archive reconstruction; no original textures supplied",
       "layer": "colour pass revealed for the selected part",
-      "sha256": "c329e0a1576611e57b2cd1a4cec2b6cfc00de66dcf05c81057c931a840411c13",
-      "rerender": {
-        "date": "2026-10-17",
-        "scene": "batmobile/rear-fix-20261017/prepare-scene.py",
-        "render": "batmobile/rear-fix-20261017/render-delivery.py",
-        "outlines": "batmobile/rear-fix-20261017/package-delivery.py",
-        "change": "Engine print rebuilt at full source resolution; rear brace and centre unit reassigned to the frame; tail-lamp material re-derived from the slat geometry; outlines traced from a 2× object-ID pass with majority filtering"
-      },
-      "encoding": "Lossless WebP; RGBA pixels identical to the full-size PNG render",
-      "materialRevision": {
-        "date": "2026-10-21",
-        "scene": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/batmobile-rear-material-fixed.blend",
-        "prepare": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/fix-rear-material.py",
-        "render": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/render-rear.py",
-        "sourcePng": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/renders/front-right-color.png",
-        "sourcePngSha256": "c0ef8b31ac201d882b9c57adc9cdc2b25b7e86e2b659478f9ceb936bbe4282aa",
-        "change": "Local stainless material spill removed from the lower black brace; all exposed engine metal, including the block, covers and central upper housing, silver; lower slotted box, structural frame and belt remain black per user reference. Original geometry, framing, 1600 x 1000 pixels and 32 Cycles samples retained; clay images and hit regions unchanged.",
-        "references": [
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-172eb97a-32fc-47cb-97e1-574d5949c49c.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-294f2373-fdfd-4558-8a24-806e20b87a38.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-3be00885-d00a-4d1f-9baf-962c0024eedb.png",
-          "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-rear-review-20261021/references/codex-clipboard-fdcf02dd-c3f6-4ceb-a403-1166f88469ce.png"
-        ]
-      }
-    },
-    "supplement": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/hood-supplement.glb",
-      "sourceSha256": "a26668cfb8a08099437f9c6f5dd88ca124cbff95b48488ef85c387bb01eff701",
-      "parameters": "/Users/dinghaowei/Downloads/batcavecn/batmobile/hood-repair-v5-20261016/repair-parameters.json",
-      "status": "Photo-based visible-form reconstruction; hidden paths and dimensions estimated"
+      "bytes": 376982,
+      "sha256": "a71322c97c986c00f4e801d52130aacef8892923863d24aeab9c4668fa57eec2",
+      "encoding": "Lossless RGBA WebP",
+      "sourceRenderSha256": "e4872f8cb64514eca140918af422dd64c6b199b1a77f3419024da1d5025f78f3"
     }
   },
   {
@@ -2662,8 +1876,8 @@
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/front-clay.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
-    "sourceSha256": "0bfc9c9ba96ee0c537cffcf727c6eedbc951c517b9a2d35af2484f255c4f17cc",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.blend",
+    "sourceSha256": "49768f9e4cb056f90ad4682836d2584ccd3bcd9a92b4aa4f2cd9917aef615bba",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -2691,22 +1905,22 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 29342,
+      "bytes": 29500,
       "view": "front",
       "mode": "clay",
-      "sha256": "007f479da5d95e34a2fed434e8261ab5096e3c58bfa75db1af693cb0605c2cd5",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 35796
+      "sha256": "67b156556f04e66b803e01fab7b330640905f361b3bd2e5e3fb7dbd275e5f4f1",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 29342
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           0.0,
@@ -2715,14 +1929,13 @@
         ],
         "orthoScale": 3.0781
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/front-clay.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/front-left-clay.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
-    "sourceSha256": "0bfc9c9ba96ee0c537cffcf727c6eedbc951c517b9a2d35af2484f255c4f17cc",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.blend",
+    "sourceSha256": "49768f9e4cb056f90ad4682836d2584ccd3bcd9a92b4aa4f2cd9917aef615bba",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -2750,22 +1963,22 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 77168,
+      "bytes": 77954,
       "view": "front-left",
       "mode": "clay",
-      "sha256": "fc2cae92fbbbedc0d634a057ad7cfb21f37b2916b8b607256e106533a56209d4",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 72492
+      "sha256": "7d6a2a4390da4b995c20b0b44b1397a087048bace2487a943c6eb9581c182209",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 77168
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           -5.6569,
@@ -2774,14 +1987,13 @@
         ],
         "orthoScale": 2.8582
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/front-left-clay.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/left-clay.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
-    "sourceSha256": "0bfc9c9ba96ee0c537cffcf727c6eedbc951c517b9a2d35af2484f255c4f17cc",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.blend",
+    "sourceSha256": "49768f9e4cb056f90ad4682836d2584ccd3bcd9a92b4aa4f2cd9917aef615bba",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -2809,22 +2021,22 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 118004,
+      "bytes": 119184,
       "view": "left",
       "mode": "clay",
-      "sha256": "9ce77b0b17c7457ce47767000bdd1186b9debb6fa6796387b64985faf0190527",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 114238
+      "sha256": "9dbb275f387256d497e6e15b6fa3acaf07902c9b316ee245aea101ed45cbc402",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 118004
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           -8.0,
@@ -2833,14 +2045,13 @@
         ],
         "orthoScale": 2.5429
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/left-clay.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/rear-left-clay.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
-    "sourceSha256": "0bfc9c9ba96ee0c537cffcf727c6eedbc951c517b9a2d35af2484f255c4f17cc",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.blend",
+    "sourceSha256": "49768f9e4cb056f90ad4682836d2584ccd3bcd9a92b4aa4f2cd9917aef615bba",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -2868,22 +2079,22 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 79956,
+      "bytes": 80592,
       "view": "rear-left",
       "mode": "clay",
-      "sha256": "94a1957b39858cbf60cb7c01dfe67b0326d4c26e5089732dffbf70651d5c02f9",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 77418
+      "sha256": "42cfe547262c0f379d8558eaf922f9f5c3f1a1a2fc87c4c036bd77aa709c0eee",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 79956
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           -5.6569,
@@ -2892,14 +2103,13 @@
         ],
         "orthoScale": 2.821
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/rear-left-clay.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/rear-clay.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
-    "sourceSha256": "0bfc9c9ba96ee0c537cffcf727c6eedbc951c517b9a2d35af2484f255c4f17cc",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.blend",
+    "sourceSha256": "49768f9e4cb056f90ad4682836d2584ccd3bcd9a92b4aa4f2cd9917aef615bba",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -2927,22 +2137,22 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 35810,
+      "bytes": 35788,
       "view": "rear",
       "mode": "clay",
-      "sha256": "b8fcfcacbb62b849cf5e81f0a8632004a2d90797b87ef2c3746bfdf6c3fa6188",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 41192
+      "sha256": "1a7e79624cebd520d7640f8891d3806492c71892d5197fdd6ab534e5f91f8d5d",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 35810
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           -0.0,
@@ -2951,14 +2161,13 @@
         ],
         "orthoScale": 3.0426
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/rear-clay.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/rear-right-clay.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
-    "sourceSha256": "0bfc9c9ba96ee0c537cffcf727c6eedbc951c517b9a2d35af2484f255c4f17cc",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.blend",
+    "sourceSha256": "49768f9e4cb056f90ad4682836d2584ccd3bcd9a92b4aa4f2cd9917aef615bba",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -2986,22 +2195,22 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 75414,
+      "bytes": 76364,
       "view": "rear-right",
       "mode": "clay",
-      "sha256": "d653621f76e070bf0ede32f1bd6819644f8aa7b67d4457acfbe42f3f18ec708b",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 72264
+      "sha256": "b216d5a8f23b05235a80012972dae2ee1817bbe7119de18694177d800bd3cabf",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 75414
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           5.6569,
@@ -3010,14 +2219,13 @@
         ],
         "orthoScale": 2.821
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/rear-right-clay.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/right-clay.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
-    "sourceSha256": "0bfc9c9ba96ee0c537cffcf727c6eedbc951c517b9a2d35af2484f255c4f17cc",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.blend",
+    "sourceSha256": "49768f9e4cb056f90ad4682836d2584ccd3bcd9a92b4aa4f2cd9917aef615bba",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -3045,22 +2253,22 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 104000,
+      "bytes": 105506,
       "view": "right",
       "mode": "clay",
-      "sha256": "f11a7c35b4243b1aff49cdc14de549a9c062faec9d16278e6d1ca0a47f5bc33a",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 102414
+      "sha256": "e217fb7d66554eb9d4ea5ab580e50d4a1942c15bb5f3df0e0cbf6b880f0d5012",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 104000
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           8.0,
@@ -3069,14 +2277,13 @@
         ],
         "orthoScale": 2.5429
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/right-clay.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/front-right-clay.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
-    "sourceSha256": "0bfc9c9ba96ee0c537cffcf727c6eedbc951c517b9a2d35af2484f255c4f17cc",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.blend",
+    "sourceSha256": "49768f9e4cb056f90ad4682836d2584ccd3bcd9a92b4aa4f2cd9917aef615bba",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -3104,22 +2311,22 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 68848,
+      "bytes": 69488,
       "view": "front-right",
       "mode": "clay",
-      "sha256": "3153a21d4eaa09f24327bcbc3cc8eaa70e3b9ce178eb07ccb85199b526aba9bc",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 65868
+      "sha256": "104a8ec9949b035392896aab63a37b249001feb9238079fbe3f6267a4b13c4fd",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 68848
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06-clay.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-clay.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           5.6569,
@@ -3128,8 +2335,7 @@
         ],
         "orthoScale": 2.8582
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/front-right-clay.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
@@ -3356,8 +2562,8 @@
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/front-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-    "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+    "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -3385,29 +2591,29 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 35478,
+      "bytes": 35884,
       "view": "front",
       "mode": "color",
-      "sha256": "96e4adc099032463c5aa2e0900a8ddc4e8de053c21e0e767823d10a46ed5a472",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 41310
+      "sha256": "4f74199a6134517d8f9b0c1f110e09a60bf7ea53f6993ede046a27dc6d8e90d0",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 35478
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "materialScene": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-      "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
-      "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+      "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
+      "geometrySource": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
       "geometryUnchanged": false,
-      "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "refinement": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained."
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           0.0,
@@ -3416,14 +2622,13 @@
         ],
         "orthoScale": 3.0781
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/front-color.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/front-left-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-    "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+    "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -3451,29 +2656,29 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 84064,
+      "bytes": 84970,
       "view": "front-left",
       "mode": "color",
-      "sha256": "bcdf046059351fd8316e3da6ec509b63c66f28aed4fd6b49192eb11c9df4f37e",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 81422
+      "sha256": "ffcbe8acf077ea692de0ab78c802631deb692fe257e7a78ee950cfcdd6aa1b3a",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 84064
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "materialScene": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-      "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
-      "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+      "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
+      "geometrySource": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
       "geometryUnchanged": false,
-      "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "refinement": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained."
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           -5.6569,
@@ -3482,14 +2687,13 @@
         ],
         "orthoScale": 2.8582
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/front-left-color.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/left-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-    "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+    "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -3517,29 +2721,29 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 119050,
+      "bytes": 120422,
       "view": "left",
       "mode": "color",
-      "sha256": "c86e80bfb0fe0cd256a53d617d5c0e4703852a08eb5ac5c7b85fa97fc3874efe",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 115304
+      "sha256": "ef91cb2f1e903d67e723e67a526b7e028bef86e85196cc5827b46162f647c2d5",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 119050
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "materialScene": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-      "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
-      "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+      "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
+      "geometrySource": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
       "geometryUnchanged": false,
-      "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "refinement": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained."
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           -8.0,
@@ -3548,14 +2752,13 @@
         ],
         "orthoScale": 2.5429
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/left-color.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/rear-left-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-    "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+    "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -3583,29 +2786,29 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 87462,
+      "bytes": 88026,
       "view": "rear-left",
       "mode": "color",
-      "sha256": "4d5fb412c77d7169b2d44b957aa1b156f18bebf339a12d0560f50dd245dde069",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 85728
+      "sha256": "9b785ccb6ed32d6ef462753f2a65308727bf6941198504387c277f2b7a72f7b4",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 87462
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "materialScene": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-      "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
-      "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+      "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
+      "geometrySource": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
       "geometryUnchanged": false,
-      "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "refinement": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained."
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           -5.6569,
@@ -3614,14 +2817,13 @@
         ],
         "orthoScale": 2.821
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/rear-left-color.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/rear-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-    "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+    "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -3649,29 +2851,29 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 44124,
+      "bytes": 44182,
       "view": "rear",
       "mode": "color",
-      "sha256": "3aebf3bd9758ba30339f4fa4baa5a56056095465766a1dd715cb3415ea942aa8",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 51104
+      "sha256": "0a92714db29a2dc61721767aa4dc936f75109e0b87d4292bc7979e96dbf258e3",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 44124
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "materialScene": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-      "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
-      "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+      "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
+      "geometrySource": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
       "geometryUnchanged": false,
-      "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "refinement": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained."
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           -0.0,
@@ -3680,14 +2882,13 @@
         ],
         "orthoScale": 3.0426
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/rear-color.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/rear-right-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-    "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+    "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -3715,29 +2916,29 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 91772,
+      "bytes": 92674,
       "view": "rear-right",
       "mode": "color",
-      "sha256": "95ed8e38f9fa84b25ca97301b81962480242a7f5e4a4df5526f2fa6d81e7211c",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 88498
+      "sha256": "eabf688132e74a202e17a82cf51ad96254de2b08e9cf8e98d1054dd0f781ccff",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 91772
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "materialScene": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-      "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
-      "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+      "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
+      "geometrySource": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
       "geometryUnchanged": false,
-      "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "refinement": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained."
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           5.6569,
@@ -3746,14 +2947,13 @@
         ],
         "orthoScale": 2.821
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/rear-right-color.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/right-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-    "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+    "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -3781,29 +2981,29 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 124462,
+      "bytes": 126242,
       "view": "right",
       "mode": "color",
-      "sha256": "1a32b2cce012ab43dadc864b8f37ae38047188368e99595612edce3c7ab3167c",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 120442
+      "sha256": "3d154c64f41a3864c2c56d234fdab132022cb5d0021cd86c3e0809cd37617148",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 124462
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "materialScene": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-      "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
-      "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+      "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
+      "geometrySource": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
       "geometryUnchanged": false,
-      "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "refinement": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained."
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           8.0,
@@ -3812,14 +3012,13 @@
         ],
         "orthoScale": 2.5429
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/right-color.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
     "asset": "/media/gear-archive/drifter-bike-model/front-right-color.webp",
-    "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-    "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+    "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
     "sourceType": "derived-model-render",
     "provenance": "extended",
     "referencePages": [
@@ -3847,29 +3046,29 @@
       "format": "WebP",
       "width": 1600,
       "height": 1000,
-      "bytes": 86038,
+      "bytes": 86764,
       "view": "front-right",
       "mode": "color",
-      "sha256": "33dec81b431cf4a64d4eab7a55132b839ed6bd8cf57e7cde117d7b8cc78d66c9",
-      "modifications": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions.",
-      "previousBytes": 85238
+      "sha256": "01ef0764a2a855e601feb900309c0bb5486a6195e1a49947a71deb7eded9ed1d",
+      "modifications": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained.",
+      "previousBytes": 86038
     },
     "geometryRevision": {
-      "revision": "seat-v06",
-      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/motorcycle-materials/20261017/drifter/drifter-refined-materials.blend",
-      "validation": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/seat-validation.json",
-      "scope": "seat objects only"
+      "revision": "brakes-v07",
+      "previousScene": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "validation": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.verified.json",
+      "scope": "front and rear brake assemblies and rear axle"
     },
     "materialScene": {
-      "sourceFile": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
-      "sourceSha256": "ec80834b0e320a951683b6c510d3ea83795813fc9596d666f805d1335b7991af",
-      "geometrySource": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/seat-v06/drifter-cb750-seat-v06.blend",
+      "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
+      "sourceSha256": "d5154bc6ed4198c8f1c528c7ce0630a2724ed32317d6d6ba25d391bfce383429",
+      "geometrySource": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/drifter-brakes-color.blend",
       "geometryUnchanged": false,
-      "refinement": "Seat-only v06: padded loaf upholstery with dished rider section, softly raised rear, rounded sidewalls, inset rib channels and welt; rail-following black pan with rubber contacts. All non-seat geometry, transforms and material assignments retained from the material scene. Image-derived dimensions."
+      "refinement": "Revised brake hydraulics, rotor channels, five flanged hub bosses per disc, and single rear axle with outboard nuts. Seat-v06 upholstery and fitted base retained."
     },
     "render": {
-      "date": "2026-10-17",
-      "script": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/render-orbit.py",
+      "date": "2026-12-03",
+      "script": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/drifter-brake-fit-20261203/render.py",
       "camera": {
         "location": [
           5.6569,
@@ -3878,8 +3077,7 @@
         ],
         "orthoScale": 2.8582
       },
-      "note": "Re-rendered on the Batcycle camera rule for the two-bike comparison: 45 degree steps, camera 15.4 degrees above the bike centre, orthographic frame fitted to 86 % width / 76 % height. Seat-v06 geometry and materials unchanged.",
-      "previous": "/Users/dinghaowei/Downloads/batcavecn/drifter-bike/analysis/views-orbit-20261017/before/front-right-color.webp"
+      "note": "motorcycle-materials/20261017/render-remaining.py (Batcycle): 45 degree steps, rise 2.2 over 8, fit 0.86 x 0.76"
     }
   },
   {
@@ -4878,15 +4076,15 @@
   },
   {
     "asset": "/media/gear-archive/signal/bat-signal-poster.jpg",
-    "sourceFile": "Render of /media/gear-archive/signal/bat-signal.glb (switched off), signal-lamp-check.mjs --poster",
+    "sourceFile": "WebGL canvas render of /media/gear-archive/signal/bat-signal.glb (switched off)",
     "delivery": "JPEG quality 82; 1352 x 902",
-    "sha256": "ad33800bde24ba307b0621870ee7ad12ccfe523bf91e3aa8c19cc8bbc6bb14fe"
+    "sha256": "ef64a7b83d20336f763136f3372e27346af3e0ded52bb55060459d82822a307d"
   },
   {
     "asset": "/media/gear-archive/signal/bat-signal-thumb.jpg",
-    "sourceFile": "Render of /media/gear-archive/signal/bat-signal.glb (switched on), signal-lamp-check.mjs --thumb",
+    "sourceFile": "WebGL canvas render of /media/gear-archive/signal/bat-signal.glb (switched on)",
     "delivery": "JPEG quality 78; 676 x 451; contact-strip thumbnail",
-    "sha256": "d2f597551c23747190c862b05efd5fa0143f8ad5ad82e381d3acf3ba9f92a1df"
+    "sha256": "af5774089a031e7ab47d0b3ac8611d2aeb029a60676aa8654fac67b061421650"
   },
   {
     "asset": "/media/gear-archive/workbench-ballistics-cowl.jpg",
@@ -4905,5 +4103,61 @@
     "label": "Torso armour on the ballistics target",
     "delivery": "Copied unchanged (byte-identical JPEG)",
     "usage": "Source plate for the ballistics-bench part in the workbench work order (10-20)"
+  },
+  {
+    "asset": "/media/gear-archive/batmobile/engine-shell.glb",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-pipe-colour-20261117/stage/gambody-pipe-colour.blend",
+    "sourceSha256": "7812ec31c8c9d23071ad483dc58b63aa294855195745511b26c45b019f18fb0d",
+    "sourceType": "derived-model",
+    "sourceObject": "Gambody FDM parts 44 and 46-59; 56 named housing, native pulley, finned-unit, fastener, material and teardown nodes",
+    "delivery": {
+      "format": "GLB",
+      "bytes": 2817768,
+      "sha256": "fdbf7c36b5a76b6134e242431daef969e56bcf4cf1b00e3bf5deae798e3df820",
+      "triangles": 296891,
+      "loading": "loaded when the rear engine teardown is opened from the engine part card; shown first",
+      "processing": "Gambody FDM replacement (2026-11-16): original independent STL parts reassembled by mating surfaces and square pin/socket wall directions. Manual p8: part 49 on positive X, part 48 on negative X; manual p11: part 57 on positive X and part 56 on negative X, with matched socket roll so all four outlet lips face rear/down. The main printing tab is removed only inside its local front-bottom box; all rear U-bends are retained. The bottom printing saddle is removed from part 55. Casting split by closed-volume intersections into block and heads, with fitted LS3 bores and crankcase; native gaskets added. Three original, distinct pulley faces/rims are extracted from part 44 and spun in code; the actual finned body/cap from part 50 remains on the housing. The old printed belt is removed along its tangent runs; the page draws a closed 0.06-wide, 0.016-thick moving belt, with all rubber/teeth outside the native wheel envelopes. Material boundaries, four sleeve cuts, source part IDs and assembly transforms are retained in output/batmobile-gambody-rebuild-20261116/stage/. Eleven base materials follow the retained exhibition-photo references. Light level: meshoptimizer simplification, locked material borders, error 0.0003. 16-bit positions / 12-bit normals; medium meshopt encoding. Triangle count includes all 56 delivered nodes. Native fastener colour refinement: the existing surfaces of 16 coil/cover round fasteners and five tail-hub annular inserts are partitioned into three named material nodes without adding or moving vertices. Fasteners use satin steel (linear RGB 0.30/0.32/0.35, metal 1, roughness 0.32); insert outer walls/top annuli use polished steel while inner bores remain black. Only coil_rail_L/R and tail_hub are locally replaced; the other 48 original nodes retain identical decoded geometry, materials and transforms at both levels. Source and local export records: output/batmobile-fastener-colour-20261116/. Pipe finish correction (2026-11-17): the two native pipe elbows embedded in part 46 were incorrectly cast-alloy coloured with the front cover. Their smooth surface regions are separated at the existing moulded boundaries and assigned the same stainless material as their adjoining long pipes. The front cover retains cast alloy. Only front_cover is locally repartitioned into front_cover plus front_pipe_L/R; the other 53 prior nodes retain identical decoded geometry, materials and transforms in both levels. No original surface vertices are moved or added; high-detail triangle count is unchanged. Reproduction and audit: output/batmobile-pipe-colour-20261117/. Weighted finish refinement (2026-11-17): geometry source remains the pipe-colour Blender copy above. Thirteen material finishes are adjusted by stage/finish-profile.json (lower metal brightness, higher roughness, muted red and ivory, distinct cast/steel/rubber finishes). A subtle geometry-based cavity shade is baked into 8-bit linear COLOR_0 for 42 nodes using a 0.04-radius, 12-sample hemisphere; a shared position/normal sample cache keeps both levels consistent. Rotating pulley nodes are excluded from cavity shading; their material finish is updated. All 56 decoded position/normal/index arrays and node transforms are identical to the prior delivery; no real-time postprocessing is added. Scene fill, key and rim lights are balanced in gear-batmobile-v8.tsx. Reproduction and checks: output/batmobile-weighted-finish-20261117/.",
+      "use": "Outer housing of the rear engine teardown; the LS3-based internals are generated in code (src/lib/gear-batmobile-v8.ts).",
+      "parts": 56
+    },
+    "reference": [
+      "output/batmobile-engine-teardown-20261104/reference/user-exhibit-photo-20261104.jpg",
+      "output/batmobile-engine-teardown-20261104/reference/user-exhibit-photo-20261111.jpg"
+    ],
+    "sourceManifest": "output/batmobile-gambody-rebuild-20261116/source-sha256.json",
+    "finishProfile": {
+      "file": "output/batmobile-weighted-finish-20261117/stage/finish-profile.json",
+      "sha256": "10ecf029f8ec9330cf8ca80d16c9d091eeb4e2644d378c3dc8df8975a1cb6788",
+      "cavityValues": "output/batmobile-weighted-finish-20261117/stage/cavity-values.f32",
+      "cavitySha256": "af8fac7425062c2a9ab87fcec1a18853e7347e5a8c07bf3bf093fef68d9796e1"
+    }
+  },
+  {
+    "asset": "/media/gear-archive/batmobile/engine-shell-detail.glb",
+    "sourceFile": "/Users/dinghaowei/Downloads/Gemini/semper-vigilans-archive/output/batmobile-pipe-colour-20261117/stage/gambody-pipe-colour.blend",
+    "sourceSha256": "7812ec31c8c9d23071ad483dc58b63aa294855195745511b26c45b019f18fb0d",
+    "sourceType": "derived-model",
+    "sourceObject": "Gambody FDM parts 44 and 46-59; 56 named housing, native pulley, finned-unit, fastener, material and teardown nodes",
+    "delivery": {
+      "format": "GLB",
+      "bytes": 9308028,
+      "sha256": "9257fcf49643c42790ec0a656507c900f175ba7f178657d9de6b640fb42ade3e",
+      "triangles": 1370228,
+      "loading": "loaded after the light housing has appeared, then replaces it",
+      "processing": "Gambody FDM replacement (2026-11-16): original independent STL parts reassembled by mating surfaces and square pin/socket wall directions. Manual p8: part 49 on positive X, part 48 on negative X; manual p11: part 57 on positive X and part 56 on negative X, with matched socket roll so all four outlet lips face rear/down. The main printing tab is removed only inside its local front-bottom box; all rear U-bends are retained. The bottom printing saddle is removed from part 55. Casting split by closed-volume intersections into block and heads, with fitted LS3 bores and crankcase; native gaskets added. Three original, distinct pulley faces/rims are extracted from part 44 and spun in code; the actual finned body/cap from part 50 remains on the housing. The old printed belt is removed along its tangent runs; the page draws a closed 0.06-wide, 0.016-thick moving belt, with all rubber/teeth outside the native wheel envelopes. Material boundaries, four sleeve cuts, source part IDs and assembly transforms are retained in output/batmobile-gambody-rebuild-20261116/stage/. Eleven base materials follow the retained exhibition-photo references. Full detail: no post-assembly simplification. 16-bit positions / 12-bit normals; medium meshopt encoding. Triangle count includes all 56 delivered nodes. Native fastener colour refinement: the existing surfaces of 16 coil/cover round fasteners and five tail-hub annular inserts are partitioned into three named material nodes without adding or moving vertices. Fasteners use satin steel (linear RGB 0.30/0.32/0.35, metal 1, roughness 0.32); insert outer walls/top annuli use polished steel while inner bores remain black. Only coil_rail_L/R and tail_hub are locally replaced; the other 48 original nodes retain identical decoded geometry, materials and transforms at both levels. Source and local export records: output/batmobile-fastener-colour-20261116/. Pipe finish correction (2026-11-17): the two native pipe elbows embedded in part 46 were incorrectly cast-alloy coloured with the front cover. Their smooth surface regions are separated at the existing moulded boundaries and assigned the same stainless material as their adjoining long pipes. The front cover retains cast alloy. Only front_cover is locally repartitioned into front_cover plus front_pipe_L/R; the other 53 prior nodes retain identical decoded geometry, materials and transforms in both levels. No original surface vertices are moved or added; high-detail triangle count is unchanged. Reproduction and audit: output/batmobile-pipe-colour-20261117/. Weighted finish refinement (2026-11-17): geometry source remains the pipe-colour Blender copy above. Thirteen material finishes are adjusted by stage/finish-profile.json (lower metal brightness, higher roughness, muted red and ivory, distinct cast/steel/rubber finishes). A subtle geometry-based cavity shade is baked into 8-bit linear COLOR_0 for 42 nodes using a 0.04-radius, 12-sample hemisphere; a shared position/normal sample cache keeps both levels consistent. Rotating pulley nodes are excluded from cavity shading; their material finish is updated. All 56 decoded position/normal/index arrays and node transforms are identical to the prior delivery; no real-time postprocessing is added. Scene fill, key and rim lights are balanced in gear-batmobile-v8.tsx. Reproduction and checks: output/batmobile-weighted-finish-20261117/.",
+      "use": "Outer housing of the rear engine teardown; the LS3-based internals are generated in code (src/lib/gear-batmobile-v8.ts).",
+      "parts": 56
+    },
+    "reference": [
+      "output/batmobile-engine-teardown-20261104/reference/user-exhibit-photo-20261104.jpg",
+      "output/batmobile-engine-teardown-20261104/reference/user-exhibit-photo-20261111.jpg"
+    ],
+    "sourceManifest": "output/batmobile-gambody-rebuild-20261116/source-sha256.json",
+    "finishProfile": {
+      "file": "output/batmobile-weighted-finish-20261117/stage/finish-profile.json",
+      "sha256": "10ecf029f8ec9330cf8ca80d16c9d091eeb4e2644d378c3dc8df8975a1cb6788",
+      "cavityValues": "output/batmobile-weighted-finish-20261117/stage/cavity-values.f32",
+      "cavitySha256": "af8fac7425062c2a9ab87fcec1a18853e7347e5a8c07bf3bf093fef68d9796e1"
+    }
   }
 ]

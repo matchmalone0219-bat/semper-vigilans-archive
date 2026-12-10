@@ -4,6 +4,8 @@ import { spawn } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { waitForHydrationOnGoto } from "./ui-test-helpers.mjs";
+import { enterCaveArea } from "./lib/gear-ui-harness.mjs";
 
 // Clicks a point that actually belongs to the element: the emblem's bounding-box centre is chest armour.
 const insidePoint = (locator) => locator.evaluate(async (el) => {
@@ -66,10 +68,10 @@ test(
       await t.test(
         `${width}px ${locale} ${motion}: cancel confirmation, open and retract dossier`,
         async () => {
-          const page = await browser.newPage({
+          const page = waitForHydrationOnGoto(await browser.newPage({
             viewport: { width, height },
             reducedMotion: motion,
-          });
+          }));
           page.setDefaultTimeout(10000);
           await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) =>
             route.abort(),
@@ -203,7 +205,7 @@ test(
     await t.test(
       "both motorcycle forms commit once, and missing animation events cannot strand a selection or dossier",
       async () => {
-        const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+        const page = waitForHydrationOnGoto(await browser.newPage({ viewport: { width: 1280, height: 720 } }));
         page.setDefaultTimeout(10000);
         await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.abort());
         await page.goto(`${base}/gear#batcave`, { waitUntil: "networkidle" });
@@ -214,10 +216,7 @@ test(
           ["batcycle", "batcycle-look"],
           ["drifter", "drifter-bike-look"],
         ]) {
-          await page.locator(".gear-cave-catalog").click();
-          await page.locator(".gear-cave-wheel").getByRole("option", { name: "摩托", exact: true }).click();
-          await page.waitForFunction(() => document.activeElement?.hasAttribute("data-cave-area"));
-          await page.keyboard.press("Enter");
+          await enterCaveArea(page, "摩托");
           // The bay opens on the two-bike comparison; inspecting a bike is one more history entry.
           await page.locator('[data-form-view="compare"]').waitFor();
           const historyLength = await page.evaluate(() => history.length);

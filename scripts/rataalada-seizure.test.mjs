@@ -4,6 +4,7 @@ import { spawn } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { waitForHydrationOnGoto } from "./ui-test-helpers.mjs";
 import { createJiti } from "jiti";
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -56,8 +57,11 @@ test("final puzzle reveals seizure page; files remain accessible; restart resets
     detached: true,
     env: { ...process.env, BROWSER: "none" },
   });
+  let serverLog = "";
+  for (const stream of [server.stdout, server.stderr]) stream.on("data", data => { serverLog = (serverLog + data).slice(-4000); });
   let browser;
   t.after(async () => {
+    if (server.exitCode !== null && server.exitCode !== 0) t.diagnostic(serverLog);
     await browser?.close();
     if (server.pid) {
       try { process.kill(-server.pid, "SIGKILL"); }
@@ -76,7 +80,7 @@ test("final puzzle reveals seizure page; files remain accessible; restart resets
     throw error;
   }
 
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const page = waitForHydrationOnGoto(await browser.newPage({ viewport: { width: 1280, height: 800 } }));
   page.setDefaultTimeout(15000);
   await page.addInitScript(({ key, progress }) => {
     if (!localStorage.getItem(key)) {
@@ -127,7 +131,7 @@ test("final puzzle reveals seizure page; files remain accessible; restart resets
   await page.close();
 
   // On a short mobile viewport the archival note and both controls must remain reachable.
-  const mobile = await browser.newPage({ viewport: { width: 375, height: 640 } });
+  const mobile = waitForHydrationOnGoto(await browser.newPage({ viewport: { width: 375, height: 640 } }));
   await mobile.addInitScript(({ key, progress }) => localStorage.setItem(key, JSON.stringify(progress)), {
     key: STORAGE_KEY,
     progress: { started: true, solved: riddles.map((riddle) => riddle.id), lounge: true, loading: true, seizure: true },

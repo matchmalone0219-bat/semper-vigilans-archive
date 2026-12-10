@@ -177,7 +177,7 @@ export function Lightbox({
   return (
     <ArchiveModal label={item.title} onClose={requestClose}>
     <div
-      className={cn("fixed inset-0 z-[120] flex flex-col bg-bg/95 backdrop-blur-md", feedback && "gallery-lightbox")}
+      className={cn("archive-lightbox fixed inset-0 z-[120] flex flex-col bg-bg/95 backdrop-blur-md", feedback && "gallery-lightbox")}
       data-closing={closing}
       data-loading={feedback && loadedSrc !== item.src}
       onClickCapture={(event) => {

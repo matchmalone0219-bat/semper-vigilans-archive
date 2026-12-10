@@ -159,7 +159,7 @@ export const ROOTS: RootWork[] = [
       },
       {
         heading: "南加大师承渊源：洛布与里夫斯的师生之谊",
-        body: "在《The Art of The Batman》的专访中，马特·里夫斯披露了一段极具人文温度的影史佳话：《漫长的万圣节》编剧杰夫·洛布（Jeph Loeb）当年竟然是里夫斯在南加州大学（USC）电影学院就读时的编剧导师！正是洛布在大学课堂上发掘了里夫斯的编剧才华，并大力鼓励他坚定走向职业编剧之路。数十载后执导《新蝙蝠侠》，里夫斯将恩师的传世之作作为架构哥谭黑帮群像与连环疑案的母本，完成了影史与美漫界极具传奇色彩的师承互文。",
+        body: "在《The Art of The Batman》的专访中，马特·里夫斯披露了一段师承渊源：《漫长的万圣节》编剧杰夫·洛布（Jeph Loeb）当年正是里夫斯在南加州大学（USC）电影学院就读时的编剧导师！正是洛布在大学课堂上发掘了里夫斯的编剧才华，并大力鼓励他坚定走向职业编剧之路。数十载后执导《新蝙蝠侠》，里夫斯将恩师的代表作作为架构哥谭黑帮群像与连环疑案的母本，完成了银幕与漫画之间的师承呼应。",
       },
     ],
   },
@@ -184,7 +184,7 @@ export const ROOTS: RootWork[] = [
     ],
     parallels: [
       {
-        comic: "将哥谭描绘为充满雨水、霓虹反光与真实泥泞的罪恶街区，极具纪实色彩。",
+        comic: "将哥谭描绘为充满雨水、霓虹反光与真实泥泞的罪恶街区，带有纪实色彩。",
         film: "利物浦与格拉斯哥的湿冷街景、带接缝的战术防暴装甲与近身缠斗搏击。",
       },
       {
@@ -275,32 +275,32 @@ export const ROOTS: RootWork[] = [
     kind: "parallel",
     image: "/media/roots/zero-year.jpg",
     imageAlt: "《蝙蝠侠：零年》官方漫画封面",
-    thesis: "谜语人通过破坏城市核心基础设施引发毁灭性水患，与电影终局形成精彩的经典母题互文。",
-    lede: "《零年》重构了谜语人的反派定位，将其塑造为破坏城市电网与大坝的高智商思想罪犯。电影第一部结尾防洪大堤被毁、海水倒灌体育馆的情节，与漫画中的末日水患形成了引人入胜的艺术呼应。",
+    thesis: "谜语人通过破坏城市基础设施制造水患，与电影终局的防洪大堤爆破形成结构互文。",
+    lede: "《零年》重构了谜语人的反派定位，将其塑造成针对城市电网与水利设施动手的蓄谋型罪犯。电影第一部结尾防洪大堤被毁、海水倒灌体育馆的情节，与漫画中的水患灾变形成直接呼应。",
     sources: [
       {
-        label: "主流影视评论与原著考据",
-        note: "各大专业影视媒体普遍指出大坝决堤与灾后救赎情节在结构上与《零年》的高度互文。",
+        label: "影视评论与原著对照",
+        note: "多家影评与漫画资料指出，电影的大坝决堤与灾后救援在结构上与《零年》高度呼应。",
       },
     ],
     parallels: [
       {
         comic: "谜语人爱德华·尼格玛切断全城供电并在飓风期间引爆水库，令哥谭陷入汪洋与无政府状态。",
-        film: "谜语人追随者引爆装满炸药的货车炸毁防洪大堤，海水席卷整座城市。",
+        film: "谜语人追随者引爆装满炸药的货车炸毁防洪大堤，海水涌入城区。",
       },
       {
-        comic: "谜语人自视为城市的重塑者，企图通过极端毁灭迫使哥谭社会从废墟中洗牌重建。",
-        film: "保罗·达诺版谜语人将恐怖袭击包装为对特权阶层的末日审判，撕开系统性腐败的遮羞布。",
+        comic: "谜语人自视为城市的重塑者，企图通过极端破坏迫使哥谭社会从废墟中重建。",
+        film: "保罗·达诺版谜语人把袭击包装成对权贵阶层的清算，借灾难公开哥谭的系统性腐败。",
       },
       {
-        comic: "布鲁斯在满目疮痍的废墟中挺身而出，成为照亮全城的正义象征。",
-        film: "蝙蝠侠在漫灌的体育馆中点燃红色照明弹引导市民撤离，完成了向守护者的精神升华。",
+        comic: "布鲁斯在灾后废墟中走入人群，承担起救援与重建秩序的责任。",
+        film: "蝙蝠侠在漫灌的体育馆中点燃红色照明弹引导市民撤离，从复仇转向直接救助受困者。",
       },
     ],
     sections: [
       {
         heading: "反派格局与水患母题",
-        body: "在斯科特·斯奈德笔下的《零年·黑暗之城》篇章中，谜语人展现出超越常规罪犯的战略破坏力。他利用哥谭的地理与基础设施弱点制造滔天水患，以此宣告旧秩序的瓦解。电影在终局巧妙借用了这一灾难母题，增强了全片对抗的灾难压迫感。",
+        body: "在斯科特·斯奈德笔下的《零年·黑暗之城》篇章中，谜语人展现出超越常规罪犯的破坏规模。他利用哥谭的地理与基础设施弱点制造全城水患，借此瓦解旧秩序。电影在终局借用了这一灾难母题，将个人暗杀推向城市级危机。",
       },
       {
         heading: "灾难废墟中的英雄觉醒",
@@ -423,26 +423,26 @@ export const CINEMA_ROOTS: CinemaWork[] = [
     quoteSrc: "马特·里夫斯，DC FanDome",
     parallels: [
       {
-        cinema: "私家侦探杰克·吉蒂斯（Jack Gittes）顺着一起看似普通的通奸案，层层揭开洛杉矶水务局侵吞公共资源的惊天阴谋。",
-        batman: "蝙蝠侠从市长唐·米切尔的私情密照入手，逐步撕开法尔科内掌控十亿「新生」基金与哥谭水利大坝的腐败巨网。",
+        cinema: "私家侦探杰克·吉蒂斯（Jack Gittes）顺着一起看似普通的通奸案，逐步查出洛杉矶水务局侵吞公共资源的利益链。",
+        batman: "蝙蝠侠从市长唐·米切尔的私情密照入手，逐步查出法尔科内掌控十亿「新生」基金与市政腐败网络。",
       },
       {
-        cinema: "权贵寡头诺亚·克罗斯（Noah Cross）不仅一手遮天控制全城水源，更隐瞒着丑陋的家族乱伦丑闻。",
-        batman: "卡尔迈恩·法尔科内高居冰山俱乐部顶层操纵政客，同时隐瞒了自己与猫女瑟琳娜的父女血缘机密。",
+        cinema: "权贵寡头诺亚·克罗斯（Noah Cross）掌控全城水源，同时隐瞒着家族乱伦丑闻。",
+        batman: "卡尔迈恩·法尔科内高居冰山俱乐部顶层操纵政客，同时隐瞒了自己与猫女瑟琳娜的父女血缘关系。",
       },
       {
-        cinema: "结局充满新好莱坞典型的幻灭感：‘算了，杰克，这里是唐人街。’",
-        batman: "布鲁斯竭尽全力破案，却依然未能阻止大坝决堤与城市覆灭，被迫面对个人英雄主义的极限与体制重塑的漫长痛苦。",
+        cinema: "结局带着新好莱坞典型的幻灭感：‘算了，杰克，这里是唐人街。’",
+        batman: "布鲁斯查清了大部分真相，却仍未能阻止大坝决堤，不得不直面个体查案的局限。",
       },
     ],
     breakdown: [
       {
         heading: "水利贪腐与公共罪恶",
-        body: "《唐人街》将罪恶的根源锚定在城市生存必不可少的公共资源——水资源上。里夫斯在《新蝙蝠侠》中巧妙转译了这一母题：谜语人炸毁的防洪大堤正是当年贪腐官员偷工减料的产物，滔天洪水象征着被掩盖的谎言彻底冲垮了虚伪的繁华。",
+        body: "《唐人街》把罪恶的根源锚定在城市赖以生存的公共资源——水资源上。里夫斯在《新蝙蝠侠》中转译了这一母题：被炸毁的防洪大堤本就是公共工程与慈善资金长期被侵吞的缩影，洪水倒灌直接暴露出哥谭旧有秩序的脆弱。",
       },
       {
-        heading: "深陷迷局的孤胆侦探",
-        body: "不同于传统大片中全知全能的超级英雄，罗伯特·帕丁森饰演的蝙蝠侠如同杰克·吉蒂斯一样，虽然推理严密，却屡屡慢了凶手一步，甚至沦为各方势力博弈的棋子。这种‘侦探在城市迷宫中受挫’的硬汉派叙事，为影片注入了极其稀缺的现实重量。",
+        heading: "深陷迷局的侦探视角",
+        body: "不同于传统大片里无所不知的超级英雄，罗伯特·帕丁森饰演的蝙蝠侠像杰克·吉蒂斯一样，虽然推理严密，却屡屡慢凶手一步，甚至被卷入各方势力的算计之中。这种侦探在调查中不断受挫的叙事，让影片保留了黑色犯罪片的现实分量。",
       },
     ],
   },
@@ -549,13 +549,13 @@ export const CINEMA_ROOTS: CinemaWork[] = [
       },
       {
         cinema: "记者与神秘线人‘深喉’（Deep Throat）在昏暗阴冷的地下停车场进行充满戒备的密会。",
-        batman: "戈登中尉与蝙蝠侠多次在废弃地下车库、警局停尸间与雨夜天台低语交换机密物证，极具新好莱坞纪实张力。",
+        batman: "戈登中尉与蝙蝠侠多次在废弃地下车库、警局停尸间与雨夜天台低语交换机密物证，延续了新好莱坞的纪实风格。",
       },
     ],
     breakdown: [
       {
         heading: "‘追查资金流向’（Follow the Money）",
-        body: "本片将谜语人设定为一名前司法会计师，这一绝妙设定让整部电影的探案逻辑深深植根于财务审计与政经制度黑幕，使超英题材具备了罕见的严肃现实主义厚度。",
+        body: "本片将谜语人设定为一名前司法会计师，让整部电影的探案逻辑根植于财务审计与政经制度黑幕，使超英题材具备了严肃的现实主义厚度。",
       },
     ],
   },
@@ -604,12 +604,12 @@ export const CINEMA_ROOTS: CinemaWork[] = [
     quoteSrc: "马特·里夫斯，DC FanDome",
     parallels: [
       {
-        cinema: "吉恩·哈克曼驾驶庞蒂亚克在布鲁克林高架桥下疯狂追击高架轻轨列车，纯实拍镜头带来扑面而来的车祸震颤感。",
-        batman: "蝙蝠侠驾驶后置涡轮战车在暴雨滂沱的高速公路上疯狂穿插追击企鹅人的玛莎拉蒂，将实拍喷焰、特技驾驶与数字车辆碰撞结合。",
+        cinema: "吉恩·哈克曼驾驶庞蒂亚克在布鲁克林高架桥下追击高架轻轨列车，纯实拍镜头带来直接的撞击震颤感。",
+        batman: "蝙蝠侠驾驶后置涡轮战车在暴雨滂沱的高速公路上穿插追击企鹅人的玛莎拉蒂，将实拍喷焰、特技驾驶与数字车辆碰撞结合。",
       },
       {
         cinema: "摄影机被直接绑在保险杠与副驾驶座，粗暴的颠簸与刮擦声打破了一切好莱坞商业片的平滑感。",
-        batman: "格雷格·弗雷泽将特制防水摄影机直接焊死在战车引擎盖与底盘上，利用低机位与水花泼溅打造出极具压迫感的速度奇观。",
+        batman: "格雷格·弗雷泽将特制防水摄影机直接焊死在战车引擎盖与底盘上，利用低机位与水花泼溅强化速度感与贴地冲击。",
       },
     ],
     breakdown: [
@@ -818,7 +818,7 @@ export const RIDDLE_LORE: RiddleLoreItem[] = [
     literalMeaningEn: "A corpse lies motionless on the ground or the morgue slab, physically lifeless.",
     linguisticTrap: "英语中‘Lie’具备双重释义：既是‘平躺（Lie down）’，也是‘撒谎（Tell lies）’；而‘Still’既是‘静止不动的’，也是副词‘依然、仍然’。中文翻译只能顾及其一，完全无法同时传达这句双关语的双层含义。",
     linguisticTrapEn: "English 'Lie' is polysemous: both 'to recline horizontally' and 'to speak untruths'. Similarly, 'Still' means both 'motionless' and 'continually'. A single sentence yields two grammatical truths.",
-    narrativeTruth: "米切尔市长虽然已被谜语人处决，但他生前参与掩盖的十亿‘焕新基金’黑幕、与黑帮教父法尔科内的勾结谎言，在死后依旧影响着整座哥谭市，因此‘死后依然在对全城说谎’。",
+    narrativeTruth: "米切尔市长虽然已被谜语人处决，但他生前参与掩盖的十亿‘新生基金’黑幕、与黑帮教父法尔科内的勾结谎言，在死后依旧影响着整座哥谭市，因此‘死后依然在对全城说谎’。",
     narrativeTruthEn: "Though Mayor Mitchell is dead, the colossal Renewal Fund embezzlement and his mafia collusion continue to deceive Gotham. Even in the grave, his political deceit lies still intact.",
     image: "/media/case-riddle-card.jpg",
     imageAlt: "市长谋杀案现场遗留的绿色猫头鹰谜语贺卡道具",
@@ -964,11 +964,11 @@ export const RIDDLE_LORE: RiddleLoreItem[] = [
     answerEn: "A FRIEND.",
     targetScene: "大水淹城后，因计划未完全杀死布鲁斯·韦恩而在阿卡姆痛哭的纳什顿，听到隔壁传来的狂笑。",
     targetSceneEn: "Arkham cell epilogue: Weeping Nashton hears the manic laughter of the unseen prisoner next door.",
-    literalMeaning: "千金难买、在孤独人生中屈指可数却重逾万钧的情感羁绊。",
+    literalMeaning: "数量越少、分量越重，在孤独处境中愈发稀缺的情感羁绊。",
     literalMeaningEn: "A rare emotional bond whose scarcity makes each one infinitely precious.",
     linguisticTrap: "经典的英语哲学悖论谜题（Scarcity Value Riddle）：表面是供求关系的经济学法则（数量越少，单价越高），谜底却陡然落在感性维度的‘挚友（Friend）’。在中文里若脱离了阿卡姆牢房对话的语境，容易被视作寻常格言。",
     linguisticTrapEn: "A classic scarcity-value philosophical riddle: adopts economic phrasing (less supply = higher worth) only to pivot into intimacy ('a friend').",
-    narrativeTruth: "关押在阿卡姆隔壁牢房的无名囚犯（巴里·基奥汉 饰）向崩溃中的纳什顿递出的安抚。两人在隔窗对话中建立起某种扭曲的默契，小丑以标志性的狂笑回应谜底，为阿卡姆内部潜藏的危机埋下伏笔。",
+    narrativeTruth: "关押在阿卡姆隔壁牢房的无名囚犯（巴里·基奥甘 饰）向崩溃中的纳什顿递出的安抚。两人在隔窗对话中建立起某种扭曲的默契，小丑以标志性的狂笑回应谜底，为阿卡姆内部潜藏的危机埋下伏笔。",
     narrativeTruthEn: "Spoken by the unseen prisoner (Barry Keoghan) from the adjoining cell to comfort a despondent Nashton. Their dialogue establishes a twisted rapport behind bars, punctuated by the Joker's signature laugh to foreshadow future unrest in Arkham.",
     image: "/media/still-riddler-lair.jpg",
     imageAlt: "谜语人藏身处俯瞰大堤爆破点与留下的狙击阵地",

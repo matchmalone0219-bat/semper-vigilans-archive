@@ -45,6 +45,7 @@ function RelationsPage() {
         </div>
       </header>
       <section id="relations" className="mx-auto max-w-6xl px-4 py-8 sm:px-6" aria-label={zh ? "人物关系网" : "Character Network"}>
+        <h2 className="sr-only">{zh ? "交互式人物关系图谱" : "Interactive Character Network"}</h2>
         <RelationMap page onOpenFile={openFile} />
       </section>
       {openPerson ? (

@@ -29,7 +29,7 @@ export const TIMELINE_CONNECTIONS: Record<string, { id: string; archives: Archiv
   "突袭冰山俱乐部与公路极速追车": { id: "iceberg-chase", archives: ["place:iceberg", "person:bruce", "person:gordon", "person:oz", "gear:car"] },
   "安妮卡遇害与告密者法尔科内被狙": { id: "annika-falcone", archives: ["case:case-04-annika", "person:annika", "person:selina", "person:carmine", "person:edward", "place:iceberg"] },
   "防洪大堤被毁与哥谭体育馆决战": { id: "seawall-siege", archives: ["case:case-05-flood", "place:seawall", "place:gsg", "person:edward", "person:bella", "place:arkham"] },
-  "割断高压电缆与点燃希望照明弹": { id: "flood-rescue", archives: ["place:gsg", "person:bruce", "gear:chest-blade", "gear:light-flare"] },
+  "割断高压电缆与点燃照明弹": { id: "flood-rescue", archives: ["place:gsg", "person:bruce", "gear:chest-blade", "gear:light-flare"] },
   "瑟琳娜离城与阿卡姆的笑声": { id: "batman-epilogue", archives: ["person:selina", "person:bruce", "person:gordon", "person:joker", "person:edward", "place:arkham", "gear:signal"] },
   "毒品供应链真空与奥兹野心自立": { id: "oz-power-vacuum", archives: ["person:oz", "person:carmine"] },
   "索菲亚获释回归并清洗家族": { id: "sofia-return", archives: ["person:sofia", "person:carmine", "person:oz", "place:arkham", "place:falcone"] },

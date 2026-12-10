@@ -11,6 +11,7 @@ import {
   WRONG,
   allPrizes,
   allSolvedProgress,
+  cleanCipherPlaintext,
   clearProgress,
   findPrize,
   hintFor,
@@ -29,8 +30,9 @@ import {
   type Test,
 } from "@/lib/rataalada";
 import { cn } from "@/lib/cn";
+import { CipherGlyphSvg } from "@/components/cipher-workbench";
 
-type Line = { id: number; text: string; tone?: "in" | "dim" | "err" };
+type Line = { id: number; text: string; tone?: "in" | "dim" | "err"; glyphs?: string };
 
 let lineId = 0;
 
@@ -42,11 +44,15 @@ export function RiddlerTerminal({
   onUnlock,
   onReset,
   onSeized,
+  onOpenCipher,
+  onEncodeText,
   keyboardPaused = false,
 }: {
   onUnlock: (stills: PrizeStill[], file?: string) => void;
   onReset?: () => void;
   onSeized?: () => void;
+  onOpenCipher?: () => void;
+  onEncodeText?: (text: string) => void;
   keyboardPaused?: boolean;
 }) {
   const [lines, setLines] = useState<Line[]>([]);
@@ -415,6 +421,23 @@ export function RiddlerTerminal({
       await typeLines([{ text: "THE DOOR IS AT THE TOP OF THE SCREEN." }]);
       return;
     }
+    if (upper === "CIPHER") {
+      onOpenCipher?.();
+      await typeLines([{ text: "GEOMETRIC CIPHER WORKBENCH OPENED.", tone: "dim" }]);
+      return;
+    }
+    if (upper === "ENCODE" || upper.startsWith("ENCODE ")) {
+      const rawText = cmd.slice(6).trim();
+      const cleaned = cleanCipherPlaintext(rawText).replace(/\s+/g, " ").trim();
+      if (!cleaned.replace(/[^A-Z]/g, "")) {
+        await typeLines([{ text: "USAGE: ENCODE <A-Z MESSAGE>", tone: "dim" }]);
+        return;
+      }
+      onEncodeText?.(cleaned);
+      await typeLines([{ text: `ENCODED [${cleaned}]:`, tone: "dim" }]);
+      push([{ id: ++lineId, text: cleaned, glyphs: cleaned }]);
+      return;
+    }
     if (upper === "SEMPER VIGILANS" || upper === "STAY VIGILANT") {
       await typeLines([{ text: "ALWAYS." }]);
       return;
@@ -571,19 +594,35 @@ export function RiddlerTerminal({
         className="relative z-10 min-h-0 flex-1 overflow-y-auto px-3 py-4 text-sm leading-relaxed tracking-wide sm:px-5 sm:text-base"
         aria-live="polite"
       >
-        {lines.map((line) => (
-          <p
-            key={line.id}
-            className={cn(
-              "whitespace-pre-wrap break-words",
-              line.tone === "in" && "text-phosphor/70",
-              line.tone === "dim" && "text-phosphor/65",
-              line.tone === "err" && "text-phosphor",
-            )}
-          >
-            {line.text.length ? line.text : " "}
-          </p>
-        ))}
+        {lines.map((line) =>
+          line.glyphs ? (
+            <div
+              key={line.id}
+              aria-label={`Encoded cipher: ${line.glyphs}`}
+              className="my-2 flex flex-wrap items-center gap-x-3.5 gap-y-2 border border-phosphor/25 bg-phosphor/5 px-3 py-2.5"
+            >
+              {line.glyphs.split(" ").map((word, wIdx) => (
+                <span key={`${word}-${wIdx}`} className="inline-flex flex-nowrap items-center gap-1">
+                  {word.split("").map((ch, cIdx) => (
+                    <CipherGlyphSvg key={`${ch}-${cIdx}`} letter={ch} className="size-5 text-phosphor" />
+                  ))}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <p
+              key={line.id}
+              className={cn(
+                "whitespace-pre-wrap break-words",
+                line.tone === "in" && "text-phosphor/70",
+                line.tone === "dim" && "text-phosphor/65",
+                line.tone === "err" && "text-phosphor",
+              )}
+            >
+              {line.text.length ? line.text : " "}
+            </p>
+          ),
+        )}
 
         {/* Riddle multiple-choice options */}
         {beat.kind === "riddle" && beat.riddle.options && (

@@ -281,7 +281,7 @@ export const CASE_FILES: CaseFile[] = [
         name: "谜语人手写日记 · 7 月 16 日",
         nameEn: "The Riddler's Handwritten Journal · July 16th",
         type: "手写日记",
-        desc: "在谜语人公寓起获的手写日记，7 月 16 日这一页。中译：“7 月 16 日，星期五。我的人生一直是一个我解不开的残忍谜题，窒息着我的心智，无处可逃。但就在今天，我看到了它。放在我桌旁账本上的一个词：‘焕新’。那是他们在我还是孤儿院长大的孩子时卖给我的空洞诺言。只需往里看上一眼，我终于明白了。我的一生都在为这一刻做准备。为获知真相的时刻。为了我终于能够反击、揭穿他们谎言的时刻。……如果你想让人们明白，真正地明白，你不能直接给他们答案。你必须当面逼问他们，用那些可怕的问题折磨他们，就像他们曾经折磨我一样。现在我知道我必须成为什么了。” 原文：“Friday, July 16th -- My life has been a cruel riddle I could not solve, suffocating my mind, no escape. But then today, I saw it, a single word sitting on this ledger sitting on the desk beside me -- 'Renewal.' The empty promise they sold to me as a child in that orphanage. One look inside, and finally I understood. My whole life has been preparing me for this. The moment when I would learn the truth. When I could finally strike back and expose their lies... If you want people to understand, really understand, you can't just give them the answers. You have to confront them. Torture them with the horrifying questions, just like they tortured me. I know now what I must become.”",
+        desc: "在谜语人公寓起获的手写日记，7 月 16 日这一页。中译：“7 月 16 日，星期五。我的人生一直是一个我解不开的残忍谜题，窒息着我的心智，无处可逃。但就在今天，我看到了它。放在我桌旁账本上的一个词：‘新生’。那是他们在我还是孤儿院长大的孩子时卖给我的空洞诺言。只需往里看上一眼，我终于明白了。我的一生都在为这一刻做准备。为获知真相的时刻。为了我终于能够反击、揭穿他们谎言的时刻。……如果你想让人们明白，真正地明白，你不能直接给他们答案。你必须当面逼问他们，用那些可怕的问题折磨他们，就像他们曾经折磨我一样。现在我知道我必须成为什么了。” 原文：“Friday, July 16th -- My life has been a cruel riddle I could not solve, suffocating my mind, no escape. But then today, I saw it, a single word sitting on this ledger sitting on the desk beside me -- 'Renewal.' The empty promise they sold to me as a child in that orphanage. One look inside, and finally I understood. My whole life has been preparing me for this. The moment when I would learn the truth. When I could finally strike back and expose their lies... If you want people to understand, really understand, you can't just give them the answers. You have to confront them. Torture them with the horrifying questions, just like they tortured me. I know now what I must become.”",
         image: "/media/people-dossier/riddler-journal.jpg",
         imageAlt: "在谜语人公寓起获的手写犯罪日记原件",
       },
@@ -313,7 +313,7 @@ export const CASE_FILES: CaseFile[] = [
         imageAlt: "洪水中用于疏散被困市民的红色军用照明弹",
       },
     ],
-    revelation: "导致哥谭全城陷入百年一遇严重洪灾与瘫痪状态，彻底终结了旧市政权贵与黑帮长达数十年的暗中统治结构；促使义警力量从纯粹复仇转向拯救与庇护公共安全。",
+    revelation: "导致哥谭全城陷入严重洪灾与瘫痪状态，打破了旧市政权贵与黑帮延续数十年的勾结格局，也让蝙蝠侠从纯粹复仇转向直接救助受困市民。",
   },
 ];
 
@@ -355,13 +355,13 @@ export const BRUCE_JOURNALS: JournalEntry[] = [
     id: "journal-nov-06",
     date: "11 月 6 日",
     day: "星期三 · 洪灾余波 (Post-Flood)",
-    title: "希望的火种 · 告别复仇",
+    title: "洪灾之后 · 告别复仇",
     excerptZh:
       "“11 月 6 日，星期三。城市被淹没在水下。国民警卫队正在开进，戒严令已经生效……但犯罪分子从不休眠。在无人能及的城区，抢劫与无法无天将肆意蔓延。我预见到情况在好转之前还会变得更糟，有些人会趁机掠夺他们能夺走的一切。我现在开始明白了。我确实对这里产生了影响……但绝非我原本的意图。复仇改变不了过去，无论是我的过去还是其他任何人的过去。我必须成为更多。人们需要希望，需要知道有人在为他们守望。这座城市满腔愤怒、伤痕累累，就像我一样。伤疤会摧毁我们，哪怕肉体的创口已经愈合；但如果我们能挺过来，伤痕就能改变我们，赋予我们忍耐的力量……以及战斗的勇气。”",
     excerptEn:
       "“Wednesday, November 6th. The city is underwater. The National Guard is coming. Martial law is in effect... but the criminal element never sleeps. Looting and lawlessness will be rampant in the parts of the city no one can get to. I can already see things will get worse before they get better. And some will seize the chance to grab everything they can. I'm starting to see now. I have had an effect here... but not the one I intended. Vengeance won't change the past, mine or anyone else's. I have to become more. People need hope. To know someone's out there for them. The city's angry, scarred, like me. Our scars can destroy us, even after the physical wounds have healed. But if we survive them, they can transform us. They can give us the power to endure... and the strength to fight.”",
     context:
-      "电影终局旁白。洪灾救援之后，布鲁斯目睹市民在信号弹火光下握住他的手，深刻体悟到纯粹的复仇与恐惧只会招致毁灭，立誓超越复仇，成为带给哥谭坚韧与希望的象征。",
+      "电影终局旁白。洪灾救援之后，布鲁斯在信号弹火光下扶起受困市民，意识到单靠复仇与恐惧无法改变过去，开始转向直接救助与守望市民。",
   },
 ]
 

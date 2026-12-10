@@ -79,6 +79,8 @@ export const COMMANDS: { cmd: string; hint: string }[] = [
   { cmd: "LS", hint: "List unlocked dossiers" },
   { cmd: "OPEN <file>", hint: "View unlocked image file" },
   { cmd: "CAT <file>", hint: "Read unlocked text document" },
+  { cmd: "CIPHER", hint: "Open geometric cipher workbench" },
+  { cmd: "ENCODE <text>", hint: "Encode A-Z text into cipher glyphs" },
   { cmd: "TIMELINE", hint: "View 2021-2022 ARG timeline" },
   { cmd: "ABOUT", hint: "Terminal background and provenance" },
   { cmd: "CLEAR", hint: "Clear terminal display" },
@@ -711,6 +713,10 @@ export const EMPTY_PROGRESS: Progress = {
 
 export function normalizeAnswer(raw: string) {
   return raw.trim().toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g, "");
+}
+
+export function cleanCipherPlaintext(raw: string) {
+  return raw.toUpperCase().replace(/[^A-Z \n]/g, "");
 }
 
 export function testComplete(test: Test, solved: string[]) {

@@ -69,7 +69,7 @@ export const FACTS_EN: Record<
       "Nominated for 3 Academy Awards at the 95th Oscars (Best Makeup & Hairstyling, Best Visual Effects, Best Sound); 4 BAFTA nominations (Cinematography, Production Design, Makeup & Hair, Special Visual Effects); Saturn Award winner for Best Costume Design; ASC Award nominee for Feature Film Cinematography.",
     source: "Academy of Motion Picture Arts and Sciences / BAFTA",
   },
-  "实体蓝光与重磅特辑": {
+  "实体蓝光与特别收录": {
     label: "Home Video & Bonus Featurettes",
     value:
       "Released on 4K Ultra HD, Blu-ray, and Digital. Key bonus materials include the 53-minute comprehensive documentary 'Vengeance In The Making', two deleted scenes with Reeves' commentary (Scene 52 Arkham Joker interrogation and Scene 56 Selina obtains the 44 Below keycard), the prosthetic makeup featurette 'A Transformation: The Penguin', and stunt breakdown 'Anatomy of the Car Chase'.",
@@ -137,7 +137,7 @@ export const PLOT_EN: Record<
     text: "Placards reading 'Court of Fowls / Court of Fouls' during the St Paul's Cathedral courthouse protest scenes prompted speculation regarding the Court of Owls; demonstrators in white masks also spurred rumors of radical anarchist Anarky.",
   },
   "rumor-new-cast-identities": {
-    text: "Following the casting announcements of Scarlett Johansson and Sebastian Stan, speculation surged around classic roles such as Harvey Dent (Two-Face), Mr. Freeze, Clayface, or Court members. All new character roles remain strictly classified.",
+    text: "Following the casting announcements of Scarlett Johansson and Sebastian Stan, speculation grew around classic roles such as Harvey Dent (Two-Face), Mr. Freeze, Clayface, and Court of Owls members.",
   },
   "rumor-bruce-on-trial": {
     text: "Set leaks of Bruce Wayne restrained in Glasgow followed by London courthouse protest scenes where Bruce is escorted away under guard suggest Bruce Wayne or Wayne Enterprises may face public criminal prosecution or corruption hearings, potentially prosecuted by Harvey Dent.",
@@ -218,10 +218,10 @@ export const CAST_EN: Record<string, { note: string }> = {
     note: "Joined the cast in an undisclosed role.",
   },
   "Sebastian Koch": {
-    note: "Officially confirmed in an undisclosed lead role. Character details remain strictly classified under NDA.",
+    note: "Joined the cast in an undisclosed role.",
   },
   "Brian Tyree Henry": {
-    note: "Officially confirmed in an undisclosed lead role. Character details remain strictly classified under NDA.",
+    note: "Joined the cast in an undisclosed role.",
   },
   "Barry Keoghan": {
     note: "The mysterious Arkham inmate / Joker from the 2022 film remains a possible returning figure after his final-scene exchange with the Riddler.",

@@ -28,7 +28,7 @@ const badgeVariants = cva(
         rumor:
           "border border-dashed border-fg/20 bg-surface/30 px-2 py-0.5 text-faint",
         debunked:
-          "border border-blood/40 bg-blood/10 px-2 py-0.5 text-blood line-through decoration-blood/60",
+          "border border-blood/40 bg-blood/10 px-2 py-0.5 text-blood-text line-through decoration-blood/60",
         classified:
           "classified-stamp text-2xs py-0.5 px-2 font-display",
       },

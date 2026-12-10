@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -26,13 +26,14 @@ const routeMeta = {
   search: ["全站搜索", "检索人物、地点、装备、拍摄日志、剧情线索与收藏档案。"],
   rataalada: ["谜语人终端与密码本", "进入 Rataalada 风格互动谜题终端。"],
   people: ["人物名册", "查看哥谭人物生平、阵营与出场档案。"],
+  "people/relations": ["人物关系网", "查看哥谭核心人物的血缘、同盟、雇佣与敌对关系网。"],
   places: ["哥谭地点", "查看哥谭关键地点与相关人物、作品档案。"],
   notes: ["等他回到哥谭", "写在《新蝙蝠侠2》暂停制作之后的站长手记。"],
 };
 
-function htmlForRoute(html, route, base = publicBase, recordName) {
+export function htmlForRoute(html, route, base = publicBase, recordName) {
   const section = route.split("/")[0];
-  const [sectionLabel, description] = routeMeta[section] ?? [
+  const [sectionLabel, description] = routeMeta[route] ?? routeMeta[section] ?? [
     "影迷档案",
     "Batman小站旗下《新蝙蝠侠2》专题档案。",
   ];
@@ -173,6 +174,8 @@ export async function prepareStaticPages(base = publicBase) {
 
   // Keep the SPA fallback for unknown links while known routes receive HTTP 200.
   await copyFile(indexFile, path.join(distDir, "404.html"));
+  // Grok preview-only PWA assets are not referenced in static builds.
+  await rm(path.join(distDir, "__grok"), { recursive: true, force: true });
 
   const urls = sitemapUrls(routes, base);
   await writeFile(path.join(distDir, "sitemap.xml"), buildSitemap(urls), "utf8");

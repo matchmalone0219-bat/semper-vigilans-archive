@@ -21,12 +21,12 @@ export function StillGrid({
     <>
       <ul className="grid gap-8 sm:grid-cols-2">
         {stills.map((still, i) => (
-          <li key={still.src} className={featuredFirst && i === 0 ? "sm:col-span-2" : undefined}>
+          <li key={still.src} data-reveal="" className={featuredFirst && i === 0 ? "sm:col-span-2" : undefined}>
             <figure>
               <button
                 type="button"
                 onClick={(event) => { thumbnail.current = event.currentTarget.querySelector("img"); setOpen(i); }}
-                className="block w-full text-left"
+                className="archive-card group relative block w-full text-left"
                 aria-label={locale === "zh" ? `查看大图：${still.title}` : `View image: ${still.title}`}
               >
                 <div
@@ -40,7 +40,7 @@ export function StillGrid({
                     alt={still.caption}
                     loading="lazy"
                     decoding="async"
-                    className="size-full object-cover transition-opacity duration-150 hover:opacity-90"
+                    className="size-full object-cover brightness-[.94] group-hover:brightness-100"
                   />
                 </div>
               </button>

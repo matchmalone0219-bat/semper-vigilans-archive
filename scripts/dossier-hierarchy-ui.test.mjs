@@ -65,6 +65,7 @@ test("dossier separates sequel records from the 2022 film and keeps chapter acce
       const page = await newPage(width, locale);
       await page.goto(`${base}/dossier`, { waitUntil: "networkidle" });
       const nav = page.getByRole("navigation", { name: locale === "zh" ? "电影档案章节" : "Dossier Chapters", exact: true });
+      await nav.waitFor({ state: "visible" });
       assert.deepEqual(await nav.locator("a").evaluateAll(links => links.map(link => link.hash.slice(1))), sections);
       assert.deepEqual(await page.locator("main > div > section[id]").evaluateAll(items => items.map(item => item.id)), sections);
       const geometry = await page.evaluate(() => ({
@@ -161,6 +162,7 @@ test("dossier separates sequel records from the 2022 film and keeps chapter acce
         const page = await newPage(width, locale);
         await page.goto(`${base}/${route}`, { waitUntil: "networkidle" });
         const nav = page.getByRole("navigation", { name: locale === "zh" ? labelZh : labelEn, exact: true });
+        await nav.waitFor({ state: "visible" });
         assert.deepEqual(await nav.locator("a").evaluateAll(links => links.map(link => link.hash.slice(1))), ids);
         const records = route === "roots" ? [...ROOTS, ...CINEMA_ROOTS, ...RIDDLE_LORE] : RECAPS;
         for (const record of records) {

@@ -68,7 +68,7 @@ export const WORKSHOP: ArchiveGear[] = [
     ],
     designDetails: [
       bilingual(
-        "设定集图版展示了实拍选用的 1963 年款分窗双门跑车（Split-window Coupe）外观细节：修长前发动机舱盖在阴郁天色下折射出如水墨般的深沉黑光，高高耸起的两侧前轮拱如同潜伏肌肉，车身腰线沿侧门急剧向内收拢至车尾，在镀铬保险杠与极简圆形尾灯的映衬下展现出 1960 年代美国汽车工业巅峰时期的优雅比例。",
+        "设定集图版展示了实拍选用的 1963 年款分窗双门跑车（Split-window Coupe）外观细节：修长前发动机舱盖在阴郁天色下泛出深黑漆面光泽，外拱的前轮拱与向车尾收拢的腰线，配合镀铬保险杠与圆形尾灯，保留了 1960 年代美国跑车的修长比例。",
         "Art-book spreads document the 1963 Split-Window Coupe selected for filming: an elongated hood reflecting deep ink-like gloss under overcast skies, twin front fenders arching like tensed sinew, and a pinched waist tapering back to delicate round taillights and chrome accents that epitomize the pinnacle of 1960s American grand touring elegance.",
       ),
       bilingual(
@@ -193,7 +193,7 @@ export const WORKSHOP: ArchiveGear[] = [
         "Concept drawings and macro footage reveal the tangible construction: adapted from a surplus wartime carbon-arc searchlight, its face mounts a heavy carbon-steel bat silhouette torch-cut by hand and welded across the protective wire grille. Slag marks along the cut edges ground the beacon in Gordon's clandestine urban improvisation.",
       ),
       bilingual(
-        "铸铁基座、外露转向手摇齿轮、剥落的工业油漆与常年淋雨留下的锈迹斑斑，使其与哥谭灰暗湿冷的城市基调融为一体。近景中它是触手可及的沉重机械器械，远景中则是投射在夜空中的视觉标志，完美串联起微观机械装置与宏观城市视觉两重任务。",
+        "铸铁基座、外露转向手摇齿轮、剥落的油漆与淋雨留下的锈迹，使其与哥谭湿冷的混凝土建筑基调一致。近景中它是沉重的老式机械装置，远景中则成为投射在夜空里的城市符号。",
         "The cast-iron yoke, exposed geared traverse wheels, peeling enamel, and rain-induced patina integrate the light directly into Gotham's decaying concrete texture. Up close it is a heavy mechanical appliance; from afar, a colossal atmospheric brand uniting micro-mechanical engineering with city-scale iconography.",
       ),
     ],

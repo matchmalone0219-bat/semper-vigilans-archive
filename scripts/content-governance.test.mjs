@@ -86,6 +86,7 @@ test("user-facing copy avoids defensive self-certifying phrasing across primary 
 test("user-facing copy avoids over-embellished or purple prose phrasing across archive files", () => {
   const targetFiles = [
     "src/lib/gear-archive.ts",
+    "src/lib/gear-batmobile-records.ts",
     "src/lib/gear-workshop.ts",
     "src/lib/gear-tools.ts",
     "src/lib/people.ts",
@@ -119,6 +120,11 @@ test("user-facing copy avoids over-embellished or purple prose phrasing across a
     { pattern: /毒瘤般支配/, label: "毒瘤般支配" },
     { pattern: /黑帮走狗/, label: "黑帮走狗" },
     { pattern: /最严酷的讽刺报应/, label: "最严酷的讽刺报应" },
+    { pattern: /黑道王座/, label: "黑道王座" },
+    { pattern: /精神升华/, label: "精神升华" },
+    { pattern: /惊天阴谋/, label: "惊天阴谋" },
+    { pattern: /人车合一/, label: "人车合一" },
+    { pattern: /毫秒级制动力/, label: "毫秒级制动力" },
   ];
 
   for (const relPath of targetFiles) {

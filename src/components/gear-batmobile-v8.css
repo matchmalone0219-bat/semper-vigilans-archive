@@ -1,0 +1,41 @@
+/* Rear engine teardown: a dark stage with the readout over it and the controls below, in the Batmobile stage's palette. */
+.gear-v8 { position: relative; max-width: 1180px; margin: 8px auto 0; }
+.gear-v8-stage { position: relative; height: min(62dvh, 640px); min-height: 300px; border: 1px solid #222a31; border-radius: 3px; overflow: hidden; background: #0b0f13; touch-action: none; cursor: grab; }
+.gear-v8-stage:active { cursor: grabbing; }
+.gear-v8-stage canvas { display: block; width: 100%; height: 100%; }
+.gear-v8-status { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); margin: 0; padding: 8px 14px; background: #0d1117e6; border: 1px solid #2c363f; border-radius: 3px; font-size: 13px; color: #c5ced5; text-align: center; max-width: calc(100% - 32px); }
+.gear-v8-tour { position: absolute; right: 12px; top: 12px; margin: 0; padding: 6px 10px; background: #0d1117d9; border-radius: 3px; font-size: 12px; color: #9eabb6; }
+
+/* Readout: which stroke the picked cylinder is in, and where that sits in the 720° cycle. */
+.gear-v8-readout { position: absolute; left: 12px; top: 12px; width: min(300px, calc(100% - 24px)); padding: 12px 14px; background: #0d1117e0; border: 1px solid #27313a; border-radius: 3px; pointer-events: none; }
+.gear-v8-stroke { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; font-size: 12px; color: #9eabb6; }
+.gear-v8-stroke strong { font-size: 22px; font-weight: 600; color: #edf0f2; letter-spacing: .04em; }
+.gear-v8-stroke strong[data-stroke="power"] { color: #ff8a3d; }
+.gear-v8-note { margin: 6px 0 10px; font-size: 12px; line-height: 1.6; color: #b8c2ca; }
+.gear-v8-cycle { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0 0 8px; list-style: none; font-size: 11px; color: #6f7c87; }
+.gear-v8-cycle li { text-align: center; border-top: 2px solid #2b343c; padding-top: 5px; }
+.gear-v8-cycle li[data-on="true"] { color: #edf0f2; border-top-color: #8796a2; }
+.gear-v8-cycle::after { content: ''; position: absolute; top: -3px; left: calc(var(--phase) * 100%); width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #edf0f2; }
+
+.gear-v8-controls { max-width: 980px; margin: 0 auto; padding: 10px 0 0; }
+.gear-v8-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 18px; padding: 8px 0; border-top: 1px solid #29323a; }
+.gear-v8 .gear-v8-run { display: inline-flex; align-items: center; gap: 8px; min-width: 96px; justify-content: center; }
+.gear-v8-slider { display: grid; gap: 4px; flex: 1 1 220px; font-size: 12px; color: #9eabb6; }
+.gear-v8-slider b { margin-left: 6px; font-weight: 600; color: #edf0f2; font-variant-numeric: tabular-nums; }
+.gear-v8-slider small { margin-left: 10px; color: #6f7c87; font-size: 11px; }
+.gear-v8-slider input { width: 100%; min-height: 32px; accent-color: #bec9d1; }
+.gear-v8-order { display: grid; gap: 6px; font-size: 12px; color: #9eabb6; }
+.gear-v8-order > div { display: flex; flex-wrap: wrap; gap: 4px; }
+.gear-v8 .gear-v8-order button { min-width: 44px; padding: 8px 0; font-variant-numeric: tabular-nums; font-size: 13px; }
+.gear-v8 .gear-v8-order button[data-firing="true"] { border-color: #ff8a3d; color: #ffb27a; }
+.gear-v8-views { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.gear-v8-basis { margin: 4px 0 0; padding-top: 10px; border-top: 1px solid #29323a; font-size: 12px; line-height: 1.7; color: #8592a0; }
+
+@media (max-width: 640px) {
+  .gear-v8-stage { height: 52dvh; min-height: 280px; }
+  .gear-v8-readout { padding: 8px 10px; width: min(240px, calc(100% - 24px)); }
+  .gear-v8-stroke strong { font-size: 18px; }
+  .gear-v8-note { display: none; }
+  .gear-v8-views { margin-left: 0; }
+  .gear-v8 .gear-v8-order button { min-width: 36px; }
+}

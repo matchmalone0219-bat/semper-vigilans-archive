@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useRouter, useRouterState } from "@tanstack/react-router";
+import { isElementCommitted } from "@/lib/dom-hydrated";
 
 /** Resolve anchors after lazy routes and controlled disclosures have rendered. */
 export function HashTarget() {
@@ -15,6 +16,8 @@ export function HashTarget() {
   useEffect(() => {
     if (!hash || status !== "idle" || hashScroll === false) return;
     let frame = 0;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
+    let retries = 0;
     let completed = false;
     let highlighted: HTMLElement | null = null;
     let clearHighlight: ReturnType<typeof setTimeout> | undefined;
@@ -24,6 +27,10 @@ export function HashTarget() {
       if (completed) return;
       const target = document.getElementById(hash);
       if (!target) return;
+      if (!isElementCommitted(target)) {
+        if (retries++ < 100) retryTimer = setTimeout(schedule, 50);
+        return;
+      }
       if (target.closest("[data-manual-hash-scroll]")) {
         completed = true;
         observer.disconnect();
@@ -60,6 +67,7 @@ export function HashTarget() {
       observer.disconnect();
       document.removeEventListener("transitionend", schedule, true);
       cancelAnimationFrame(frame);
+      clearTimeout(retryTimer);
       clearTimeout(clearHighlight);
       highlighted?.classList.remove("ring-2", "ring-blood");
     };

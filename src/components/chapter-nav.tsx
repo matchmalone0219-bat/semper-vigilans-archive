@@ -17,6 +17,7 @@ export function ChapterNav({
   className?: string;
 }) {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Map<string, HTMLAnchorElement>>(new Map());
   const manualClickRef = useRef<boolean>(false);
@@ -81,12 +82,23 @@ export function ChapterNav({
   useEffect(() => {
     if (!activeId) return;
     const tabEl = tabRefs.current.get(activeId);
-    if (tabEl && containerRef.current) {
-      const container = containerRef.current;
-      const left = container.scrollLeft + tabEl.getBoundingClientRect().left - container.getBoundingClientRect().left - (container.clientWidth - tabEl.offsetWidth) / 2;
-      container.scrollTo({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-    }
-  }, [activeId]);
+    const container = containerRef.current;
+    if (!tabEl || !container) return;
+
+    const updateIndicator = () => {
+      setIndicator({ left: tabEl.offsetLeft, width: tabEl.offsetWidth });
+    };
+    updateIndicator();
+
+    const left = container.scrollLeft + tabEl.getBoundingClientRect().left - container.getBoundingClientRect().left - (container.clientWidth - tabEl.offsetWidth) / 2;
+    container.scrollTo({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(updateIndicator);
+    observer.observe(container);
+    observer.observe(tabEl);
+    return () => observer.disconnect();
+  }, [activeId, items]);
 
   function handleTabClick(href: string) {
     if (!href.startsWith("#")) return;
@@ -111,8 +123,18 @@ export function ChapterNav({
     >
       <div
         ref={containerRef}
-        className="mx-auto flex max-w-6xl gap-1.5 overflow-x-auto px-4 py-2 sm:gap-2 sm:px-6"
+        className="relative mx-auto flex max-w-6xl gap-1.5 overflow-x-auto px-4 py-2 sm:gap-2 sm:px-6"
       >
+        {indicator ? (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-2 left-0 z-10 h-[2px] bg-blood transition-[transform,width] duration-250 ease-out motion-reduce:transition-none"
+            style={{
+              width: `${indicator.width}px`,
+              transform: `translate3d(${indicator.left}px, 0, 0)`,
+            }}
+          />
+        ) : null}
         {items.map((item) => {
           const targetId = item.href.startsWith("#") ? item.href.slice(1) : "";
           const isActive = activeId === targetId;
@@ -131,9 +153,9 @@ export function ChapterNav({
               onClick={() => handleTabClick(item.href)}
               aria-current={isActive ? "true" : undefined}
               className={cn(
-                "relative shrink-0 flex min-h-11 items-center gap-1.5 px-3.5 py-2 font-display text-xs font-semibold tracking-[0.16em] uppercase transition-all duration-150 motion-reduce:transition-none rounded-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood",
+                "relative shrink-0 flex min-h-11 items-center gap-1.5 px-3.5 py-2 font-display text-xs font-semibold tracking-[0.16em] uppercase transition-[color,background-color,transform] duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 rounded-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blood",
                 isActive
-                  ? "bg-surface text-fg shadow-sm after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-blood"
+                  ? "bg-surface text-fg shadow-sm"
                   : "text-muted hover:bg-surface/50 hover:text-fg",
               )}
             >

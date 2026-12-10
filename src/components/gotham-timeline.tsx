@@ -72,6 +72,8 @@ export function GothamTimeline() {
     previousSelection.current = selectedId;
   }
   const root = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const spineFillRef = useRef<HTMLSpanElement>(null);
   const sidebar = useRef<HTMLElement>(null);
   const readingPosition = useRef<{ id: string; top: number } | null>(null);
   const buttons = useRef(new Map<string, HTMLButtonElement>());
@@ -125,6 +127,35 @@ export function GothamTimeline() {
     window.addEventListener("resize", fitSidebar);
     return () => window.removeEventListener("resize", fitSidebar);
   }, []);
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      if (spineFillRef.current) spineFillRef.current.style.transform = "scaleY(1)";
+      return;
+    }
+    let rafId = 0;
+    const updateSpine = () => {
+      rafId = 0;
+      const track = trackRef.current;
+      const fill = spineFillRef.current;
+      if (!track || !fill) return;
+      const rect = track.getBoundingClientRect();
+      const anchor = window.innerHeight * 0.45;
+      const progress = Math.min(1, Math.max(0, (anchor - rect.top) / Math.max(1, rect.height)));
+      fill.style.transform = `scaleY(${progress.toFixed(4)})`;
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateSpine);
+    };
+    updateSpine();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
   const selected = TIMELINE_EVENTS.find(event => event.id === selectedId);
   const current = selected ? localizeTimelineEvent(selected, locale) : undefined;
   function select(id: string, moveFocus = false) {
@@ -154,7 +185,10 @@ export function GothamTimeline() {
   return <div ref={root} className="gotham-interactive-timeline mt-12">
     <div>
       <p className="mb-6 text-sm text-muted">{locale === "zh" ? "点选一个事件，查看涉及的人物、地点与档案。" : "Select an event to explore its characters, places and dossiers."}</p>
-      <div className="space-y-14">
+      <div ref={trackRef} className="timeline-track relative min-w-0 space-y-14 pl-4 sm:pl-7">
+        <span aria-hidden="true" className="timeline-spine-rail">
+          <span ref={spineFillRef} className="timeline-spine-fill" />
+        </span>
         {GOTHAM.map((era, eraIndex) => {
           const en = GOTHAM_ERAS_EN[eraIndex];
           return <section key={era.era}>

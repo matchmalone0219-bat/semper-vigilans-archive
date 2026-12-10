@@ -4,6 +4,7 @@ import { spawn } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { waitForHydrationOnGoto } from "./ui-test-helpers.mjs";
 import { createJiti } from "jiti";
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -11,6 +12,7 @@ const jiti = createJiti(import.meta.url, {
   alias: { "@": join(rootDir, "src") },
 });
 const { INTERVIEWS } = jiti(join(rootDir, "src/data/interviews.ts"));
+const { BRUCE_JOURNALS } = jiti(join(rootDir, "src/lib/cases.ts"));
 
 const PORT = 4179;
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -44,8 +46,12 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
     detached: true,
     env: { ...process.env, BROWSER: "none" },
   });
+  // Drain both pipes: a full Vite output buffer otherwise stalls the server.
+  let serverLog = "";
+  for (const stream of [server.stdout, server.stderr]) stream.on("data", data => { serverLog = (serverLog + data).slice(-4000); });
   let browser;
   t.after(async () => {
+    if (server.exitCode !== null && server.exitCode !== 0) t.diagnostic(serverLog);
     await browser?.close();
     if (server.pid) {
       try {
@@ -68,7 +74,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
   }
 
   await t.test("desktop 1720×900 nav search, type, and follow hash", async () => {
-    const page = await browser.newPage({ viewport: { width: 1720, height: 900 } });
+    const page = waitForHydrationOnGoto(await browser.newPage({ viewport: { width: 1720, height: 900 } }));
     page.setDefaultTimeout(8000);
     await page.goto(BASE, { waitUntil: "networkidle" });
     await page.getByRole("link", { name: "搜索全站" }).click();
@@ -90,7 +96,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
   });
 
   await t.test("desktop / from any page opens /search", async () => {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const page = waitForHydrationOnGoto(await browser.newPage({ viewport: { width: 1280, height: 800 } }));
     await page.goto(`${BASE}/dossier`, { waitUntil: "networkidle" });
     await page.keyboard.press("/");
     await page.waitForURL(/\/search\/?(?:\?.*)?$/);
@@ -99,7 +105,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
   });
 
   await t.test("mobile click opens /search and shows results", async () => {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const page = waitForHydrationOnGoto(await browser.newPage({ viewport: { width: 390, height: 844 } }));
     await page.goto(BASE, { waitUntil: "networkidle" });
     await page.getByRole("link", { name: "搜索全站" }).click();
     await page.waitForURL(/\/search\/?(?:\?.*)?$/);
@@ -110,7 +116,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
   });
 
   await t.test("category search includes matches beyond the first 50 global results", async () => {
-    const page = await browser.newPage();
+    const page = waitForHydrationOnGoto(await browser.newPage());
     await page.goto(
       `${BASE}/search?q=${encodeURIComponent("蝙蝠侠")}&category=log&shown=10000`,
       { waitUntil: "networkidle" },
@@ -124,7 +130,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
   });
 
   await t.test("IME candidate keys do not navigate or consume input", async () => {
-    const page = await browser.newPage();
+    const page = waitForHydrationOnGoto(await browser.newPage());
     await page.goto(`${BASE}/search`, { waitUntil: "networkidle" });
     const input = page.locator("[data-site-search-input]");
     await input.fill("缄默");
@@ -147,7 +153,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
   });
 
   await t.test("individual months remain usable after expand-all and collapse-all", async () => {
-    const page = await browser.newPage();
+    const page = waitForHydrationOnGoto(await browser.newPage());
     await page.goto(`${BASE}/dossier`, { waitUntil: "networkidle" });
     const month = page.locator("#log details").first();
     await page.getByRole("button", { name: "展开全部月份" }).click();
@@ -170,7 +176,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
   });
 
   await t.test("zoomed mobile image pans without changing image; unzoomed swipe still works", async () => {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    const page = waitForHydrationOnGoto(await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true }));
     await page.goto(`${BASE}/gallery`, { waitUntil: "networkidle" });
     await page.getByRole("button", { name: /^查看大图：/ }).first().click();
     const dialog = page.getByRole("dialog");
@@ -198,7 +204,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
 
 
   await t.test("search totals, pagination, reload, and back preserve URL state", async () => {
-    const page = await browser.newPage();
+    const page = waitForHydrationOnGoto(await browser.newPage());
     await page.goto(`${BASE}/search?q=蝙蝠侠&category=merch`, { waitUntil: "networkidle" });
     const rows = page.locator("main li button");
     assert.equal(await rows.count(), 16);
@@ -223,7 +229,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
   });
 
   await t.test("historical log search opens its month and direct links survive reload", async () => {
-    const page = await browser.newPage();
+    const page = waitForHydrationOnGoto(await browser.newPage());
     await page.goto(`${BASE}/search?q=马特·里夫斯接任导演与编剧&category=log`, { waitUntil: "networkidle" });
     await page.locator("main li button").first().click();
     await page.waitForURL(/#log-2017-02-23$/);
@@ -239,7 +245,7 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
 
 
   await t.test("homepage latest and recent shoot cards deep-link to exact expandable log entries", async () => {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const page = waitForHydrationOnGoto(await browser.newPage({ viewport: { width: 1280, height: 800 } }));
     page.setDefaultTimeout(10000);
 
     await page.goto(BASE, { waitUntil: "networkidle" });
@@ -281,8 +287,11 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
 
 
   await t.test("homepage featured interview links to its individual highlighted quote", async () => {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const page = waitForHydrationOnGoto(await browser.newPage({ viewport: { width: 1280, height: 800 } }));
     page.setDefaultTimeout(12000);
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
     await page.goto(BASE, { waitUntil: "networkidle" });
     const featured = page.getByRole("link", { name: "查看最新访谈详情" });
     const href = await featured.getAttribute("href");
@@ -299,11 +308,12 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload({ waitUntil: "domcontentloaded" });
     await targetReady();
+    assert.deepEqual(errors, [], "anchor resolution must not mutate route markup before hydration");
     await page.close();
   });
 
   await t.test("homepage voices card toggles between interviews and creator social drops", async () => {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const page = waitForHydrationOnGoto(await browser.newPage({ viewport: { width: 1280, height: 800 } }));
     page.setDefaultTimeout(12000);
     await page.goto(BASE, { waitUntil: "networkidle" });
 
@@ -330,12 +340,12 @@ test("desktop, mobile, and keyboard search page", { timeout: 180000 }, async (t)
   });
 
   await t.test("interview and case search results land on exact records and journals", async () => {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const page = waitForHydrationOnGoto(await browser.newPage({ viewport: { width: 1280, height: 800 } }));
     page.setDefaultTimeout(12000);
     for (const entry of [
       { category: "interviews", query: "incredibly dense", href: "/interviews#pattinson-collider-2026-dense-script" },
       { category: "cases", query: "市长唐·米切尔官邸遇害案", href: "/places#case-01-mitchell" },
-      { category: "cases", query: "希望的火种", href: "/gear#journal-nov-06" },
+      { category: "cases", query: BRUCE_JOURNALS.find(entry => entry.id === "journal-nov-06").title, href: "/gear#journal-nov-06" },
     ]) {
       await page.goto(`${BASE}/search?q=${encodeURIComponent(entry.query)}&category=${entry.category}`, {
         waitUntil: "networkidle",

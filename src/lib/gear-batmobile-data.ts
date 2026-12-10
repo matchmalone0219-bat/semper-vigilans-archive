@@ -52,4 +52,7 @@ export const BATMOBILE_COPY = {
   unavailable: { zh: '驾驶位暂时无法显示，可返回车外继续查看。', en: 'The cockpit is unavailable. Return outside to continue exploring.' },
   head: { zh: '拖动环视，滚轮或双指缩放，Home 回正', en: 'Drag to look around; scroll or pinch to zoom; Home resets the view' },
   reset: { zh: '回正', en: 'Reset view' },
+  teardown: { zh: '拆开引擎', en: 'Open the engine' },
+  backToCar: { zh: '返回车外', en: 'Back to the car' },
+  teardownHint: { zh: '拖动旋转，滚轮或双指缩放；滑杆转动曲轴、打开外壳，点选气缸单独查看', en: 'Drag to turn; scroll or pinch to zoom. The sliders turn the crank and open the housing; pick a cylinder to follow it' },
 } as const;

@@ -62,7 +62,7 @@ export function BiliPlayer({
           href={href}
           target="_blank"
           rel="noreferrer"
-          className="shrink-0 font-display text-[10px] font-semibold tracking-[0.18em] text-blood uppercase hover:text-fg"
+          className="shrink-0 font-display text-[10px] font-semibold tracking-[0.18em] text-blood-text uppercase hover:text-fg"
         >
           {locale === "zh" ? "在 B 站观看" : "Watch on Bilibili"}
         </a>

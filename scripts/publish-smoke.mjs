@@ -40,6 +40,7 @@ for (const file of files) {
 
 const jiti = createJiti(import.meta.url, { alias: { "@": join(root, "src") } });
 const { PERSON_DOSSIERS } = jiti(join(root, "src/lib/person-dossiers.ts"));
+const { BRUCE_JOURNALS } = jiti(join(root, "src/lib/cases.ts"));
 const server = spawn(process.execPath, [join(root, "node_modules/vite/bin/vite.js"), "preview", "--mode", mode, "--host", "127.0.0.1", "--port", "4206", "--strictPort"], {
   cwd: root, stdio: "pipe", detached: true,
 });
@@ -146,7 +147,7 @@ try {
     await page.locator(".gear-dossier").waitFor({ state: "visible" });
     await metadata();
 
-    await goto(`/search/?q=${encodeURIComponent("希望的火种")}&category=cases`);
+    await goto(`/search/?q=${encodeURIComponent(BRUCE_JOURNALS.find(entry => entry.id === "journal-nov-06").title)}&category=cases`);
     await page.locator("main li button").first().click();
     await page.waitForURL(url => url.pathname === `${pathBase}/gear` && url.hash === "#journal-nov-06");
     await page.locator('.gear-dossier [data-journal-entry="journal-nov-06"]').waitFor({ state: "visible" });

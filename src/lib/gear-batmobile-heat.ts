@@ -52,21 +52,21 @@ export function createHoodHeat(renderer: THREE.WebGLRenderer, reduced: boolean) 
   });
   const cores: THREE.Mesh[] = [], plumes: THREE.Mesh[] = [];
   const lights: THREE.PointLight[] = [];
-  // From the existing hood supplement: rail centres ±.419, mouths face outward at ±.449;
-  // STL Y=82/106/130 becomes glTF Z=1.68/1.44/1.20, with the pipe axis at Y=1.004.
+  // The three oval boundaries on each side of part 19 have slightly different heights.
+  const mouths = [[1.6745, 1.006], [1.4356, 1.008], [1.1967, 1.010]] as const;
   for (const side of [-1, 1]) {
-    for (const z of [1.68, 1.44, 1.20]) {
+    for (const [z, y] of mouths) {
       const core = new THREE.Mesh(coreGeometry, coreMaterial);
       core.name = `Hood pipe glow ${side} ${z}`;
-      core.position.set(side * .443, 1.004, z); core.scale.set(.007, .015, .037);
+      core.position.set(side * .540, y, z); core.scale.set(.008, .037, .076);
       core.visible = false; group.add(core); cores.push(core);
       const plume = new THREE.Mesh(plumeGeometry, plumeMaterial);
       plume.name = `Hood pipe air ${side} ${z}`;
-      plume.position.set(side * .468, 1.13, z);
+      plume.position.set(side * .570, y + .13, z);
       air.add(plume); plumes.push(plume);
     }
     const light = new THREE.PointLight(0xff400a, 0, .7, 2);
-    light.position.set(side * .465, 1.025, 1.44); group.add(light); lights.push(light);
+    light.position.set(side * .565, 1.035, 1.436); group.add(light); lights.push(light);
   }
   let level = 0, previous = 0;
   const size = new THREE.Vector2(), frustum = new THREE.Frustum(), projection = new THREE.Matrix4();

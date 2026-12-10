@@ -1,4 +1,4 @@
-import { Fragment, lazy, Suspense, type ReactNode, useEffect, useMemo, useState } from "react";
+import { Fragment, lazy, Suspense, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Bookmark, ChevronDown, Menu, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -126,9 +126,33 @@ export function SiteChrome({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [expandedMenu, setExpandedMenu] = useState<string | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+  const mainRef = useRef<HTMLDivElement>(null);
+  const previousPathname = useRef(pathname);
+  const activeHash = hydrated ? hash : "";
   const isHome = pathname === "/";
   const isRata = pathname.startsWith("/rataalada");
   const isSearch = pathname === "/search";
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
+    const el = mainRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const anim = el.animate(
+      [
+        { opacity: 0.72, transform: "translateY(6px)" },
+        { opacity: 1, transform: "none" },
+      ],
+      { duration: 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+    return () => anim.cancel();
+  }, [pathname]);
 
   useEffect(() => {
     let rafId: number | null = null;
@@ -137,6 +161,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       rafId = null;
       const el = document.documentElement;
       const total = el.scrollHeight - window.innerHeight;
+      setScrolled(window.scrollY > 24);
       if (total > 0) {
         setScrollProgress(Math.min(1, Math.max(0, window.scrollY / total)));
       } else {
@@ -217,7 +242,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color] duration-200",
-          isHome
+          isHome && !scrolled
             ? "border-transparent bg-gradient-to-b from-bg/80 to-transparent"
             : "border-fg/10 bg-bg/85 backdrop-blur-md",
         )}
@@ -236,7 +261,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
                   to={item.to}
                   className={cn(
                     "flex items-center gap-1 border-b-2 py-2 text-xs font-medium tracking-[0.18em] uppercase transition-colors duration-150",
-                    navActive(item, pathname, hash) ? "border-blood font-bold text-fg" : "border-transparent text-muted hover:border-blood hover:text-fg",
+                    navActive(item, pathname, activeHash) ? "border-blood font-bold text-fg" : "border-transparent text-muted hover:border-blood hover:text-fg",
                   )}
                 >
                   {item.label}
@@ -245,10 +270,12 @@ export function SiteChrome({ children }: { children: ReactNode }) {
                   ) : null}
                 </Link>
                 {item.children && item.children.length > 0 ? (
-                  <div className="pointer-events-none absolute left-1/2 top-[calc(100%-1px)] max-h-[calc(100vh-4.5rem)] min-w-48 -translate-x-1/2 overflow-y-auto overscroll-contain border border-fg/15 border-t-2 border-t-blood bg-surface/95 p-1.5 opacity-0 shadow-[0_12px_36px_rgba(0,0,0,0.85),0_0_16px_color-mix(in_oklab,var(--color-blood)_12%,transparent)] backdrop-blur-md transition-all duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+                  <div className="pointer-events-none absolute left-1/2 top-[calc(100%-1px)] max-h-[calc(100vh-4.5rem)] min-w-48 -translate-x-1/2 -translate-y-1.5 overflow-y-auto overscroll-contain border border-fg/15 border-t-2 border-t-blood bg-surface/95 p-1.5 opacity-0 shadow-[0_12px_36px_rgba(0,0,0,0.85),0_0_16px_color-mix(in_oklab,var(--color-blood)_12%,transparent)] backdrop-blur-md transition-[opacity,transform] duration-150 ease-out group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none">
                     {item.children.map((child) => {
                       const isSelected =
-                        pathname.replace(/\/$/, "") === child.to && hash.replace(/^#/, "") === (child.hash ?? "");
+                        hydrated &&
+                        pathname.replace(/\/$/, "") === child.to &&
+                        activeHash.replace(/^#/, "") === (child.hash ?? "");
                       return (
                         <div key={`${child.to}-${child.hash ?? child.label}`}>
                           {child.dividerBefore ? (
@@ -258,7 +285,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
                             to={child.to}
                             hash={child.hash}
                             data-selected={isSelected}
-                            activeOptions={{ exact: true, includeHash: true }}
+                            activeOptions={{ exact: true, includeHash: hydrated }}
                             className={cn(
                               "archive-nav-link block whitespace-nowrap px-3 py-2 text-xs font-medium tracking-[0.14em] transition-colors hover:bg-elevated hover:text-fg focus-visible:outline-2 focus-visible:outline-fg",
                               isSelected ? "bg-elevated/70 font-semibold text-fg" : "text-muted",
@@ -293,7 +320,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
               aria-expanded={open}
               aria-controls={open ? "site-mobile-menu" : undefined}
               onClick={() => {
-                setExpandedMenu(navItems.find((item) => navActive(item, pathname, hash))?.to ?? null);
+                setExpandedMenu(navItems.find((item) => navActive(item, pathname, activeHash))?.to ?? null);
                 setOpen((v) => !v);
               }}
             >
@@ -333,7 +360,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
                   return (
                     <div key={item.to} className="border-b border-fg/10 py-2 last:border-0">
                       <div className="flex items-center justify-between gap-3">
-                        <Link to={item.to} onClick={() => setOpen(false)} className={cn("flex min-h-11 flex-1 items-center font-sans text-xl font-black tracking-tight", navActive(item, pathname, hash) ? "text-fg" : "text-muted")}>{item.label}</Link>
+                        <Link to={item.to} onClick={() => setOpen(false)} className={cn("flex min-h-11 flex-1 items-center font-sans text-xl font-black tracking-tight", navActive(item, pathname, activeHash) ? "text-fg" : "text-muted")}>{item.label}</Link>
                         {item.children?.length ? (
                           <button type="button" aria-expanded={expanded} aria-controls={sectionId}
                             aria-label={locale === "zh" ? `${expanded ? "收起" : "展开"}${item.label}子目录` : `${expanded ? "Collapse" : "Expand"} ${item.label} sections`}
@@ -346,11 +373,11 @@ export function SiteChrome({ children }: { children: ReactNode }) {
                       {item.children?.length ? (
                         <div id={sectionId} hidden={!expanded} className="pb-2 pt-1">
                           {item.children.map((child) => {
-                            const isSelected = pathname.replace(/\/$/, "") === child.to && hash.replace(/^#/, "") === (child.hash ?? "");
+                            const isSelected = hydrated && pathname.replace(/\/$/, "") === child.to && activeHash.replace(/^#/, "") === (child.hash ?? "");
                             return (
                               <Fragment key={`${child.to}-${child.hash ?? child.label}`}>
                                 {child.dividerBefore ? <div className="my-2 border-t border-fg/10" aria-hidden="true" /> : null}
-                                <Link to={child.to} hash={child.hash} onClick={() => setOpen(false)} data-selected={isSelected} activeOptions={{ exact: true, includeHash: true }}
+                                <Link to={child.to} hash={child.hash} onClick={() => setOpen(false)} data-selected={isSelected} activeOptions={{ exact: true, includeHash: hydrated }}
                                   className={cn("archive-nav-link flex min-h-11 items-center px-3 text-sm transition-colors hover:bg-fg/5 focus-visible:outline-2 focus-visible:outline-fg", isSelected ? "bg-fg/5 font-semibold text-fg" : "text-muted hover:text-fg")}>
                                   {child.label}
                                 </Link>
@@ -368,7 +395,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
         </ArchiveModal>
       ) : null}
 
-      <div id="site-main-content" tabIndex={-1} className={cn("outline-none", !isHome && "pt-14 sm:pt-16")}>{children}</div>
+      <div ref={mainRef} id="site-main-content" tabIndex={-1} className={cn("outline-none", !isHome && "pt-14 sm:pt-16")}>{children}</div>
 
       <footer className="border-t border-fg/10 px-4 py-10 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-col gap-8 text-sm text-muted sm:flex-row sm:items-start sm:justify-between">

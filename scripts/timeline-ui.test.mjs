@@ -5,6 +5,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createJiti } from "jiti";
 import { chromium } from "playwright";
+import { waitForHydrationOnGoto } from "./ui-test-helpers.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const base = "http://127.0.0.1:4196";
 const jiti = createJiti(import.meta.url, { alias: { "@": resolve(root, "src") } });
@@ -28,7 +29,7 @@ test("timeline event selection links its original stories to the correct dossier
   assert.ok(ready, log);
   browser = await chromium.launch({ headless: true });
   const newPage = async (width, locale, reducedMotion = "reduce") => {
-    const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion });
+    const page = waitForHydrationOnGoto(await browser.newPage({ viewport: { width, height: 844 }, reducedMotion }));
     page.setDefaultTimeout(10000);
     await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.abort());
     await page.route("https://player.bilibili.com/**", route => route.fulfill({ contentType: "text/html", body: "<p>Video player</p>" }));

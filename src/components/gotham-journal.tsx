@@ -1,5 +1,6 @@
 import { BRUCE_JOURNALS } from "@/lib/cases";
-import { BRUCE_JOURNALS_EN, useI18n } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
+import { BRUCE_JOURNALS_EN } from "@/lib/i18n/cases-en";
 import "./gotham-journal.css";
 
 export function GothamJournal({ entryId, onEntry }: { entryId: string; onEntry: (id: string) => void }) {

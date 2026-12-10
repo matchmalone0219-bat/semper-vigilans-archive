@@ -31,14 +31,16 @@ import { pageTitle } from "@/lib/film";
 import { useI18n } from "@/lib/i18n";
 import { markGearViewed } from "@/lib/gear-discovery";
 import {
+  BODY_MATERIAL_META,
+  BODY_REGION_IDS,
   BODY_TURNTABLE_VIEWS,
   BODY_VIEW_HOTSPOTS,
-  BODY_VIEW_OUTLINES,
-} from "@/lib/gear-turntable-assets";
-import { BODY_MATERIALS } from "@/lib/gear-front-materials";
-import { BODY_REGION_OUTLINES } from "@/lib/gear-body-regions";
+} from "@/lib/gear-suit-meta";
 import { BODY_PART_RECORDS } from "@/lib/gear-body-records";
 import { SUIT_LAYERS, suitLayerOf } from "@/lib/gear-suit-layers";
+
+type SuitOutlinesModule = typeof import("@/lib/gear-suit-outlines");
+let cachedSuitOutlines: SuitOutlinesModule | null = null;
 
 import { DRIFTER_PART_RECORDS } from "@/lib/gear-drifter-records";
 import { seededRandom } from "@/lib/paper-aging";
@@ -100,11 +102,7 @@ const TOOL_PARENT: Record<string, string> = {
   "throwing-spikes": "forearm-armor",
   grapnel: "forearm-armor",
 };
-const BODY_REGION_IDS = new Set([
-  ...BODY_MATERIALS.map((region) => region.id),
-  ...Object.values(BODY_REGION_OUTLINES).flatMap((view) => Object.keys(view)),
-]);
-const BODY_MARKERS = [...BODY_MATERIALS.filter((region, index, regions) => regions.findIndex((other) => other.id === region.id) === index), ...[...LOADOUT, ...BODY_TOOLS].filter((item) => !BODY_MATERIALS.some((region) => region.id === item.id))].sort(
+const BODY_MARKERS = [...BODY_MATERIAL_META.filter((region, index, regions) => regions.findIndex((other) => other.id === region.id) === index), ...[...LOADOUT, ...BODY_TOOLS].filter((item) => !BODY_MATERIAL_META.some((region) => region.id === item.id))].sort(
   (a, b) => Number(HEAD_DETAILS.includes(a.id)) - Number(HEAD_DETAILS.includes(b.id)),
 );
 const canFocusBody = (id: string) => Object.values(BODY_VIEW_HOTSPOTS).some((view) => view[id]);
@@ -300,7 +298,19 @@ function Gear() {
   const [comparison, setComparison] = useState<ArchiveGear[] | null>(null);
   const [drifterInitialVariant, setDrifterInitialVariant] = useState<"hood" | "helmet">("hood");
   const [viewer, setViewer] = useState<{ plates: GearPlate[]; index: number } | null>(null);
-  const selectedRegion = BODY_MATERIALS.find((item) => item.view === bodyView && item.id === selectedId);
+  const [suitOutlines, setSuitOutlines] = useState<SuitOutlinesModule | null>(() => cachedSuitOutlines);
+  useEffect(() => {
+    if (suitOutlines || caveArea !== "body" || personForm !== "suit") return;
+    let active = true;
+    void import("@/lib/gear-suit-outlines").then((mod) => {
+      cachedSuitOutlines = mod;
+      if (active) setSuitOutlines(mod);
+    });
+    return () => {
+      active = false;
+    };
+  }, [caveArea, personForm, suitOutlines]);
+  const selectedRegion = BODY_MATERIAL_META.find((item) => item.view === bodyView && item.id === selectedId);
   const selected = BODY_PART_RECORDS[selectedRegion?.id ?? selectedId]
     ?? ALL_RECORDS.find((item) => item.id === (selectedRegion?.recordId ?? selectedId))
     ?? SUIT_OVERVIEW;
@@ -315,8 +325,8 @@ function Gear() {
   const bodyAngle = BODY_TURNTABLE_VIEWS[bodyView]!;
   // Default outlines for the local calibrator include the generated regions of the current cape mode.
   const bodyDefaultOutlines: Record<string, string> = {
-    ...BODY_VIEW_OUTLINES[bodyView],
-    ...Object.fromEntries(Object.entries(BODY_REGION_OUTLINES[bodyView] ?? {}).flatMap(([id, region]) => {
+    ...(suitOutlines?.BODY_VIEW_OUTLINES[bodyView] ?? {}),
+    ...Object.fromEntries(Object.entries(suitOutlines?.BODY_REGION_OUTLINES[bodyView] ?? {}).flatMap(([id, region]) => {
       const path = capeVisible ? region.cape : region.armor;
       return path ? [[id, path]] : [];
     })),
@@ -343,7 +353,7 @@ function Gear() {
       if (layer >= 0) setSuitLayer((current) => (HEAD_DETAILS.includes(id) && current === armorLayer ? current : layer));
       // A press on the figure keeps its angle. Links and the catalogue prefer an angle with the
       // coloured material layer, then any angle where the part is outlined.
-      const hasMaterial = (index: number) => BODY_MATERIALS.some((region) => region.view === index && region.id === id);
+      const hasMaterial = (index: number) => BODY_MATERIAL_META.some((region) => region.view === index && region.id === id);
       const materialView = BODY_TURNTABLE_VIEWS.findIndex((_, index) => hasMaterial(index));
       const next = keepView && BODY_VIEW_HOTSPOTS[viewIndex.current]?.[id]
         ? viewIndex.current
@@ -457,7 +467,7 @@ function Gear() {
       setMotorcycleForm(null);
       // The vehicle bay holds only the Batmobile, so its links (and the car's own file) open the Batmobile stage.
       setBatmobileOpen(["car", "batmobile-look", "vehicle-bay", "vehicles"].includes(id) || Boolean(BATMOBILE_PART_RECORDS[id]));
-      const bodyRegion = BODY_MATERIALS.some((item) => item.id === id && item.recordId === "suit");
+      const bodyRegion = BODY_MATERIAL_META.some((item) => item.id === id && item.recordId === "suit");
       const bodyRecord = bodyRegion || BODY_RECORDS.some((item) => item.id === id);
       const record = ALL_RECORDS.find((item) => item.id === id);
       if (id === "journal" || BRUCE_JOURNALS.some((entry) => entry.id === id)) {
@@ -868,12 +878,12 @@ function Gear() {
                       style={{
                         width: `${(1200 / bodyAngle.cropWidth) * 100}%`,
                         transform: `translateX(-${(bodyAngle.cropX / 1200) * 100}%)`,
-                        clipPath: "url(#gear-layer-clip)",
+                        mask: "url(#gear-layer-mask)",
                       }}
                       draggable={false}
                     />
                   ) : null}
-                  {BODY_MATERIALS.filter((region) => region.view === bodyView).map((region) => (
+                  {BODY_MATERIAL_META.filter((region) => region.view === bodyView).map((region) => (
                     <img
                       key={`${region.view}-${region.id}`}
                       className="gear-material-layer"
@@ -902,13 +912,13 @@ function Gear() {
                   {(() => {
                     const outlines = BODY_MARKERS.flatMap((item) => {
                     if (bodyView < 3 && UNDERSUIT_REGIONS.includes(item.id)) return [];
-                    const material = BODY_MATERIALS.find((region) => region.view === bodyView && region.id === item.id);
-                    const generated = BODY_REGION_OUTLINES[bodyView]?.[item.id];
+                    const material = suitOutlines?.BODY_MATERIALS.find((region) => region.view === bodyView && region.id === item.id);
+                    const generated = suitOutlines?.BODY_REGION_OUTLINES[bodyView]?.[item.id];
                     const path = material
                       ? capeVisible ? material.capePath : material.path
                       : (import.meta.env.DEV ? customOutlines[bodyOutlineKey]?.[item.id] : undefined) ??
                       (generated ? capeVisible ? generated.cape : generated.armor : undefined) ??
-                      (generated ? undefined : BODY_VIEW_OUTLINES[bodyView]?.[item.id]) ??
+                      (generated ? undefined : suitOutlines?.BODY_VIEW_OUTLINES[bodyView]?.[item.id]) ??
                       (import.meta.env.DEV && editorOpen
                         ? item.id === "contact-lens"
                           ? "M45.8 13.1 L48.5 13.1 L50 13.6 L51.8 13.1 L54.7 12.9 L54.4 14.4 L52 14.9 L50.2 14.6 L48.4 15.1 L46.5 14.7 Z"
@@ -938,20 +948,32 @@ function Gear() {
                       else select(id, true);
                     };
                     return <>
-                      {/* Clip for the lit copy of the figure. Outlines use stage percentages; the sheet image is
-                          240% of the stage wide and starts at (250 - centerX) / 5, so map them into its box. */}
+                      {/* Mask for the lit copy of the figure. Outlines use stage percentages; the sheet image is
+                          240% of the stage wide and starts at (250 - centerX) / 5, so map them into its box.
+                          A mask, not a clipPath: Chrome merges evenodd clip children into one shape, so where a
+                          region's hole meets the part that fills it (chest armour and bat emblem) the overlap
+                          cancelled out and part of the emblem stayed dimmed. Painting each region keeps a plain union. */}
                       {!editorOpen ? (
                         <defs>
-                          <clipPath id="gear-layer-clip" clipPathUnits="objectBoundingBox">
+                          <mask
+                            id="gear-layer-mask"
+                            maskUnits="objectBoundingBox"
+                            maskContentUnits="objectBoundingBox"
+                            x="0"
+                            y="0"
+                            width="1"
+                            height="1"
+                          >
                             {outlines.map(({ item, path, region }) => (
                               <path
                                 key={item.id}
                                 d={path}
-                                clipRule={region ? "evenodd" : undefined}
+                                fill="#fff"
+                                fillRule={region ? "evenodd" : undefined}
                                 transform={`scale(${1 / 240} 0.01) translate(${-(250 - bodyAngle.centerX) / 5} 0)`}
                               />
                             ))}
-                          </clipPath>
+                          </mask>
                         </defs>
                       ) : null}
                       {/* Small tools keep a wider pointer target, but it sits beneath every body region,

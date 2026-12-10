@@ -40,22 +40,27 @@ export function Countdown({ className }: { className?: string }) {
     <div className={cn("w-fit", className)} role="timer" aria-label={t.home.countdownLabel}>
       <p className="text-xs tracking-[0.2em] text-fg/70 uppercase">{t.home.countdownLabel}</p>
       <div className="mt-3 flex items-start gap-1.5 sm:gap-2.5" aria-hidden="true">
-        {units.map((unit, index) => (
-          <div key={unit.key} className="flex items-start gap-1.5 sm:gap-2.5">
-            {index ? <span className="font-display text-4xl font-semibold leading-none text-fg/25 sm:text-6xl">:</span> : null}
-            <div className="flex flex-col">
-              <span
-                className={cn(
-                  "font-display text-5xl font-extrabold tabular-nums leading-none sm:text-7xl",
-                  unit.key === "seconds" ? "text-blood-text" : "text-fg",
-                )}
-              >
-                {String(value[unit.key]).padStart(2, "0")}
-              </span>
-              <span className="mt-2 text-[10px] tracking-[0.28em] text-muted uppercase">{unit.label}</span>
+        {units.map((unit, index) => {
+          const digits = String(value[unit.key]).padStart(2, "0");
+          return (
+            <div key={unit.key} className="flex items-start gap-1.5 sm:gap-2.5">
+              {index ? <span className="tc-colon font-display text-4xl font-semibold leading-none text-fg/25 sm:text-6xl">:</span> : null}
+              <div className="flex flex-col">
+                <span
+                  className={cn(
+                    "inline-block overflow-hidden font-display text-5xl font-extrabold tabular-nums leading-none sm:text-7xl",
+                    unit.key === "seconds" ? "text-blood-text" : "text-fg",
+                  )}
+                >
+                  <span key={remain ? digits : "init"} className={remain ? "tc-digit" : "inline-block"}>
+                    {digits}
+                  </span>
+                </span>
+                <span className="mt-2 text-[10px] tracking-[0.28em] text-muted uppercase">{unit.label}</span>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

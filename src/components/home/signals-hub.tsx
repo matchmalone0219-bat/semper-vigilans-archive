@@ -108,7 +108,7 @@ export function SignalsHub({
 
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5 font-mono text-xs tracking-[0.14em] text-faint uppercase">
           <span className="inline-flex items-center gap-2 text-muted">
-            <span className="size-1.5 rounded-full bg-blood" aria-hidden="true" />
+            <span className="signal-pulse-dot size-1.5 rounded-full bg-blood" aria-hidden="true" />
             Latest Signal
           </span>
           <span>
@@ -350,15 +350,22 @@ export function SignalsHub({
                   Voices · {locale === "zh" ? "主创发声" : "Creator Voices"}
                 </Kicker>
 
-                <div className="inline-flex items-center font-mono text-xs">
+                <div className="relative inline-grid grid-cols-2 items-center border border-fg/10 bg-bg/60 font-mono text-xs">
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-blood transition-transform duration-200 ease-out motion-reduce:transition-none",
+                      voiceTab === "social" ? "translate-x-full" : "translate-x-0",
+                    )}
+                  />
                   <button
                     type="button"
                     onClick={() => setVoiceTab("interview")}
                     aria-pressed={voiceTab === "interview"}
                     className={cn(
-                      "archive-choice",
+                      "archive-choice relative z-10 justify-center",
                       voiceTab === "interview"
-                        ? "bg-blood font-bold text-fg"
+                        ? "font-bold text-fg"
                         : "text-muted hover:text-fg"
                     )}
                   >
@@ -369,9 +376,9 @@ export function SignalsHub({
                     onClick={() => setVoiceTab("social")}
                     aria-pressed={voiceTab === "social"}
                     className={cn(
-                      "archive-choice inline-flex items-center gap-1.5",
+                      "archive-choice relative z-10 inline-flex items-center justify-center gap-1.5",
                       voiceTab === "social"
-                        ? "bg-blood font-bold text-fg"
+                        ? "font-bold text-fg"
                         : "text-muted hover:text-fg"
                     )}
                   >
@@ -381,7 +388,7 @@ export function SignalsHub({
               </div>
 
               {voiceTab === "interview" ? (
-                <div>
+                <div key="interview" className="signal-tab-panel">
                   <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-medium text-muted">
                       {locale === "zh" ? "媒体深度专访" : "In-Depth Interview"}
@@ -477,7 +484,7 @@ export function SignalsHub({
                   </div>
                 </div>
               ) : featuredSocialDrop ? (
-                <div>
+                <div key="social" className="signal-tab-panel">
                   <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-1.5">
                       <span className="truncate text-xs font-medium text-muted">

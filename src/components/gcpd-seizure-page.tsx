@@ -9,10 +9,12 @@ const ORIGINAL_SEIZURE_SCREENSHOT = "/media/gcpd-seized.jpg";
 export function GcpdSeizurePage({
   isEn,
   onReviewFiles,
+  onOpenCipher,
   onRestart,
 }: {
   isEn: boolean;
   onReviewFiles: () => void;
+  onOpenCipher?: () => void;
   onRestart: () => void;
 }) {
   return (
@@ -21,6 +23,9 @@ export function GcpdSeizurePage({
       aria-label={isEn ? "Original GCPD seizure notice archive" : "GCPD 原始查封公告存档"}
     >
       <div className="my-auto flex w-full max-w-[1000px] shrink-0 flex-col items-center">
+        <h1 className="sr-only">
+          {isEn ? "Rataalada.com — GCPD Seizure Notice" : "Rataalada.com — GCPD 查封公告"}
+        </h1>
         <figure className="w-full">
           <img
             src={ORIGINAL_SEIZURE_SCREENSHOT}
@@ -43,6 +48,11 @@ export function GcpdSeizurePage({
           <ActionButton onClick={onReviewFiles}>
             {isEn ? "Review Unlocked Files" : "查看已解锁档案"}
           </ActionButton>
+          {onOpenCipher ? (
+            <ActionButton onClick={onOpenCipher}>
+              {isEn ? "Open Cipher [A-Z]" : "打开密码本 [A-Z]"}
+            </ActionButton>
+          ) : null}
           <ActionButton onClick={onRestart}>
             {isEn ? "Restart Archive" : "重新启动档案"}
           </ActionButton>

@@ -12,14 +12,14 @@ import {
 import { pageTitle } from "@/lib/film";
 import { ChapterNav } from "@/components/chapter-nav";
 import { cn } from "@/lib/cn";
+import { useI18n } from "@/lib/i18n";
 import {
-  useI18n,
   ROOTS_INTRO_EN,
   ROOT_KIND_EN,
   ROOT_METHOD_EN,
   ROOTS_EN,
   CINEMA_ROOTS_EN,
-} from "@/lib/i18n";
+} from "@/lib/i18n/roots-en";
 
 export const Route = createFileRoute("/roots")({
   head: () => ({
@@ -95,7 +95,7 @@ function Roots() {
                   key={work.id}
                   to="/roots"
                   hash={work.id}
-                  className="grid gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6 hover:bg-surface/30"
+                  className="archive-record archive-row-link grid gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6 hover:bg-surface/30"
                 >
                   <p className="font-display text-sm font-semibold tracking-[0.18em] text-blood sm:col-span-3">
                     {kicker} / {work.titleEn}
@@ -152,7 +152,7 @@ function Roots() {
                     <span className="text-faint"> · {published}</span>
                   </p>
 
-                  <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-12">
+                  <div data-reveal="" className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-12">
                     <div className="lg:col-span-4">
                       <img
                         src={work.image}
@@ -264,7 +264,7 @@ function Roots() {
                   key={film.id}
                   to="/roots"
                   hash={film.id}
-                  className="grid gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6 hover:bg-surface/30"
+                  className="archive-record archive-row-link grid gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6 hover:bg-surface/30"
                 >
                   <p className="font-display text-sm font-semibold tracking-[0.18em] text-blood sm:col-span-3">
                     {kicker} / {film.titleEn}
@@ -309,7 +309,7 @@ function Roots() {
                     {isEn ? "Director: " : "导演："}{film.director}
                   </p>
 
-                  <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-12">
+                  <div data-reveal="" className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-12">
                     {film.image ? (
                       <div className="lg:col-span-4">
                         <img
@@ -427,6 +427,7 @@ function Roots() {
               <article
                 key={item.id}
                 id={item.id}
+                data-reveal="rule"
                 className="scroll-mt-24 border-t border-fg/15 pt-8 sm:pt-10"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -547,6 +548,7 @@ function Roots() {
             {LORE_EASTER_EGGS.map((item) => (
               <div
                 key={item.id}
+                data-reveal="rule"
                 className="border-t border-fg/15 pt-6"
               >
                 <div className="flex items-center justify-between gap-3">
@@ -596,7 +598,7 @@ function Roots() {
           </p>
           <ul className="mt-8 grid gap-px bg-border sm:grid-cols-3">
             {(isEn ? ROOT_METHOD_EN : ROOT_METHOD).map((item) => (
-              <li key={item.kind} className="bg-bg p-6">
+              <li key={item.kind} data-reveal="" className="bg-bg p-6">
                 <p
                   className={cn(
                     "font-display text-xs font-semibold tracking-[0.22em] uppercase",

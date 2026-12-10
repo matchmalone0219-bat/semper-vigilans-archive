@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X, Lock, ShieldAlert } from "lucide-react";
 import { ARKHAM_SCENE, CASE_FILES } from "@/lib/cases";
-import { ARKHAM_SCENE_EN } from "@/lib/i18n";
+import { ARKHAM_SCENE_EN } from "@/lib/i18n/cases-en";
 import { ArkhamSceneBody, CaseFileBody } from "@/components/case-file-article";
 import { caseFolderAccess } from "@/lib/riddler-trail";
 

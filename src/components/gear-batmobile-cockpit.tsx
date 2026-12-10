@@ -326,8 +326,10 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
         if (held.has('ArrowDown')) target.pitch -= tilt;
       }
       if (!pointers.size && (velocity.yaw || velocity.pitch)) {
-        target.yaw += velocity.yaw * dt; target.pitch += velocity.pitch * dt;
-        const decay = Math.exp(-dt * 4.5);
+        // Preserve the drag's bounded step after a stalled frame; held keys still use elapsed time above.
+        const inertiaDt = Math.min(.05, dt);
+        target.yaw += velocity.yaw * inertiaDt; target.pitch += velocity.pitch * inertiaDt;
+        const decay = Math.exp(-inertiaDt * 4.5);
         velocity.yaw *= decay; velocity.pitch *= decay;
         if (Math.hypot(velocity.yaw, velocity.pitch) < .01) velocity.yaw = velocity.pitch = 0;
       }

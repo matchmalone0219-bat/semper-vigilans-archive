@@ -66,6 +66,21 @@ test("cockpit phases, real camera feedback and cleanup", { timeout: 360000 }, as
       await board(page); await phase(page, "off");
       await instrumentCamera(page, threeModule);
       await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+      // A small real pointer flick must not become a large turn after a stalled frame.
+      const dragStage = page.locator(".gear-batmobile-cockpit-stage"), bounds = await dragStage.boundingBox();
+      const dragStart = await page.evaluate(() => window.__lastCabinMatrix);
+      const x = bounds.x + bounds.width / 2, y = bounds.y + bounds.height / 2;
+      await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + 8, y);
+      await page.clock.runFor(32); await page.mouse.up();
+      await renderGearAfter(page, 3000);
+      const dragTurn = await page.evaluate(before => {
+        const after = window.__lastCabinMatrix;
+        const angle = Math.atan2(after[8], after[0]) - Math.atan2(before[8], before[0]);
+        return Math.abs(Math.atan2(Math.sin(angle), Math.cos(angle)));
+      }, dragStart);
+      assert.ok(dragTurn > 1e-4 && dragTurn < .5, `an 8px flick remains bounded after a 3s frame gap: ${dragTurn}`);
+      await page.locator(".gear-batmobile-cockpit-controls button").click();
+      await renderGearAfter(page, 1000);
       await page.evaluate(() => { window.__cabinMatrices.length = 0; });
       await press(page, ".gear-batmobile-ignite");
       await phase(page, "cranking");

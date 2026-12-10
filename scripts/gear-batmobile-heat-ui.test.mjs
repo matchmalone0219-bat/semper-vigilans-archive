@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startGearPreview, renderGearAfter, pauseGearClock } from "./lib/gear-ui-harness.mjs";
+import { startGearPreview, renderGearAfter, pauseGearClock, igniteGearEngine } from "./lib/gear-ui-harness.mjs";
 
 async function board(page) {
   await page.locator(".gear-batmobile-part-picker summary").click();
@@ -105,8 +105,7 @@ test("hood pipe glow and local refraction follow the engine without losing detai
       assert.equal(positions.length, 6);
       assert.equal(positions.filter(p => p[0] < 0).length, 3);
       assert.ok(positions.every(([x, y, z]) => Math.abs(Math.abs(x) - .54) < .001 && y >= 1.005 && y < 1.011 && z >= 1.196 && z <= 1.675), "sources stay inside the two rows of pipe mouths");
-      await page.locator(".gear-batmobile-ignite").focus(); await page.keyboard.down("Space");
-      await page.locator(".gear-batmobile-throttle").waitFor(); await page.keyboard.up("Space"); await waitIdle(page);
+      await igniteGearEngine(page, { settleToIdle: true });
       await page.waitForFunction(() => window.__hood.last.red > 1.9);
       const idle = await page.evaluate(() => window.__hood.last.red);
       assert.equal(await page.evaluate(() => window.__hood.hoodPrograms.size), 1, "ignition reuses the prelit hood shader instead of recompiling it");

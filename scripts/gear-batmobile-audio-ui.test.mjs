@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startGearPreview, renderGearAfter, pauseGearClock } from "./lib/gear-ui-harness.mjs";
+import { startGearPreview, renderGearAfter, pauseGearClock, igniteGearEngine as ignite } from "./lib/gear-ui-harness.mjs";
 
 // Inspect the real Web Audio nodes while still decoding and playing the shipped AAC recording.
 async function instrument(page) {
@@ -50,16 +50,6 @@ async function hold(page, selector, ms) {
   await page.locator(selector).focus();
   await page.keyboard.down("Space");
   await renderGearAfter(page, ms);
-  await page.keyboard.up("Space");
-  await page.clock.resume();
-}
-
-async function ignite(page) {
-  await pauseGearClock(page);
-  await page.locator(".gear-batmobile-ignite").focus();
-  await page.keyboard.down("Space");
-  await renderGearAfter(page, 1400);
-  await page.locator(".gear-batmobile-throttle").waitFor();
   await page.keyboard.up("Space");
   await page.clock.resume();
 }

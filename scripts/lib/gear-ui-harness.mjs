@@ -84,6 +84,33 @@ export async function renderGearAfter(page, ms) {
   await page.clock.runFor(32);
 }
 
+// Start through real keyboard input, with the same clock protocol for audio and rendering checks.
+export async function igniteGearEngine(page, { settleToIdle = false } = {}) {
+  await pauseGearClock(page);
+  await page.locator(".gear-batmobile-ignite").focus();
+  await page.keyboard.down("Space");
+  try {
+    await page.waitForFunction(() => document.querySelector(".gear-batmobile-interior")?.dataset.enginePhase === "cranking");
+    await renderGearAfter(page, 1400);
+    await page.locator(".gear-batmobile-throttle").waitFor();
+    if (settleToIdle) {
+      await renderGearAfter(page, 1200);
+      await page.waitForFunction(() => document.querySelector(".gear-batmobile-interior")?.dataset.enginePhase === "idle");
+    }
+  } catch (error) {
+    const state = await page.evaluate(() => ({
+      phase: document.querySelector(".gear-batmobile-interior")?.dataset.enginePhase,
+      mode: document.querySelector(".gear-batmobile")?.dataset.mode,
+      detail: document.querySelector("[data-detail]")?.dataset.detail,
+      focus: document.activeElement?.outerHTML.slice(0, 300),
+    })).catch(() => null);
+    throw new Error(`Ignition did not complete: ${JSON.stringify(state)}`, { cause: error });
+  } finally {
+    await page.keyboard.up("Space");
+    await page.clock.resume();
+  }
+}
+
 // Starts the preview for one test file and closes it (server and browser) when that test ends.
 export async function startGearPreview(t, port) {
   const base = `http://127.0.0.1:${port}`;

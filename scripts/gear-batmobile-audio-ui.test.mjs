@@ -165,7 +165,8 @@ test("Batmobile original engine recording follows cockpit controls", { timeout: 
         await board(page);
         await page.getByRole("button", { name: "声音 · 关", exact: true }).click();
         await ignite(page);
-        await page.getByRole("button", { name: "下车", exact: true }).click();
+        // Leave during ignition feedback without waiting for the button's entrance animation to settle.
+        await page.getByRole("button", { name: "下车", exact: true }).press("Enter");
         await waitSilent(page);
         await page.waitForTimeout(350);
         assert.equal(await activeVoices(page), 0, "leaving immediately after ignition cannot start delayed audio");

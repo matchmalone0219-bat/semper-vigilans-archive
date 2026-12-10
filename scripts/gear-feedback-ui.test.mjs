@@ -5,7 +5,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { waitForHydrationOnGoto } from "./ui-test-helpers.mjs";
-import { enterCaveArea } from "./lib/gear-ui-harness.mjs";
+import { enterCaveArea, pauseGearClock } from "./lib/gear-ui-harness.mjs";
 
 // Clicks a point that actually belongs to the element: the emblem's bounding-box centre is chest armour.
 const insidePoint = (locator) => locator.evaluate(async (el) => {
@@ -70,6 +70,7 @@ test(
             viewport: { width, height },
             reducedMotion: motion,
           }));
+          await page.clock.install();
           page.setDefaultTimeout(10000);
           await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) =>
             route.abort(),
@@ -130,8 +131,23 @@ test(
           const stageView = await stage.getAttribute("data-view");
           const scroll = await page.evaluate(() => scrollY);
           if (motion !== "reduce") {
+            // Hold the real exit animation and its fallback timer while checking keyboard isolation.
+            // Otherwise separate protocol calls can observe opposite sides of the 240ms transition.
+            await pauseGearClock(page);
             await dossier.locator(".gear-sheet-enlarge").first().focus();
+            await dossier.evaluate(el => {
+              const holder = el.parentElement;
+              window.__fileExitAnimations = null;
+              const observer = new MutationObserver(() => {
+                if (holder.dataset.closing !== "true") return;
+                window.__fileExitAnimations = holder.getAnimations({ subtree: true }).filter(animation => animation.effect?.getTiming().iterations !== Infinity);
+                window.__fileExitAnimations.forEach(animation => animation.pause());
+                observer.disconnect();
+              });
+              observer.observe(holder, { attributes: true, attributeFilter: ["data-closing"] });
+            });
             await page.keyboard.press("Escape");
+            await page.waitForFunction(() => window.__fileExitAnimations !== null);
             assert.equal(await dossier.locator("..").getAttribute("data-closing"), "true");
             assert.ok(
               await page.locator(".gear-loadout").evaluate((el) => el.inert),
@@ -139,6 +155,9 @@ test(
             );
             await page.keyboard.press("Enter");
             await page.keyboard.press("Escape");
+            assert.equal(await dossier.locator("..").getAttribute("data-closing"), "true", "covered keys cannot finish or reopen the held exit");
+            await page.evaluate(() => window.__fileExitAnimations.forEach(animation => animation.play()));
+            await page.clock.resume();
           } else {
             assert.equal(
               await dossier.evaluate((el) => getComputedStyle(el).animationName),

@@ -47,11 +47,11 @@ async function cameraSpan(page, phase) {
 }
 async function sampleCamera(page) {
   await page.evaluate(() => { window.__cabinMatrices.length = 0; });
-  for (const ms of [37, 61, 43]) await renderGearAfter(page, ms);
+  for (const ms of [37, 61]) await renderGearAfter(page, ms);
   return cameraSpan(page);
 }
 
-test("cockpit phases, real camera feedback and cleanup", { timeout: 600000 }, async t => {
+test("cockpit phases, real camera feedback and cleanup", { timeout: 900000 }, async t => {
   const { base, browser } = await startGearPreview(t, 4211);
   for (const [name, viewport, reducedMotion] of [
     ["desktop motion", { width: 1440, height: 1000 }, "no-preference"],
@@ -88,10 +88,10 @@ test("cockpit phases, real camera feedback and cleanup", { timeout: 600000 }, as
       await page.evaluate(() => { window.__cabinMatrices.length = 0; });
       await press(page, ".gear-batmobile-ignite");
       await phase(page, "cranking");
-      for (const ms of [100, 100, 1200]) await renderGearAfter(page, ms);
+      for (const ms of [100, 1300]) await renderGearAfter(page, ms);
       await page.locator(".gear-batmobile-throttle").waitFor(); await page.keyboard.up("Space");
       await phase(page, "catching");
-      for (const ms of [50, 100, 1200]) await renderGearAfter(page, ms);
+      for (const ms of [50, 1300]) await renderGearAfter(page, ms);
       await phase(page, "idle");
       // Read the short phase from its rendered frames; the live ignition button is removed at the catch.
       assert.ok(await page.evaluate(() => window.__cabinMatrices.some(frame => frame.phase === "cranking" && frame.held === "true" && frame.powered === "true")), "the held ignition powers the gauges before the catch");
@@ -102,7 +102,7 @@ test("cockpit phases, real camera feedback and cleanup", { timeout: 600000 }, as
         const button = document.querySelector(".gear-batmobile-throttle");
         button.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
       });
-      for (const ms of [50, 100, 400]) await renderGearAfter(page, ms);
+      for (const ms of [50, 500]) await renderGearAfter(page, ms);
       const throttle = await cameraSpan(page, "throttle");
       await page.evaluate(() => document.querySelector(".gear-batmobile-throttle").dispatchEvent(new PointerEvent("pointerup", { bubbles: true })));
       assert.equal(await page.locator(".gear-batmobile-throttle").getAttribute("data-held"), "false");

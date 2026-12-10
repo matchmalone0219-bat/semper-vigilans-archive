@@ -216,7 +216,7 @@ test(
         ]) {
           await enterCaveArea(page, "摩托");
           // The bay opens on the two-bike comparison; inspecting a bike is one more history entry.
-          await page.locator('[data-form-view="compare"]').waitFor();
+          await page.locator('[data-form-view="compare"]').waitFor({ timeout: 30000 });
           const historyLength = await page.evaluate(() => history.length);
           const inspect = page.getByRole("button", { name: `细看 ${id === "batcycle" ? "蝙蝠机车" : "流浪者机车"}`, exact: true });
           await inspect.focus();

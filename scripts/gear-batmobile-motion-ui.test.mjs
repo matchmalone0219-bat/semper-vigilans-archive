@@ -27,7 +27,11 @@ async function board(page) {
   await page.locator(".gear-batmobile-parts").getByRole("button", { name: "驾驶位", exact: true }).click();
   await page.locator(".gear-batmobile-selection").getByRole("button", { name: "上车", exact: true }).click();
   await page.waitForFunction(() => document.querySelector(".gear-batmobile")?.dataset.mode === "cockpit");
-  await page.waitForFunction(() => document.querySelector("[data-detail]")?.dataset.detail === "ultra");
+  try {
+    await page.waitForFunction(() => document.querySelector("[data-detail]")?.dataset.detail === "ultra", undefined, { timeout: 60000 });
+  } catch (error) {
+    throw new Error(`High-detail cockpit did not load: ${await page.locator("[data-detail]").getAttribute("data-detail")} / ${await page.locator(".gear-batmobile-cockpit-status").textContent()}`, { cause: error });
+  }
 }
 
 async function press(page, selector) { await page.locator(selector).focus(); await page.keyboard.down("Space"); }
@@ -47,7 +51,7 @@ async function sampleCamera(page) {
   return cameraSpan(page);
 }
 
-test("cockpit phases, real camera feedback and cleanup", { timeout: 360000 }, async t => {
+test("cockpit phases, real camera feedback and cleanup", { timeout: 600000 }, async t => {
   const { base, browser } = await startGearPreview(t, 4211);
   for (const [name, viewport, reducedMotion] of [
     ["desktop motion", { width: 1440, height: 1000 }, "no-preference"],

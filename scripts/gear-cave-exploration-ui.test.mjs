@@ -3,7 +3,7 @@
 // near-identical exploration passes of gear-body-ui (10-18); workbench geometry lives in gear-cave-scene-ui.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startGearPreview, pickCaveArea, enterCaveArea } from "./lib/gear-ui-harness.mjs";
+import { startGearPreview, pickCaveArea, enterCaveArea, assertFullScreenPicker } from "./lib/gear-ui-harness.mjs";
 
 test(
   "Batcave exploration",
@@ -222,8 +222,7 @@ test(
         await picker.waitFor();
         const choices = picker.locator("[data-form-choice]");
         assert.deepEqual(await choices.evaluateAll((els) => els.map((el) => el.dataset.formChoice)), ["suit", "drifter-kit"]);
-        const left = await choices.nth(0).boundingBox(), right = await choices.nth(1).boundingBox();
-        assert.ok(left.x + left.width <= right.x && Math.abs(left.y - right.y) < 2, "forms stay side by side on both screens");
+        await assertFullScreenPicker(page, viewport);
         await picker.locator('[data-form-choice="drifter-kit"]').click();
         const drifter = page.locator('[data-form-view="drifter-kit"]');
         await drifter.waitFor();

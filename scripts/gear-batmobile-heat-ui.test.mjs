@@ -128,13 +128,19 @@ test("hood pipe glow and local refraction follow the engine without losing detai
           await page.waitForFunction(() => window.__hood.texture.width === window.__hood.size.width && window.__hood.size.width < 1300);
           assert.deepEqual(await page.evaluate(() => window.__hood.texture), await page.evaluate(() => window.__hood.size));
           assert.ok(await page.evaluate(() => window.__hood.disposed > 0), "resize releases the previous full-resolution copy");
+          // Sample a known held-key turn, so sparse frames cannot skip the entire rear sector.
+          await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
           await page.locator(".gear-batmobile-cockpit-stage").focus(); await page.keyboard.down("ArrowLeft");
+          await renderGearAfter(page, 1500);
           await page.waitForFunction(() => window.__hood.camera.matrixWorld.elements[10] > .5); await page.keyboard.up("ArrowLeft");
           const away = await page.evaluate(() => ({ main: window.__hood.main, air: window.__hood.air }));
+          await page.clock.runFor(64);
           await page.waitForFunction(count => window.__hood.main > count + 2, away.main);
           assert.equal(await page.evaluate(() => window.__hood.air), away.air, "looking behind leaves the hood heat out of view");
           await page.locator(".gear-batmobile-cockpit-controls button").click();
+          await renderGearAfter(page, 500);
           await page.waitForFunction(count => window.__hood.air > count, away.air);
+          await page.clock.resume();
         }
       }
       await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));

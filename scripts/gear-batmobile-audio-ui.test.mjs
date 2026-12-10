@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startGearPreview } from "./lib/gear-ui-harness.mjs";
+import { startGearPreview, renderGearAfter } from "./lib/gear-ui-harness.mjs";
 
 // Inspect the real Web Audio nodes while still decoding and playing the shipped AAC recording.
 async function instrument(page) {
+  await page.clock.install();
   await page.addInitScript(() => {
     const Base = window.AudioContext;
     const log = window.__engineAudio = { contexts: [], sources: [], oscillators: 0, decoded: [] };
@@ -43,10 +44,12 @@ async function board(page) {
 }
 
 async function hold(page, selector, ms) {
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
   await page.locator(selector).focus();
   await page.keyboard.down("Space");
-  await page.waitForTimeout(ms);
+  await renderGearAfter(page, ms);
   await page.keyboard.up("Space");
+  await page.clock.resume();
 }
 
 async function ignite(page) {
@@ -103,11 +106,16 @@ test("Batmobile original engine recording follows cockpit controls", { timeout: 
         await page.getByRole("button", { name: "声音 · 关", exact: true }).click();
         await page.waitForFunction(() => window.__engineAudio.contexts[0].master.gain.value > .8);
         const sourcesBeforeThrottle = await page.evaluate(() => window.__engineAudio.sources.length);
+        // GPU stalls must not turn this deliberately short press into a red-line drive clip.
+        await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
         await page.locator(".gear-batmobile-throttle").focus();
         await page.keyboard.down("Space");
+        await renderGearAfter(page, 500);
         await page.waitForFunction(() => window.__engineAudio.sources.filter(s => !s.ended && s.source.loop)[1].gain.gain.value > .15);
         const revGain = await page.evaluate(() => window.__engineAudio.sources.filter(s => !s.ended && s.source.loop)[1].gain.gain.value);
         await page.keyboard.up("Space");
+        await renderGearAfter(page, 1500);
+        await page.clock.resume();
         const attacks = await page.evaluate(from => window.__engineAudio.sources.slice(from).filter(s => !s.source.loop).map(s => ({ offset: s.args[1], duration: s.args[2], rate: s.source.playbackRate.value })), sourcesBeforeThrottle);
         assert.deepEqual(attacks, [{ offset: .95, duration: 2.25, rate: 1 }], "pressing the throttle plays the original 17.35 s engine attack immediately");
         assert.ok(revGain > .1, "throttle brings in the stronger original recording");

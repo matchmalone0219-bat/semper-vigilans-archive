@@ -28,8 +28,11 @@ export const insidePoint = (locator) => locator.evaluate(async (el) => {
 export const pickSuitLayer = (page, id) => page.locator(`.gear-suit-layers [data-suit-layer="${id}"]`).click();
 export async function pickCaveArea(page, name) {
   await page.locator(".gear-cave-catalog").click();
-  await page.locator(".gear-cave-wheel").getByRole("option", { name, exact: true }).click();
-  await page.waitForFunction(() => document.activeElement?.hasAttribute("data-cave-area") && document.querySelector(".gear-cave-scene")?.dataset.locked);
+  const wheel = page.locator(".gear-cave-wheel"), option = wheel.getByRole("option", { name, exact: true });
+  const id = (await option.getAttribute("id")).replace("cave-wheel-", "");
+  await option.click();
+  await wheel.waitFor({ state: "detached" });
+  await page.waitForFunction(id => document.activeElement?.getAttribute("data-cave-area") === id && document.querySelector(".gear-cave-scene")?.dataset.locked === id, id);
   await page.evaluate(() => new Promise((done) => {
     const port = document.querySelector(".gear-cave-viewport");
     let last = -1, still = 0;
@@ -39,6 +42,7 @@ export async function pickCaveArea(page, name) {
       if (still > 4) done(); else requestAnimationFrame(settle);
     })();
   }));
+  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("data-cave-area")), id, "the chosen area retains keyboard focus after panorama scrolling");
 }
 export async function enterCaveArea(page, name) {
   await pickCaveArea(page, name);

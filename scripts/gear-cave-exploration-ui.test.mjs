@@ -3,7 +3,7 @@
 // near-identical exploration passes of gear-body-ui (10-18); workbench geometry lives in gear-cave-scene-ui.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startGearPreview, pickCaveArea, enterCaveArea, assertFullScreenPicker } from "./lib/gear-ui-harness.mjs";
+import { startGearPreview, pickCaveArea, enterCaveArea, assertFullScreenPicker, pauseGearClock } from "./lib/gear-ui-harness.mjs";
 
 test(
   "Batcave exploration",
@@ -77,7 +77,7 @@ test(
         const signal = page.locator('[data-related="signal"]');
         assert.equal(await signal.locator(".gear-related-strip button:enabled").count(), 2, "the sky frames wait for the lamp");
         // Keep the manual sky control available while software rendering catches up.
-        await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+        await pauseGearClock(page);
         await signal.getByRole("button", { name: "合闸", exact: true }).click();
         assert.equal(await signal.getByRole("button", { name: "拉闸", exact: true }).getAttribute("aria-pressed"), "true");
         assert.equal(await signal.locator(".gear-related-strip button:enabled").count(), 4);

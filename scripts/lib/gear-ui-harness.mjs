@@ -73,6 +73,12 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
 // Sample a short animation with the browser clock paused. Jump over elapsed time, then render
 // two frames so React's new engine state reaches the actual Three camera/materials.
+export async function pauseGearClock(page) {
+  // GPU work may hold up the next protocol call for seconds. Pause before starting the
+  // gesture, with a future target that cannot expire during a slow rendered frame.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 60000));
+}
+
 export async function renderGearAfter(page, ms) {
   await page.clock.fastForward(ms);
   await page.clock.runFor(32);

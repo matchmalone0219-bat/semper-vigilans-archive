@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startGearPreview, renderGearAfter } from "./lib/gear-ui-harness.mjs";
+import { startGearPreview, renderGearAfter, pauseGearClock } from "./lib/gear-ui-harness.mjs";
 
 async function board(page) {
   await page.locator(".gear-batmobile-part-picker summary").click();
@@ -129,7 +129,7 @@ test("hood pipe glow and local refraction follow the engine without losing detai
           assert.deepEqual(await page.evaluate(() => window.__hood.texture), await page.evaluate(() => window.__hood.size));
           assert.ok(await page.evaluate(() => window.__hood.disposed > 0), "resize releases the previous full-resolution copy");
           // Sample a known held-key turn, so sparse frames cannot skip the entire rear sector.
-          await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+          await pauseGearClock(page);
           await page.locator(".gear-batmobile-cockpit-stage").focus(); await page.keyboard.down("ArrowLeft");
           await renderGearAfter(page, 1500);
           await page.waitForFunction(() => window.__hood.camera.matrixWorld.elements[10] > .5); await page.keyboard.up("ArrowLeft");
@@ -143,7 +143,7 @@ test("hood pipe glow and local refraction follow the engine without losing detai
           await page.clock.resume();
         }
       }
-      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+      await pauseGearClock(page);
       await page.evaluate(() => {
         const button = document.querySelector(".gear-batmobile-throttle");
         button.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));

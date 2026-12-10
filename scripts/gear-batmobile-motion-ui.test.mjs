@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startGearPreview, renderGearAfter } from "./lib/gear-ui-harness.mjs";
+import { startGearPreview, renderGearAfter, pauseGearClock } from "./lib/gear-ui-harness.mjs";
 
 // Observe the actual renderer camera via the same Three module loaded by Vite; save no images.
 async function instrumentCamera(page, moduleUrl) {
@@ -69,7 +69,7 @@ test("cockpit phases, real camera feedback and cleanup", { timeout: 600000 }, as
       await page.goto(`${base}/gear#batmobile-look`, { waitUntil: "networkidle" });
       await board(page); await phase(page, "off");
       await instrumentCamera(page, threeModule);
-      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+      await pauseGearClock(page);
       // A small real pointer flick must not become a large turn after a stalled frame.
       const dragStage = page.locator(".gear-batmobile-cockpit-stage"), bounds = await dragStage.boundingBox();
       const dragStart = await page.evaluate(() => window.__lastCabinMatrix);
@@ -132,7 +132,7 @@ test("cockpit phases, real camera feedback and cleanup", { timeout: 600000 }, as
       await page.locator(".gear-batmobile-cockpit-controls button").click();
       await page.waitForFunction(before => Math.abs(window.__lastCabinMatrix[2] - before) < .005, beforeLook[2]);
       // A sparse frame after 2.4 seconds must reach the same red line as a smooth display.
-      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+      await pauseGearClock(page);
       await press(page, ".gear-batmobile-throttle");
       await renderGearAfter(page, 2400);
       assert.equal(await page.locator(".gear-batmobile-throttle").getAttribute("data-redline"), "true");
@@ -144,7 +144,7 @@ test("cockpit phases, real camera feedback and cleanup", { timeout: 600000 }, as
       await page.locator(".gear-batmobile-engine-state button").click();
       await board(page); await phase(page, "off");
       // Leaving during the catch must cancel the lighting timer, not relight a stopped engine later.
-      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+      await pauseGearClock(page);
       await press(page, ".gear-batmobile-ignite"); await renderGearAfter(page, 1400);
       await phase(page, "catching"); await page.keyboard.up("Space");
       await page.locator(".gear-batmobile-step-out").press("Enter");

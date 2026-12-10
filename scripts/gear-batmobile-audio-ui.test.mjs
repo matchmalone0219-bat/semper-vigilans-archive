@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startGearPreview, renderGearAfter } from "./lib/gear-ui-harness.mjs";
+import { startGearPreview, renderGearAfter, pauseGearClock } from "./lib/gear-ui-harness.mjs";
 
 // Inspect the real Web Audio nodes while still decoding and playing the shipped AAC recording.
 async function instrument(page) {
@@ -44,7 +44,7 @@ async function board(page) {
 }
 
 async function hold(page, selector, ms) {
-  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+  await pauseGearClock(page);
   await page.locator(selector).focus();
   await page.keyboard.down("Space");
   await renderGearAfter(page, ms);
@@ -107,7 +107,7 @@ test("Batmobile original engine recording follows cockpit controls", { timeout: 
         await page.waitForFunction(() => window.__engineAudio.contexts[0].master.gain.value > .8);
         const sourcesBeforeThrottle = await page.evaluate(() => window.__engineAudio.sources.length);
         // GPU stalls must not turn this deliberately short press into a red-line drive clip.
-        await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+        await pauseGearClock(page);
         await page.locator(".gear-batmobile-throttle").focus();
         await page.keyboard.down("Space");
         await renderGearAfter(page, 500);

@@ -70,9 +70,7 @@ test("modal focus, layered dismissal, and terminal keyboard isolation", { timeou
   let ready = false;
   for (let i = 0; i < 120; i++) {
     if (server.exitCode !== null) throw new Error(`Preview exited: ${startupLog}`);
-    if (startupLog.includes(`Local:   ${base}/`)) {
-      try { ready = (await fetch(base)).ok; } catch { /* Vite is starting. */ }
-    }
+    try { ready = (await fetch(base)).ok; } catch { /* Vite is starting. */ }
     if (ready) break;
     await new Promise(resolve => setTimeout(resolve, 250));
   }

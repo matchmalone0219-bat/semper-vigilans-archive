@@ -41,7 +41,7 @@ test("relationship selection and gallery feedback", { timeout: 180000 }, async t
   let ready = false;
   for (let i = 0; i < 120; i++) {
     if (server.exitCode !== null) throw new Error(log);
-    if (log.includes(`Local:   ${base}/`)) { try { ready = (await fetch(base)).ok; } catch { /* Startup. */ } }
+    try { ready = (await fetch(base)).ok; } catch { /* Startup. */ }
     if (ready) break;
     await new Promise(resolve => setTimeout(resolve, 250));
   }

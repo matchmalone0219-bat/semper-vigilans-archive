@@ -67,6 +67,13 @@ export async function assertFullScreenPicker(page, viewport) {
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
+// Sample a short animation with the browser clock paused. Jump over elapsed time, then render
+// two frames so React's new engine state reaches the actual Three camera/materials.
+export async function renderGearAfter(page, ms) {
+  await page.clock.fastForward(ms);
+  await page.clock.runFor(32);
+}
+
 // Starts the preview for one test file and closes it (server and browser) when that test ends.
 export async function startGearPreview(t, port) {
   const base = `http://127.0.0.1:${port}`;

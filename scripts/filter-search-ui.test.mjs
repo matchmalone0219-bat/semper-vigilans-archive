@@ -47,9 +47,7 @@ test("filter return paths and readable, keyboard-selectable archive search", { t
   let ready = false;
   for (let i = 0; i < 120; i++) {
     if (server.exitCode !== null) throw new Error(log);
-    if (log.includes(`Local:   ${base}/`)) {
-      try { ready = (await fetch(base)).ok; } catch { /* Preview is starting. */ }
-    }
+    try { ready = (await fetch(base)).ok; } catch { /* Preview is starting. */ }
     if (ready) break;
     await new Promise(resolve => setTimeout(resolve, 250));
   }

@@ -17,6 +17,7 @@ test(
     ]) {
       await t.test(`Batcave exploration on ${name}`, async () => {
         const page = await browser.newPage({ viewport });
+        await page.clock.install();
         for (const entry of ["/gear#loadout", "/gear?calibrate#loadout"]) {
           await page.goto(`${base}${entry}`, { waitUntil: "networkidle" });
           assert.equal(await page.locator(".gear-cave-scene").getAttribute("data-area"), "overview", `${entry} starts at the panorama`);
@@ -75,6 +76,8 @@ test(
         assert.equal(await corvette.locator(".gear-related-strip button:enabled").count(), 1);
         const signal = page.locator('[data-related="signal"]');
         assert.equal(await signal.locator(".gear-related-strip button:enabled").count(), 2, "the sky frames wait for the lamp");
+        // Keep the manual sky control available while software rendering catches up.
+        await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
         await signal.getByRole("button", { name: "合闸", exact: true }).click();
         assert.equal(await signal.getByRole("button", { name: "拉闸", exact: true }).getAttribute("aria-pressed"), "true");
         assert.equal(await signal.locator(".gear-related-strip button:enabled").count(), 4);
@@ -82,6 +85,12 @@ test(
         assert.equal(await signal.locator('img[data-frame="2"]').getAttribute("data-active"), "true");
         await signal.getByRole("button", { name: "拉闸", exact: true }).click();
         assert.equal(await signal.locator(".gear-signal-model").getAttribute("data-active"), "true");
+        // Also cover the independent automatic pull-back, without a wall-clock race.
+        await signal.getByRole("button", { name: "合闸", exact: true }).click();
+        await page.clock.fastForward(2300);
+        assert.equal(await signal.locator('img[data-frame="2"]').getAttribute("data-active"), "true");
+        await signal.getByRole("button", { name: "拉闸", exact: true }).click();
+        await page.clock.resume();
         assert.equal(await page.locator(".gear-dossier").count(), 0, "the related gestures stay on the page");
         await panorama.scrollIntoViewIfNeeded();
         await pickCaveArea(page, "蝙蝠车");

@@ -316,7 +316,8 @@ export default function GearBatmobileCockpit({ active, engine }: { active: boole
     }
     function tick(time: number) {
       frame = 0;
-      const dt = Math.min(.05, lastTime ? (time - lastTime) / 1000 : 1 / 60); lastTime = time;
+      // Controls and the exact damped spring use elapsed time, including sparse rendered frames.
+      const dt = Math.max(0, lastTime ? (time - lastTime) / 1000 : 1 / 60); lastTime = time;
       if (held.size) {
         const turn = 1.6 * dt, tilt = 1.1 * dt;
         if (held.has('ArrowLeft')) target.yaw += turn;

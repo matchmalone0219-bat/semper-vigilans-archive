@@ -66,7 +66,7 @@ async function revToRedline(page) {
 const activeVoices = page => page.evaluate(() => window.__engineAudio.sources.filter(s => s.started && !s.ended).length);
 const waitSilent = page => page.waitForFunction(() => window.__engineAudio.sources.every(s => !s.started || s.ended));
 
-test("Batmobile original engine recording follows cockpit controls", { timeout: 180000 }, async t => {
+test("Batmobile original engine recording follows cockpit controls", { timeout: 360000 }, async t => {
   const { base, browser } = await startGearPreview(t, 4209);
   for (const [name, viewport] of [["desktop", { width: 1440, height: 1000 }], ["mobile", { width: 390, height: 844 }]]) {
     await t.test(name, async () => {

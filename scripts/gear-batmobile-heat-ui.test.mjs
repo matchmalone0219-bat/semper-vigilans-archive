@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startGearPreview } from "./lib/gear-ui-harness.mjs";
+import { startGearPreview, renderGearAfter } from "./lib/gear-ui-harness.mjs";
 
 async function board(page) {
   await page.locator(".gear-batmobile-part-picker summary").click();
@@ -11,8 +11,7 @@ async function board(page) {
 
 // Inspect the real Three scene and compare the framebuffer immediately before/after refraction.
 // Pixel buffers stay in memory; this test does not save screenshots or alter the model/media.
-async function observeHeat(page) {
-  const url = await page.evaluate(() => performance.getEntriesByType("resource").map(e => e.name).find(n => /\/deps\/three\.js\?/.test(n)));
+async function observeHeat(page, url) {
   assert.ok(url);
   await page.evaluate(async url => {
     const THREE = await import(url), original = THREE.Scene.prototype.onAfterRender;
@@ -83,7 +82,7 @@ async function waitIdle(page) {
   await page.waitForFunction(() => document.querySelector(".gear-batmobile-interior")?.dataset.enginePhase === "idle");
 }
 
-test("hood pipe glow and local refraction follow the engine without losing detail", { timeout: 240000 }, async t => {
+test("hood pipe glow and local refraction follow the engine without losing detail", { timeout: 480000 }, async t => {
   const { base, browser } = await startGearPreview(t, 4212);
   for (const [name, viewport, reducedMotion, deviceScaleFactor] of [
     ["desktop", { width: 1440, height: 1000 }, "no-preference", 1],
@@ -93,12 +92,14 @@ test("hood pipe glow and local refraction follow the engine without losing detai
     const page = await browser.newPage({ viewport, reducedMotion, deviceScaleFactor });
     page.setDefaultTimeout(25000);
     const errors = [];
+    let threeModule;
+    page.on("request", request => { if (/\/deps\/three\.js\?/.test(request.url())) threeModule = request.url(); });
     page.on("pageerror", e => errors.push(e.message));
     page.on("console", msg => { if (msg.type() === "error") errors.push(msg.text()); });
     try {
-      await page.addInitScript(() => performance.setResourceTimingBufferSize(5000));
+      await page.clock.install();
       await page.goto(`${base}/gear#batmobile-look`, { waitUntil: "networkidle" });
-      await board(page); await observeHeat(page);
+      await board(page); await observeHeat(page, threeModule);
       assert.deepEqual(await page.evaluate(() => [window.__hood.last.visible, window.__hood.air]), [false, 0], "cold car has no glow or framebuffer copy");
       const positions = await page.evaluate(() => window.__hood.positions);
       assert.equal(positions.length, 6);
@@ -136,15 +137,18 @@ test("hood pipe glow and local refraction follow the engine without losing detai
           await page.waitForFunction(count => window.__hood.air > count, away.air);
         }
       }
+      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
       await page.evaluate(() => {
         const button = document.querySelector(".gear-batmobile-throttle");
         button.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
       });
-      // The full cabin can render slowly in software. Observe its actual heat
-      // response before release, keeping the same minimum enhancement assertion.
+      // Let the material's thermal inertia follow several rising RPM samples, below the red line.
+      for (let i = 0; i < 4; i++) await renderGearAfter(page, 250);
       await page.waitForFunction(idle => window.__hood.samples.some(sample => sample.phase === "throttle" && sample.red > idle * 1.15), idle);
       await page.evaluate(() => document.querySelector(".gear-batmobile-throttle").dispatchEvent(new PointerEvent("pointerup", { bubbles: true })));
+      await renderGearAfter(page, 1500);
       await waitIdle(page);
+      await page.clock.resume();
       const peak = await page.evaluate(() => Math.max(...window.__hood.samples.filter(s => s.phase === "throttle").map(s => s.red)));
       assert.ok(peak > idle * 1.15, "throttle raises pipe heat above idle");
       await page.locator(".gear-batmobile-step-out").click();

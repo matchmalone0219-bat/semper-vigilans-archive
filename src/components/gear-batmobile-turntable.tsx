@@ -168,7 +168,7 @@ export function GearBatmobileTurntable({ onBack, onDossier, dialogOpen, focusPar
     let last = performance.now();
     const tick = () => {
       // Real elapsed time, so the red line takes the same hold however slowly frames arrive.
-      const now = performance.now(), dt = Math.min(.25, (now - last) / 1000); last = now;
+      const now = performance.now(), dt = Math.max(0, (now - last) / 1000); last = now;
       const next = throttleHeld.current ? Math.min(1, rpmRef.current + dt / REV_SECONDS) : Math.max(IDLE_RPM, rpmRef.current - dt * .9);
       rpmRef.current = next; setRpm(next); voice.setRpm(next);
       setRedline(next >= .98);

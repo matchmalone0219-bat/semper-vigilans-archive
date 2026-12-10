@@ -15,7 +15,7 @@ test("PhotoCraft material regions preserve boundaries, selection and view scope"
   for (const stream of [server.stdout, server.stderr]) stream.on("data", (chunk) => { log = (log + chunk).slice(-4000); });
   t.after(async () => { await browser?.close(); try { process.kill(-server.pid, "SIGKILL"); } catch { server.kill("SIGKILL"); } });
   let ready = false;
-  for (let i = 0; i < 120; i++) { if (server.exitCode !== null) throw new Error(log); if (log.includes(`Local:   ${base}/`)) { try { ready = (await fetch(base)).ok; } catch { /* not ready yet */ } } if (ready) break; await new Promise((r) => setTimeout(r, 250)); }
+  for (let i = 0; i < 120; i++) { if (server.exitCode !== null) throw new Error(log); try { ready = (await fetch(base)).ok; } catch { /* not ready yet */ } if (ready) break; await new Promise((r) => setTimeout(r, 250)); }
   assert.ok(ready, log);
   browser = await chromium.launch({ headless: true });
   for (const [width, height, locale, motion] of [[1280, 720, "zh", "no-preference"], [390, 844, "zh", "no-preference"], [320, 568, "en", "reduce"]]) {

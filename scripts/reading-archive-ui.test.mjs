@@ -17,7 +17,7 @@ test("local archive saves positions and explicitly resumes reading without chang
   let ready = false;
   for (let i = 0; i < 120; i++) {
     if (server.exitCode !== null) throw new Error(log);
-    if (log.includes(`Local:   ${base}/`)) { try { ready = (await fetch(base)).ok; } catch { /* not ready yet */ } }
+    try { ready = (await fetch(base)).ok; } catch { /* not ready yet */ }
     if (ready) break;
     await new Promise(resolve => setTimeout(resolve, 250));
   }

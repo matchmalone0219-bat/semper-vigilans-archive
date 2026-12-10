@@ -63,9 +63,11 @@ try {
     }, locale);
     await context.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.abort());
     await context.route("https://player.bilibili.com/**", route => route.fulfill({ contentType: "text/html", body: "<p>Video player</p>" }));
-    const page = await context.newPage(), errors = [], badResources = [];
+    const page = await context.newPage(), errors = [], badResources = [], requestedResources = new Set();
     page.setDefaultTimeout(15000);
+    page.setDefaultNavigationTimeout(60000);
     page.on("pageerror", error => errors.push(error.message));
+    page.on("request", request => { if (request.url().startsWith(origin)) requestedResources.add(request.url()); });
     page.on("response", response => {
       if (!response.url().startsWith(origin)) return;
       if (response.status() >= 400) badResources.push(`${response.status()} ${response.url()}`);
@@ -97,9 +99,11 @@ try {
           assert.doesNotMatch(await page.locator(selector).getAttribute("content"), /\p{Script=Han}/u, selector);
         }
       }
+      await page.waitForFunction(async () => { await document.fonts.ready; return true; }, undefined, { timeout: 60000 });
     }
     async function goto(route) {
-      const response = await page.goto(base + route, { waitUntil: "networkidle" });
+      // Readiness is the hydrated page and its route metadata, independent of background traffic.
+      const response = await page.goto(base + route, { waitUntil: "domcontentloaded" });
       // Moving only the hash is a same-document navigation and has no HTTP response.
       if (response) assert.equal(response.status(), 200, route);
       else assert.equal(new URL(page.url()).pathname, new URL(base + route).pathname, route);
@@ -150,10 +154,10 @@ try {
     await page.waitForURL(url => url.pathname === `${pathBase}/gear` && url.hash === "#journal-nov-06");
     await page.locator('.gear-dossier [data-journal-entry="journal-nov-06"]').waitFor({ state: "visible" });
     await metadata();
-    await page.reload({ waitUntil: "networkidle" });
+    await page.reload({ waitUntil: "domcontentloaded" });
     await page.locator('.gear-dossier [data-journal-entry="journal-nov-06"]').waitFor({ state: "visible" });
     await metadata();
-    await page.reload({ waitUntil: "networkidle" });
+    await page.reload({ waitUntil: "domcontentloaded" });
     await page.locator(".gear-dossier").waitFor({ state: "visible" });
     await metadata();
 
@@ -162,7 +166,7 @@ try {
     await page.waitForURL(url => url.pathname === `${pathBase}/places` && url.hash === "#case-01-mitchell");
     await page.locator("#drawer-case-01-mitchell").waitFor({ state: "visible" });
     await metadata();
-    await page.reload({ waitUntil: "networkidle" });
+    await page.reload({ waitUntil: "domcontentloaded" });
     await page.locator("#drawer-case-01-mitchell").waitFor({ state: "visible" });
     await metadata();
 
@@ -180,8 +184,21 @@ try {
     await metadata(next);
     assert.ok(await player.getByRole("link", { name: next === "en" ? "Watch on Bilibili" : "在 B 站观看", exact: true }).isVisible());
     assert.equal(/\p{Script=Han}/u.test(await player.locator("iframe").getAttribute("title")), next === "zh");
-    await page.reload({ waitUntil: "networkidle" });
+    await page.reload({ waitUntil: "domcontentloaded" });
     await metadata(next);
+    // Navigation can cancel an old document's image/font requests. Independently verify every
+    // requested local URL, including those cancelled before the browser received a response.
+    const resources = [...requestedResources];
+    for (let offset = 0; offset < resources.length; offset += 6) {
+      const results = await Promise.allSettled(resources.slice(offset, offset + 6).map(async url => {
+        const response = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(15000) });
+        assert.equal(response.status, 200, url);
+        if (/\.(?:m?js|css|woff2?|ttf|otf|jpe?g|png|webp|svg|glb|m4a|mp4|pdf)$/.test(new URL(url).pathname)) {
+          assert.doesNotMatch(response.headers.get("content-type") ?? "", /text\/html/, `Asset returned HTML: ${url}`);
+        }
+      }));
+      for (const result of results) if (result.status === "rejected") throw result.reason;
+    }
     assert.deepEqual(errors, []);
     assert.deepEqual(badResources, []);
     console.log(JSON.stringify({ mode, width, locale, staticHtml: files.length, metadataPages: 16, personFiles: Object.keys(PERSON_DOSSIERS).length, journalAndCaseNavigationAndReload: true, bilingualPlayerAndMetadata: true, deferredInitialResources: true, rapidMotorcycleConfirmation: true }));

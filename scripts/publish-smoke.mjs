@@ -68,13 +68,35 @@ try {
     page.setDefaultNavigationTimeout(60000);
     page.on("pageerror", error => errors.push(error.message));
     page.on("request", request => { if (request.url().startsWith(origin)) requestedResources.add(request.url()); });
+    page.on("requestfailed", request => {
+      const failure = request.failure()?.errorText;
+      if (request.url().startsWith(origin) && failure && failure !== "net::ERR_ABORTED") badResources.push(`${failure} ${request.url()}`);
+    });
     page.on("response", response => {
       if (!response.url().startsWith(origin)) return;
       if (response.status() >= 400) badResources.push(`${response.status()} ${response.url()}`);
       if (response.request().resourceType() === "script" && !/(?:java|ecma)script/.test(response.headers()["content-type"] ?? "")) badResources.push(`Script MIME: ${response.url()}`);
     });
     async function metadata(language = locale) {
-      await page.waitForFunction(() => document.documentElement.dataset.hydrated === "true" && document.querySelector("main"));
+      assert.deepEqual(errors, [], `Script errors before page readiness: ${page.url()}`);
+      let rejectPageError;
+      const failed = new Promise((_, reject) => { rejectPageError = error => reject(error); });
+      page.on("pageerror", rejectPageError);
+      try {
+        await Promise.race([
+          page.waitForFunction(() => document.querySelector("#archive-error-title, #archive-missing-title")
+            || (document.documentElement.dataset.hydrated === "true" && document.querySelector("main")), undefined, { timeout: 60000 }),
+          failed,
+        ]);
+        assert.equal(await page.locator("#archive-error-title, #archive-missing-title").count(), 0, `Error page: ${page.url()}`);
+      } catch (error) {
+        console.error("Static page readiness failed", page.url(), language, await page.evaluate(() => ({
+          title: document.title, state: document.readyState, hydrated: document.documentElement.dataset.hydrated,
+          main: Boolean(document.querySelector("main")), rootText: document.querySelector("#root")?.textContent.slice(0, 1500),
+          scripts: [...document.scripts].map(script => script.src).filter(Boolean),
+        })).catch(() => null), { errors, badResources });
+        throw error;
+      } finally { page.off("pageerror", rejectPageError); }
       const route = new URL(page.url()).pathname.slice(pathBase.length).replace(/^\/+|\/+$/g, "");
       const expected = publicBase + (route ? route + "/" : "");
       await page.waitForFunction(({ expected, language }) => {
@@ -84,7 +106,7 @@ try {
         return c.length === 1 && c[0].href === expected && o.length === 1 && o[0].content === expected
           && descriptions.length === 1 && english === (language === "en")
           && document.documentElement.lang === (language === "en" ? "en" : "zh-CN");
-      }, { expected, language }).catch(async error => {
+      }, { expected, language }, { timeout: 60000 }).catch(async error => {
         console.error("Metadata mismatch", page.url(), language, await page.evaluate(() => ({
           title: document.title, lang: document.documentElement.lang,
           canonical: [...document.querySelectorAll('link[rel="canonical"]')].map(tag => tag.href),

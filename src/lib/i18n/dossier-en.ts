@@ -48,8 +48,8 @@ export const FACTS_EN: Record<
   "公开外景": {
     label: "Filming Locations",
     value:
-      "Liverpool, Glasgow, and London, UK. Glasgow city center hosted snow-covered road closures starting August 18; on September 13, the crew filmed courthouse protest scenes outside St Paul's Cathedral in London.",
-    source: "STV News / The Herald · Road Restriction Notices",
+      "Liverpool, Glasgow, and London (including St Paul's Cathedral, Kensington, and Canary Wharf), plus a snow-covered cemetery exterior in the UK. Glasgow city center hosted winter road closures starting August 18 before production shifted to London through late November.",
+    source: "STV News / The Direct · Location Reports",
   },
   "宇宙归属": {
     label: "Universe Canon",
@@ -94,6 +94,10 @@ export const PLOT_EN: Record<
     text: "Director Matt Reeves confirmed that Robert Pattinson's Bruce Wayne will remain the emotional core of the sequel, diving deeper beneath the mask into the character's psyche.",
     source: "Variety (Director Interview)",
   },
+  "confirmed-chronological-shoot": {
+    text: "During a Variety & CNN Actors on Actors conversation, Sebastian Stan confirmed that The Batman: Part II is being filmed chronologically.",
+    source: "ComicBook.com (quoting Actors on Actors)",
+  },
   "set-glasgow-snow-chase": {
     text: "In August 2026, Glasgow street locations were blanketed with artificial snow and holiday garlands as the Batmobile engaged in high-speed drifts surrounded by GCPD patrol cars and SWAT armored tactical vans.",
     source: "The Independent / PA · Set Report",
@@ -129,6 +133,14 @@ export const PLOT_EN: Record<
   "set-london-gcpd-motorcycle": {
     text: "September 20 London night shoot: The GCPD patrol motorcycle (GC-201) seen in Glasgow reappeared on a secure London street alongside a heavy pursuit camera vehicle equipped with multi-axis gyro rigs.",
     source: "Set Leak · UnBoxPHD / The Batman Saga News",
+  },
+  "set-surrey-graveyard-funeral": {
+    text: "November 28 winter cemetery shoot: Set photos showed Robert Pattinson as a sharply dressed, clean-cut Bruce Wayne in a tailored dark suit alongside a snow-covered angel statue, pointing to an undisclosed funeral sequence.",
+    source: "/Film · Cemetery Set Photos Report",
+  },
+  "set-canary-wharf-gta": {
+    text: "Late-November Canary Wharf shoot: Interim director Steven Soderbergh filmed winter Gotham scenes in London's financial district, with reports pointing to a Batman building-to-building swinging sequence. A snow-covered Gotham Transit Authority sign listed Burnley Harbor, Sprang Junction, and East Robbinsville, nodding to DC creators Jack Burnley, Dick Sprang, and Frank Robbins.",
+    source: "The Direct · Canary Wharf Set Report",
   },
   "rumor-semper-vigilans-court": {
     text: "The sequel's production working title 'Semper Vigilans' (Always Watchful) has led fans to speculate on Gotham's ancient shadow aristocracy, fueling theories about the Court of Owls.",
@@ -510,6 +522,60 @@ export const LOG_EN: Record<
     title: "Brian Tyree Henry on Set: Seeing Pattinson in the Batsuit",
     body: "On The Jennifer Hudson Show, Brian Tyree Henry said the cast is wonderful and the shoot has been thrilling, but the film is too secret for him to say anything about it. He confirmed he has seen Robert Pattinson in the batsuit on set. He did not name his role.",
     source: "The Jennifer Hudson Show",
+  },
+  "log-2026-10-26-pattinson-soderbergh": {
+    title: "Robert Pattinson Praises Steven Soderbergh's Assist and Teases Return to Set",
+    body: "Speaking to GamesRadar+, Robert Pattinson called Steven Soderbergh's decision to step in and help Matt Reeves finish filming completely selfless and generous. He added that production was already back underway and nearing completion, with his own return to set expected within days.",
+    source: "TheWrap (quoting GamesRadar+)",
+  },
+  "log-2026-10-31-pattinson-bafta": {
+    title: "Pattinson Tells BAFTA the Sequel Unlocks Bruce's Psychology in an Unseen Way",
+    body: "On BAFTA's Roll Play, Robert Pattinson said there was still some way to go on the shoot, but praised the script as an enormous, unusual exploration of Bruce Wayne and Batman's psychology unlike anything seen before. He also said he wants to keep playing Batman for as long as he can.",
+    source: "The A.V. Club · BAFTA Roll Play",
+  },
+  "log-2026-11-04-johansson-et": {
+    title: "Scarlett Johansson Calls Her Secret Role Hard to Crack",
+    body: "In an Entertainment Tonight interview, Scarlett Johansson said her undisclosed role in The Batman: Part II pushed her outside her comfort zone and triggered unexpected existential angst, describing the character as difficult to figure out without revealing any plot details.",
+    source: "The Independent (quoting Entertainment Tonight)",
+  },
+  "log-2026-11-14-serkis-extended": {
+    title: "Andy Serkis Confirms Filming Extended Past Christmas",
+    locationLabel: "Production status · Extended past Christmas",
+    body: "Appearing on Virgin Radio UK's The Chris Evans Breakfast Show, Andy Serkis revealed that he had yet to film his scenes as Alfred because principal photography had been extended, adding that he would head to set immediately after Christmas.",
+    source: "ArcaMax (quoting Virgin Radio UK)",
+  },
+  "log-2026-11-16-pattinson-bond": {
+    title: "Robert Pattinson Cast as James Bond as Part III Contractual Hold Reportedly Lapses",
+    body: "Amazon MGM Studios announced Robert Pattinson as the next James Bond in Denis Villeneuve's reboot. The Guardian, citing TheWrap, subsequently reported that delays to The Batman: Part II freed Pattinson from his contractual hold for a third Batman film, meaning Warner Bros. would need a new agreement for Part III.",
+    source: "The Guardian (citing TheWrap)",
+  },
+  "log-2026-11-28-graveyard-set": {
+    title: "Winter Cemetery Set Photos Show Clean-Cut Bruce Wayne at Apparent Funeral",
+    locationLabel: "UK Exterior · Snowbound Cemetery Shoot",
+    body: "Set photos surfaced showing Robert Pattinson as a sharply dressed Bruce Wayne in a dark tailored suit with slicked-back hair at a snow-covered cemetery beside an angelic stone statue. The styling marks a stark shift from his disheveled look in the first film, while the funeral subject remains undisclosed.",
+    source: "/Film · Set Photos Report",
+  },
+  "log-2026-12-02-canary-wharf": {
+    title: "Canary Wharf Snow Shoot Reveals Gotham General Hospital Set and DC Creator Easter Eggs",
+    locationLabel: "Canary Wharf, London · Winter Financial District & Hospital Shoot",
+    body: "From late November into early December, interim director Steven Soderbergh filmed winter Gotham exteriors in London's Canary Wharf financial district, dressing the area as Gotham General Hospital's emergency entrance with FDGC ambulances alongside snowy street scenes and reports of a Batman building-to-building swinging sequence. A snow-covered Gotham Transit Authority sign listed Burnley Harbor, Sprang Junction, and East Robbinsville in tribute to DC creators Jack Burnley, Dick Sprang, and Frank Robbins.",
+    source: "The Direct / Evening Standard · Set Reports",
+  },
+  "log-2026-12-08-reeves-wb-deal": {
+    title: "Matt Reeves and 6th & Idaho Sign Three-Year First-Look Deal With Warner Bros.",
+    locationLabel: "Studio Deal · Three-Year Warner Bros. First-Look",
+    body: "The Hollywood Reporter revealed that Matt Reeves and his production company 6th & Idaho signed a three-year feature first-look deal with Warner Bros. effective January 1, 2027, expanding his studio partnership under new Skydance/WB film leadership following his September television deal renewal.",
+    source: "The A.V. Club (citing THR)",
+  },
+  "log-2026-12-11-stan-chronological": {
+    title: "Sebastian Stan Reveals The Batman: Part II Is Being Filmed Chronologically",
+    body: "Speaking with Olivia Wilde on Variety & CNN's Actors on Actors, Sebastian Stan confirmed that The Batman: Part II is shooting in chronological order and admitted the approach has proved far harder than expected. Because filming is in its late stages, the revelation prompted speculation that the late-November cemetery funeral falls near the end of the film.",
+    source: "ComicBook.com (quoting Actors on Actors)",
+  },
+  "log-2026-12-11-pattinson-mishima": {
+    title: "Robert Pattinson Cites Mishima: A Life in Four Chapters as a Key Inspiration for Part II",
+    body: "In an Esquire UK interview, Robert Pattinson revealed that Paul Schrader's Mishima: A Life in Four Chapters shaped how he approached Bruce Wayne and Batman in The Batman: Part II. He kept a still of the film's final sunset shot on the front of his sequel script every day and frequently listened to its score during filming.",
+    source: "Esquire UK (via r/TheBatmanFilm)",
   },
   "log-2028-02-18": {
     title: "Theatrical Release Across North America",

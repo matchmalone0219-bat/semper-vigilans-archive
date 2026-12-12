@@ -146,6 +146,117 @@ export type InterviewQuote = {
 
 export const INTERVIEWS: InterviewQuote[] = [
   {
+    id: "pattinson-esquire-2026-mishima",
+    speakerId: "pattinson",
+    work: "part2",
+    date: "2026.12.11",
+    iso: "2026-12-11",
+    outlet: "Esquire UK（r/TheBatmanFilm 摘录）",
+    sourceUrl:
+      "https://www.reddit.com/r/TheBatmanFilm/comments/1yih1ra/robert_pattinson_shares_mishima_a_life_in_four/",
+    quoteZh:
+      "我当时在想一种拥有某种准则或哲学的角色，而这套哲学高度依赖暴力。以及如何呈现一种超越性的暴力——就像你在其中找到某种纯粹感之类的东西。我一直觉得布鲁斯·韦恩看待蝙蝠侠的方式里带有很强的这种成分，至少这是我理解它的方式，以及如何在其中找到某种诗意。而《三岛由纪夫传》的最后一个镜头，太阳落下的那个画面，我每天都贴在《新蝙蝠侠2》剧本的封面上，现在还贴着。我没法说出它和这部片子有什么直接关联，但在灵魂层面上，我觉得两者有很大的联系。拍这部电影期间我经常听那部片的原声带，真的非常美，简直是绝对的杰作。",
+    quoteEn:
+      "I was trying to think of kind of a character who has a code or a philosophy that's very dependent on violence. And how to kind of have a transcendent form of violence. Like you find a purity in it and stuff. And I kind of always saw how Bruce Wayne sees Batman as having this strong element in, how I related to it anyway, and how to get some kind of poetry in it. And the final shot in Mishima, when the sun is setting, I had on the front of my Batman 2 script every day. Still have. I couldn't get like a direct connection to it, but in its soul, I think there's a big connection. I listen to the soundtrack a lot on the movie, and it's just really beautiful. It's like, absolute masterpiece.",
+    note:
+      "2026 年 12 月 Esquire UK 访谈中，帕丁森谈到保罗·施拉德执导的《三岛由纪夫传》（Mishima: A Life in Four Chapters）对自己在《新蝙蝠侠2》中理解角色的影响，并透露自己一直把该片结尾落日剧照贴在续集剧本封面上。",
+  },
+  {
+    id: "stan-variety-2026-chronological",
+    speakerId: "stan",
+    work: "part2",
+    date: "2026.12.11",
+    iso: "2026-12-11",
+    outlet: "Variety & CNN Actors on Actors（ComicBook.com 转述）",
+    sourceUrl:
+      "https://comicbook.com/movies/news/sebastian-stans-new-the-batman-part-ii-reveal-makes-new-set-photos-a-major-spoiler/",
+    quoteZh:
+      "你拍《The Invite》是按时间顺序拍的。我现在正在拍的《新蝙蝠侠2》也是同样的方式。这比我原本想的要难得多。你原本会觉得，能让角色按顺序经历一切是种梦想。",
+    quoteEn:
+      "You shot The Invite chronologically. The movie I'm working on now, The Batman 2, is shot the same way. It's a lot harder than I thought it'd be. [You'd think it would be a] dream for your character to live through everything in order.",
+    note:
+      "2026 年 12 月《Variety & CNN Actors on Actors》与奥利维亚·王尔德的对谈。斯坦确认续集按剧情时间顺序拍摄，但没有透露角色或具体场次。",
+  },
+  {
+    id: "reeves-thr-2026-wb-deal",
+    speakerId: "reeves",
+    work: "part2",
+    date: "2026.12.08",
+    iso: "2026-12-08",
+    outlet: "The Hollywood Reporter（The A.V. Club 转述）",
+    sourceUrl:
+      "https://www.avclub.com/matt-reeves-6th-and-idaho-deal-warner-bros-skydance",
+    quoteZh:
+      "我非常高兴能回到华纳兄弟这个家。我期待在整个制片厂拓展我们的合作关系，并在新的管理团队下打造更多作品。琳恩和我都对与 Skydance 的各位合作感到兴奋，希望这会成为 6th & Idaho 一段令人振奋且高产的时期。",
+    quoteEn:
+      "I'm thrilled to be coming back home to Warner Bros. I look forward to expanding our relationship across the studio and building more under this new management. Lynn and I are excited to work with [everyone] at Skydance to make this an exciting and productive period for 6th & Idaho.",
+    note:
+      "2026 年 12 月 8 日与华纳兄弟签署三年电影优先合作协议时的声明，协议自 2027 年 1 月 1 日生效。",
+  },
+  {
+    id: "serkis-virgin-2026-extended",
+    speakerId: "serkis",
+    work: "part2",
+    date: "2026.11.14",
+    iso: "2026-11-14",
+    outlet: "Virgin Radio UK · The Chris Evans Breakfast Show（ArcaMax 转述）",
+    sourceUrl: "https://www.arcamax.com/entertainment/entertainmenttoday/s-4345572",
+    quoteZh:
+      "这一部里我还没开始演阿尔弗雷德，因为拍摄延期了。所以圣诞节刚过我们就会开拍。",
+    quoteEn:
+      "I have yet to portray Alfred in this one, because filming has been extended. So, immediately after Christmas we'll be going.",
+    note:
+      "2026 年 11 月做客 Virgin Radio UK 节目时的发言，证实续集主体拍摄延至圣诞节之后，其个人戏份将在节后开拍。",
+  },
+  {
+    id: "johansson-et-2026-role",
+    speakerId: "johansson",
+    work: "part2",
+    date: "2026.11.04",
+    iso: "2026-11-04",
+    outlet: "Entertainment Tonight（The Independent 转述）",
+    sourceUrl:
+      "https://www.independent.co.uk/arts-entertainment/films/news/scarlett-johansson-batman-ii-matt-reeves-robert-pattinson-b3079693.html",
+    quoteZh:
+      "这个角色非常难琢磨。我不知道为什么，不知道是因为角色本身，还是因为我现在所处的人生阶段，反正就是很难攻克。我能说的也就这么多。",
+    quoteEn:
+      "It was very hard to figure out. I don't know why, whether it was just the role or it was just where I am in my life, but it was just hard to crack it. And that's all I can say about it.",
+    note:
+      "2026 年 11 月接受《Entertainment Tonight》采访。约翰逊称这个未公开角色把自己推出了舒适区，并带来不少存在主义焦虑，未透露角色身份。",
+  },
+  {
+    id: "pattinson-bafta-2026-psychology",
+    speakerId: "pattinson",
+    work: "part2",
+    date: "2026.10.31",
+    iso: "2026-10-31",
+    outlet: "BAFTA · Roll Play（The A.V. Club 转述）",
+    sourceUrl:
+      "https://www.avclub.com/robert-pattinson-wants-to-keep-playing-batman-matt-reeves",
+    quoteZh:
+      "还有一段路要走，而且新剧本……简直太棒了。《新蝙蝠侠2》对布鲁斯·韦恩和蝙蝠侠心理的理解，是一种我觉得以前从未见过的角度。你知道，已经有成百上千部漫画、那么多对同一个角色的不同诠释，但这一部给人的感觉……既宏大，又非常不寻常，而且是和第一部完全不同意义上的不寻常。",
+    quoteEn:
+      "Still some ways to go, and the new script is… it's just amazing. [The Batman: Part II is] just an understanding of Bruce Wayne and Batman's psychology in a way that I don't think has been seen before. You know, when there's been hundreds and thousands of comics and so many different interpretations of the same character, it's like… it feels enormous, but really unusual, and unusual in a different way to the first one.",
+    note:
+      "2026 年 10 月 31 日 BAFTA《Roll Play》访谈。帕丁森同时表示只要还能演，就希望能一直饰演蝙蝠侠。",
+  },
+  {
+    id: "pattinson-gamesradar-2026-soderbergh",
+    speakerId: "pattinson",
+    work: "part2",
+    date: "2026.10.26",
+    iso: "2026-10-26",
+    outlet: "GamesRadar+（TheWrap 转述）",
+    sourceUrl:
+      "https://www.thewrap.com/creative-content/movies/robert-pattinson-the-batman-2-steven-soderbergh-matt-reeves/",
+    quoteZh:
+      "我太高兴他来帮马特了。他真的非常慷慨——而且是用最温和友善的方式在做这件事。这完全是无私的。我觉得马特在剧本上倾注了太多心血，而且我们快拍完了。所以能有一个人走进来说：『我只是想帮马特把这事做完；我想和他一起配合，把它顺利推进到剪辑阶段。』能请到像史蒂文这样有才华的人来帮忙，真的太棒了。",
+    quoteEn:
+      "I am so happy he's come on to help Matt. It's incredibly generous of him – and he's doing it in the loveliest way. It's completely selfless. I think Matt had put so much work into the script, and we're almost done. So for someone to come in and say, 'I just want to help Matt do it; I want to do it in conjunction with him and just get it to the edit.' And to have someone who's as talented as Steven doing it is great.",
+    note:
+      "2026 年 10 月 26 日 GamesRadar+ 采访。帕丁森回应史蒂文·索德伯格进组协助收尾一事，并称拍摄已接近尾声、自己几天内将返回片场。",
+  },
+  {
     id: "henry-jhud-2026-batsuit",
     speakerId: "henry",
     work: "part2",

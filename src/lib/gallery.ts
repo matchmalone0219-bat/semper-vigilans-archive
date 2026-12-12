@@ -224,6 +224,27 @@ export const GALLERIES: GalleryGroup[] = [
       "《新蝙蝠侠2》外景实拍画廊。完整记录苏格兰格拉斯哥的冬日雪景追逐、改装战车与升级版战衣细节，以及 9 月中旬剧组移师伦敦圣保罗大教堂拍摄的哥谭法院外群众示威大戏（罗伯特·帕丁森以考究西装造型现身，戈登同场调度；抗议标语引发对猫头鹰法庭与无政府客的推测）。并同步收录博思韦尔街警方秘密押送人员的日戏补档。2026 年蝙蝠侠日，导演马特·里夫斯从伦敦发出一张加框的官方蝙蝠侠静帧；次日伦敦夜戏再现同款 GCPD 警用摩托与多机位特技跟拍摄影车。10 月初接连补全 Queen Alexandra’s House 遮光封闭内景，以及蝙蝠侠带伤跨乘 GCPD 摩托、长耳头套与车头机位同场的实拍动态。",
     stills: [
       {
+        src: "/media/log/p2-1202-canary-wharf-hospital.jpg",
+        title: "金丝雀码头：哥谭综合医院急诊夜戏",
+        caption:
+          "12 月初伦敦金丝雀码头雪景外景：楼宇改造为哥谭综合医院（Gotham General Hospital）急诊入口，红色 EMERGENCY 霓虹招牌下停放着哥谭消防局（FDGC）救护车。",
+        source: "Evening Standard · 伦敦片场报道",
+      },
+      {
+        src: "/media/log/p2-1202-canary-wharf-street.jpg",
+        title: "金丝雀码头雪街与警员调度",
+        caption:
+          "同组金丝雀码头金融区夜拍现场：路面铺满人造积雪，身着哥谭警服的人员在停靠车辆旁候场，外界目击称系马丁内斯警官替身。",
+        source: "片场路透 · r/TheBatmanFilm",
+      },
+      {
+        src: "/media/log/p2-1128-graveyard-bruce.jpg",
+        title: "雪地墓园中的布鲁斯·韦恩",
+        caption:
+          "11 月 28 日英国雪地墓园外景：罗伯特·帕丁森身着剪裁合体的深色西装、梳理利落短背头，立于覆雪天使石雕一侧，疑似拍摄冬季葬礼戏。",
+        source: "Click News and Media / 片场路透",
+      },
+      {
         src: "/media/log/p2-1003-rear.jpg",
         title: "车尾近景",
         caption:

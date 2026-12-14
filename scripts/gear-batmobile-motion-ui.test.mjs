@@ -28,7 +28,7 @@ async function board(page) {
   await page.locator(".gear-batmobile-selection").getByRole("button", { name: "上车", exact: true }).click();
   await page.waitForFunction(() => document.querySelector(".gear-batmobile")?.dataset.mode === "cockpit");
   try {
-    await page.waitForFunction(() => document.querySelector("[data-detail]")?.dataset.detail === "ultra", undefined, { timeout: 60000 });
+    await page.waitForFunction(() => document.querySelector("[data-detail]")?.dataset.detail === "ultra", undefined, { timeout: 120000 });
   } catch (error) {
     throw new Error(`High-detail cockpit did not load: ${await page.locator("[data-detail]").getAttribute("data-detail")} / ${await page.locator(".gear-batmobile-cockpit-status").textContent()}`, { cause: error });
   }

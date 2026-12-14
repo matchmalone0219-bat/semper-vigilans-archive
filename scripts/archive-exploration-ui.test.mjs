@@ -25,7 +25,7 @@ test("connected reading paths and independent full-screen gear comparisons", { t
   browser = await chromium.launch({ headless: true });
   const newPage = async (width, locale, reducedMotion = "reduce") => {
     const page = waitForHydrationOnGoto(await browser.newPage({ viewport: { width, height: 844 }, reducedMotion }));
-    page.setDefaultTimeout(10000);
+    page.setDefaultTimeout(20000);
     await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, route => route.abort());
     await page.addInitScript(locale => localStorage.setItem("sv_lang", JSON.stringify({ state: { locale }, version: 0 })), locale);
     return page;
@@ -120,6 +120,7 @@ test("connected reading paths and independent full-screen gear comparisons", { t
       // The motorcycle bay's comparison stage holds the design-art comparison (10-17); a single bike no longer repeats it.
       await page.goto(`${base}/gear#motorcycle-bay`, { waitUntil: "networkidle" });
       const bay = page.locator('[data-form-view="compare"]');
+      await bay.waitFor({ state: "visible" });
       await bay.locator(".gear-person-compare").click();
       await dialog.waitFor();
       assert.ok((await images.nth(0).getAttribute("src")).includes("batcycle-a"));

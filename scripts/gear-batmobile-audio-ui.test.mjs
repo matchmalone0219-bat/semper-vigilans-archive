@@ -136,7 +136,10 @@ test("Batmobile original engine recording follows cockpit controls", { timeout: 
           const canvas = document.createElement("canvas"); canvas.width = 160; canvas.height = 67;
           const context = canvas.getContext("2d");
           async function lumaAt(time) {
-            await new Promise(done => { video.addEventListener("seeked", done, { once: true }); video.currentTime = time; });
+            if (Math.abs(video.currentTime - time) > 0.001) {
+              await new Promise(done => { video.addEventListener("seeked", done, { once: true }); video.currentTime = time; });
+            }
+            await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
             context.drawImage(video, 0, 0, canvas.width, canvas.height);
             const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
             let sum = 0;
@@ -148,7 +151,7 @@ test("Batmobile original engine recording follows cockpit controls", { timeout: 
         });
         assert.ok(Math.abs(film.duration - 26.1) < .05);
         assert.equal(film.width, 1920); assert.equal(film.height, 804);
-        assert.ok(film.first < 1 && film.last < 1, "film begins and ends on black frames");
+        assert.ok(film.first < 1 && film.last < 1, `film begins and ends on black frames: ${JSON.stringify(film)}`);
         assert.ok(film.middle > 5, "the engine scene remains visible between the fades");
         assert.equal(audioRequests.filter(url => url.endsWith(".mp4")).length > 0, true);
         await dialog.getByRole("button", { name: "关闭视频", exact: true }).click();

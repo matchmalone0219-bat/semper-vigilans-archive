@@ -11,7 +11,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const base = "http://127.0.0.1:4193";
 const jiti = createJiti(import.meta.url, { alias: { "@": resolve(root, "src") } });
 const { FACTS, FILM, LOG, PLOT } = jiti(resolve(root, "src/data/film.ts"));
-const { getLocalizedFact, getLocalizedPlot } = jiti(resolve(root, "src/lib/i18n/dossier-en.ts"));
+const { getLocalizedFact, getLocalizedLog, getLocalizedPlot } = jiti(resolve(root, "src/lib/i18n/dossier-en.ts"));
 const { ROOTS, CINEMA_ROOTS, RIDDLE_LORE } = jiti(resolve(root, "src/lib/roots.ts"));
 const { RECAPS } = jiti(resolve(root, "src/data/recap.ts"));
 const sections = ["facts", "plot", "cast", "relations", "places", "craft", "log", "social", "predecessor", "features", "drama"];
@@ -95,10 +95,11 @@ test("dossier separates sequel records from the 2022 film and keeps chapter acce
       await status.click();
       // The status link follows FILM.status, the single source for the current production stage.
       await page.waitForURL(url => url.hash === `#${FILM.status.logId}`);
+      const statusLog = getLocalizedLog(LOG.find(entry => entry.id === FILM.status.logId), locale);
       const update = page.locator(`#${FILM.status.logId}`);
       await belowDirectory(page, `#${FILM.status.logId}`, nav);
-      assert.ok((await update.innerText()).includes(locale === "zh" ? "索德伯格" : "Soderbergh"));
-      assert.equal(await update.locator(`a[href="${LOG.find(entry => entry.id === FILM.status.logId).sourceUrl}"]`).count(), 1);
+      assert.ok((await update.innerText()).includes(statusLog.title));
+      assert.equal(await update.locator(`a[href="${statusLog.sourceUrl}"]`).count(), 1);
       for (const id of ["predecessor", "features", "drama", "facts"]) {
         const link = nav.locator(`a[href="#${id}"]`);
         assert.ok((await link.boundingBox()).height >= 44);
